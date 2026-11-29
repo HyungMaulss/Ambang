@@ -4,16 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
-import { supabase, useRole, useUser } from "@/lib/supabase";
+import { supabase, useAccess, useUser } from "@/lib/supabase";
 import { Icon, Logo, Tip } from "./ui";
-
-export const NAV = [
-  { href: "/", label: "Beranda" },
-  { href: "/latihan", label: "Latihan" },
-  { href: "/tryout", label: "Tryout" },
-  { href: "/excel", label: "Excel Lab" },
-  { href: "/statistik", label: "Statistik" },
-];
 
 export function ThemeToggle({ size = 48 }: { size?: number }) {
   const { resolvedTheme, setTheme } = useTheme();
@@ -46,10 +38,7 @@ function AuthButton() {
         Masuk
       </Link>
     );
-  // Foto dari login Google bila ada; selain itu inisial nama/email
-  const meta = user.user_metadata ?? {};
-  const name: string = meta.full_name || meta.name || user.email || "?";
-  const pic: string | undefined = meta.avatar_url || meta.picture;
+  const name: string = user.user_metadata?.full_name || user.email || "?";
   return (
     <div className="flex items-center gap-2">
       <Tip label={`Masuk sebagai ${user.email}`} side="bottom">
@@ -57,13 +46,9 @@ function AuthButton() {
           tabIndex={0}
           role="img"
           aria-label={`Akun ${name}`}
-          className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-none border border-line bg-surface font-display text-[17px] text-fg"
+          className="flex size-11 shrink-0 items-center justify-center rounded-none border border-line bg-surface font-display text-[17px] text-fg"
         >
-          {pic ? (
-            <img src={pic} alt="" width={44} height={44} referrerPolicy="no-referrer" className="size-full object-cover" />
-          ) : (
-            name.trim().charAt(0).toUpperCase()
-          )}
+          {name.trim().charAt(0).toUpperCase()}
         </span>
       </Tip>
       <button type="button" className="btn btn-secondary" onClick={() => supabase!.auth.signOut()}>
@@ -79,8 +64,10 @@ export function Header() {
   const path = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => menu.current?.close(), [path]);
-  const role = useRole(useUser());
-  const links = role === "superadmin" ? [...NAV, { href: "/admin", label: "Admin" }] : NAV;
+  // Menu dari master menu sesuai role; Admin selalu khusus superadmin dan tidak bisa diatur dari master menu
+  const { role, allowed } = useAccess();
+  const all = [...allowed.map((m) => ({ href: m.path, label: m.label })), ...(role === "superadmin" ? [{ href: "/admin", label: "Admin" }] : [])];
+  const links = all.filter((n) => n.href !== "/unggah"); // desktop: Unggah tetap hanya di menu mobile seperti sebelumnya
 
   return (
     <header className="relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-4 md:px-10 md:py-7 xl:px-20">
@@ -129,7 +116,7 @@ export function Header() {
           </button>
         </div>
         <nav aria-label="Utama (mobile)" className="mt-8 flex flex-col">
-          {[...links, { href: "/unggah", label: "Unggah soal" }].map((n, i) => (
+          {all.map((n, i) => (
             <Link
               key={n.href}
               href={n.href}

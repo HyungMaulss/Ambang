@@ -361,6 +361,7 @@ insert into exam_configs (id, name, year, per_category_count, duration_min, pass
    '[{"category":"TWK","count":30},{"category":"TIU","count":35},{"category":"TKP","count":45}]', 100,
    '{"TWK":65,"TIU":80,"TKP":166}')
 on conflict (id) do nothing;
+-- Berikutnya jalankan supabase/rbac.sql (master role & menu untuk /admin).
 -- Kategori & soal contoh: jalankan `npm run import-soal -- data/soal-contoh.json` (lihat README).
 -- Buat superadmin pertama: npm run create-superadmin -- email@anda.com "SandiKuat123" "Nama Anda"
 -- (atau: update profiles set role = 'superadmin' where id = '<uuid akun Anda>';)

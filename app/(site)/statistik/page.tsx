@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CountUp } from "@/components/count-up";
-import { Icon, Spinner, Tip } from "@/components/ui";
+import { LoadingOverlay } from "@/components/loading";
+import { Icon, Tip } from "@/components/ui";
 import { DEMO, listAttempts, type Attempt } from "@/lib/bank";
 import { supabase, useUser } from "@/lib/supabase";
 
@@ -42,12 +43,7 @@ export default function StatistikPage() {
         </Link>
       </Empty>
     );
-  if (!rows && !error)
-    return (
-      <div className="flex justify-center py-24 text-muted">
-        <Spinner />
-      </div>
-    );
+  if (!rows && !error) return <LoadingOverlay label="Memuat statistik" hint="Mengambil riwayat latihan dan tryout Anda." />;
   if (rows && !rows.length)
     return (
       <Empty title="Belum ada riwayat." body="Selesaikan satu latihan atau tryout, lalu kembali ke sini.">

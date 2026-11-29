@@ -84,9 +84,17 @@ const local = {
   },
 };
 
-export async function getCategories(): Promise<Category[]> {
-  if (!supabase) return seed.categories;
-  return must(await supabase.from("categories").select("id,parent_id,name,tooltip_text").order("id"));
+let catCache: Promise<Category[]> | null = null;
+export function getCategories(): Promise<Category[]> {
+  if (!supabase) return Promise.resolve(seed.categories);
+  // sekali per kunjungan: latihan & unggah berbagi hasil yang sama; gagal = cache dibuang agar "Coba lagi" benar-benar memuat ulang
+  catCache ??= Promise.resolve(supabase.from("categories").select("id,parent_id,name,tooltip_text").order("id"))
+    .then(must)
+    .catch((e) => {
+      catCache = null;
+      throw e;
+    });
+  return catCache;
 }
 
 export async function getConfig(): Promise<ExamConfig> {

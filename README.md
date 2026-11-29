@@ -14,11 +14,11 @@ Tanpa `.env.local`, aplikasi berjalan dalam **mode demo**: 146 soal orisinal (`d
 
 ## Aktifkan Supabase + AI
 
-1. Buat proyek di Supabase, buka **SQL Editor**, jalankan `supabase/schema.sql`.
+1. Buat proyek di Supabase, buka **SQL Editor**, jalankan `supabase/schema.sql`, lalu `supabase/rbac.sql` (tabel master role & menu).
 2. Salin `.env.example` menjadi `.env.local`, lalu isi URL, anon key, service role key, dan `GEMINI_API_KEY` (dari Google AI Studio).
 3. Impor kategori dan semua soal bawaan: `npm run import-soal` (file CSV/JSON lain: `npm run import-soal -- soal.csv`; formatnya ada di kepala `scripts/import-soal.mjs`).
-4. Buat superadmin: `npm run create-superadmin -- email@anda.com "SandiKuat123" "Nama Anda"`. Masuk di `/masuk` (tab Kata sandi), lalu buka `/admin` untuk membuat akun pengguna dan melihat riwayat tryout, latihan, dan nilai Excel mereka.
-5. Login Google: aktifkan provider Google di Supabase Auth, dan tambahkan URL situs ke *Redirect URLs*.
+4. Buat superadmin: `npm run create-superadmin -- email@anda.com "SandiKuat123" "Nama Anda"`. Masuk di `/masuk` (tab Kata sandi), lalu buka `/admin`: **Master akun** (buat, ubah role, atur ulang kata sandi, nonaktifkan, hapus, lihat riwayat skor), **Master role** (role dan menu yang boleh diakses), dan **Master menu** (menu navigasi, urutan, aktif/nonaktif).
+5. Di Supabase **Authentication → URL Configuration**, isi *Site URL* dengan domain situs dan tambahkan `https://domain-anda/**` ke *Redirect URLs* (untuk tautan masuk via email).
 6. Di Vercel, isi env yang sama. `SUPABASE_SERVICE_ROLE_KEY` dan `GEMINI_API_KEY` **jangan** diberi awalan `NEXT_PUBLIC_`.
 
 ## Keputusan desain penting
@@ -28,7 +28,7 @@ Tanpa `.env.local`, aplikasi berjalan dalam **mode demo**: 146 soal orisinal (`d
 - **Konfigurasi SKD** (jumlah soal, durasi, ambang) ada di tabel `exam_configs`, tidak ditulis mati di kode. Perbarui saat seleksi baru dibuka.
 - **Unggah Word/PDF** diproses penuh di browser (mammoth, pdf.js legacy). File tidak pernah dikirim. Yang tersimpan hanya teks soal, dan hanya jika pengguna memilih "Simpan ke akun".
 - **Materi Excel** (15 topik) statis di `lib/excel-lessons.ts` dan `lib/excel-lessons-2.ts`. Nilai harapan dihitung dari rumus solusi, bukan ditulis manual. Tabel `excel_lessons`/`excel_exercises` di BRD sengaja tidak dibuat.
-- **Peran**: `superadmin` membuat akun (email + kata sandi, langsung aktif) dan melihat riwayat skor semua pengguna di `/admin`, lewat route server `/api/admin/*` yang memeriksa peran dengan service role. `admin` dan `superadmin` sama-sama bisa memoderasi soal (draft → review → published) lewat Supabase Table Editor.
+- **Peran**: `superadmin` mengelola akun, role, dan menu di `/admin`, lewat route server `/api/admin/*` yang memeriksa peran dengan service role. Menu yang tidak diberikan ke sebuah role hilang dari navigasi dan halamannya tertutup; tamu diperlakukan sebagai role `user`. Data tetap dijaga RLS, jadi penutupan menu adalah pengaturan tampilan, bukan satu-satunya pengaman. `admin` dan `superadmin` sama-sama bisa memoderasi soal (draft → review → published) lewat Supabase Table Editor.
 - **Identitas**: Sistem logo v1. Tema default navy (#0F1D33) dengan teks putih (#F4F7FB) dan aksen emas lembut (#F2C14E); tema terang putih kebiruan dengan tinta navy. Teks beraksen memakai token `accent-ink` agar tetap terbaca di latar terang. Kontras teks ≥ 5,5:1 (navy ≥ 7:1). Wordmark & judul Bricolage Grotesque 600, teks Plus Jakarta Sans, sudut 0 px.
 - **Excel Lab** meniru Excel: Kotak Nama + bilah rumus, klik/seret sel saat menulis rumus untuk menyisipkan alamat, mode Tunjuk dengan panah, sorotan warna referensi, saran fungsi + petunjuk argumen, isi otomatis (fill handle, Ctrl+D), salin/tempel dengan referensi relatif, urungkan/ulangi, bilah status Jumlah/Rata-rata/Hitung.
 

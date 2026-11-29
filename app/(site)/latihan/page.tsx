@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PracticeSession } from "@/components/practice";
-import { Icon, Spinner, Tip } from "@/components/ui";
+import { LoadError, LoadingOverlay } from "@/components/loading";
+import { Icon, Tip } from "@/components/ui";
 import { DEMO, getCategories, practiceSet, storage, type Category, type Question } from "@/lib/bank";
 import { supabase, useUser } from "@/lib/supabase";
 
@@ -11,7 +12,8 @@ const COUNTS = [5, 10, 20];
 
 export default function LatihanPage() {
   const user = useUser();
-  const [cats, setCats] = useState<Category[]>([]);
+  const [cats, setCats] = useState<Category[] | null>(null);
+  const [catError, setCatError] = useState("");
   const [sel, setSel] = useState("TWK");
   const [count, setCount] = useState(10);
   const [questions, setQuestions] = useState<Question[] | null>(null);
@@ -20,13 +22,20 @@ export default function LatihanPage() {
   const [guestUsed, setGuestUsed] = useState(false);
 
   useEffect(() => {
-    getCategories().then(setCats).catch((e) => setError(e.message));
+    loadCats();
     setGuestUsed(storage.get("ambang:guest-used", false));
   }, []);
 
+  function loadCats() {
+    setCatError("");
+    getCategories()
+      .then(setCats)
+      .catch((e) => setCatError(e.message));
+  }
+
   const isGuest = !!supabase && user === null;
   const blocked = isGuest && guestUsed;
-  const parents = cats.filter((c) => !c.parent_id);
+  const parents = (cats ?? []).filter((c) => !c.parent_id);
 
   const start = async () => {
     setLoading(true);
@@ -73,7 +82,7 @@ export default function LatihanPage() {
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         {[...parents, ...(user ? [{ id: "PRIBADI", parent_id: null, name: "Soal pribadi saya", tooltip_text: "Soal yang Anda simpan dari unggahan Word/PDF." }] : [])].map(
           (p, i) => {
-            const subs = cats.filter((c) => c.parent_id === p.id);
+            const subs = (cats ?? []).filter((c) => c.parent_id === p.id);
             const active = sel === p.id || subs.some((s) => s.id === sel);
             return (
               <div
@@ -111,12 +120,16 @@ export default function LatihanPage() {
             );
           },
         )}
-        {!cats.length && !error && (
-          <p className="flex items-center gap-2 text-muted">
-            <Spinner /> Memuat kategori…
-          </p>
-        )}
       </div>
+      {catError && <LoadError message={catError} onRetry={loadCats} />}
+      {cats && !cats.length && (
+        <div className="border border-dashed border-line p-6">
+          <p className="font-medium">Belum ada kategori soal.</p>
+          <p className="mt-1 text-[14px] text-muted">Bank soal di database masih kosong. Superadmin perlu menjalankan npm run import-soal.</p>
+        </div>
+      )}
+      {!cats && !catError && <LoadingOverlay label="Memuat kategori soal" hint="Mengambil TWK, TIU, TKP, dan subkategorinya." />}
+      {loading && <LoadingOverlay label={`Menyiapkan ${count} soal`} hint="Soal diacak dari kategori yang Anda pilih." />}
 
       <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
@@ -140,8 +153,8 @@ export default function LatihanPage() {
           <Link href="/unggah" className="link text-[14px] text-muted hover:text-fg">
             Punya soal sendiri? Unggah Word/PDF
           </Link>
-          <button type="button" onClick={start} disabled={loading || blocked || !cats.length} className="btn btn-primary justify-between">
-            {loading ? <Spinner /> : null} Mulai latihan <Icon.Arrow />
+          <button type="button" onClick={start} disabled={loading || blocked || !cats?.length} className="btn btn-primary justify-between">
+            Mulai latihan <Icon.Arrow />
           </button>
         </div>
       </div>

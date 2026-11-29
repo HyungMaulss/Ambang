@@ -6,6 +6,7 @@ import { CountUp } from "@/components/count-up";
 import { AiPanel, ExplainButton, ReportButton } from "@/components/explain";
 import { ThemeToggle } from "@/components/header";
 import { reviewState } from "@/components/practice";
+import { LoadingOverlay } from "@/components/loading";
 import { Icon, Logo, LogoMark, OptionButton, Spinner, Tip } from "@/components/ui";
 import { DEMO, getConfig, startTryout, storage, submitTryout, type ExamConfig, type Review, type TryoutSession } from "@/lib/bank";
 import type { Breakdown } from "@/lib/scoring";
@@ -145,6 +146,13 @@ export default function TryoutPage() {
     const needLogin = !!supabase && user === null;
     return (
       <Shell right={<ThemeToggle size={44} />}>
+        {!config && !error && <LoadingOverlay label="Memuat paket tryout" hint="Mengambil jumlah soal, durasi, dan ambang batas." />}
+        {busy && (
+          <LoadingOverlay
+            label="Menyiapkan tryout"
+            hint={`Mengambil ${config?.per_category_count.map((p) => `${p.count} ${p.category}`).join(", ") ?? "soal"}. Timer mulai setelah soal tampil.`}
+          />
+        )}
         <div className="mx-auto flex max-w-[760px] flex-col gap-8 px-5 py-10 md:py-16">
           <div className="anim-fade-up">
             <p className="eyebrow">Simulasi CAT</p>
@@ -160,9 +168,7 @@ export default function TryoutPage() {
                 </div>
               ))}
             </div>
-          ) : (
-            <Spinner />
-          )}
+          ) : null}
           <ul className="anim-fade-up flex flex-col gap-2 text-[15px] leading-[1.55] text-muted" style={{ animationDelay: "160ms" }}>
             <li>· Waktu {config?.duration_min ?? 100} menit, berjalan terus walau halaman ditutup.</li>
             <li>· TWK & TIU: benar 5, salah/kosong 0. TKP: tiap opsi bernilai 1–5.</li>
@@ -283,6 +289,7 @@ export default function TryoutPage() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      {busy && <LoadingOverlay label="Mengumpulkan jawaban" hint="Menghitung skor per tes. Jangan tutup halaman ini." />}
       {/* Topbar */}
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-bg px-5 py-3.5 md:px-10 md:py-[18px]">
         <div className="flex items-center gap-3 md:gap-5">

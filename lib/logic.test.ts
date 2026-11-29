@@ -95,3 +95,12 @@ test("editor Excel: referensi, titik sisip, saran, petunjuk argumen", () => {
   assert.deepEqual(currentFunction("=IF(A1>0;SUM(B2:B3);"), { name: "IF", arg: 2 });
   assert.equal(currentFunction("=B2*C2"), null);
 });
+
+test("menuForPath: beranda hanya cocok persis, menu lain cocok awalan terpanjang", async () => {
+  const { menuForPath } = await import("./pages.ts");
+  const menus = [{ path: "/" }, { path: "/excel" }, { path: "/latihan" }];
+  assert.equal(menuForPath(menus, "/")?.path, "/");
+  assert.equal(menuForPath(menus, "/excel/dasar")?.path, "/excel");
+  assert.equal(menuForPath(menus, "/excellent"), undefined);
+  assert.equal(menuForPath(menus, "/admin"), undefined);
+});

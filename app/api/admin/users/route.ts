@@ -1,4 +1,4 @@
-import { requireSuperadmin } from "@/lib/admin-server";
+import { requireSuperadmin, SLUG } from "@/lib/admin-server";
 
 type Breakdown = { total: number; passed: boolean } | null;
 
@@ -23,6 +23,7 @@ export async function GET(req: Request) {
       email: u.email ?? "",
       name: prof.get(u.id)?.name ?? "",
       role: prof.get(u.id)?.role ?? "user",
+      active: !(u.banned_until && new Date(u.banned_until) > new Date()),
       createdAt: u.created_at,
       lastSignIn: u.last_sign_in_at ?? null,
       practiceCount: mine.filter((a) => a.mode === "practice").length,
@@ -45,6 +46,8 @@ export async function POST(req: Request) {
   const email = String(body.email ?? "").trim().toLowerCase();
   const name = String(body.name ?? "").trim();
   const password = String(body.password ?? "");
+  const role = String(body.role ?? "user");
+  if (!SLUG.test(role)) return Response.json({ error: "Role tidak valid." }, { status: 400 });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return Response.json({ error: "Email tidak valid." }, { status: 400 });
   if (!name || name.length > 80) return Response.json({ error: "Nama wajib diisi (maks. 80 karakter)." }, { status: 400 });
   if (password.length < 8 || password.length > 72) return Response.json({ error: "Kata sandi 8–72 karakter." }, { status: 400 });
@@ -55,6 +58,11 @@ export async function POST(req: Request) {
     return Response.json({ error: dup ? "Email ini sudah terdaftar." : error.message }, { status: dup ? 409 : 500 });
   }
   // trigger handle_new_user membuat profil; pastikan nama dan peran tetap benar
-  await g.admin.from("profiles").upsert({ id: data.user.id, name, role: "user" });
+  const { error: pe } = await g.admin.from("profiles").upsert({ id: data.user.id, name, role });
+  if (pe) {
+    // role tidak ada di master role: batalkan agar tidak tersisa akun setengah jadi
+    await g.admin.auth.admin.deleteUser(data.user.id);
+    return Response.json({ error: pe.code === "23503" || pe.code === "23514" ? "Role tidak ditemukan di master role." : pe.message }, { status: 400 });
+  }
   return Response.json({ id: data.user.id, email }, { status: 201 });
 }

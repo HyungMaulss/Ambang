@@ -1,18 +1,19 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CountUp } from "@/components/count-up";
-import { Icon, Spinner, Tip } from "@/components/ui";
+import { LoadError, LoadingOverlay } from "@/components/loading";
+import { Spinner } from "@/components/ui";
 import { LESSONS } from "@/lib/excel-lessons";
 import type { Breakdown } from "@/lib/scoring";
-import { authedFetch, supabase, useRole, useUser } from "@/lib/supabase";
+import { authedFetch, supabase, useUser } from "@/lib/supabase";
 
 type Row = {
   id: string;
   email: string;
   name: string;
   role: string;
+  active: boolean;
   createdAt: string;
   lastSignIn: string | null;
   practiceCount: number;
@@ -23,13 +24,20 @@ type Row = {
   lastActivity: string | null;
 };
 type Detail = {
-  user: { id: string; email: string; name: string; role: string; createdAt: string };
+  user: { id: string; email: string; name: string; role: string; active: boolean; createdAt: string; lastSignIn: string | null };
   attempts: { id: string; mode: "practice" | "tryout"; started_at: string; finished_at: string; score_breakdown: Breakdown | null }[];
   excel: { id: string; exercise_id: string; score: number; created_at: string }[];
 };
+type RoleOpt = { id: string; name: string };
+
+const BUILTIN_ROLES: RoleOpt[] = [
+  { id: "user", name: "Pengguna" },
+  { id: "admin", name: "Admin" },
+  { id: "superadmin", name: "Superadmin" },
+];
 
 const when = (s: string | null) =>
-  s ? new Date(s).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
+  s ? new Date(s).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "-";
 const excelTitle = (id: string) => LESSONS.find((l) => l.exercise.id === id)?.title ?? id;
 
 function randomPassword() {
@@ -37,60 +45,56 @@ function randomPassword() {
   return Array.from(crypto.getRandomValues(new Uint32Array(12)), (n) => abc[n % abc.length]).join("");
 }
 
-export default function AdminPage() {
-  const user = useUser();
-  const role = useRole(user);
+/** Daftar role dari master role; cadangan role bawaan bila rbac.sql belum dijalankan. */
+function useRoleOptions() {
+  const [roles, setRoles] = useState<RoleOpt[]>(BUILTIN_ROLES);
+  useEffect(() => {
+    supabase
+      ?.from("roles")
+      .select("id,name")
+      .order("created_at")
+      .then(({ data, error }) => !error && data?.length && setRoles(data));
+  }, []);
+  return roles;
+}
+
+export default function MasterAkunPage() {
+  const me = useUser();
+  const roles = useRoleOptions();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState("");
   const [q, setQ] = useState("");
   const [sel, setSel] = useState<string | null>(null);
+  const [version, setVersion] = useState(0);
 
   const load = useCallback(() => {
+    setError("");
     authedFetch("/api/admin/users")
       .then((r) => setRows(r.users))
       .catch((e) => setError(e.message));
   }, []);
-  useEffect(() => {
-    if (role === "superadmin") load();
-  }, [role, load]);
+  useEffect(load, [load]);
+  const changed = () => (load(), setVersion((v) => v + 1));
 
   const shown = useMemo(
-    () => (rows ?? []).filter((r) => `${r.name} ${r.email}`.toLowerCase().includes(q.trim().toLowerCase())),
+    () => (rows ?? []).filter((r) => `${r.name} ${r.email} ${r.role}`.toLowerCase().includes(q.trim().toLowerCase())),
     [rows, q],
   );
-
-  if (!supabase)
-    return (
-      <Gate title="Superadmin butuh Supabase." body="Isi env Supabase di .env.local, jalankan supabase/schema.sql, lalu buat superadmin dengan npm run create-superadmin." />
-    );
-  if (user === undefined || (user && role === null))
-    return (
-      <div className="flex justify-center py-24 text-muted">
-        <Spinner />
-      </div>
-    );
-  if (!user)
-    return (
-      <Gate title="Masuk sebagai superadmin." body="Halaman ini untuk mengelola akun dan melihat riwayat skor.">
-        <Link href="/masuk" className="btn btn-primary self-start">
-          Masuk <Icon.Arrow />
-        </Link>
-      </Gate>
-    );
-  if (role !== "superadmin") return <Gate title="Khusus superadmin." body={`Akun ${user.email} tidak punya akses ke halaman ini.`} />;
+  const roleName = (id: string) => roles.find((r) => r.id === id)?.name ?? id;
 
   return (
-    <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
+    <>
+      {!rows && !error && <LoadingOverlay label="Memuat daftar akun" hint="Mengambil akun beserta ringkasan tryout dan latihan." />}
       <div className="anim-fade-up flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="eyebrow">Superadmin</p>
-          <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[52px]">Akun & riwayat skor.</h1>
+          <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[52px]">Master akun.</h1>
         </div>
         <div className="grid grid-cols-3 border border-line">
           {[
             ["Akun", rows?.length ?? 0],
+            ["Aktif", rows?.filter((r) => r.active).length ?? 0],
             ["Tryout", rows?.reduce((s, r) => s + r.tryoutCount, 0) ?? 0],
-            ["Latihan", rows?.reduce((s, r) => s + r.practiceCount, 0) ?? 0],
           ].map(([k, v], i) => (
             <div key={k} className={`px-5 py-3 ${i ? "border-l border-line" : ""}`}>
               <p className="text-[12px] font-medium tracking-[0.06em] text-muted">{k}</p>
@@ -104,7 +108,7 @@ export default function AdminPage() {
 
       <div className="grid gap-8 lg:grid-cols-[400px_1fr]">
         <div className="flex flex-col gap-6">
-          <CreateUser onCreated={load} />
+          <CreateUser roles={roles} onCreated={changed} />
           <section className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-[22px]">Daftar akun</h2>
@@ -112,9 +116,8 @@ export default function AdminPage() {
                 Muat ulang
               </button>
             </div>
-            <input className="field" placeholder="Cari nama atau email…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Cari akun" />
-            {error && <p className="text-[14px] text-danger">{error}</p>}
-            {!rows && !error && <Spinner />}
+            <input className="field" placeholder="Cari nama, email, atau role…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Cari akun" />
+            {error && <LoadError message={error} onRetry={load} />}
             <ul className="flex flex-col">
               {shown.map((r, i) => (
                 <li key={r.id} className="anim-fade-up" style={{ animationDelay: `${Math.min(i, 12) * 30}ms` }}>
@@ -124,7 +127,7 @@ export default function AdminPage() {
                     aria-pressed={sel === r.id}
                     className={`group flex w-full items-center gap-3 border-b border-line px-3 py-3 text-left transition-colors duration-200 ${
                       sel === r.id ? "inverse" : "hover:bg-surface"
-                    }`}
+                    } ${r.active ? "" : "opacity-60"}`}
                   >
                     <span className="flex size-9 shrink-0 items-center justify-center border border-line font-display text-[15px] uppercase transition-transform group-hover:scale-105">
                       {(r.name || r.email)[0]}
@@ -132,36 +135,47 @@ export default function AdminPage() {
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2 truncate font-medium">
                         {r.name || "(tanpa nama)"}
-                        {r.role !== "user" && <span className="tag px-1.5 py-0.5 text-[11px]">{r.role}</span>}
+                        {r.role !== "user" && <span className="tag px-1.5 py-0.5 text-[11px]">{roleName(r.role)}</span>}
+                        {!r.active && <span className="tag border-danger px-1.5 py-0.5 text-[11px] text-danger">Nonaktif</span>}
                       </span>
-                      <span className="block truncate text-[13px] text-muted">{r.email}</span>
+                      <span className="block truncate text-[13px] text-muted">
+                        {r.email}
+                        {r.id === me?.id ? " · Anda" : ""}
+                      </span>
                     </span>
                     <span className="text-right text-[12px] text-muted">
-                      <span className={`block font-display text-[18px] ${r.lastPassed ? "text-accent-ink" : "text-fg"}`}>{r.lastTotal ?? "—"}</span>
+                      <span className={`block font-display text-[18px] ${r.lastPassed ? "text-accent-ink" : "text-fg"}`}>{r.lastTotal ?? "-"}</span>
                       {r.tryoutCount} tryout
                     </span>
                   </button>
                 </li>
               ))}
-              {rows && !shown.length && <li className="py-4 text-[14px] text-muted">Tidak ada akun yang cocok.</li>}
+              {rows && !shown.length && <li className="py-4 text-[14px] text-muted">{rows.length ? "Tidak ada akun yang cocok." : "Belum ada akun."}</li>}
             </ul>
           </section>
         </div>
 
-        <section className="min-w-0">{sel ? <UserDetail key={sel} id={sel} /> : <EmptyDetail />}</section>
+        <section className="min-w-0">
+          {sel ? (
+            <UserDetail key={`${sel}-${version}`} id={sel} self={sel === me?.id} roles={roles} onChanged={changed} onDeleted={() => (setSel(null), load())} />
+          ) : (
+            <EmptyDetail />
+          )}
+        </section>
       </div>
-    </div>
+    </>
   );
 }
 
-function CreateUser({ onCreated }: { onCreated: () => void }) {
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
+function CreateUser({ roles, onCreated }: { roles: RoleOpt[]; onCreated: () => void }) {
+  const blank = { name: "", email: "", password: "", role: "user" };
+  const [form, setForm] = useState(blank);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
   return (
     <form
-      className="card lift flex flex-col gap-3 p-5"
+      className="card flex flex-col gap-3 p-5"
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
@@ -169,7 +183,7 @@ function CreateUser({ onCreated }: { onCreated: () => void }) {
         try {
           await authedFetch("/api/admin/users", { method: "POST", body: JSON.stringify(form) });
           setMsg({ ok: true, text: `Akun ${form.email} dibuat. Kirimkan email dan kata sandi ini ke penggunanya: ${form.password}` });
-          setForm({ name: "", email: "", password: "" });
+          setForm(blank);
           onCreated();
         } catch (err) {
           setMsg({ ok: false, text: (err as Error).message });
@@ -178,7 +192,7 @@ function CreateUser({ onCreated }: { onCreated: () => void }) {
         }
       }}
     >
-      <h2 className="font-display text-[22px]">Tambah akun pengguna</h2>
+      <h2 className="font-display text-[22px]">Tambah akun</h2>
       <label className="flex flex-col gap-1 text-[14px] font-medium">
         Nama
         <input className="field font-normal" required maxLength={80} value={form.name} onChange={set("name")} autoComplete="off" />
@@ -188,18 +202,18 @@ function CreateUser({ onCreated }: { onCreated: () => void }) {
         <input className="field font-normal" type="email" required value={form.email} onChange={set("email")} autoComplete="off" />
       </label>
       <label className="flex flex-col gap-1 text-[14px] font-medium">
-        Kata sandi awal
-        <span className="flex gap-2">
-          <input className="field font-mono font-normal" required minLength={8} maxLength={72} value={form.password} onChange={set("password")} autoComplete="new-password" />
-          <Tip label="Buat kata sandi acak 12 karakter">
-            <button type="button" className="icon-btn shrink-0" aria-label="Buat kata sandi acak" onClick={() => setForm((f) => ({ ...f, password: randomPassword() }))}>
-              <Icon.Sparkle />
-            </button>
-          </Tip>
-        </span>
+        Role
+        <select className="field font-normal" value={form.role} onChange={set("role")}>
+          {roles.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.name}
+            </option>
+          ))}
+        </select>
       </label>
-      <button className="btn btn-primary justify-between" disabled={busy}>
-        {busy && <Spinner />} Buat akun <Icon.Arrow />
+      <PasswordField value={form.password} onChange={(password) => setForm((f) => ({ ...f, password }))} label="Kata sandi awal" />
+      <button className="btn btn-primary" disabled={busy}>
+        {busy && <Spinner />} Buat akun
       </button>
       {msg && (
         <p role="status" className={`anim-fade-up text-[14px] break-words ${msg.ok ? "" : "text-danger"}`}>
@@ -210,21 +224,142 @@ function CreateUser({ onCreated }: { onCreated: () => void }) {
   );
 }
 
-function UserDetail({ id }: { id: string }) {
+function PasswordField({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
+  return (
+    <label className="flex flex-col gap-1 text-[14px] font-medium">
+      {label}
+      <span className="flex gap-2">
+        <input
+          className="field font-mono font-normal"
+          required
+          minLength={8}
+          maxLength={72}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          autoComplete="new-password"
+        />
+        <button type="button" className="btn btn-secondary shrink-0 px-4 py-0 text-[14px]" onClick={() => onChange(randomPassword())}>
+          Acak
+        </button>
+      </span>
+    </label>
+  );
+}
+
+/** Kelola akun: profil & role, kata sandi, status, hapus. */
+function ManageAccount({ d, self, roles, onChanged, onDeleted }: { d: Detail["user"]; self: boolean; roles: RoleOpt[]; onChanged: () => void; onDeleted: () => void }) {
+  const [name, setName] = useState(d.name);
+  const [role, setRole] = useState(d.role);
+  const [password, setPassword] = useState("");
+  const [confirmDel, setConfirmDel] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const run = async (key: string, init: RequestInit, ok: string, after = onChanged) => {
+    setBusy(key);
+    setMsg(null);
+    try {
+      await authedFetch(`/api/admin/users/${d.id}`, init);
+      setMsg({ ok: true, text: ok });
+      after();
+    } catch (e) {
+      setMsg({ ok: false, text: (e as Error).message });
+    } finally {
+      setBusy(null);
+    }
+  };
+  const patch = (key: string, body: object, ok: string) => run(key, { method: "PATCH", body: JSON.stringify(body) }, ok);
+
+  return (
+    <div className="card flex flex-col gap-5 p-5">
+      <h3 className="font-display text-[20px]">Kelola akun</h3>
+      <form
+        className="grid gap-3 sm:grid-cols-[1fr_200px_auto] sm:items-end"
+        onSubmit={(e) => (e.preventDefault(), patch("profil", { name, role }, "Nama dan role disimpan."))}
+      >
+        <label className="flex flex-col gap-1 text-[14px] font-medium">
+          Nama
+          <input className="field font-normal" required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
+        </label>
+        <label className="flex flex-col gap-1 text-[14px] font-medium">
+          Role
+          <select className="field font-normal" value={role} onChange={(e) => setRole(e.target.value)} disabled={self} title={self ? "Role akun Anda sendiri tidak bisa diubah" : undefined}>
+            {roles.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button className="btn btn-primary" disabled={busy !== null || (name === d.name && role === d.role)}>
+          {busy === "profil" && <Spinner />} Simpan
+        </button>
+      </form>
+
+      <form className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end" onSubmit={(e) => (e.preventDefault(), patch("sandi", { password }, `Kata sandi baru: ${password}. Kirimkan ke penggunanya.`))}>
+        <PasswordField value={password} onChange={setPassword} label="Atur ulang kata sandi" />
+        <button className="btn btn-secondary" disabled={busy !== null || password.length < 8}>
+          {busy === "sandi" && <Spinner />} Ganti kata sandi
+        </button>
+      </form>
+
+      <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
+        <span className="text-[14px]">
+          Status: <strong className={d.active ? "" : "text-danger"}>{d.active ? "Aktif" : "Nonaktif"}</strong>
+        </span>
+        <button
+          type="button"
+          className="btn btn-secondary py-2.5"
+          disabled={busy !== null || self}
+          title={self ? "Akun Anda sendiri tidak bisa dinonaktifkan" : undefined}
+          onClick={() => patch("status", { active: !d.active }, d.active ? "Akun dinonaktifkan. Pengguna tidak bisa masuk." : "Akun diaktifkan kembali.")}
+        >
+          {busy === "status" && <Spinner />} {d.active ? "Nonaktifkan" : "Aktifkan"}
+        </button>
+        <span className="flex-1" />
+        {!self &&
+          (confirmDel ? (
+            <span className="flex items-center gap-2">
+              <span className="text-[13px] text-danger">Hapus permanen beserta riwayatnya?</span>
+              <button type="button" className="btn btn-secondary border-danger py-2.5 text-danger" disabled={busy !== null} onClick={() => run("hapus", { method: "DELETE" }, "Akun dihapus.", onDeleted)}>
+                {busy === "hapus" && <Spinner />} Ya, hapus
+              </button>
+              <button type="button" className="btn btn-secondary py-2.5" onClick={() => setConfirmDel(false)}>
+                Batal
+              </button>
+            </span>
+          ) : (
+            <button type="button" className="link text-[14px] text-danger" onClick={() => setConfirmDel(true)}>
+              Hapus akun
+            </button>
+          ))}
+      </div>
+      {msg && (
+        <p role="status" className={`anim-fade-up text-[14px] break-words ${msg.ok ? "" : "text-danger"}`}>
+          {msg.text}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function UserDetail({ id, self, roles, onChanged, onDeleted }: { id: string; self: boolean; roles: RoleOpt[]; onChanged: () => void; onDeleted: () => void }) {
   const [d, setD] = useState<Detail | null>(null);
   const [error, setError] = useState("");
   const [tab, setTab] = useState<"tryout" | "practice" | "excel">("tryout");
-  useEffect(() => {
+  const load = useCallback(() => {
+    setError("");
     authedFetch(`/api/admin/users/${id}`)
       .then(setD)
       .catch((e) => setError(e.message));
   }, [id]);
+  useEffect(load, [load]);
 
-  if (error) return <p className="text-danger">{error}</p>;
+  if (error) return <LoadError message={error} onRetry={load} />;
   if (!d)
     return (
-      <div className="flex justify-center py-16 text-muted">
-        <Spinner />
+      <div className="flex items-center justify-center gap-2 py-16 text-muted" role="status">
+        <Spinner /> Memuat detail akun…
       </div>
     );
 
@@ -244,9 +379,12 @@ function UserDetail({ id }: { id: string }) {
         <p className="eyebrow">Detail akun</p>
         <h2 className="mt-2 font-display text-[32px] leading-tight">{d.user.name || d.user.email}</h2>
         <p className="text-[14px] text-muted">
-          {d.user.email} · dibuat {when(d.user.createdAt)}
+          {d.user.email} · dibuat {when(d.user.createdAt)} · terakhir masuk {when(d.user.lastSignIn)}
         </p>
       </div>
+
+      <ManageAccount d={d.user} self={self} roles={roles} onChanged={onChanged} onDeleted={onDeleted} />
+
       <div className="grid grid-cols-2 border border-line md:grid-cols-4">
         {stats.map(([k, v], i) => (
           <div key={k} className={`px-4 py-3 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""} border-line`}>
@@ -344,17 +482,7 @@ function EmptyDetail() {
   return (
     <div className="flex h-full min-h-[240px] flex-col items-start justify-center gap-2 border border-dashed border-line p-8">
       <p className="font-display text-[24px]">Pilih akun</p>
-      <p className="text-[15px] text-muted">Riwayat tryout, latihan, dan nilai Excel pengguna tampil di sini.</p>
-    </div>
-  );
-}
-
-function Gate({ title, body, children }: { title: string; body: string; children?: React.ReactNode }) {
-  return (
-    <div className="anim-fade-up mx-auto flex max-w-[560px] flex-col gap-4 px-5 py-20">
-      <h1 className="font-display text-[36px] leading-[1.1] tracking-[-0.03em]">{title}</h1>
-      <p className="text-[16px] text-muted">{body}</p>
-      {children}
+      <p className="text-[15px] text-muted">Kelola nama, role, kata sandi, status, dan lihat riwayat skor pengguna di sini.</p>
     </div>
   );
 }

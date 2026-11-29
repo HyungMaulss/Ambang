@@ -20,3 +20,16 @@ export async function requireSuperadmin(req: Request): Promise<Gate> {
 }
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const SLUG = /^[a-z0-9-]{2,32}$/;
+
+/** Teks bersih dari body JSON; "" bila bukan string. */
+export const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+/** Ubah error database jadi respons yang bisa dipahami superadmin. */
+export function dbError(error: { code?: string; message: string }) {
+  if (error.code === "42P01" || error.code === "PGRST205")
+    return Response.json({ error: "Tabel role/menu belum ada. Jalankan supabase/rbac.sql di SQL Editor Supabase." }, { status: 503 });
+  if (error.code === "23505") return Response.json({ error: "Kode atau path ini sudah dipakai." }, { status: 409 });
+  if (error.code === "23503") return Response.json({ error: "Data ini masih dipakai di tempat lain." }, { status: 409 });
+  return Response.json({ error: error.message }, { status: 500 });
+}

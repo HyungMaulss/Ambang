@@ -2,6 +2,7 @@
 
 import { createClient, type User } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
+import { FALLBACK_MENUS, type Menu } from "./pages.ts";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -9,32 +10,87 @@ const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 /** null = mode demo (tanpa Supabase): soal contoh lokal, riwayat di localStorage. */
 export const supabase = url && anon ? createClient(url, anon) : null;
 
-/** undefined = masih memuat, null = belum login. */
+/** undefined = masih memuat, null = belum login.
+ *  getSession membaca sesi dari perangkat tanpa request jaringan; server tetap memverifikasi token di setiap route. */
 export function useUser() {
   const [user, setUser] = useState<User | null | undefined>(supabase ? undefined : null);
   useEffect(() => {
     if (!supabase) return;
-    supabase.auth.getUser().then(({ data }) => setUser(data.user));
+    supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null));
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setUser(s?.user ?? null));
     return () => data.subscription.unsubscribe();
   }, []);
   return user;
 }
 
-/** Peran dari tabel profiles: "superadmin" | "admin" | "user"; null bila belum login/memuat. */
+// Satu request per akun per kunjungan, dipakai bersama header, halaman, dan penjaga menu
+const roleCache = new Map<string, Promise<string>>();
+function fetchRole(id: string) {
+  if (!roleCache.has(id))
+    roleCache.set(
+      id,
+      Promise.resolve(supabase!.from("profiles").select("role").eq("id", id).single()).then(({ data }) => data?.role ?? "user"),
+    );
+  return roleCache.get(id)!;
+}
+
+/** Peran dari tabel profiles; null bila belum login/memuat. */
 export function useRole(user: User | null | undefined) {
   const [role, setRole] = useState<string | null>(null);
   const id = user?.id;
   useEffect(() => {
     if (!supabase || !id) return setRole(null);
-    supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", id)
-      .single()
-      .then(({ data }) => setRole(data?.role ?? "user"));
+    let live = true;
+    fetchRole(id).then((r) => live && setRole(r));
+    return () => {
+      live = false;
+    };
   }, [id]);
   return role;
+}
+
+type Access = { menus: Menu[]; grants: { role_id: string; menu_id: string }[] } | null;
+let accessCache: Promise<Access> | null = null;
+
+/** Menu & hak akses role. null = tabel belum ada (rbac.sql belum dijalankan) atau mode demo: semua menu cadangan terbuka. */
+export function loadAccess(): Promise<Access> {
+  accessCache ??= (async () => {
+    if (!supabase) return null;
+    const [m, g] = await Promise.all([
+      supabase.from("menus").select("id,label,path,sort,is_active").order("sort"),
+      supabase.from("role_menus").select("role_id,menu_id"),
+    ]);
+    return m.error || g.error ? null : { menus: m.data, grants: g.data };
+  })();
+  return accessCache;
+}
+/** Panggil setelah superadmin mengubah role/menu agar navigasi ikut berubah. */
+export const invalidateAccess = () => void (accessCache = null);
+
+/** Menu yang boleh dilihat role ini (tamu = role "user"; superadmin = semua menu aktif). */
+export function allowedMenus(access: Access, role: string | null): Menu[] {
+  if (!access) return FALLBACK_MENUS;
+  const active = access.menus.filter((m) => m.is_active);
+  if (role === "superadmin") return active;
+  const mine = new Set(access.grants.filter((g) => g.role_id === (role ?? "user")).map((g) => g.menu_id));
+  return active.filter((m) => mine.has(m.id));
+}
+
+/** { all, allowed, ready } untuk navigasi dan penjaga halaman. */
+export function useAccess() {
+  const user = useUser();
+  const role = useRole(user);
+  const [access, setAccess] = useState<Access | undefined>(undefined);
+  useEffect(() => {
+    loadAccess().then(setAccess);
+  }, []);
+  const roleKnown = user === null || (user !== undefined && role !== null);
+  return {
+    role,
+    all: access ? access.menus : FALLBACK_MENUS,
+    allowed: allowedMenus(access ?? null, role),
+    ready: access !== undefined && roleKnown,
+  };
 }
 
 /** fetch ke route server dengan token sesi Supabase. */
