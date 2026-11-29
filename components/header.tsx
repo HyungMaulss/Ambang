@@ -46,12 +46,30 @@ function AuthButton() {
         Masuk
       </Link>
     );
+  // Foto dari login Google bila ada; selain itu inisial nama/email
+  const meta = user.user_metadata ?? {};
+  const name: string = meta.full_name || meta.name || user.email || "?";
+  const pic: string | undefined = meta.avatar_url || meta.picture;
   return (
-    <Tip label={`Masuk sebagai ${user.email}. Klik untuk keluar.`} side="bottom">
+    <div className="flex items-center gap-2">
+      <Tip label={`Masuk sebagai ${user.email}`} side="bottom">
+        <span
+          tabIndex={0}
+          role="img"
+          aria-label={`Akun ${name}`}
+          className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-none border border-line bg-surface font-display text-[17px] text-fg"
+        >
+          {pic ? (
+            <img src={pic} alt="" width={44} height={44} referrerPolicy="no-referrer" className="size-full object-cover" />
+          ) : (
+            name.trim().charAt(0).toUpperCase()
+          )}
+        </span>
+      </Tip>
       <button type="button" className="btn btn-secondary" onClick={() => supabase!.auth.signOut()}>
         Keluar
       </button>
-    </Tip>
+    </div>
   );
 }
 
