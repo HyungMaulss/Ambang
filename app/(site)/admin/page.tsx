@@ -1,10 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CountUp } from "@/components/count-up";
+import { AdminHeader, Badge, DangerZone, Drawer, Notice, Stats } from "@/components/admin-ui";
 import { LoadError, LoadingOverlay } from "@/components/loading";
 import { Spinner } from "@/components/ui";
-import { LESSONS } from "@/lib/excel-lessons";
 import type { Breakdown } from "@/lib/scoring";
 import { authedFetch, supabase, useUser } from "@/lib/supabase";
 
@@ -26,9 +25,10 @@ type Row = {
 type Detail = {
   user: { id: string; email: string; name: string; role: string; active: boolean; createdAt: string; lastSignIn: string | null };
   attempts: { id: string; mode: "practice" | "tryout"; started_at: string; finished_at: string; score_breakdown: Breakdown | null }[];
-  excel: { id: string; exercise_id: string; score: number; created_at: string }[];
+  excel: { id: string; exercise_id: string; title: string; score: number; created_at: string }[];
 };
 type RoleOpt = { id: string; name: string };
+type Msg = { ok: boolean; text: string } | null;
 
 const BUILTIN_ROLES: RoleOpt[] = [
   { id: "user", name: "Pengguna" },
@@ -38,7 +38,7 @@ const BUILTIN_ROLES: RoleOpt[] = [
 
 const when = (s: string | null) =>
   s ? new Date(s).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "-";
-const excelTitle = (id: string) => LESSONS.find((l) => l.exercise.id === id)?.title ?? id;
+const day = (s: string | null) => (s ? new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "-");
 
 function randomPassword() {
   const abc = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -53,7 +53,9 @@ function useRoleOptions() {
       ?.from("roles")
       .select("id,name")
       .order("created_at")
-      .then(({ data, error }) => !error && data?.length && setRoles(data));
+      .then(({ data, error }) => {
+        if (!error && data?.length) setRoles(data);
+      });
   }, []);
   return roles;
 }
@@ -64,7 +66,9 @@ export default function MasterAkunPage() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState("");
   const [q, setQ] = useState("");
-  const [sel, setSel] = useState<string | null>(null);
+  const [roleFilter, setRoleFilter] = useState("");
+  const [status, setStatus] = useState<"" | "aktif" | "nonaktif">("");
+  const [panel, setPanel] = useState<null | "baru" | string>(null);
   const [version, setVersion] = useState(0);
 
   const load = useCallback(() => {
@@ -76,93 +80,115 @@ export default function MasterAkunPage() {
   useEffect(load, [load]);
   const changed = () => (load(), setVersion((v) => v + 1));
 
-  const shown = useMemo(
-    () => (rows ?? []).filter((r) => `${r.name} ${r.email} ${r.role}`.toLowerCase().includes(q.trim().toLowerCase())),
-    [rows, q],
-  );
   const roleName = (id: string) => roles.find((r) => r.id === id)?.name ?? id;
+  const shown = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    return (rows ?? []).filter(
+      (r) =>
+        (!term || `${r.name} ${r.email}`.toLowerCase().includes(term)) &&
+        (!roleFilter || r.role === roleFilter) &&
+        (!status || (status === "aktif") === r.active),
+    );
+  }, [rows, q, roleFilter, status]);
 
   return (
     <>
       {!rows && !error && <LoadingOverlay label="Memuat daftar akun" hint="Mengambil akun beserta ringkasan tryout dan latihan." />}
-      <div className="anim-fade-up flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="eyebrow">Superadmin</p>
-          <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[52px]">Master akun.</h1>
-        </div>
-        <div className="grid grid-cols-3 border border-line">
-          {[
-            ["Akun", rows?.length ?? 0],
-            ["Aktif", rows?.filter((r) => r.active).length ?? 0],
-            ["Tryout", rows?.reduce((s, r) => s + r.tryoutCount, 0) ?? 0],
-          ].map(([k, v], i) => (
-            <div key={k} className={`px-5 py-3 ${i ? "border-l border-line" : ""}`}>
-              <p className="text-[12px] font-medium tracking-[0.06em] text-muted">{k}</p>
-              <p className="font-display text-[28px] leading-tight">
-                <CountUp value={Number(v)} />
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
+      <AdminHeader title="Master akun" desc="Buat akun, atur role dan status, atur ulang kata sandi, dan lihat riwayat skor pengguna.">
+        <button type="button" className="btn btn-primary" onClick={() => setPanel("baru")}>
+          Tambah akun
+        </button>
+      </AdminHeader>
 
-      <div className="grid gap-8 lg:grid-cols-[400px_1fr]">
-        <div className="flex flex-col gap-6">
-          <CreateUser roles={roles} onCreated={changed} />
-          <section className="flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-[22px]">Daftar akun</h2>
-              <button type="button" onClick={load} className="link text-[13px] text-muted hover:text-fg">
-                Muat ulang
-              </button>
+      {error && <LoadError message={error} onRetry={load} />}
+
+      {rows && (
+        <>
+          <Stats
+            items={[
+              ["Total akun", rows.length],
+              ["Aktif", rows.filter((r) => r.active).length],
+              ["Tryout selesai", rows.reduce((s, r) => s + r.tryoutCount, 0)],
+              ["Latihan selesai", rows.reduce((s, r) => s + r.practiceCount, 0)],
+            ]}
+          />
+
+          <div className="grid gap-2 sm:grid-cols-[1fr_180px_160px]">
+            <input className="field" placeholder="Cari nama atau email…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Cari akun" />
+            <select className="field" value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} aria-label="Filter role">
+              <option value="">Semua role</option>
+              {roles.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.name}
+                </option>
+              ))}
+            </select>
+            <select className="field" value={status} onChange={(e) => setStatus(e.target.value as typeof status)} aria-label="Filter status">
+              <option value="">Semua status</option>
+              <option value="aktif">Aktif</option>
+              <option value="nonaktif">Nonaktif</option>
+            </select>
+          </div>
+
+          <div className="border border-line">
+            <div className="hidden grid-cols-[minmax(0,2fr)_120px_100px_110px_130px] gap-4 border-b border-line bg-surface px-4 py-2.5 text-[12px] font-medium text-muted md:grid">
+              <span>Akun</span>
+              <span>Role</span>
+              <span>Status</span>
+              <span className="text-right">Tryout terakhir</span>
+              <span className="text-right">Aktivitas</span>
             </div>
-            <input className="field" placeholder="Cari nama, email, atau role…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Cari akun" />
-            {error && <LoadError message={error} onRetry={load} />}
-            <ul className="flex flex-col">
-              {shown.map((r, i) => (
-                <li key={r.id} className="anim-fade-up" style={{ animationDelay: `${Math.min(i, 12) * 30}ms` }}>
+            <ul>
+              {shown.map((r) => (
+                <li key={r.id} className="border-b border-line last:border-b-0">
                   <button
                     type="button"
-                    onClick={() => setSel(r.id)}
-                    aria-pressed={sel === r.id}
-                    className={`group flex w-full items-center gap-3 border-b border-line px-3 py-3 text-left transition-colors duration-200 ${
-                      sel === r.id ? "inverse" : "hover:bg-surface"
-                    } ${r.active ? "" : "opacity-60"}`}
+                    onClick={() => setPanel(r.id)}
+                    className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 px-4 py-3 text-left transition-colors hover:bg-surface md:grid-cols-[minmax(0,2fr)_120px_100px_110px_130px]"
                   >
-                    <span className="flex size-9 shrink-0 items-center justify-center border border-line font-display text-[15px] uppercase transition-transform group-hover:scale-105">
-                      {(r.name || r.email)[0]}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-2 truncate font-medium">
-                        {r.name || "(tanpa nama)"}
-                        {r.role !== "user" && <span className="tag px-1.5 py-0.5 text-[11px]">{roleName(r.role)}</span>}
-                        {!r.active && <span className="tag border-danger px-1.5 py-0.5 text-[11px] text-danger">Nonaktif</span>}
-                      </span>
-                      <span className="block truncate text-[13px] text-muted">
-                        {r.email}
-                        {r.id === me?.id ? " · Anda" : ""}
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span className="flex size-9 shrink-0 items-center justify-center border border-line font-display text-[15px] uppercase">{(r.name || r.email)[0]}</span>
+                      <span className="min-w-0">
+                        <span className="block truncate font-medium">
+                          {r.name || "(tanpa nama)"}
+                          {r.id === me?.id && <span className="ml-1.5 text-[12px] font-normal text-muted">(Anda)</span>}
+                        </span>
+                        <span className="block truncate text-[13px] text-muted">{r.email}</span>
                       </span>
                     </span>
-                    <span className="text-right text-[12px] text-muted">
-                      <span className={`block font-display text-[18px] ${r.lastPassed ? "text-accent-ink" : "text-fg"}`}>{r.lastTotal ?? "-"}</span>
-                      {r.tryoutCount} tryout
+                    <span className="text-right md:text-left">
+                      <Badge tone={r.role === "superadmin" ? "accent" : "line"}>{roleName(r.role)}</Badge>
                     </span>
+                    <span className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 pl-12 text-[13px] text-muted md:col-span-1 md:pl-0">
+                      {r.active ? <span className="text-fg">Aktif</span> : <Badge tone="danger">Nonaktif</Badge>}
+                      <span className="md:hidden">· {r.tryoutCount} tryout · aktif {day(r.lastActivity ?? r.lastSignIn)}</span>
+                    </span>
+                    <span className={`hidden text-right font-display text-[18px] md:block ${r.lastPassed ? "text-accent-ink" : ""}`}>{r.lastTotal ?? "-"}</span>
+                    <span className="hidden text-right text-[13px] text-muted md:block">{day(r.lastActivity ?? r.lastSignIn)}</span>
                   </button>
                 </li>
               ))}
-              {rows && !shown.length && <li className="py-4 text-[14px] text-muted">{rows.length ? "Tidak ada akun yang cocok." : "Belum ada akun."}</li>}
+              {!shown.length && <li className="px-4 py-8 text-center text-[14px] text-muted">{rows.length ? "Tidak ada akun yang cocok dengan filter." : "Belum ada akun."}</li>}
             </ul>
-          </section>
-        </div>
+          </div>
+        </>
+      )}
 
-        <section className="min-w-0">
-          {sel ? (
-            <UserDetail key={`${sel}-${version}`} id={sel} self={sel === me?.id} roles={roles} onChanged={changed} onDeleted={() => (setSel(null), load())} />
-          ) : (
-            <EmptyDetail />
-          )}
-        </section>
-      </div>
+      <Drawer open={panel === "baru"} title="Tambah akun" onClose={() => setPanel(null)}>
+        <CreateUser roles={roles} onCreated={changed} />
+      </Drawer>
+      <Drawer open={!!panel && panel !== "baru"} title="Detail akun" onClose={() => setPanel(null)}>
+        {panel && panel !== "baru" && (
+          <UserDetail
+            key={`${panel}-${version}`}
+            id={panel}
+            self={panel === me?.id}
+            roles={roles}
+            onChanged={changed}
+            onDeleted={() => (setPanel(null), load())}
+          />
+        )}
+      </Drawer>
     </>
   );
 }
@@ -171,11 +197,11 @@ function CreateUser({ roles, onCreated }: { roles: RoleOpt[]; onCreated: () => v
   const blank = { name: "", email: "", password: "", role: "user" };
   const [form, setForm] = useState(blank);
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [msg, setMsg] = useState<Msg>(null);
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
   return (
     <form
-      className="card flex flex-col gap-3 p-5"
+      className="flex flex-col gap-4"
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
@@ -192,57 +218,50 @@ function CreateUser({ roles, onCreated }: { roles: RoleOpt[]; onCreated: () => v
         }
       }}
     >
-      <h2 className="font-display text-[22px]">Tambah akun</h2>
-      <label className="flex flex-col gap-1 text-[14px] font-medium">
-        Nama
-        <input className="field font-normal" required maxLength={80} value={form.name} onChange={set("name")} autoComplete="off" />
-      </label>
-      <label className="flex flex-col gap-1 text-[14px] font-medium">
-        Email
-        <input className="field font-normal" type="email" required value={form.email} onChange={set("email")} autoComplete="off" />
-      </label>
-      <label className="flex flex-col gap-1 text-[14px] font-medium">
-        Role
-        <select className="field font-normal" value={form.role} onChange={set("role")}>
+      <Field label="Nama">
+        <input className="field" required maxLength={80} value={form.name} onChange={set("name")} autoComplete="off" />
+      </Field>
+      <Field label="Email">
+        <input className="field" type="email" required value={form.email} onChange={set("email")} autoComplete="off" />
+      </Field>
+      <Field label="Role">
+        <select className="field" value={form.role} onChange={set("role")}>
           {roles.map((r) => (
             <option key={r.id} value={r.id}>
               {r.name}
             </option>
           ))}
         </select>
-      </label>
+      </Field>
       <PasswordField value={form.password} onChange={(password) => setForm((f) => ({ ...f, password }))} label="Kata sandi awal" />
       <button className="btn btn-primary" disabled={busy}>
         {busy && <Spinner />} Buat akun
       </button>
-      {msg && (
-        <p role="status" className={`anim-fade-up text-[14px] break-words ${msg.ok ? "" : "text-danger"}`}>
-          {msg.text}
-        </p>
-      )}
+      <Notice msg={msg} />
     </form>
+  );
+}
+
+function Field({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
+  return (
+    <label className="flex flex-col gap-1.5 text-[14px] font-medium">
+      {label}
+      <span className="font-normal">{children}</span>
+      {hint && <span className="text-[12px] font-normal text-muted">{hint}</span>}
+    </label>
   );
 }
 
 function PasswordField({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
   return (
-    <label className="flex flex-col gap-1 text-[14px] font-medium">
-      {label}
+    <Field label={label} hint="8–72 karakter. Tekan Acak untuk membuat kata sandi 12 karakter.">
       <span className="flex gap-2">
-        <input
-          className="field font-mono font-normal"
-          required
-          minLength={8}
-          maxLength={72}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          autoComplete="new-password"
-        />
+        <input className="field font-mono" required minLength={8} maxLength={72} value={value} onChange={(e) => onChange(e.target.value)} autoComplete="new-password" />
         <button type="button" className="btn btn-secondary shrink-0 px-4 py-0 text-[14px]" onClick={() => onChange(randomPassword())}>
           Acak
         </button>
       </span>
-    </label>
+    </Field>
   );
 }
 
@@ -253,7 +272,7 @@ function ManageAccount({ d, self, roles, onChanged, onDeleted }: { d: Detail["us
   const [password, setPassword] = useState("");
   const [confirmDel, setConfirmDel] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [msg, setMsg] = useState<Msg>(null);
 
   const run = async (key: string, init: RequestInit, ok: string, after = onChanged) => {
     setBusy(key);
@@ -271,73 +290,60 @@ function ManageAccount({ d, self, roles, onChanged, onDeleted }: { d: Detail["us
   const patch = (key: string, body: object, ok: string) => run(key, { method: "PATCH", body: JSON.stringify(body) }, ok);
 
   return (
-    <div className="card flex flex-col gap-5 p-5">
-      <h3 className="font-display text-[20px]">Kelola akun</h3>
-      <form
-        className="grid gap-3 sm:grid-cols-[1fr_200px_auto] sm:items-end"
-        onSubmit={(e) => (e.preventDefault(), patch("profil", { name, role }, "Nama dan role disimpan."))}
-      >
-        <label className="flex flex-col gap-1 text-[14px] font-medium">
-          Nama
-          <input className="field font-normal" required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <label className="flex flex-col gap-1 text-[14px] font-medium">
-          Role
-          <select className="field font-normal" value={role} onChange={(e) => setRole(e.target.value)} disabled={self} title={self ? "Role akun Anda sendiri tidak bisa diubah" : undefined}>
-            {roles.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button className="btn btn-primary" disabled={busy !== null || (name === d.name && role === d.role)}>
-          {busy === "profil" && <Spinner />} Simpan
+    <div className="flex flex-col gap-5">
+      <form className="flex flex-col gap-4" onSubmit={(e) => (e.preventDefault(), patch("profil", { name, role }, "Nama dan role disimpan."))}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Nama">
+            <input className="field" required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
+          </Field>
+          <Field label="Role" hint={self ? "Role akun Anda sendiri tidak bisa diubah." : undefined}>
+            <select className="field" value={role} onChange={(e) => setRole(e.target.value)} disabled={self}>
+              {roles.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.name}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+        <button className="btn btn-primary self-start" disabled={busy !== null || (name === d.name && role === d.role)}>
+          {busy === "profil" && <Spinner />} Simpan perubahan
         </button>
       </form>
 
-      <form className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end" onSubmit={(e) => (e.preventDefault(), patch("sandi", { password }, `Kata sandi baru: ${password}. Kirimkan ke penggunanya.`))}>
+      <form className="flex flex-col gap-3 border-t border-line pt-5" onSubmit={(e) => (e.preventDefault(), patch("sandi", { password }, `Kata sandi baru: ${password}. Kirimkan ke penggunanya.`))}>
         <PasswordField value={password} onChange={setPassword} label="Atur ulang kata sandi" />
-        <button className="btn btn-secondary" disabled={busy !== null || password.length < 8}>
+        <button className="btn btn-secondary self-start" disabled={busy !== null || password.length < 8}>
           {busy === "sandi" && <Spinner />} Ganti kata sandi
         </button>
       </form>
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
         <span className="text-[14px]">
           Status: <strong className={d.active ? "" : "text-danger"}>{d.active ? "Aktif" : "Nonaktif"}</strong>
+          {self && <span className="block text-[12px] text-muted">Akun Anda sendiri tidak bisa dinonaktifkan.</span>}
         </span>
         <button
           type="button"
           className="btn btn-secondary py-2.5"
           disabled={busy !== null || self}
-          title={self ? "Akun Anda sendiri tidak bisa dinonaktifkan" : undefined}
           onClick={() => patch("status", { active: !d.active }, d.active ? "Akun dinonaktifkan. Pengguna tidak bisa masuk." : "Akun diaktifkan kembali.")}
         >
           {busy === "status" && <Spinner />} {d.active ? "Nonaktifkan" : "Aktifkan"}
         </button>
-        <span className="flex-1" />
-        {!self &&
-          (confirmDel ? (
-            <span className="flex items-center gap-2">
-              <span className="text-[13px] text-danger">Hapus permanen beserta riwayatnya?</span>
-              <button type="button" className="btn btn-secondary border-danger py-2.5 text-danger" disabled={busy !== null} onClick={() => run("hapus", { method: "DELETE" }, "Akun dihapus.", onDeleted)}>
-                {busy === "hapus" && <Spinner />} Ya, hapus
-              </button>
-              <button type="button" className="btn btn-secondary py-2.5" onClick={() => setConfirmDel(false)}>
-                Batal
-              </button>
-            </span>
-          ) : (
-            <button type="button" className="link text-[14px] text-danger" onClick={() => setConfirmDel(true)}>
-              Hapus akun
-            </button>
-          ))}
       </div>
-      {msg && (
-        <p role="status" className={`anim-fade-up text-[14px] break-words ${msg.ok ? "" : "text-danger"}`}>
-          {msg.text}
-        </p>
+
+      <Notice msg={msg} />
+
+      {!self && (
+        <DangerZone
+          label="Hapus akun"
+          question="Hapus akun ini permanen beserta seluruh riwayatnya?"
+          busy={busy !== null}
+          confirm={confirmDel}
+          setConfirm={setConfirmDel}
+          onConfirm={() => run("hapus", { method: "DELETE" }, "Akun dihapus.", onDeleted)}
+        />
       )}
     </div>
   );
@@ -346,7 +352,7 @@ function ManageAccount({ d, self, roles, onChanged, onDeleted }: { d: Detail["us
 function UserDetail({ id, self, roles, onChanged, onDeleted }: { id: string; self: boolean; roles: RoleOpt[]; onChanged: () => void; onDeleted: () => void }) {
   const [d, setD] = useState<Detail | null>(null);
   const [error, setError] = useState("");
-  const [tab, setTab] = useState<"tryout" | "practice" | "excel">("tryout");
+  const [tab, setTab] = useState<"kelola" | "tryout" | "practice" | "excel">("kelola");
   const load = useCallback(() => {
     setError("");
     authedFetch(`/api/admin/users/${id}`)
@@ -366,39 +372,33 @@ function UserDetail({ id, self, roles, onChanged, onDeleted }: { id: string; sel
   const tryouts = d.attempts.filter((a) => a.mode === "tryout" && a.score_breakdown);
   const practices = d.attempts.filter((a) => a.mode === "practice" && a.score_breakdown);
   const totals = tryouts.map((t) => t.score_breakdown!.total);
-  const stats = [
-    ["Tryout", tryouts.length],
-    ["Terbaik", totals.length ? Math.max(...totals) : 0],
-    ["Rata-rata", totals.length ? Math.round(totals.reduce((a, b) => a + b, 0) / totals.length) : 0],
-    ["Lewat ambang", tryouts.filter((t) => t.score_breakdown!.passed).length],
-  ];
 
   return (
-    <div className="anim-fade-up flex flex-col gap-6">
-      <div>
-        <p className="eyebrow">Detail akun</p>
-        <h2 className="mt-2 font-display text-[32px] leading-tight">{d.user.name || d.user.email}</h2>
-        <p className="text-[14px] text-muted">
-          {d.user.email} · dibuat {when(d.user.createdAt)} · terakhir masuk {when(d.user.lastSignIn)}
-        </p>
+    <div className="flex flex-col gap-5">
+      <div className="flex items-center gap-3">
+        <span className="flex size-12 shrink-0 items-center justify-center border border-line font-display text-[20px] uppercase">{(d.user.name || d.user.email)[0]}</span>
+        <div className="min-w-0">
+          <p className="truncate font-display text-[22px] leading-tight">{d.user.name || d.user.email}</p>
+          <p className="truncate text-[13px] text-muted">{d.user.email}</p>
+        </div>
       </div>
+      <p className="text-[13px] text-muted">
+        Dibuat {when(d.user.createdAt)} · terakhir masuk {when(d.user.lastSignIn)}
+      </p>
 
-      <ManageAccount d={d.user} self={self} roles={roles} onChanged={onChanged} onDeleted={onDeleted} />
+      <Stats
+        items={[
+          ["Tryout", tryouts.length],
+          ["Terbaik", totals.length ? Math.max(...totals) : "-"],
+          ["Rata-rata", totals.length ? Math.round(totals.reduce((a, b) => a + b, 0) / totals.length) : "-"],
+          ["Lewat ambang", tryouts.filter((t) => t.score_breakdown!.passed).length],
+        ]}
+      />
 
-      <div className="grid grid-cols-2 border border-line md:grid-cols-4">
-        {stats.map(([k, v], i) => (
-          <div key={k} className={`px-4 py-3 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""} border-line`}>
-            <p className="text-[12px] font-medium tracking-[0.06em] text-muted">{k}</p>
-            <p className="font-display text-[28px] leading-tight">
-              <CountUp value={Number(v)} />
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex border border-line p-1" role="tablist" aria-label="Jenis riwayat">
+      <div className="flex overflow-x-auto overflow-y-hidden border-b border-line [scrollbar-width:none]" role="tablist" aria-label="Bagian detail akun">
         {(
           [
+            ["kelola", "Kelola"],
             ["tryout", `Tryout (${tryouts.length})`],
             ["practice", `Latihan (${practices.length})`],
             ["excel", `Excel (${d.excel.length})`],
@@ -410,32 +410,34 @@ function UserDetail({ id, self, roles, onChanged, onDeleted }: { id: string; sel
             type="button"
             aria-selected={tab === k}
             onClick={() => setTab(k)}
-            className={`flex-1 px-3 py-2 text-[14px] font-medium transition-colors ${tab === k ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
+            className={`-mb-px shrink-0 border-b-2 px-3 py-2.5 text-[14px] font-medium transition-colors ${tab === k ? "border-accent text-fg" : "border-transparent text-muted hover:text-fg"}`}
           >
             {label}
           </button>
         ))}
       </div>
 
-      {tab === "excel" ? (
+      {tab === "kelola" && <ManageAccount d={d.user} self={self} roles={roles} onChanged={onChanged} onDeleted={onDeleted} />}
+      {tab === "excel" && (
         <ul className="flex flex-col">
           {d.excel.map((x) => (
-            <li key={x.id} className="flex items-center justify-between gap-3 border-b border-line py-3 transition-colors hover:bg-surface">
-              <span>
-                <span className="block font-medium">{excelTitle(x.exercise_id)}</span>
+            <li key={x.id} className="flex items-center justify-between gap-3 border-b border-line py-3">
+              <span className="min-w-0">
+                <span className="block truncate font-medium">{x.title}</span>
                 <span className="text-[13px] text-muted">{when(x.created_at)}</span>
               </span>
-              <span className={`font-display text-[22px] ${x.score === 100 ? "text-accent-ink" : ""}`}>{Math.round(x.score)}%</span>
+              <span className={`font-display text-[20px] ${x.score === 100 ? "text-accent-ink" : ""}`}>{Math.round(x.score)}%</span>
             </li>
           ))}
-          {!d.excel.length && <li className="py-4 text-[14px] text-muted">Belum ada latihan Excel yang dinilai.</li>}
+          {!d.excel.length && <li className="py-6 text-[14px] text-muted">Belum ada latihan Excel yang dinilai.</li>}
         </ul>
-      ) : (
+      )}
+      {(tab === "tryout" || tab === "practice") && (
         <ul className="flex flex-col gap-3">
           {(tab === "tryout" ? tryouts : practices).map((a) => (
             <AttemptCard key={a.id} a={a} />
           ))}
-          {!(tab === "tryout" ? tryouts : practices).length && <li className="py-4 text-[14px] text-muted">Belum ada riwayat.</li>}
+          {!(tab === "tryout" ? tryouts : practices).length && <li className="py-6 text-[14px] text-muted">Belum ada riwayat.</li>}
         </ul>
       )}
     </div>
@@ -446,43 +448,31 @@ function AttemptCard({ a }: { a: Detail["attempts"][number] }) {
   const b = a.score_breakdown!;
   const tryout = a.mode === "tryout";
   return (
-    <li className="card lift flex flex-col gap-3 p-4">
+    <li className="flex flex-col gap-3 border border-line bg-surface p-4">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-[13px] text-muted">{when(a.finished_at)}</span>
         <span className="flex items-center gap-2">
-          {tryout && (
-            <span className={`tag px-2 py-1 text-[11px] ${b.passed ? "border-accent bg-accent text-on-accent" : ""}`}>{b.passed ? "Lewat ambang" : "Belum lewat"}</span>
-          )}
-          <span className="font-display text-[26px] leading-none">{b.total}</span>
+          {tryout && <Badge tone={b.passed ? "accent" : "line"}>{b.passed ? "Lewat ambang" : "Belum lewat"}</Badge>}
+          <span className="font-display text-[24px] leading-none">{b.total}</span>
         </span>
       </div>
       <div className="flex flex-col gap-2">
         {b.groups.map((g) => {
           const pct = (v: number) => `${g.max ? Math.min(100, (v / g.max) * 100) : 0}%`;
           return (
-            <div key={g.code} className="grid grid-cols-[minmax(0,140px)_1fr_auto] items-center gap-3 text-[13px]">
+            <div key={g.code} className="grid grid-cols-[minmax(0,90px)_1fr_auto] items-center gap-3 text-[13px] sm:grid-cols-[minmax(0,140px)_1fr_auto]">
               <span className="truncate">{g.code}</span>
-              <span className="relative h-2 bg-line">
-                <span className="anim-draw absolute inset-y-0 left-0 bg-fg" style={{ width: pct(g.score), animationDelay: "0s" }} />
-                {g.passing !== undefined && <span className="absolute -top-1 h-4 w-0.5 bg-accent" style={{ left: pct(g.passing) }} />}
+              <span className="relative h-1.5 bg-line">
+                <span className="absolute inset-y-0 left-0 bg-fg" style={{ width: pct(g.score) }} />
+                {g.passing !== undefined && <span className="absolute -top-1 h-3.5 w-0.5 bg-accent" style={{ left: pct(g.passing) }} />}
               </span>
               <span className="text-muted tabular-nums">
                 {g.score}/{g.max}
-                {g.passing !== undefined ? ` · ambang ${g.passing}` : ""}
               </span>
             </div>
           );
         })}
       </div>
     </li>
-  );
-}
-
-function EmptyDetail() {
-  return (
-    <div className="flex h-full min-h-[240px] flex-col items-start justify-center gap-2 border border-dashed border-line p-8">
-      <p className="font-display text-[24px]">Pilih akun</p>
-      <p className="text-[15px] text-muted">Kelola nama, role, kata sandi, status, dan lihat riwayat skor pengguna di sini.</p>
-    </div>
   );
 }

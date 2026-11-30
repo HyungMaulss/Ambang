@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
-import { supabase, useAccess, useUser } from "@/lib/supabase";
+import { logEvent, supabase, useAccess, useUser } from "@/lib/supabase";
 import { Icon, Logo, Tip } from "./ui";
 
 export function ThemeToggle({ size = 48 }: { size?: number }) {
@@ -51,7 +51,7 @@ function AuthButton() {
           {name.trim().charAt(0).toUpperCase()}
         </span>
       </Tip>
-      <button type="button" className="btn btn-secondary" onClick={() => supabase!.auth.signOut()}>
+      <button type="button" className="btn btn-secondary" onClick={async () => (await logEvent("auth.keluar"), supabase!.auth.signOut())}>
         Keluar
       </button>
     </div>

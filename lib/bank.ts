@@ -5,7 +5,7 @@
 // - Mode demo (tanpa env Supabase): soal contoh lokal, riwayat di localStorage. Kunci ikut di bundle — khusus demo.
 import seed from "@/data/soal-contoh.json";
 import { scoreAnswers, type Breakdown } from "./scoring";
-import { supabase } from "./supabase";
+import { logEvent, supabase } from "./supabase";
 
 export const DEMO = !supabase;
 
@@ -144,7 +144,14 @@ export async function submitTryout(
     return { breakdown, review };
   }
   const p_answers = s.questions.map((q) => ({ question_id: q.id, option_id: answers[q.id] ?? null, is_flagged: !!flags[q.id] }));
-  return must(await supabase.rpc("submit_tryout", { p_attempt: s.attemptId, p_answers }));
+  const res: { breakdown: Breakdown; review: Review } = must(await supabase.rpc("submit_tryout", { p_attempt: s.attemptId, p_answers }));
+  logEvent("tryout.selesai", { total: res.breakdown.total, lewat_ambang: res.breakdown.passed });
+  return res;
+}
+
+/** Akun yang sedang login dibaca dari sesi di perangkat (tanpa request jaringan); RLS tetap memeriksa di server. */
+async function sessionUser() {
+  return (await supabase!.auth.getSession()).data.session?.user ?? null;
 }
 
 function saveLocalAttempt(a: Attempt) {
@@ -155,9 +162,11 @@ function saveLocalAttempt(a: Attempt) {
 export async function savePractice(breakdown: Breakdown, startedAt: string) {
   const row = { mode: "practice" as const, started_at: startedAt, finished_at: new Date().toISOString(), score_breakdown: breakdown };
   if (!supabase) return saveLocalAttempt({ id: `demo-${Date.now()}`, ...row });
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) return; // tamu: riwayat tidak disimpan (A2)
+  if (!(await sessionUser())) return; // tamu: riwayat tidak disimpan (A2)
   must(await supabase.from("attempts").insert(row));
+  const score = breakdown.groups.reduce((s, g) => s + g.score, 0);
+  const max = breakdown.groups.reduce((s, g) => s + g.max, 0);
+  logEvent("latihan.selesai", { skor: score, maks: max, kategori: breakdown.groups.map((g) => g.code).join(", ") });
 }
 
 export async function listAttempts(): Promise<Attempt[]> {
@@ -169,9 +178,9 @@ export async function listAttempts(): Promise<Attempt[]> {
 
 export async function saveExcel(exerciseId: string, formulas: Record<string, string>, score: number) {
   if (!supabase) return;
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) return;
+  if (!(await sessionUser())) return;
   must(await supabase.from("excel_submissions").insert({ exercise_id: exerciseId, formulas, score, graded: true }));
+  logEvent("excel.dinilai", { latihan: exerciseId, skor: Math.round(score) });
 }
 
 export async function report(questionId: string, kind: "soal" | "ai", note: string) {

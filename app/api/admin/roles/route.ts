@@ -42,5 +42,6 @@ export async function POST(req: Request) {
     const { error: e2 } = await g.admin.from("role_menus").insert(menus.map((menu_id) => ({ role_id: id, menu_id })));
     if (e2) return dbError(e2);
   }
+  await g.log("role.buat", id, { name, menus });
   return Response.json({ id }, { status: 201 });
 }

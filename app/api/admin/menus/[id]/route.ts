@@ -28,6 +28,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
   if (!Object.keys(patch).length) return Response.json({ error: "Tidak ada perubahan." }, { status: 400 });
   const { error } = await g.admin.from("menus").update(patch).eq("id", id);
   if (error) return dbError(error);
+  await g.log("menu.ubah", id, patch);
   return Response.json({ ok: true });
 }
 
@@ -39,5 +40,6 @@ export async function DELETE(req: Request, { params }: Ctx) {
   if (!SLUG.test(id)) return Response.json({ error: "Menu tidak valid." }, { status: 400 });
   const { error } = await g.admin.from("menus").delete().eq("id", id);
   if (error) return dbError(error);
+  await g.log("menu.hapus", id);
   return Response.json({ ok: true });
 }

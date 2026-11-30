@@ -93,6 +93,35 @@ export function useAccess() {
   };
 }
 
+/** Catat peristiwa ke log aktivitas. Tidak pernah melempar error: gagal mencatat tidak boleh mengganggu pengguna. */
+export async function logEvent(action: string, detail?: Record<string, string | number | boolean>) {
+  if (!supabase) return;
+  try {
+    const token = (await supabase.auth.getSession()).data.session?.access_token;
+    if (!token) return;
+    await fetch("/api/log", {
+      method: "POST",
+      keepalive: true, // tetap terkirim walau halaman langsung berpindah
+      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      body: JSON.stringify({ action, detail }),
+    });
+  } catch {}
+}
+
+// Log masuk sekali per login sungguhan: last_sign_in_at hanya berubah saat benar-benar masuk,
+// jadi event SIGNED_IN yang terulang (tab baru, fokus ulang) tidak tercatat ganda.
+if (typeof window !== "undefined" && supabase)
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event !== "SIGNED_IN" || !session) return;
+    const key = `${session.user.id}:${session.user.last_sign_in_at}`;
+    try {
+      if (localStorage.getItem("ambang:last-login-log") === key) return;
+      localStorage.setItem("ambang:last-login-log", key);
+    } catch {}
+    // tunda agar tidak memanggil Supabase di dalam callback auth (bisa deadlock di supabase-js)
+    setTimeout(() => logEvent("auth.masuk"), 0);
+  });
+
 /** fetch ke route server dengan token sesi Supabase. */
 export async function authedFetch(input: string, init: RequestInit = {}) {
   const token = (await supabase?.auth.getSession())?.data.session?.access_token;

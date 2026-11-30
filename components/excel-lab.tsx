@@ -1,6 +1,6 @@
 "use client";
 
-import { HyperFormula, type CellValue } from "hyperformula";
+import type { CellValue, HyperFormula as HFType } from "hyperformula";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type ClipboardEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { saveExcel } from "@/lib/bank";
 import { FUNCTION_NAMES, FUNCTIONS } from "@/lib/excel-functions";
@@ -56,8 +56,15 @@ function toInput(raw: string): string | number {
   return raw.trim() !== "" && !Number.isNaN(n) ? n : raw;
 }
 
+// Mesin rumus (±170 kB gzip) dimuat setelah halaman tampil, bukan ikut di muatan awal
+let HF: typeof HFType | null = null;
+let hfLoading: Promise<void> | null = null;
+const loadHF = () => (hfLoading ??= import("hyperformula").then((m) => void (HF = m.HyperFormula)));
+
+/** Nilai hasil hitung; [] selama mesin rumus belum siap. */
 function evaluate(grid: Grid): CellValue[][] {
-  const hf = HyperFormula.buildFromArray(grid.map((row) => row.map(toInput)), { licenseKey: "gpl-v3" });
+  if (!HF) return [];
+  const hf = HF.buildFromArray(grid.map((row) => row.map(toInput)), { licenseKey: "gpl-v3" });
   try {
     return hf.getSheetValues(0);
   } finally {
@@ -128,12 +135,18 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
   const drag = useRef<null | "select" | "point" | "fill">(null);
   const noticeTimer = useRef(0);
 
-  const values = useMemo(() => evaluate(cells), [cells]);
+  const [hfReady, setHfReady] = useState(HF !== null);
+  const [hfError, setHfError] = useState(false);
+  useEffect(() => {
+    if (!HF) loadHF().then(() => setHfReady(true), () => setHfError(true));
+  }, []);
+  // hfReady ikut di dependensi agar nilai dihitung ulang begitu mesin rumus selesai dimuat
+  const values = useMemo(() => evaluate(cells), [cells, hfReady]);
   const expected = useMemo(() => {
     let g = seed;
     for (const t of ex.targets) g = setCell(g, parseAddr(t.cell), t.solution);
     return evaluate(g);
-  }, [seed, ex]);
+  }, [seed, ex, hfReady]);
 
   const sel = rectOf(anchor, head);
   const clamp = (p: Pos): Pos => ({ r: Math.max(0, Math.min(rows - 1, p.r)), c: Math.max(0, Math.min(cols - 1, p.c)) });
@@ -501,6 +514,7 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
 
   /* ---------- penilaian ---------- */
   const runCheck = async () => {
+    if (!HF) return flash("Mesin rumus masih dimuat, coba lagi sebentar.");
     const now = evaluate(cellsRef.current);
     const ok: Record<string, boolean> = {};
     for (const t of ex.targets) {
@@ -611,6 +625,11 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
           {!editable(anchor) && !edit && <span className="hidden items-center px-3 text-[12px] text-muted sm:flex">Data soal · terkunci</span>}
         </div>
 
+        {!hfReady && (
+          <p className="flex items-center gap-2 border-b border-line bg-surface px-3 py-2 text-[13px] text-muted" role="status">
+            {hfError ? "Mesin rumus gagal dimuat. Muat ulang halaman." : "Menyiapkan mesin rumus… Anda sudah bisa mulai mengetik."}
+          </p>
+        )}
         <div className="overflow-x-auto">
           <div
             ref={gridRef}

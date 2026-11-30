@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { AdminHeader, Badge, DangerZone, Drawer, Notice } from "@/components/admin-ui";
 import { LoadError, LoadingOverlay } from "@/components/loading";
 import { Spinner } from "@/components/ui";
 import { PAGES, type Menu } from "@/lib/pages";
@@ -11,7 +12,7 @@ const empty: Menu = { id: "", label: "", path: PAGES[0].path, sort: 70, is_activ
 export default function MasterMenuPage() {
   const [menus, setMenus] = useState<Menu[] | null>(null);
   const [error, setError] = useState("");
-  const [editing, setEditing] = useState<string | null>(null);
+  const [panel, setPanel] = useState<null | "baru" | string>(null);
   const [draft, setDraft] = useState<Menu>(empty);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -25,10 +26,11 @@ export default function MasterMenuPage() {
   }, []);
   useEffect(load, [load]);
 
-  const edit = (m: Menu | null) => {
+  const editing = panel && panel !== "baru" ? panel : null;
+  const open = (m: Menu | null) => {
     setMsg(null);
     setConfirmDel(false);
-    setEditing(m?.id ?? null);
+    setPanel(m?.id ?? "baru");
     setDraft(m ?? { ...empty, sort: ((menus ?? []).reduce((s, x) => Math.max(s, x.sort), 0) || 60) + 10 });
   };
 
@@ -52,105 +54,88 @@ export default function MasterMenuPage() {
     e.preventDefault();
     const body = JSON.stringify({ label: draft.label, path: draft.path, sort: draft.sort, is_active: draft.is_active, ...(!editing && { id: draft.id }) });
     if (editing) call("save", `/api/admin/menus/${editing}`, { method: "PATCH", body }, `Menu ${draft.label} disimpan.`);
-    else call("save", "/api/admin/menus", { method: "POST", body }, `Menu ${draft.label} dibuat. Beri akses di Master role.`, () => setEditing(draft.id));
+    else call("save", "/api/admin/menus", { method: "POST", body }, `Menu ${draft.label} dibuat. Beri akses di Master role.`, () => setPanel(draft.id));
   };
-
   const toggle = (m: Menu) =>
     call(`toggle-${m.id}`, `/api/admin/menus/${m.id}`, { method: "PATCH", body: JSON.stringify({ is_active: !m.is_active }) }, `Menu ${m.label} ${m.is_active ? "dinonaktifkan" : "diaktifkan"}.`);
 
   return (
     <>
       {!menus && !error && <LoadingOverlay label="Memuat master menu" hint="Mengambil daftar menu navigasi." />}
-      <div className="anim-fade-up flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="eyebrow">Superadmin</p>
-          <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[52px]">Master menu.</h1>
-        </div>
-        <p className="max-w-[440px] text-[15px] text-muted">
-          Menu nonaktif hilang dari navigasi dan halamannya tertutup untuk semua role kecuali superadmin. Menu Admin selalu khusus superadmin.
-        </p>
-      </div>
+      <AdminHeader title="Master menu" desc="Menu nonaktif hilang dari navigasi dan halamannya tertutup untuk semua role kecuali superadmin.">
+        <button type="button" className="btn btn-primary" onClick={() => open(null)} disabled={!menus}>
+          Tambah menu
+        </button>
+      </AdminHeader>
 
       {error && <LoadError message={error} onRetry={load} />}
+      {!panel && <Notice msg={msg} />}
 
       {menus && (
-        <div className="grid gap-8 lg:grid-cols-[1fr_400px]">
-          <section className="flex flex-col gap-3">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-[22px]">Daftar menu</h2>
-              <button type="button" className="btn btn-secondary py-2.5" onClick={() => edit(null)}>
-                Tambah menu
-              </button>
-            </div>
-            <div className="overflow-x-auto border border-line">
-              <table className="w-full min-w-[560px] text-left text-[14px]">
-                <thead className="bg-surface text-[12px] tracking-[0.06em] text-muted">
-                  <tr>
-                    <th className="w-16 px-4 py-3 font-medium">Urutan</th>
-                    <th className="px-4 py-3 font-medium">Menu</th>
-                    <th className="px-4 py-3 font-medium">Halaman</th>
-                    <th className="px-4 py-3 text-right font-medium">Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {menus.map((m) => (
-                    <tr key={m.id} className={`border-t border-line transition-colors ${editing === m.id ? "inverse" : "hover:bg-surface"}`}>
-                      <td className="px-4 py-3 font-mono text-muted">{m.sort}</td>
-                      <td className="px-4 py-3">
-                        <button type="button" className="text-left font-medium hover:underline" onClick={() => edit(m)} aria-pressed={editing === m.id}>
-                          {m.label}
-                        </button>
-                      </td>
-                      <td className="px-4 py-3 font-mono text-[13px] text-muted">{m.path}</td>
-                      <td className="px-4 py-3 text-right">
-                        <button
-                          type="button"
-                          role="switch"
-                          aria-checked={m.is_active}
-                          aria-label={`${m.is_active ? "Nonaktifkan" : "Aktifkan"} menu ${m.label}`}
-                          disabled={busy !== null}
-                          onClick={() => toggle(m)}
-                          className={`inline-flex items-center gap-2 border px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
-                            m.is_active ? "border-accent bg-accent text-on-accent" : "border-line text-muted hover:border-fg"
-                          }`}
-                        >
-                          {busy === `toggle-${m.id}` && <Spinner />}
-                          {m.is_active ? "Aktif" : "Nonaktif"}
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                  {!menus.length && (
-                    <tr>
-                      <td colSpan={4} className="px-4 py-6 text-muted">
-                        Belum ada menu.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </section>
+        <div className="border border-line">
+          <div className="hidden grid-cols-[70px_minmax(0,1fr)_minmax(0,1fr)_120px] gap-4 border-b border-line bg-surface px-4 py-2.5 text-[12px] font-medium text-muted md:grid">
+            <span>Urutan</span>
+            <span>Menu</span>
+            <span>Halaman</span>
+            <span className="text-right">Status</span>
+          </div>
+          <ul>
+            {menus.map((m) => (
+              <li
+                key={m.id}
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-b border-line px-4 py-3 transition-colors last:border-b-0 hover:bg-surface md:grid-cols-[70px_minmax(0,1fr)_minmax(0,1fr)_120px]"
+              >
+                <span className="hidden font-mono text-[13px] text-muted md:block">{m.sort}</span>
+                <button type="button" onClick={() => open(m)} className="min-w-0 text-left">
+                  <span className="block truncate font-medium hover:underline">{m.label}</span>
+                  <span className="block font-mono text-[12px] text-muted md:hidden">
+                    {m.path} · urutan {m.sort}
+                  </span>
+                </button>
+                <span className="hidden font-mono text-[13px] text-muted md:block">{m.path}</span>
+                <span className="text-right">
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={m.is_active}
+                    aria-label={`${m.is_active ? "Nonaktifkan" : "Aktifkan"} menu ${m.label}`}
+                    disabled={busy !== null}
+                    onClick={() => toggle(m)}
+                    className={`inline-flex min-h-9 items-center gap-2 border px-3 text-[12px] font-medium transition-colors ${
+                      m.is_active ? "border-accent bg-accent text-on-accent" : "border-line text-muted hover:border-fg"
+                    }`}
+                  >
+                    {busy === `toggle-${m.id}` && <Spinner />}
+                    {m.is_active ? "Aktif" : "Nonaktif"}
+                  </button>
+                </span>
+              </li>
+            ))}
+            {!menus.length && <li className="px-4 py-8 text-center text-[14px] text-muted">Belum ada menu.</li>}
+          </ul>
+        </div>
+      )}
 
-          <form onSubmit={save} className="card flex flex-col gap-4 self-start p-5">
-            <h2 className="font-display text-[22px]">{editing ? `Ubah menu: ${menus.find((m) => m.id === editing)?.label ?? editing}` : "Tambah menu"}</h2>
-            <label className="flex flex-col gap-1 text-[14px] font-medium">
-              Label
-              <input className="field font-normal" required maxLength={40} value={draft.label} onChange={(e) => setDraft((d) => ({ ...d, label: e.target.value }))} />
-            </label>
-            <label className="flex flex-col gap-1 text-[14px] font-medium">
-              Kode
-              <input
-                className="field font-mono font-normal"
-                required
-                pattern="[a-z0-9\-]{2,32}"
-                disabled={!!editing}
-                value={draft.id}
-                onChange={(e) => setDraft((d) => ({ ...d, id: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 32) }))}
-              />
-              <span className="text-[12px] font-normal text-muted">{editing ? "Kode tidak bisa diubah." : "Huruf kecil, angka, atau tanda hubung."}</span>
-            </label>
-            <label className="flex flex-col gap-1 text-[14px] font-medium">
+      <Drawer open={!!panel} title={editing ? `Ubah menu: ${menus?.find((m) => m.id === editing)?.label ?? editing}` : "Tambah menu"} onClose={() => setPanel(null)}>
+        <form onSubmit={save} className="flex flex-col gap-4">
+          <label className="flex flex-col gap-1.5 text-[14px] font-medium">
+            Label
+            <input className="field font-normal" required maxLength={40} value={draft.label} onChange={(e) => setDraft((d) => ({ ...d, label: e.target.value }))} />
+          </label>
+          <label className="flex flex-col gap-1.5 text-[14px] font-medium">
+            Kode
+            <input
+              className="field font-mono font-normal"
+              required
+              pattern="[a-z0-9\-]{2,32}"
+              disabled={!!editing}
+              value={draft.id}
+              onChange={(e) => setDraft((d) => ({ ...d, id: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 32) }))}
+            />
+            <span className="text-[12px] font-normal text-muted">{editing ? "Kode tidak bisa diubah." : "Huruf kecil, angka, atau tanda hubung."}</span>
+          </label>
+          <div className="grid gap-4 sm:grid-cols-[1fr_120px]">
+            <label className="flex flex-col gap-1.5 text-[14px] font-medium">
               Halaman
               <select className="field font-normal" value={draft.path} onChange={(e) => setDraft((d) => ({ ...d, path: e.target.value }))}>
                 {PAGES.map((p) => (
@@ -160,50 +145,32 @@ export default function MasterMenuPage() {
                 ))}
               </select>
             </label>
-            <label className="flex flex-col gap-1 text-[14px] font-medium">
+            <label className="flex flex-col gap-1.5 text-[14px] font-medium">
               Urutan
               <input className="field font-normal" type="number" required value={draft.sort} onChange={(e) => setDraft((d) => ({ ...d, sort: Number(e.target.value) }))} />
-              <span className="text-[12px] font-normal text-muted">Angka kecil tampil lebih dulu di navigasi.</span>
             </label>
-            <label className="flex cursor-pointer items-center gap-3 text-[14px]">
-              <input type="checkbox" className="size-4 accent-[var(--accent)]" checked={draft.is_active} onChange={(e) => setDraft((d) => ({ ...d, is_active: e.target.checked }))} />
-              Aktif
-            </label>
-            <button className="btn btn-primary" disabled={busy !== null}>
-              {busy === "save" && <Spinner />} {editing ? "Simpan perubahan" : "Buat menu"}
-            </button>
-            {editing && (
-              <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4">
-                {confirmDel ? (
-                  <>
-                    <span className="text-[13px] text-danger">Hapus menu ini? Hak akses role ke menu ini ikut hilang.</span>
-                    <button
-                      type="button"
-                      className="btn btn-secondary border-danger py-2.5 text-danger"
-                      disabled={busy !== null}
-                      onClick={() => call("del", `/api/admin/menus/${editing}`, { method: "DELETE" }, "Menu dihapus.", () => edit(null))}
-                    >
-                      Ya, hapus
-                    </button>
-                    <button type="button" className="btn btn-secondary py-2.5" onClick={() => setConfirmDel(false)}>
-                      Batal
-                    </button>
-                  </>
-                ) : (
-                  <button type="button" className="link text-[14px] text-danger" onClick={() => setConfirmDel(true)}>
-                    Hapus menu
-                  </button>
-                )}
-              </div>
-            )}
-            {msg && (
-              <p role="status" className={`anim-fade-up text-[14px] ${msg.ok ? "" : "text-danger"}`}>
-                {msg.text}
-              </p>
-            )}
-          </form>
-        </div>
-      )}
+          </div>
+          <label className="flex cursor-pointer items-center gap-3 border border-line px-3 py-2.5 text-[14px] has-[:checked]:border-accent">
+            <input type="checkbox" className="size-4 accent-[var(--accent)]" checked={draft.is_active} onChange={(e) => setDraft((d) => ({ ...d, is_active: e.target.checked }))} />
+            Aktif dan tampil di navigasi
+            {!draft.is_active && <Badge>Nonaktif</Badge>}
+          </label>
+          <button className="btn btn-primary" disabled={busy !== null}>
+            {busy === "save" && <Spinner />} {editing ? "Simpan perubahan" : "Buat menu"}
+          </button>
+          <Notice msg={msg} />
+          {editing && (
+            <DangerZone
+              label="Hapus menu"
+              question="Hapus menu ini? Hak akses role ke menu ini ikut hilang."
+              busy={busy !== null}
+              confirm={confirmDel}
+              setConfirm={setConfirmDel}
+              onConfirm={() => call("del", `/api/admin/menus/${editing}`, { method: "DELETE" }, "Menu dihapus.", () => setPanel(null))}
+            />
+          )}
+        </form>
+      </Drawer>
     </>
   );
 }

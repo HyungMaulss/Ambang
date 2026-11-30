@@ -14,10 +14,10 @@ Tanpa `.env.local`, aplikasi berjalan dalam **mode demo**: 146 soal orisinal (`d
 
 ## Aktifkan Supabase + AI
 
-1. Buat proyek di Supabase, buka **SQL Editor**, jalankan `supabase/schema.sql`, lalu `supabase/rbac.sql` (tabel master role & menu).
+1. Buat proyek di Supabase, buka **SQL Editor**, jalankan `supabase/schema.sql`, lalu `supabase/rbac.sql` (tabel master role & menu) dan `supabase/logs.sql` (log aktivitas).
 2. Salin `.env.example` menjadi `.env.local`, lalu isi URL, anon key, service role key, dan `GEMINI_API_KEY` (dari Google AI Studio).
 3. Impor kategori dan semua soal bawaan: `npm run import-soal` (file CSV/JSON lain: `npm run import-soal -- soal.csv`; formatnya ada di kepala `scripts/import-soal.mjs`).
-4. Buat superadmin: `npm run create-superadmin -- email@anda.com "SandiKuat123" "Nama Anda"`. Masuk di `/masuk` (tab Kata sandi), lalu buka `/admin`: **Master akun** (buat, ubah role, atur ulang kata sandi, nonaktifkan, hapus, lihat riwayat skor), **Master role** (role dan menu yang boleh diakses), dan **Master menu** (menu navigasi, urutan, aktif/nonaktif).
+4. Buat superadmin: `npm run create-superadmin -- email@anda.com "SandiKuat123" "Nama Anda"`. Masuk di `/masuk` (tab Kata sandi), lalu buka `/admin`: **Master akun** (buat, ubah role, atur ulang kata sandi, nonaktifkan, hapus, lihat riwayat skor), **Master role** (role dan menu yang boleh diakses), **Master menu** (menu navigasi, urutan, aktif/nonaktif), dan **Log aktivitas** (masuk/keluar, perubahan akun/role/menu, latihan, tryout, dan nilai Excel). Bila email sudah terdaftar, tambahkan `--reset-sandi` untuk sekaligus mengganti kata sandinya; di PowerShell jalankan langsung `node --env-file=.env.local scripts/create-superadmin.mjs <email> "<sandi>" "<nama>" --reset-sandi` karena PowerShell membuang `--` sebelum argumen npm.
 5. Di Supabase **Authentication → URL Configuration**, isi *Site URL* dengan domain situs dan tambahkan `https://domain-anda/**` ke *Redirect URLs* (untuk tautan masuk via email).
 6. Di Vercel, isi env yang sama. `SUPABASE_SERVICE_ROLE_KEY` dan `GEMINI_API_KEY` **jangan** diberi awalan `NEXT_PUBLIC_`.
 

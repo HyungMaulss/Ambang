@@ -1,22 +1,39 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 // Hanya untuk route handler server. Service role key tidak pernah sampai ke browser.
-export type Gate = { admin: SupabaseClient; userId: string } | { error: Response };
+type Log = (action: string, target?: string | null, detail?: Record<string, unknown>) => Promise<void>;
+export type Gate = { admin: SupabaseClient; userId: string; email: string; log: Log } | { error: Response };
 
 const fail = (status: number, error: string) => ({ error: Response.json({ error }, { status }) });
 
-/** Pastikan pemanggil login dan berperan superadmin. */
-export async function requireSuperadmin(req: Request): Promise<Gate> {
+export function serviceClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return fail(503, "Fitur superadmin butuh Supabase (mode demo tidak mendukung).");
-  const admin = createClient(url, key, { auth: { persistSession: false } });
+  return url && key ? createClient(url, key, { auth: { persistSession: false } }) : null;
+}
+
+/** Catat log aktivitas. Gagal mencatat (mis. logs.sql belum dijalankan) tidak boleh menggagalkan aksi utamanya. */
+export async function logActivity(admin: SupabaseClient, actor: { id: string; email: string }, action: string, target?: string | null, detail?: Record<string, unknown>) {
+  const { error } = await admin.from("activity_logs").insert({ actor_id: actor.id, actor_email: actor.email, action, target: target ?? null, detail: detail ?? null });
+  if (error && error.code !== "42P01" && error.code !== "PGRST205") console.error("activity_logs", error.message);
+}
+
+/** User dari token Bearer, atau null. */
+export async function userFromRequest(admin: SupabaseClient, req: Request) {
   const token = req.headers.get("authorization")?.replace(/^Bearer /, "");
-  const user = token ? (await admin.auth.getUser(token)).data.user : null;
+  return token ? (await admin.auth.getUser(token)).data.user : null;
+}
+
+/** Pastikan pemanggil login dan berperan superadmin. */
+export async function requireSuperadmin(req: Request): Promise<Gate> {
+  const admin = serviceClient();
+  if (!admin) return fail(503, "Fitur superadmin butuh Supabase (mode demo tidak mendukung).");
+  const user = await userFromRequest(admin, req);
   if (!user) return fail(401, "Masuk dulu.");
   const { data } = await admin.from("profiles").select("role").eq("id", user.id).single();
   if (data?.role !== "superadmin") return fail(403, "Khusus superadmin.");
-  return { admin, userId: user.id };
+  const actor = { id: user.id, email: user.email ?? "" };
+  return { admin, userId: user.id, email: actor.email, log: (action, target, detail) => logActivity(admin, actor, action, target, detail) };
 }
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -27,8 +44,13 @@ export const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim
 
 /** Ubah error database jadi respons yang bisa dipahami superadmin. */
 export function dbError(error: { code?: string; message: string }) {
-  if (error.code === "42P01" || error.code === "PGRST205")
-    return Response.json({ error: "Tabel role/menu belum ada. Jalankan supabase/rbac.sql di SQL Editor Supabase." }, { status: 503 });
+  if (error.code === "42P01" || error.code === "PGRST205") {
+    const logs = /activity_logs/.test(error.message);
+    return Response.json(
+      { error: logs ? "Tabel log belum ada. Jalankan supabase/logs.sql di SQL Editor Supabase." : "Tabel role/menu belum ada. Jalankan supabase/rbac.sql di SQL Editor Supabase." },
+      { status: 503 },
+    );
+  }
   if (error.code === "23505") return Response.json({ error: "Kode atau path ini sudah dipakai." }, { status: 409 });
   if (error.code === "23503") return Response.json({ error: "Data ini masih dipakai di tempat lain." }, { status: 409 });
   return Response.json({ error: error.message }, { status: 500 });

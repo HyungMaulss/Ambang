@@ -7,9 +7,10 @@ import { Icon } from "./ui";
 import { supabase, useRole, useUser } from "@/lib/supabase";
 
 const TABS = [
-  { href: "/admin", label: "Master akun" },
-  { href: "/admin/role", label: "Master role" },
-  { href: "/admin/menu", label: "Master menu" },
+  { href: "/admin", label: "Master akun", hint: "Akun & riwayat skor" },
+  { href: "/admin/role", label: "Master role", hint: "Hak akses menu" },
+  { href: "/admin/menu", label: "Master menu", hint: "Navigasi situs" },
+  { href: "/admin/log", label: "Log aktivitas", hint: "Jejak aksi pengguna" },
 ];
 
 export function Gate({ title, body, children }: { title: string; body: string; children?: React.ReactNode }) {
@@ -41,24 +42,33 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     );
   if (role !== "superadmin") return <Gate title="Khusus superadmin." body={`Akun ${user.email} tidak punya akses ke halaman ini.`} />;
 
+  // Desktop: sidebar kiri yang menempel. Ponsel: tab horizontal yang bisa digeser.
   return (
-    <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
-      <nav aria-label="Master data" className="flex self-start overflow-x-auto border border-line p-1">
-        {TABS.map((t) => {
-          const on = t.href === "/admin" ? path === "/admin" : path.startsWith(t.href);
-          return (
-            <Link
-              key={t.href}
-              href={t.href}
-              aria-current={on ? "page" : undefined}
-              className={`px-4 py-2.5 text-[14px] font-medium whitespace-nowrap transition-colors ${on ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
-            >
-              {t.label}
-            </Link>
-          );
-        })}
-      </nav>
-      {children}
+    <div className="mx-auto max-w-[1440px] px-5 pt-4 pb-20 md:px-10 md:pt-8 lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-12 xl:px-20">
+      <aside className="mb-6 lg:mb-0">
+        <div className="lg:sticky lg:top-6">
+          <p className="eyebrow mb-3 hidden lg:block">Superadmin</p>
+          <nav aria-label="Menu admin" className="-mx-5 flex gap-1 overflow-x-auto border-y border-line px-5 py-2 lg:mx-0 lg:flex-col lg:gap-0 lg:border-0 lg:p-0">
+            {TABS.map((t) => {
+              const on = t.href === "/admin" ? path === "/admin" : path.startsWith(t.href);
+              return (
+                <Link
+                  key={t.href}
+                  href={t.href}
+                  aria-current={on ? "page" : undefined}
+                  className={`group shrink-0 px-3 py-2.5 text-[14px] font-medium whitespace-nowrap transition-colors lg:border-l-2 lg:px-4 lg:py-3 ${
+                    on ? "bg-fg text-bg lg:border-accent lg:bg-surface lg:text-fg" : "text-muted hover:text-fg lg:border-transparent lg:hover:border-line"
+                  }`}
+                >
+                  {t.label}
+                  <span className="hidden text-[12px] font-normal text-muted lg:block">{t.hint}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </aside>
+      <div className="flex min-w-0 flex-col gap-6">{children}</div>
     </div>
   );
 }

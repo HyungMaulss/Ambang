@@ -1,4 +1,10 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSuperadmin, SLUG, text, UUID } from "@/lib/admin-server";
+import { LESSONS } from "@/lib/excel-lessons";
+
+// Judul latihan Excel dihitung di server agar halaman admin tidak perlu memuat seluruh materi Excel
+const excelTitle = (id: string) => LESSONS.find((l) => l.exercise.id === id)?.title ?? id;
+const emailOf = async (admin: SupabaseClient, id: string) => (await admin.auth.admin.getUserById(id)).data.user?.email ?? id;
 
 /** Riwayat latihan, tryout, dan Excel satu pengguna. */
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -26,7 +32,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       lastSignIn: u.user.last_sign_in_at ?? null,
     },
     attempts: attempts ?? [],
-    excel: excel ?? [],
+    excel: (excel ?? []).map((x) => ({ ...x, title: excelTitle(x.exercise_id) })),
   });
 }
 
@@ -66,6 +72,10 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     });
     if (error) return Response.json({ error: error.message }, { status: 500 });
   }
+  const target = await emailOf(g.admin, id);
+  if (name !== undefined || role !== undefined) await g.log("akun.ubah", target, { ...(name !== undefined && { name }), ...(role !== undefined && { role }) });
+  if (password !== undefined) await g.log("akun.sandi", target);
+  if (active !== undefined) await g.log(active ? "akun.aktifkan" : "akun.nonaktifkan", target);
   return Response.json({ ok: true });
 }
 
@@ -76,7 +86,9 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
   const { id } = await params;
   if (!UUID.test(id)) return Response.json({ error: "ID tidak valid." }, { status: 400 });
   if (id === g.userId) return Response.json({ error: "Anda tidak bisa menghapus akun Anda sendiri." }, { status: 403 });
+  const target = await emailOf(g.admin, id); // ambil email sebelum akunnya hilang
   const { error } = await g.admin.auth.admin.deleteUser(id);
   if (error) return Response.json({ error: error.message }, { status: 500 });
+  await g.log("akun.hapus", target);
   return Response.json({ ok: true });
 }

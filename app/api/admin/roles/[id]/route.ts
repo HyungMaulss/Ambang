@@ -31,6 +31,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
       if (ins.error) return dbError(ins.error);
     }
   }
+  await g.log("role.ubah", id, { ...(name !== undefined && { name }), ...(description !== undefined && { description }), ...(menus && { menus }) });
   return Response.json({ ok: true });
 }
 
@@ -48,5 +49,6 @@ export async function DELETE(req: Request, { params }: Ctx) {
   if (count) return Response.json({ error: `Masih dipakai ${count} akun. Pindahkan akun tersebut ke role lain dulu.` }, { status: 409 });
   const del = await g.admin.from("roles").delete().eq("id", id);
   if (del.error) return dbError(del.error);
+  await g.log("role.hapus", id);
   return Response.json({ ok: true });
 }

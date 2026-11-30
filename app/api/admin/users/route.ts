@@ -64,5 +64,6 @@ export async function POST(req: Request) {
     await g.admin.auth.admin.deleteUser(data.user.id);
     return Response.json({ error: pe.code === "23503" || pe.code === "23514" ? "Role tidak ditemukan di master role." : pe.message }, { status: 400 });
   }
+  await g.log("akun.buat", email, { name, role });
   return Response.json({ id: data.user.id, email }, { status: 201 });
 }

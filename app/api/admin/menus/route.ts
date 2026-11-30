@@ -23,5 +23,6 @@ export async function POST(req: Request) {
   if (!PAGES.some((p) => p.path === path)) return Response.json({ error: "Pilih halaman yang tersedia." }, { status: 400 });
   const { error } = await g.admin.from("menus").insert({ id, label, path, sort, is_active: body.is_active !== false });
   if (error) return dbError(error);
+  await g.log("menu.buat", id, { label, path, sort });
   return Response.json({ id }, { status: 201 });
 }
