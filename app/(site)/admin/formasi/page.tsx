@@ -70,7 +70,7 @@ export default function AdminFormasiPage() {
 
   return (
     <>
-      <AdminHeader title="Data formasi" desc="Isi data untuk halaman Cek Formasi. Ambil dari SSCASN dan pengumuman resmi instansi, simpan sebagai CSV, lalu impor di sini.">
+      <AdminHeader title="Data formasi" desc="Impor CSV dari SSCASN atau pengumuman resmi instansi.">
         <a className="btn btn-secondary" href={`data:text/csv;charset=utf-8,${encodeURIComponent(TEMPLATE)}`} download="template-formasi.csv">
           Unduh template CSV
         </a>
@@ -89,8 +89,7 @@ export default function AdminFormasiPage() {
           </label>
         </div>
         <p className="text-[13px] text-muted">
-          Kolom wajib: instansi, jabatan, pendidikan. Kolom lain opsional: lokasi, pusat_daerah, jenjang, jenis_formasi, kebutuhan (kuota), jml_prodi, syarat, tes_tambahan. Nama
-          kolom ala Excel Pilih Formasi (Nama Jabatan, Kuota, Jml Prodi Boleh Daftar, Syarat Tambahan) juga dikenali. Pemisah koma atau titik koma sama-sama bisa.
+          Wajib: instansi, jabatan, pendidikan. Kolom lain ikuti template. Pemisah koma atau titik koma sama-sama bisa.
         </p>
         <label className="flex cursor-pointer items-center gap-3 text-[14px]">
           <input type="checkbox" className="size-4 accent-[var(--accent)]" checked={replace} onChange={(e) => setReplace(e.target.checked)} />

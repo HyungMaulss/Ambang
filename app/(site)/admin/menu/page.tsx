@@ -62,7 +62,7 @@ export default function MasterMenuPage() {
   return (
     <>
       {!menus && !error && <LoadingOverlay label="Memuat master menu" hint="Mengambil daftar menu navigasi." />}
-      <AdminHeader title="Master menu" desc="Menu nonaktif hilang dari navigasi dan halamannya tertutup untuk semua role kecuali superadmin.">
+      <AdminHeader title="Master menu" desc="Menu nonaktif disembunyikan dari semua role kecuali superadmin.">
         <button type="button" className="btn btn-primary" onClick={() => open(null)} disabled={!menus}>
           Tambah menu
         </button>

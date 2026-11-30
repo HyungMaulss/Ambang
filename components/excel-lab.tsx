@@ -775,7 +775,7 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
             ))}
           </ul>
         </details>
-        <p>Pemisah argumen , dan ; sama-sama diterima. Diuji pada mesin web (HyperFormula), hasil bisa sedikit berbeda dari Excel asli.</p>
+        <p>Pemisah , dan ; sama-sama bisa. Hasilnya bisa sedikit beda dari Excel asli.</p>
       </div>
 
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">

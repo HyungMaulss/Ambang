@@ -7,28 +7,28 @@ import { Icon } from "@/components/ui";
 const MODULES = [
   {
     title: "Materi dan latihan",
-    desc: "Belajar per sub-materi, lalu kerjakan lima soal latihan dengan pembahasan langsung. Progres dan sertifikat per kategori ikut tercatat.",
+    desc: "Baca per sub-materi, kerjakan lima soal, kumpulkan sertifikat per kategori.",
     tags: ["TWK", "TIU", "TKP", "Psikotes"],
     cta: "Buka materi",
     href: "/latihan",
   },
   {
     title: "Tryout bertimer",
-    desc: "110 soal dalam 100 menit. Bisa lompat nomor dan tandai ragu-ragu. Kalau internet putus, jawaban tetap aman di perangkat.",
+    desc: "110 soal, 100 menit. Bisa lompat nomor dan tandai ragu. Jawaban aman walau internet putus.",
     tags: ["30 TWK", "35 TIU", "45 TKP", "100 menit"],
     cta: "Mulai tryout",
     href: "/tryout",
   },
   {
     title: "Pembahasan AI",
-    desc: "Masih bingung setelah baca pembahasan? Tekan “Jelaskan lebih dalam”. Penjelasan yang sudah pernah dibuat langsung muncul untuk pengguna lain.",
+    desc: "Masih bingung? Tekan “Jelaskan lebih dalam” untuk penjelasan tambahan.",
     tags: ["Di-cache", "Kuota harian", "Bisa keliru"],
     cta: "Coba di latihan",
     href: "/latihan",
   },
   {
     title: "Excel Lab",
-    desc: "Belajar rumus dari yang paling dasar, lalu praktik di lembar kerja mirip Excel. Pakai koma atau titik koma, dua-duanya jalan.",
+    desc: "Rumus dari dasar, langsung praktik di lembar kerja mirip Excel.",
     tags: ["IF", "XLOOKUP", "SUMIFS", "TEXT"],
     cta: "Buka Excel Lab",
     href: "/excel",

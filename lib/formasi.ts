@@ -120,7 +120,8 @@ export function toFormasi(rows: string[][], defaultYear: number) {
       jenjang: get("jenjang") || guessJenjang(pendidikan),
       jenis_formasi: get("jenis_formasi") || "Umum",
       kebutuhan: num(get("kebutuhan")),
-      jml_prodi: num(get("jml_prodi")) || countProdi(pendidikan),
+      // jml_prodi 0 yang ditulis eksplisit = belum diketahui (mis. prodi hanya di lampiran), jangan ditebak.
+      jml_prodi: get("jml_prodi") ? num(get("jml_prodi")) : countProdi(pendidikan),
       pusat_daerah: get("pusat_daerah") || guessPusatDaerah(get("instansi")),
       syarat: dash(get("syarat")),
       tes_tambahan: dash(get("tes_tambahan")),
@@ -181,11 +182,11 @@ export function rekomendasi(list: Formasi[], jurusan: string, limit = 6) {
 export function kesiapan(input: { best: { total: number; passed: boolean } | null; materiPct: number; tryoutCount: number }) {
   const { best, materiPct, tryoutCount } = input;
   if (best?.passed && materiPct >= 70)
-    return { level: "Siap bersaing", pct: 100, pesan: "Skormu sudah lewat ambang batas dan materi hampir tuntas. Jaga ritme, ulangi tryout seminggu sekali." };
-  if (best?.passed) return { level: "Hampir siap", pct: 80, pesan: "Kamu pernah lolos ambang batas. Rapikan materi yang masih kuning supaya hasilnya stabil, bukan kebetulan." };
+    return { level: "Siap bersaing", pct: 100, pesan: "Skormu sudah lewat ambang dan materi hampir tuntas. Jaga ritme, tryout seminggu sekali." };
+  if (best?.passed) return { level: "Hampir siap", pct: 80, pesan: "Kamu pernah lolos ambang. Tuntaskan materi yang masih kuning supaya hasilnya stabil." };
   if (tryoutCount > 0 || materiPct >= 30)
-    return { level: "Sedang naik", pct: Math.max(35, Math.min(70, materiPct)), pesan: "Pondasinya sudah ada. Fokus ke subtes yang paling jauh dari ambang, sedikit demi sedikit tiap hari." };
-  return { level: "Baru mulai", pct: 10, pesan: "Formasi impian dimulai dari satu sub-materi hari ini. Coba juga satu tryout untuk tahu posisimu." };
+    return { level: "Sedang naik", pct: Math.max(35, Math.min(70, materiPct)), pesan: "Dasarnya sudah ada. Fokus ke subtes yang paling jauh dari ambang." };
+  return { level: "Baru mulai", pct: 10, pesan: "Mulai dari satu sub-materi hari ini, lalu coba satu tryout untuk tahu posisimu." };
 }
 
 /* ---------- Saring pilihanku ---------- */

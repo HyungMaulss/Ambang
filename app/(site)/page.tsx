@@ -94,7 +94,7 @@ export default function Beranda() {
               </span>
             </h1>
             <p className="anim-fade-up max-w-[500px] text-[16px] leading-[1.55] text-muted md:text-[18px]" style={{ animationDelay: "160ms" }}>
-              Baca materinya, kerjakan latihannya, lalu coba tryout 100 menit yang rasanya mirip ujian asli. Ada juga lab rumus Excel. Semuanya gratis.
+              Materi, latihan, dan tryout 100 menit yang mirip ujian asli. Plus lab rumus Excel. Gratis.
             </p>
             <div className="anim-fade-up flex flex-col gap-2.5 sm:flex-row sm:gap-3" style={{ animationDelay: "240ms" }}>
               <Link href="/latihan" className="btn btn-primary justify-between sm:justify-center">

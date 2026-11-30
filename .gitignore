@@ -8,3 +8,6 @@ next-env.d.ts
 .playwright-mcp
 .next-prod
 .next-demo
+
+# PDF sumber formasi (besar, jangan di-commit)
+/*.pdf

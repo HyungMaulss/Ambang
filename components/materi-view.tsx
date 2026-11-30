@@ -169,8 +169,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
                 <p className="eyebrow">Latihan sub-materi</p>
                 <h2 className="mt-2 font-display text-[24px] leading-tight">{QUIZ_SIZE} soal untuk mengunci pemahaman</h2>
                 <p className="mt-2 max-w-[620px] text-[15px] leading-[1.6] text-muted">
-                  Lulus bila nilai minimal {PASS_PCT}%: sub-materi mendapat ceklis hijau. Melewati latihan tetap boleh, tetapi statusnya kuning (belum selesai)
-                  dan tidak dihitung untuk sertifikat.
+                  Nilai minimal {PASS_PCT}% untuk ceklis hijau. Kalau dilewati, statusnya kuning dan tidak dihitung untuk sertifikat.
                 </p>
               </div>
               {outcome && (
@@ -234,7 +233,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
               <li key={r}>{r}</li>
             ))}
           </ul>
-          <p className="mt-2">Materi ditulis ulang oleh Ambang dari sumber resmi di atas. Selalu cek pengumuman dan kisi-kisi terbaru dari panitia seleksi.</p>
+          <p className="mt-2">Disusun ulang dari sumber di atas. Cek kisi-kisi terbaru dari panitia.</p>
         </section>
       </article>
     </div>

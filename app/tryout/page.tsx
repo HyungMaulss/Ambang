@@ -294,7 +294,7 @@ export default function TryoutPage() {
             <p className="eyebrow">Ringkasan tryout · skor {result.breakdown.total}</p>
             <h1 className="mt-3 font-display text-[34px] leading-[1.1] tracking-[-0.03em] md:text-[44px]">Pembahasan semua soal</h1>
             <p className="mt-3 max-w-[620px] text-[16px] leading-[1.55] text-muted">
-              Pembahasan singkat tampil di setiap soal. Mulai dari yang salah agar waktu belajar lebih efektif, lalu minta penjelasan AI bila masih kurang jelas.
+              Setiap soal ada pembahasannya. Mulai dari yang salah, lalu tanya AI kalau masih bingung.
             </p>
           </div>
           <ReviewList items={items} onOpen={(i) => (setPhase("review"), go(i))} />

@@ -106,8 +106,7 @@ export default function UnggahPage() {
         <p className="eyebrow">Unggah soal</p>
         <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">Word/PDF jadi latihan.</h1>
         <p className="mt-4 max-w-[600px] text-[16px] leading-[1.55] text-muted">
-          File dibaca dan dikonversi <strong className="text-fg">di browser Anda</strong>. File tidak pernah dikirim ke server dan tidak disimpan. Yang
-          bisa disimpan hanya teks soal hasil konversi, dan itu pun bila Anda memilihnya.
+          File diproses <strong className="text-fg">di browser Anda</strong> dan tidak dikirim ke server. Teks soal hanya disimpan kalau Anda memilihnya.
         </p>
       </div>
 

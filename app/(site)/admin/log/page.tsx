@@ -97,7 +97,7 @@ export default function LogPage() {
 
   return (
     <>
-      <AdminHeader title="Log aktivitas" desc="Jejak masuk-keluar, perubahan akun, role, dan menu, serta latihan dan tryout yang diselesaikan. Terbaru di atas.">
+      <AdminHeader title="Log aktivitas" desc="Aktivitas akun, role, menu, latihan, dan tryout. Terbaru di atas.">
         <button type="button" className="btn btn-secondary" onClick={() => fetchLogs()} disabled={busy}>
           {busy && <Spinner />} Muat ulang
         </button>

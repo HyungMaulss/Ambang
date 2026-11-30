@@ -57,7 +57,7 @@ export default function FormasiPage() {
         <p className="eyebrow">Formasi CPNS</p>
         <h1 className="font-display text-[36px] leading-[1.05] tracking-[-0.03em] md:text-[52px]">Cari formasi yang pas untukmu.</h1>
         <p className="max-w-[640px] text-[16px] leading-[1.6] text-muted">
-          Cek formasi sesuai jurusan, saring sampai tinggal satu yang paling masuk akal, lalu lihat seberapa siap kamu menuju ke sana.
+          Cari formasi sesuai jurusanmu, saring, lalu cek kesiapanmu.
         </p>
       </header>
 
@@ -108,14 +108,6 @@ export default function FormasiPage() {
       {tab === "cek" && <CekFormasi jurusan={jurusan} jenjang={jenjang} onAdd={addFromFormasi} added={new Set(list.map((k) => k.id))} />}
       {tab === "saring" && <SaringPilihan list={list} save={saveList} />}
       {tab === "rekomendasi" && <Rekomendasi jurusan={jurusan} jenjang={jenjang} onAdd={addFromFormasi} />}
-
-      <p className="text-[13px] leading-[1.6] text-muted">
-        Data formasi diimpor admin Ambang dari SSCASN dan pengumuman resmi instansi, jadi bisa tertinggal dari yang terbaru. Selalu pastikan di{" "}
-        <a className="underline" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer">
-          sscasn.bkn.go.id
-        </a>
-        . Cara saring dan rumus rasio diadaptasi dari panduan Pilih Formasi CPNS oleh @asn.motion; rasio adalah alat bantu, bukan aturan resmi dan bukan jaminan lolos.
-      </p>
     </div>
   );
 }
@@ -138,7 +130,7 @@ function CekFormasi({ jurusan, jenjang, onAdd, added }: { jurusan: string; jenja
       let query = supabase.from("formasi").select(COLS, { count: "exact" }).order("kebutuhan", { ascending: false }).range(from, from + PAGE - 1);
       const k = kataKunci(jurusan).replace(/[%,()]/g, "");
       if (k) query = query.ilike("pendidikan", `%${k}%`);
-      if (jenjang) query = query.eq("jenjang", jenjang);
+      if (jenjang) query = query.ilike("jenjang", `%${jenjang}%`); // "S-1/D-IV" muncul di filter S-1 dan D-IV
       if (tes === "cat") query = query.eq("tes_tambahan", "");
       if (tes === "tambahan") query = query.neq("tes_tambahan", "");
       const s = q.trim().replace(/[%,()*]/g, "");
@@ -328,8 +320,7 @@ function SaringPilihan({ list, save }: { list: Kandidat[]; save: (l: Kandidat[])
         </span>
       </div>
       <p className="text-[14px] text-muted">
-        Tulis semua formasi yang jurusannya cocok dengan ijazahmu, isi kuota dan jumlah prodi dari detail formasi, lalu jawab tiga pertanyaan dengan jujur. Satu jawaban
-        &quot;Tidak&quot; langsung mencoret formasinya.
+        Masukkan formasi yang cocok dengan ijazahmu, lalu jawab tiga pertanyaan. Satu jawaban &quot;Tidak&quot; mencoret formasinya.
       </p>
 
       <ol className="flex flex-col gap-3">
@@ -417,7 +408,7 @@ function Rekomendasi({ jurusan, jenjang, onAdd }: { jurusan: string; jenjang: st
     const k = kataKunci(jurusan).replace(/[%,()]/g, "");
     if (!supabase || !k) return setRows([]);
     let q = supabase.from("formasi").select(COLS).ilike("pendidikan", `%${k}%`).limit(300);
-    if (jenjang) q = q.eq("jenjang", jenjang);
+    if (jenjang) q = q.ilike("jenjang", `%${jenjang}%`);
     q.then(({ data, error: e }) => (e ? setError(e.message) : setRows(data as Formasi[])));
   }, [jurusan, jenjang]);
 
@@ -463,7 +454,7 @@ function Rekomendasi({ jurusan, jenjang, onAdd }: { jurusan: string; jenjang: st
 
       <div className="flex flex-col gap-3">
         <h2 className="font-display text-[24px]">Rekomendasi formasi untukmu</h2>
-        <p className="text-[14px] text-muted">Diurutkan dari jurusan yang tercantum persis, lalu rasio kursi per prodi terbesar, lalu kuota. Tetap cek syarat dan lokasinya.</p>
+        <p className="text-[14px] text-muted">Jurusan yang cocok persis tampil duluan, lalu rasio dan kuota terbesar.</p>
         {!jurusan.trim() && <p className="rounded-2xl border border-dashed border-line p-6 text-[14px] text-muted">Isi jurusan di atas dulu untuk melihat rekomendasi.</p>}
         {jurusan.trim() && error && <p className="text-[14px] text-danger">{error}</p>}
         {jurusan.trim() && !rows && !error && <InlineLoader label="Mencari rekomendasi…" minHeight={180} />}

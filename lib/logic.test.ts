@@ -167,6 +167,9 @@ test("formasi: CSV, normalisasi, kecocokan jurusan, rekomendasi, kesiapan", asyn
   assert.equal(items[0].jenjang, "S-1");
   assert.equal(items[0].tes_tambahan, ""); // "-" berarti tidak ada tes tambahan
   assert.equal(items[1].lokasi, "Kab. B, Jawa");
+  assert.equal(items[0].jml_prodi, 2); // kolom jml_prodi tidak ada → dihitung dari teks
+  const nol = f.toFormasi(f.parseCsv("instansi,jabatan,pendidikan,jml_prodi\nBPS,Statistisi,Lihat Lampiran 1,0\n"), 2026).items[0];
+  assert.equal(nol.jml_prodi, 0); // 0 eksplisit = belum diketahui, rasio jadi "-"
   assert.equal(f.matchJurusan("S-1 Akuntansi; S-1 Manajemen", "S1 Akuntansi"), 2);
   assert.equal(f.matchJurusan("S-1 Teknik Informatika", "Informatika"), 2);
   assert.equal(f.matchJurusan("S-1 Teknik Informatika", "Sastra Inggris"), 0);

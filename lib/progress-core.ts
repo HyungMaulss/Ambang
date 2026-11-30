@@ -56,7 +56,7 @@ export const lastWeek = (days: Record<string, number>, today: string) =>
 /** Kalimat penyemangat sesuai kondisi belajar yang sebenarnya, ditulis seperti teman belajar bicara. */
 export function cheer(s: { done: number; going: number; total: number; streak: number }) {
   const left = s.total - s.done;
-  if (s.total && s.done === s.total) return "Semua materi beres. Sekarang coba tryout, lihat seberapa jauh kamu sudah melangkah.";
+  if (s.total && s.done === s.total) return "Semua materi beres. Sekarang coba tryout.";
   if (s.streak >= 3) return `${s.streak} hari berturut-turut belajar. Ritme seperti ini yang bikin lolos ambang batas.`;
   if (s.done === 0 && s.going === 0) return "Mulai dari satu sub-materi saja. Sepuluh menit hari ini sudah cukup.";
   if (s.done === 0) return `Ada ${s.going} materi yang sudah kamu buka. Kerjakan latihannya supaya dapat centang hijau.`;

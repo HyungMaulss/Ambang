@@ -103,7 +103,7 @@ export function CertificateView({ scope }: { scope: string }) {
           </button>
         </div>
       </div>
-      <p className="-mt-2 text-[13px] text-muted">Pada jendela cetak, pilih &quot;Simpan sebagai PDF&quot; untuk mengunduhnya. Ukuran kertas otomatis A4 lanskap.</p>
+      <p className="-mt-2 text-[13px] text-muted">Pilih &quot;Simpan sebagai PDF&quot; di jendela cetak. Kertas otomatis A4 lanskap.</p>
 
       {/* Kertas sertifikat: warna tetap (tidak ikut tema) agar sama di layar dan saat dicetak */}
       <div className="print-area [container-type:inline-size]">

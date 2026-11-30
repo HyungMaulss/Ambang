@@ -84,7 +84,7 @@ export default function MasterRolePage() {
   return (
     <>
       {!data && !error && <LoadingOverlay label="Memuat master role" hint="Mengambil role, hak akses menu, dan jumlah akun per role." />}
-      <AdminHeader title="Master role" desc="Role menentukan menu yang muncul dan bisa dibuka. Superadmin selalu mendapat semua menu, termasuk Admin.">
+      <AdminHeader title="Master role" desc="Role menentukan menu yang bisa dibuka. Superadmin selalu bisa membuka semuanya.">
         <button type="button" className="btn btn-primary" onClick={() => open(null)} disabled={!data}>
           Tambah role
         </button>
