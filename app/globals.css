@@ -2,30 +2,38 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Token: struktur dari Figma "Ambang — UI Responsif" + Sistem logo v1.
-   Default: navy (tema .dark) dengan teks putih dan aksen emas lembut — kontras tinggi tapi tenang.
-   Tema terang: putih kebiruan dengan tinta navy. Kontras teks ≥ 6:1 di kedua tema. */
+/* Token: struktur dari Figma "Ambang — UI Responsif" + Sistem logo v1. Palet "navy tegas".
+   Default: navy dalam (tema .dark), teks putih, aksen emas. Tema terang: putih kebiruan dengan tinta navy.
+   Teks ≥ 7:1. --edge = batas kontrol (opsi jawaban, input, tombol, nomor soal) ≥ 3:1 sesuai WCAG 1.4.11;
+   --line = garis dekoratif yang lebih halus agar halaman tidak ramai.
+   --select-* = jawaban terpilih: latar biru lembut + cincin tebal, bukan blok emas yang menyilaukan. */
 :root {
   --bg: #f4f7fb;
   --surface: #ffffff;
-  --fg: #0f1d33;
-  --muted: #4a5c77;
-  --line: #d3dce9;
+  --fg: #0b1626;
+  --muted: #44556f;
+  --line: #bccadb;
+  --edge: #7d8fa9;
   --accent: #e8b13a;
-  --on-accent: #0f1d33;
+  --on-accent: #0b1626;
   --accent-ink: #8a5a00;
+  --select-bg: #e3edff;
+  --select-ring: #0b1626;
   --danger: #b3412e;
   --glow: rgb(31 111 178 / 0.08);
   color-scheme: light;
 }
 .dark {
-  --bg: #0f1d33;
-  --surface: #162a47;
+  --bg: #0b1626;
+  --surface: #13233b;
   --fg: #f4f7fb;
-  --muted: #a7b6cb;
-  --line: #33507a;
+  --muted: #b4c2d6;
+  --line: #3a5782;
+  --edge: #5f7fab;
   --accent: #f2c14e;
   --accent-ink: #f2c14e;
+  --select-bg: #1b3a66;
+  --select-ring: #f2c14e;
   --danger: #ff9e8f;
   --glow: rgb(124 195 238 / 0.12);
   color-scheme: dark;
@@ -33,24 +41,30 @@
 
 /* Blok berpalet terbalik (mis. modul terbuka, pita kategori): navy di tema terang, putih di tema navy */
 .inverse {
-  --bg: #0f1d33;
-  --surface: #162a47;
+  --bg: #0b1626;
+  --surface: #13233b;
   --fg: #f4f7fb;
-  --muted: #a7b6cb;
-  --line: #33507a;
+  --muted: #b4c2d6;
+  --line: #3a5782;
+  --edge: #5f7fab;
   --accent: #f2c14e;
   --accent-ink: #f2c14e;
+  --select-bg: #1b3a66;
+  --select-ring: #f2c14e;
   background-color: var(--bg);
   color: var(--fg);
 }
 .dark .inverse {
   --bg: #f4f7fb;
   --surface: #ffffff;
-  --fg: #0f1d33;
-  --muted: #4a5c77;
-  --line: #d3dce9;
+  --fg: #0b1626;
+  --muted: #44556f;
+  --line: #bccadb;
+  --edge: #7d8fa9;
   --accent: #e8b13a;
   --accent-ink: #8a5a00;
+  --select-bg: #e3edff;
+  --select-ring: #0b1626;
 }
 
 @theme inline {
@@ -59,6 +73,9 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-select: var(--select-bg);
+  --color-select-ring: var(--select-ring);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-accent-ink: var(--accent-ink);
@@ -145,7 +162,7 @@ body {
     @apply bg-fg text-bg;
   }
   .btn-secondary {
-    @apply border border-line bg-bg text-fg;
+    @apply border border-edge bg-bg text-fg;
   }
   .btn-secondary:hover:not(:disabled) {
     @apply border-fg;
@@ -154,7 +171,7 @@ body {
     @apply bg-accent text-on-accent;
   }
   .icon-btn {
-    @apply inline-flex size-11 items-center justify-center rounded-none border border-line text-fg;
+    @apply inline-flex size-11 items-center justify-center rounded-none border border-edge text-fg;
     transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
   }
   .icon-btn:hover {
@@ -208,7 +225,7 @@ body {
     background-size: 100% 1px;
   }
   .field {
-    @apply w-full rounded-none border border-line bg-bg px-3 py-2.5 text-[15px] text-fg;
+    @apply w-full rounded-none border border-edge bg-bg px-3 py-2.5 text-[15px] text-fg;
     transition: border-color 0.2s ease;
   }
   .field:hover,

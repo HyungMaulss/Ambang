@@ -94,7 +94,7 @@ export function PracticeSession({ questions, onExit, local = false }: { question
         </span>
         <span className="tag text-muted">{q.categoryName}</span>
       </div>
-      <h2 key={q.id} className="anim-fade-up font-display text-[26px] leading-[1.2] tracking-[-0.03em] whitespace-pre-line md:text-[34px]">
+      <h2 key={q.id} className="anim-fade-up text-[20px] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line md:text-[24px]">
         {q.body}
       </h2>
       <div className="flex flex-col gap-2.5" role="group" aria-label="Pilihan jawaban">

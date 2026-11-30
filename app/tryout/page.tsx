@@ -15,6 +15,7 @@ import { supabase, useUser } from "@/lib/supabase";
 type Saved = { session: TryoutSession; answers: Record<string, string>; flags: Record<string, boolean>; idx: number };
 type Phase = "intro" | "exam" | "result" | "review";
 const KEY = "ambang:tryout"; // C4: jawaban tersimpan lokal sampai berhasil dikumpulkan
+const SCALES = [0.9, 1, 1.15, 1.3]; // pilihan ukuran teks soal
 
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
@@ -27,6 +28,14 @@ export default function TryoutPage() {
   const [leftRaw, setLeft] = useState<number | null>(null); // null = timer belum dihitung
   const left = leftRaw ?? 0;
   const [busy, setBusy] = useState(false);
+  // Ukuran teks soal & opsi pilihan peserta (A− / A+), diingat di perangkat
+  const [scale, setScale] = useState(1);
+  useEffect(() => setScale(storage.get("ambang:text-scale", 1)), []);
+  const resize = (dir: 1 | -1) => {
+    const next = SCALES[Math.min(SCALES.length - 1, Math.max(0, SCALES.indexOf(scale) + dir))] ?? 1;
+    setScale(next);
+    storage.set("ambang:text-scale", next);
+  };
   const [error, setError] = useState("");
   const [view, setView] = useState<string>("");
   const [ai, setAi] = useState<Record<string, { content?: string; error?: string }>>({});
@@ -265,7 +274,8 @@ export default function TryoutPage() {
     <div
       role="timer"
       aria-label={`Sisa waktu ${fmt(left)}`}
-      className={`flex items-center gap-2.5 rounded-none bg-accent px-3 py-2 text-on-accent md:px-3.5 ${low ? "anim-blink" : ""}`}
+      // 5 menit terakhir: berubah merah tanpa berkedip (kedipan melelahkan mata dan menambah panik)
+      className={`flex items-center gap-2.5 rounded-none px-3 py-2 md:px-3.5 ${low ? "bg-danger text-bg" : "bg-accent text-on-accent"}`}
     >
       <span className="hidden text-[12px] font-medium tracking-[0.04em] uppercase md:inline">Sisa waktu</span>
       <span className="font-display text-[19px] font-medium tracking-[-0.02em] tabular-nums md:text-[22px]">{fmt(left)}</span>
@@ -303,8 +313,16 @@ export default function TryoutPage() {
             Soal {state.idx + 1}/{session.questions.length}
           </span>
         </div>
-        <div className="flex items-center gap-3">
-          {phase === "exam" ? timer : <span className="rounded-none bg-accent px-3 py-2 font-display text-[19px] font-medium text-on-accent">{result?.breakdown.total}</span>}
+        <div className="flex items-center gap-2 md:gap-3">
+          <div className="flex" role="group" aria-label={`Ukuran teks ${Math.round(scale * 100)}%`}>
+            <button type="button" className="icon-btn size-10 text-[13px] font-semibold md:size-11" onClick={() => resize(-1)} disabled={scale === SCALES[0]} aria-label="Perkecil teks">
+              A−
+            </button>
+            <button type="button" className="icon-btn -ml-px size-10 text-[16px] font-semibold md:size-11" onClick={() => resize(1)} disabled={scale === SCALES[SCALES.length - 1]} aria-label="Perbesar teks">
+              A+
+            </button>
+          </div>
+          {phase === "exam" ? timer :<span className="rounded-none bg-accent px-3 py-2 font-display text-[19px] font-medium text-on-accent">{result?.breakdown.total}</span>}
           <span className="hidden md:inline-flex">
             {phase === "exam" ? (
               <button type="button" className="btn btn-secondary" onClick={() => confirmRef.current?.showModal()} disabled={busy}>
@@ -324,7 +342,10 @@ export default function TryoutPage() {
       </div>
 
       <div className="flex flex-1">
-        <main className="flex min-w-0 flex-1 flex-col gap-5 px-5 pt-6 pb-32 md:gap-7 md:px-16 md:pt-12 md:pb-10">
+        <main
+          className="flex min-w-0 flex-1 flex-col gap-5 px-5 pt-6 pb-32 md:gap-7 md:px-16 md:pt-12 md:pb-10"
+          style={{ "--qs": scale } as React.CSSProperties}
+        >
           <div className="flex items-center gap-3.5">
             <span className="hidden font-display text-[14px] font-medium text-accent-ink md:inline">
               Soal {state.idx + 1} dari {session.questions.length}
@@ -332,7 +353,11 @@ export default function TryoutPage() {
             <span className="tag text-muted">{q.categoryName}</span>
             {phase === "review" && !picked && <span className="tag text-danger">Tidak dijawab</span>}
           </div>
-          <h1 key={q.id} className="anim-fade-up max-w-[720px] font-display text-[26px] leading-[1.2] tracking-[-0.03em] whitespace-pre-line md:text-[38px]">
+          {/* Huruf baca (bukan huruf judul yang rapat) agar soal panjang nyaman dibaca selama 100 menit */}
+          <h1
+            key={q.id}
+            className="anim-fade-up max-w-[720px] text-[calc(1.25rem*var(--qs,1))] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line md:text-[calc(1.5rem*var(--qs,1))]"
+          >
             {q.body}
           </h1>
           <div className="flex max-w-[720px] flex-col gap-2 md:gap-2.5" role="group" aria-label="Pilihan jawaban">
@@ -353,7 +378,7 @@ export default function TryoutPage() {
             <div className="anim-fade-up flex max-w-[720px] flex-col gap-3">
               <div className="card p-4 md:p-5">
                 <p className="eyebrow">Pembahasan</p>
-                <p className="mt-2 text-[15px] leading-[1.6]">{review.explanation || "Belum ada pembahasan singkat."}</p>
+                <p className="mt-2 text-[calc(1rem*var(--qs,1))] leading-[1.6]">{review.explanation || "Belum ada pembahasan singkat."}</p>
               </div>
               <AiPanel questionId={q.id} {...ai[q.id]} />
               <ReportButton questionId={q.id} kind="soal" />
@@ -473,7 +498,7 @@ function QuestionPanel({
   return (
     <>
       <h2 className="font-display text-[20px] tracking-[-0.02em]">Daftar soal</h2>
-      <div className="flex rounded-none border border-line p-1" role="tablist" aria-label="Subtes">
+      <div className="flex rounded-none border border-edge p-1" role="tablist" aria-label="Subtes">
         {groups.map((g) => (
           <button
             key={g}
@@ -481,7 +506,7 @@ function QuestionPanel({
             type="button"
             aria-selected={view === g}
             onClick={() => setView(g)}
-            className={`flex-1 rounded-none p-2 text-[13px] font-medium transition-colors duration-200 ${view === g ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
+            className={`flex-1 rounded-none p-2 text-[14px] font-medium transition-colors duration-200 ${view === g ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
           >
             {g}
           </button>
@@ -493,15 +518,15 @@ function QuestionPanel({
           const current = i === state.idx;
           const answered = !!state.answers[x.id];
           const flagged = !!state.flags[x.id];
-          let cls = "border border-line text-muted hover:border-fg hover:text-fg";
+          let cls = "border border-edge text-fg hover:border-fg hover:bg-select/40";
           if (result) {
             const sc = result.review[x.id]?.scores ?? {};
             const pickedLabel = x.options.find((o) => o.id === state.answers[x.id])?.label;
             const got = pickedLabel ? sc[pickedLabel] : 0;
-            cls = !answered ? "border border-dashed border-line text-muted" : got === Math.max(...Object.values(sc)) ? "bg-fg text-bg" : "bg-surface border border-line text-fg";
+            cls = !answered ? "border border-dashed border-edge text-muted" : got === Math.max(...Object.values(sc)) ? "bg-fg text-bg" : "bg-surface border border-edge text-fg";
           } else if (flagged) cls = "bg-accent text-on-accent";
           else if (answered) cls = "bg-fg text-bg";
-          if (current) cls += answered || flagged ? " outline-2 outline-offset-2 outline-accent" : " !border-[1.5px] !border-accent !text-accent-ink";
+          if (current) cls += answered || flagged ? " outline-2 outline-offset-2 outline-select-ring" : " !border-2 !border-select-ring bg-select";
           return (
             <button
               key={x.id}
@@ -509,7 +534,7 @@ function QuestionPanel({
               onClick={() => onPick(i)}
               aria-label={`Soal ${i + 1}${answered ? ", terjawab" : ""}${flagged ? ", ragu-ragu" : ""}`}
               aria-current={current ? "step" : undefined}
-              className={`flex aspect-square items-center justify-center rounded-none text-[13px] font-medium transition-transform duration-150 hover:scale-110 ${cls}`}
+              className={`flex aspect-square items-center justify-center rounded-none text-[14px] font-semibold tabular-nums transition-colors duration-150 ${cls}`}
             >
               {i + 1}
             </button>
@@ -517,16 +542,16 @@ function QuestionPanel({
         })}
       </div>
       {result ? (
-        <ul className="flex flex-col gap-2.5 text-[13px] text-muted">
+        <ul className="flex flex-col gap-2.5 text-[14px] text-muted">
           <li className="flex items-center gap-2.5"><span className="size-4 rounded-none bg-fg" /> Nilai penuh</li>
-          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none border border-line bg-surface" /> Kurang tepat</li>
-          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none border border-dashed border-line" /> Tidak dijawab</li>
+          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none border border-edge bg-surface" /> Kurang tepat</li>
+          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none border border-dashed border-edge" /> Tidak dijawab</li>
         </ul>
       ) : (
-        <ul className="flex flex-col gap-2.5 text-[13px] text-muted">
+        <ul className="flex flex-col gap-2.5 text-[14px] text-muted">
           <li className="flex items-center gap-2.5"><span className="size-4 rounded-none bg-fg" /> Terjawab · {counts.answered}</li>
           <li className="flex items-center gap-2.5"><span className="size-4 rounded-none bg-accent" /> Ragu-ragu · {counts.flagged}</li>
-          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none border border-line" /> Belum · {counts.empty}</li>
+          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none border border-edge" /> Belum · {counts.empty}</li>
         </ul>
       )}
       <div className="hidden flex-1 md:block" />

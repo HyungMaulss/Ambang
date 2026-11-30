@@ -140,26 +140,40 @@ export function OptionButton({
   onClick?: () => void;
   disabled?: boolean;
 }) {
+  // Terpilih = latar biru lembut + cincin 2px (emas di navy, navy di terang): jelas tanpa blok emas yang menyilaukan.
+  // Kunci (setelah dinilai) tetap emas penuh agar jawaban benar langsung terlihat saat meninjau.
   const box = {
-    default: "border-line bg-surface text-fg hover:border-fg hover:translate-x-1",
-    selected: "border-accent bg-accent text-on-accent anim-pop",
+    default: "border-edge bg-surface text-fg hover:border-fg hover:bg-select/40",
+    selected: "border-select-ring bg-select text-fg shadow-[inset_0_0_0_1px_var(--select-ring)] anim-pop",
     key: "border-accent bg-accent text-on-accent",
     wrong: "border-danger bg-surface text-fg line-through decoration-danger/70",
-    muted: "border-line bg-surface text-muted",
+    muted: "border-edge/50 bg-surface text-muted",
   }[state];
-  const key = state === "selected" || state === "key" ? "bg-on-accent text-accent border-on-accent" : "border-line text-fg";
+  const key = {
+    default: "border-edge text-fg",
+    selected: "border-select-ring bg-select-ring text-select",
+    key: "border-on-accent bg-on-accent text-accent",
+    wrong: "border-danger text-danger",
+    muted: "border-edge/50 text-muted",
+  }[state];
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
       aria-pressed={state === "selected"}
-      className={`group flex w-full items-center gap-4 rounded-none border py-3 pr-5 pl-3.5 text-left transition-all duration-200 disabled:cursor-default ${box}`}
+      className={`group flex w-full items-center gap-4 rounded-none border py-3.5 pr-4 pl-3.5 text-left transition-[background-color,border-color,box-shadow] duration-200 disabled:cursor-default ${box}`}
     >
-      <span className={`flex size-8 shrink-0 items-center justify-center rounded-none border font-display text-[14px] font-medium no-underline transition-[color,background-color,transform] duration-200 group-enabled:group-hover:scale-110 ${key}`}>
+      <span className={`flex size-8 shrink-0 items-center justify-center rounded-none border font-display text-[15px] font-semibold no-underline transition-colors duration-200 ${key}`}>
         {label}
       </span>
-      <span className="flex-1 text-[16px]">{body}</span>
+      {/* --qs = skala teks pilihan peserta (A− / A+ di tryout); default 1 */}
+      <span className="flex-1 text-[calc(1.0625rem*var(--qs,1))] leading-[1.5]">{body}</span>
+      {state === "selected" && (
+        <span className="shrink-0 text-select-ring [&_svg]:size-5" aria-hidden>
+          <Icon.Check />
+        </span>
+      )}
       {score !== undefined && (
         <span className="rounded-none border border-current/30 px-2 py-0.5 text-[12px] font-medium no-underline opacity-80">+{score}</span>
       )}
