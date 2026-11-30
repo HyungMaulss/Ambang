@@ -34,14 +34,16 @@ export async function POST(req: Request) {
       instansi: text(o.instansi, 200),
       jabatan: text(o.jabatan, 200),
       lokasi: text(o.lokasi, 300),
-      pendidikan: text(o.pendidikan, 2000),
+      pendidikan: text(o.pendidikan, 20000), // ada jabatan dengan ratusan prodi (mis. Arsiparis)
       jenjang: text(o.jenjang, 20),
       jenis_formasi: text(o.jenis_formasi, 80) || "Umum",
       kebutuhan: Math.max(0, Math.min(100000, Math.round(Number(o.kebutuhan) || 0))),
       jml_prodi: Math.max(0, Math.min(1000, Math.round(Number(o.jml_prodi) || 0))),
       pusat_daerah: text(o.pusat_daerah, 20),
-      syarat: text(o.syarat, 300),
+      syarat: text(o.syarat, 600),
       tes_tambahan: text(o.tes_tambahan, 300),
+      gaji_min: rupiah(o.gaji_min),
+      gaji_max: rupiah(o.gaji_max),
     };
   });
   if (clean.some((r) => !r.instansi || !r.jabatan || !r.pendidikan)) return Response.json({ error: "Ada baris tanpa instansi, jabatan, atau pendidikan." }, { status: 400 });
@@ -68,8 +70,15 @@ export async function DELETE(req: Request) {
   return Response.json({ ok: true });
 }
 
+const rupiah = (v: unknown) => {
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) && n > 0 && n < 1e9 ? n : null;
+};
+
 function tableError(error: { code?: string; message: string }) {
   if (error.code === "42P01" || error.code === "PGRST205")
     return Response.json({ error: "Tabel formasi belum ada. Jalankan supabase/formasi.sql di SQL Editor Supabase." }, { status: 503 });
+  if (error.code === "PGRST204" || /gaji_m(in|ax)/.test(error.message))
+    return Response.json({ error: "Kolom gaji belum ada. Jalankan ulang supabase/formasi.sql di SQL Editor Supabase." }, { status: 503 });
   return dbError(error);
 }

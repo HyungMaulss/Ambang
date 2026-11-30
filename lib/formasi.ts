@@ -15,6 +15,8 @@ export type Formasi = {
   pusat_daerah: string; // Pusat (kementerian/lembaga) atau Daerah (pemprov/pemkab/pemkot)
   syarat: string; // syarat tambahan, mis. TOEFL, STR; kosong = tidak ada
   tes_tambahan: string; // kosong = hanya tes CAT (SKD & SKB berbasis CAT)
+  gaji_min?: number | null; // Rupiah per bulan dari pengumuman resmi; null = tidak dicantumkan
+  gaji_max?: number | null;
 };
 
 /** CSV sederhana yang aman untuk tanda kutip dan baris baru dalam kutip. Pemisah koma atau titik koma dideteksi dari baris judul. */
@@ -82,10 +84,15 @@ const ALIASES: Record<string, keyof Formasi> = {
   testambahan: "tes_tambahan",
   seleksitambahan: "tes_tambahan",
   tahapantambahan: "tes_tambahan",
+  gajimin: "gaji_min",
+  gajiminimal: "gaji_min",
+  gajimax: "gaji_max",
+  gajimaks: "gaji_max",
+  gajimaksimal: "gaji_max",
 };
 const key = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 
-export const TEMPLATE_HEADER = "tahun,instansi,jabatan,pusat_daerah,lokasi,pendidikan,jenjang,jenis_formasi,kebutuhan,jml_prodi,syarat,tes_tambahan";
+export const TEMPLATE_HEADER = "tahun,instansi,jabatan,pusat_daerah,lokasi,pendidikan,jenjang,jenis_formasi,kebutuhan,jml_prodi,syarat,tes_tambahan,gaji_min,gaji_max";
 
 /** Banyak prodi dalam teks kualifikasi (dipisah titik koma atau baris baru). */
 export const countProdi = (p: string) =>
@@ -94,10 +101,57 @@ export const countProdi = (p: string) =>
     .map((x) => x.trim())
     .filter(Boolean).length;
 const dash = (v: string) => v.replace(/^(-|tidak ada|tidak|none)$/i, "");
+/** Buang rujukan "lihat lampiran" yang tidak berguna di aplikasi, mis. "Kantor pusat (12 unit, lihat Lampiran I)" → "Kantor pusat (12 unit)". */
+export const tanpaLampiran = (s: string) =>
+  s
+    .replace(/[,;]?\s*(lihat|rincian[^()]*?di)\s+lampiran[^()]*/gi, "")
+    .replace(/\s*\(\s*\)/g, "")
+    .trim();
+/** "9.600.000,00" / "Rp9600000" → 9600000; kosong → null. */
+const rupiah = (v: string) => Math.round(Number(v.replace(/,\d{1,2}$/, "").replace(/[^\d]/g, ""))) || null;
 const num = (v: string) => Math.max(0, Math.round(Number(v.replace(/[^\d]/g, "")) || 0));
 
 /** Rasio kursi per prodi (alat bantu dari panduan @asn.motion, bukan aturan resmi). null bila jumlah prodi belum diketahui. */
 export const rasio = (kuota: number, prodi: number) => (prodi > 0 ? kuota / prodi : null);
+const jt = (n: number) => (n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 });
+/** Rentang gaji ringkas, mis. "Rp9,6–11,5 jt". "-" bila instansi tidak mencantumkannya. */
+export const fmtGaji = (min?: number | null, max?: number | null) =>
+  !min && !max ? "-" : min && max && min !== max ? `Rp${jt(min)}–${jt(max)} jt` : `Rp${jt((min || max)!)} jt`;
+
+// Singkatan resmi yang umum dipakai; slug = nama file logo di public/logo.
+const INSTANSI: [RegExp, string, string][] = [
+  [/badan gizi/i, "BGN", "bgn"],
+  [/kependudukan|bkkbn/i, "BKKBN", "bkkbn"],
+  [/badan pemeriksa keuangan/i, "BPK", "bpk"],
+  [/pengawasan keuangan/i, "BPKP", "bpkp"],
+  [/pusat statistik/i, "BPS", "bps"],
+  [/siber dan sandi/i, "BSSN", "bssn"],
+  [/imigrasi/i, "IMIPAS", "imipas"],
+  [/kejaksaan/i, "KEJAKSAAN", "kejagung"],
+  [/hak asasi/i, "KemenHAM", "kemenham"],
+  [/kehutanan/i, "Kemenhut", "kemenhut"],
+  [/kementerian keuangan/i, "Kemenkeu", "kemenkeu"],
+  [/koperasi/i, "Kemenkop", "kemenkop"],
+  [/kementerian hukum$/i, "Kemenkum", "kemenkum"],
+  [/pertanian/i, "Kementan", "kementan"],
+  [/luar negeri/i, "Kemlu", "kemlu"],
+  [/kelautan/i, "KKP", "kkp"],
+  [/mahkamah agung/i, "MA", "ma"],
+  [/kepolisian|polri/i, "POLRI", "polri"],
+];
+/** Singkatan + slug logo instansi; instansi lain memakai inisial kata penting. */
+export function instansiInfo(nama: string) {
+  const hit = INSTANSI.find(([r]) => r.test(nama.trim()));
+  if (hit) return { singkat: hit[1], slug: hit[2] };
+  const ini = nama
+    .split(/\s+/)
+    .filter((w) => /^[A-Z]/.test(w) && !/^(Dan|Republik|Indonesia)$/i.test(w))
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 5);
+  return { singkat: ini || nama.slice(0, 3).toUpperCase(), slug: "" };
+}
+
 export const fmtRasio = (r: number | null) => (r === null ? "-" : r.toFixed(2).replace(".", ","));
 
 /** Ubah hasil CSV jadi baris formasi + daftar kesalahan per baris (nomor baris sesuai file). */
@@ -115,7 +169,7 @@ export function toFormasi(rows: string[][], defaultYear: number) {
       tahun: Number(get("tahun")) || defaultYear,
       instansi: get("instansi"),
       jabatan: get("jabatan"),
-      lokasi: get("lokasi"),
+      lokasi: tanpaLampiran(get("lokasi")),
       pendidikan,
       jenjang: get("jenjang") || guessJenjang(pendidikan),
       jenis_formasi: get("jenis_formasi") || "Umum",
@@ -125,6 +179,8 @@ export function toFormasi(rows: string[][], defaultYear: number) {
       pusat_daerah: get("pusat_daerah") || guessPusatDaerah(get("instansi")),
       syarat: dash(get("syarat")),
       tes_tambahan: dash(get("tes_tambahan")),
+      gaji_min: rupiah(get("gaji_min")),
+      gaji_max: rupiah(get("gaji_max")),
     };
     if (!f.instansi || !f.jabatan || !f.pendidikan) errors.push(`Baris ${i + 2}: instansi, jabatan, dan pendidikan wajib diisi.`);
     else items.push(f);

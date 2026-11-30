@@ -89,6 +89,23 @@ export const Icon = {
       <path d="M3 8.5L6.5 12L13 4.5" />
     </svg>
   ),
+  Pin: (p: IconProps) => (
+    <svg width="16" height="16" viewBox="0 0 16 16" strokeWidth="1.5" {...stroke} {...p}>
+      <path d="M8 14.5C8 14.5 13 10.2 13 6.5A5 5 0 0 0 3 6.5C3 10.2 8 14.5 8 14.5Z" />
+      <circle cx="8" cy="6.5" r="1.75" />
+    </svg>
+  ),
+  Search: (p: IconProps) => (
+    <svg width="16" height="16" viewBox="0 0 16 16" strokeWidth="1.5" {...stroke} {...p}>
+      <circle cx="7" cy="7" r="4.75" />
+      <path d="M10.5 10.5L14 14" />
+    </svg>
+  ),
+  Chevron: (p: IconProps) => (
+    <svg width="16" height="16" viewBox="0 0 16 16" strokeWidth="1.5" {...stroke} {...p}>
+      <path d="M4 6L8 10L12 6" />
+    </svg>
+  ),
 };
 
 /* Tooltip aksesibel (Radix): muncul saat hover DAN fokus keyboard. Jangan jadikan satu-satunya sumber info (G3). */

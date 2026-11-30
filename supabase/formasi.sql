@@ -32,3 +32,16 @@ alter table formasi add column if not exists syarat text not null default '';
 alter table formasi enable row level security;
 drop policy if exists p_formasi_read on formasi;
 create policy p_formasi_read on formasi for select using (true);
+
+-- 2026-12: gaji, rasio untuk urutan, dan daftar instansi/prodi untuk filter. Aman diulang.
+alter table formasi add column if not exists gaji_min int;          -- Rupiah per bulan, null = tidak dicantumkan instansi
+alter table formasi add column if not exists gaji_max int;
+alter table formasi add column if not exists rasio numeric
+  generated always as (case when jml_prodi > 0 then kebutuhan::numeric / jml_prodi end) stored;
+create index if not exists formasi_instansi_idx on formasi (instansi);
+
+create or replace view formasi_instansi as
+  select instansi, count(*)::int as baris, sum(kebutuhan)::int as kuota from formasi group by instansi;
+create or replace view formasi_prodi as
+  select distinct trim(p) as prodi from formasi, regexp_split_to_table(pendidikan, '[;\n]') as p where trim(p) <> '';
+grant select on formasi_instansi, formasi_prodi to anon, authenticated;

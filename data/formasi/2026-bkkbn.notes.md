@@ -34,3 +34,6 @@ Sumber (folder Drive `15-2re6LTyPW8zK66i5WAYCc0ODKVo4Ob`):
 - Di 3 dari 23 lokasi, Penata Kelola Pemerintahan tertulis "ILMU PEMERINTAH" (terpotong). Ini disamakan menjadi "Ilmu Pemerintahan".
 - Prodi yang tampak janggal tetap ditulis apa adanya, mis. "S-1 Kedokteran" di tengah daftar D-IV Penyuluh KB, "S-1 Administrasi Publisistik/Jurnalistik", dan "S-1 Institut Ilmu Pemerintahan".
 - Lampiran tidak memuat syarat per jabatan, jadi `syarat` hanya berisi syarat umum per jenis formasi dari pengumuman.
+
+## Gaji
+- Pengumuman angka A.2 menyebut "rentang penghasilan masing-masing jabatan" tercantum dalam lampiran. Lampiran I (formasi dan kualifikasi) dan Lampiran II (rincian per lokasi) di folder Drive tidak memuat angka penghasilan atau deskripsi pekerjaan. Lampiran yang memuatnya tidak ada di folder, jadi `gaji_min`/`gaji_max` dikosongkan.

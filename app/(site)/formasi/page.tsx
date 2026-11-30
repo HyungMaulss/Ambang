@@ -1,13 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { InlineLoader, LoadError } from "@/components/loading";
 import { Mascot } from "@/components/mascot";
 import { ProgressBar } from "@/components/materi-ui";
 import { Icon, Spinner } from "@/components/ui";
 import { listAttempts, storage } from "@/lib/bank";
-import { fmtRasio, hanyaCat, kesiapan, matchJurusan, rasio, rekomendasi, saring, type Formasi, type Jawab, type Kandidat } from "@/lib/formasi";
+import {
+  fmtGaji,
+  fmtRasio,
+  guessJenjang,
+  hanyaCat,
+  instansiInfo,
+  kesiapan,
+  matchJurusan,
+  rasio,
+  rekomendasi,
+  saring,
+  tanpaLampiran,
+  type Formasi,
+  type Jawab,
+  type Kandidat,
+} from "@/lib/formasi";
 import { ALL_SUBS } from "@/lib/materi";
 import { useProgress } from "@/lib/progress";
 import { stats } from "@/lib/progress-core";
@@ -15,7 +30,6 @@ import { supabase } from "@/lib/supabase";
 
 const PAGE = 20;
 const JENJANG = ["", "SMA", "D-III", "D-IV", "S-1", "S-2", "S-3"];
-const COLS = "id,tahun,instansi,jabatan,lokasi,pendidikan,jenjang,jenis_formasi,kebutuhan,jml_prodi,pusat_daerah,syarat,tes_tambahan";
 type Tab = "cek" | "saring" | "rekomendasi";
 
 /** Kata kunci jurusan tanpa jenjang, mis. "S-1 Akuntansi" → "Akuntansi", untuk pencarian ilike. */
@@ -63,15 +77,16 @@ export default function FormasiPage() {
 
       {/* Jurusan dipakai di semua tab */}
       <section className="grid gap-3 rounded-3xl border border-line bg-surface p-5 sm:grid-cols-[1fr_160px] md:p-6">
-        <label className="flex flex-col gap-1.5 text-[14px] font-medium">
-          Jurusan di ijazahmu
-          <input
-            className="field font-normal"
-            placeholder="Tulis persis, mis. S-1 Kesehatan Masyarakat"
-            value={jurusan}
-            onChange={(e) => (setJurusan(e.target.value), storage.set("ambang:jurusan", e.target.value))}
-          />
-        </label>
+        <ProdiCombobox
+          value={jurusan}
+          onChange={(v) => (setJurusan(v), storage.set("ambang:jurusan", v))}
+          onPick={(p) => {
+            const j = guessJenjang(p);
+            setJurusan(p);
+            storage.set("ambang:jurusan", p);
+            if (JENJANG.includes(j)) (setJenjang(j), storage.set("ambang:jenjang", j));
+          }}
+        />
         <label className="flex flex-col gap-1.5 text-[14px] font-medium">
           Jenjang
           <select className="field font-normal" value={jenjang} onChange={(e) => (setJenjang(e.target.value), storage.set("ambang:jenjang", e.target.value))}>
@@ -112,50 +127,199 @@ export default function FormasiPage() {
   );
 }
 
+/* ---------- Pilih jurusan ---------- */
+
+/** Kotak jurusan dengan saran dari seluruh prodi di data formasi. Tetap boleh mengetik bebas. */
+function ProdiCombobox({ value, onChange, onPick }: { value: string; onChange: (v: string) => void; onPick: (p: string) => void }) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const [opsi, setOpsi] = useState<string[]>([]);
+  const [aktif, setAktif] = useState(-1);
+  const k = kataKunci(value).replace(/[%,()*]/g, "");
+
+  useEffect(() => {
+    if (!supabase || k.length < 2) return setOpsi([]);
+    const t = setTimeout(async () => {
+      const { data } = await supabase!.from("formasi_prodi").select("prodi").ilike("prodi", `%${k}%`).order("prodi").limit(40);
+      setOpsi(((data as { prodi: string }[]) ?? []).map((d) => d.prodi));
+      setAktif(-1);
+    }, 200);
+    return () => clearTimeout(t);
+  }, [k]);
+
+  const pick = (p: string) => (onPick(p), setOpen(false));
+  const show = open && opsi.length > 0;
+  return (
+    <div className="relative flex flex-col gap-1.5 text-[14px] font-medium">
+      <label htmlFor={id}>Jurusan di ijazahmu</label>
+      <div className="relative">
+        <Icon.Search className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
+        <input
+          id={id}
+          role="combobox"
+          aria-expanded={show}
+          aria-controls={`${id}-list`}
+          aria-autocomplete="list"
+          aria-activedescendant={aktif >= 0 ? `${id}-${aktif}` : undefined}
+          autoComplete="off"
+          className="field pl-9 font-normal"
+          placeholder="Ketik jurusan, mis. Akuntansi"
+          value={value}
+          onChange={(e) => (onChange(e.target.value), setOpen(true))}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setOpen(false)}
+          onKeyDown={(e) => {
+            if (!show) return;
+            if (e.key === "ArrowDown") (e.preventDefault(), setAktif((a) => Math.min(opsi.length - 1, a + 1)));
+            else if (e.key === "ArrowUp") (e.preventDefault(), setAktif((a) => Math.max(0, a - 1)));
+            else if (e.key === "Enter" && aktif >= 0) (e.preventDefault(), pick(opsi[aktif]));
+            else if (e.key === "Escape") setOpen(false);
+          }}
+        />
+      </div>
+      {show && (
+        <ul id={`${id}-list`} role="listbox" className="absolute top-full right-0 left-0 z-30 mt-1.5 max-h-[300px] overflow-y-auto rounded-2xl border border-edge bg-surface p-1.5 shadow-xl">
+          {opsi.map((p, i) => {
+            const j = guessJenjang(p);
+            return (
+              <li
+                key={p}
+                id={`${id}-${i}`}
+                role="option"
+                aria-selected={i === aktif}
+                onMouseDown={(e) => (e.preventDefault(), pick(p))}
+                onMouseEnter={() => setAktif(i)}
+                className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-normal ${i === aktif ? "bg-select" : ""}`}
+              >
+                {j && <span className="w-12 shrink-0 rounded-md border border-edge py-0.5 text-center text-[11px] font-semibold text-muted">{j}</span>}
+                <span>{j ? p.replace(/^\S+\s+/, "") : p}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 /* ---------- Cek formasi ---------- */
+
+type Urut = "kuota" | "gaji" | "rasio" | "az";
+const URUT: [Urut, string][] = [
+  ["kuota", "Kuota terbanyak"],
+  ["gaji", "Gaji tertinggi"],
+  ["rasio", "Rasio kursi/prodi terbaik"],
+  ["az", "Instansi A–Z"],
+];
+const BELUM = "Belum diumumkan";
 
 function CekFormasi({ jurusan, jenjang, onAdd, added }: { jurusan: string; jenjang: string; onAdd: (f: Formasi) => void; added: Set<string> }) {
   const [tes, setTes] = useState<"" | "cat" | "tambahan">("");
   const [q, setQ] = useState("");
+  const [instansi, setInstansi] = useState("");
+  const [urut, setUrut] = useState<Urut>("kuota");
+  const [daftarInstansi, setDaftarInstansi] = useState<{ instansi: string; kuota: number }[]>([]);
   const [rows, setRows] = useState<Formasi[] | null>(null);
   const [count, setCount] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const req = useRef(0);
+  const sentinel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    supabase
+      ?.from("formasi_instansi")
+      .select("instansi,kuota")
+      .order("instansi")
+      .then(({ data }) => setDaftarInstansi((data as { instansi: string; kuota: number }[]) ?? []));
+  }, []);
 
   const fetchPage = useCallback(
     async (from: number) => {
       if (!supabase) return setRows([]);
+      const id = ++req.current;
       setBusy(true);
       setError("");
-      let query = supabase.from("formasi").select(COLS, { count: "exact" }).order("kebutuhan", { ascending: false }).range(from, from + PAGE - 1);
+      let query = supabase.from("formasi").select("*", { count: "exact" });
       const k = kataKunci(jurusan).replace(/[%,()]/g, "");
       if (k) query = query.ilike("pendidikan", `%${k}%`);
       if (jenjang) query = query.ilike("jenjang", `%${jenjang}%`); // "S-1/D-IV" muncul di filter S-1 dan D-IV
+      if (instansi) query = query.eq("instansi", instansi);
       if (tes === "cat") query = query.eq("tes_tambahan", "");
-      if (tes === "tambahan") query = query.neq("tes_tambahan", "");
+      if (tes === "tambahan") query = query.neq("tes_tambahan", "").neq("tes_tambahan", BELUM);
       const s = q.trim().replace(/[%,()*]/g, "");
       if (s) query = query.or(`instansi.ilike.*${s}*,lokasi.ilike.*${s}*,jabatan.ilike.*${s}*`);
-      const { data, count: c, error: e } = await query;
+      if (urut === "gaji") query = query.order("gaji_max", { ascending: false, nullsFirst: false });
+      if (urut === "rasio") query = query.order("rasio", { ascending: false, nullsFirst: false });
+      if (urut === "az") query = query.order("instansi").order("jabatan");
+      const { data, count: c, error: e } = await query.order("kebutuhan", { ascending: false }).order("id").range(from, from + PAGE - 1);
+      if (id !== req.current) return; // filter sudah berganti, hasil lama dibuang
       setBusy(false);
-      if (e) return setError(/formasi/.test(e.message) && /exist|schema cache/i.test(e.message) ? "Data formasi belum disiapkan admin." : e.message);
+      if (e)
+        return setError(
+          /gaji_max|rasio/.test(e.message)
+            ? "Urutan ini butuh pembaruan tabel. Admin perlu menjalankan ulang supabase/formasi.sql."
+            : /formasi/.test(e.message) && /exist|schema cache/i.test(e.message)
+              ? "Data formasi belum disiapkan admin."
+              : e.message,
+        );
       setCount(c ?? 0);
       setRows((prev) => (from ? [...(prev ?? []), ...(data as Formasi[])] : (data as Formasi[])));
     },
-    [jurusan, jenjang, tes, q],
+    [jurusan, jenjang, instansi, tes, q, urut],
   );
   useEffect(() => {
-    const t = setTimeout(() => fetchPage(0), 350);
+    const t = setTimeout(() => fetchPage(0), 300);
     return () => clearTimeout(t);
   }, [fetchPage]);
 
+  // infinite scroll: muat halaman berikutnya saat penanda di bawah daftar mendekati layar
+  const more = rows !== null && rows.length < count;
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el || !more || busy || error) return;
+    const io = new IntersectionObserver((e) => e[0].isIntersecting && fetchPage(rows!.length), { rootMargin: "600px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [more, busy, error, rows, fetchPage]);
+
   return (
     <section className="flex flex-col gap-4">
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div className="grid gap-2.5 rounded-3xl border border-line bg-surface p-3 md:grid-cols-[1fr_260px_220px]">
+        <label className="relative">
+          <span className="sr-only">Cari jabatan, instansi, atau lokasi</span>
+          <Icon.Search className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
+          <input className="field pl-9" placeholder="Cari jabatan, instansi, lokasi" value={q} onChange={(e) => setQ(e.target.value)} />
+        </label>
+        <label>
+          <span className="sr-only">Kementerian atau lembaga</span>
+          <select className="field" value={instansi} onChange={(e) => setInstansi(e.target.value)}>
+            <option value="">Semua kementerian/lembaga</option>
+            {daftarInstansi.map((d) => (
+              <option key={d.instansi} value={d.instansi}>
+                {instansiInfo(d.instansi).singkat} · {d.instansi}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span className="sr-only">Urutkan</span>
+          <select className="field" value={urut} onChange={(e) => setUrut(e.target.value as Urut)}>
+            {URUT.map(([k, label]) => (
+              <option key={k} value={k}>
+                Urut: {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 md:mx-0 md:px-0" role="group" aria-label="Saring jenis tes">
           {(
             [
               ["", "Semua tes"],
-              ["cat", "Hanya tes CAT"],
+              ["cat", "Hanya CAT"],
               ["tambahan", "Ada tes tambahan"],
             ] as const
           ).map(([k, label]) => (
@@ -164,103 +328,146 @@ function CekFormasi({ jurusan, jenjang, onAdd, added }: { jurusan: string; jenja
               type="button"
               aria-pressed={tes === k}
               onClick={() => setTes(k)}
-              className={`shrink-0 rounded-lg border px-3 py-2 text-[13px] font-medium transition-colors ${tes === k ? "border-select-ring bg-select text-fg" : "border-line text-muted hover:text-fg"}`}
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${tes === k ? "border-select-ring bg-select text-fg" : "border-line text-muted hover:text-fg"}`}
             >
               {label}
             </button>
           ))}
         </div>
-        <input className="field md:max-w-[300px]" placeholder="Cari instansi, jabatan, lokasi…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Cari formasi" />
+        {rows && rows.length > 0 && <p className="text-[14px] text-muted">{count.toLocaleString("id-ID")} formasi</p>}
       </div>
-      <p className="text-[13px] text-muted">
-        &quot;Hanya tes CAT&quot; berarti seleksinya cukup SKD dan SKB berbasis komputer. &quot;Ada tes tambahan&quot; berarti ada tahap lain, misalnya wawancara, praktik, atau tes
-        kesehatan.
-      </p>
 
       {error && <LoadError message={error} onRetry={() => fetchPage(0)} />}
       {!rows && !error && <InlineLoader label="Mencari formasi…" />}
       {rows && !rows.length && !error && (
         <div className="rounded-3xl border border-dashed border-line p-8 text-center">
           <p className="font-medium">{supabase ? "Belum ada formasi yang cocok." : "Data formasi belum tersedia di mode demo."}</p>
-          <p className="mt-1 text-[14px] text-muted">
-            Coba tulis jurusan lebih singkat (mis. &quot;Akuntansi&quot;), ganti jenjang, atau tambahkan formasi secara manual di tab Saring pilihanku.
-          </p>
+          <p className="mt-1 text-[14px] text-muted">Coba jurusan yang lebih singkat, ganti jenjang, atau longgarkan filter.</p>
         </div>
       )}
       {rows && rows.length > 0 && (
         <>
-          <p className="text-[14px] text-muted">{count.toLocaleString("id-ID")} formasi ditemukan</p>
           <ul className="grid gap-3 md:grid-cols-2">
             {rows.map((f) => (
               <FormasiCard key={f.id} f={f} jurusan={jurusan} onAdd={onAdd} added={added.has(`f${f.id}`)} />
             ))}
           </ul>
-          {rows.length < count && (
-            <button type="button" className="btn btn-secondary self-center" disabled={busy} onClick={() => fetchPage(rows.length)}>
-              {busy && <Spinner />} Muat lebih banyak
-            </button>
-          )}
+          <div ref={sentinel} className="flex min-h-12 items-center justify-center text-[14px] text-muted">
+            {busy && more && (
+              <>
+                <Spinner /> <span className="ml-2">Memuat formasi berikutnya…</span>
+              </>
+            )}
+            {!more && rows.length > PAGE && "Sudah semua."}
+          </div>
         </>
       )}
     </section>
   );
 }
 
+/** Logo instansi dari public/logo bila ada; kalau tidak, monogram singkatan berwarna tetap. */
+function InstansiBadge({ nama }: { nama: string }) {
+  const { singkat, slug } = instansiInfo(nama);
+  const [noLogo, setNoLogo] = useState(!slug);
+  if (!noLogo)
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={`/logo/${slug}.png`} alt="" width={44} height={44} loading="lazy" onError={() => setNoLogo(true)} className="size-11 shrink-0 rounded-xl bg-white object-contain p-1" />;
+  const hue = [...nama].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+  return (
+    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl text-[10px] leading-none font-bold tracking-tight text-white" style={{ background: `oklch(0.48 0.11 ${hue})` }}>
+      {singkat.slice(0, 6)}
+    </span>
+  );
+}
+
 function FormasiCard({ f, jurusan, onAdd, added, alasan }: { f: Formasi; jurusan: string; onAdd: (f: Formasi) => void; added: boolean; alasan?: string[] }) {
   const cocok = jurusan ? matchJurusan(f.pendidikan, jurusan) : 0;
+  const kunci = kataKunci(jurusan).toLowerCase();
+  const prodi = [...new Set(f.pendidikan.split(/[;\n]+/).map((x) => x.trim()).filter(Boolean))];
+  const lokasi = tanpaLampiran(f.lokasi);
+  const belum = f.tes_tambahan === BELUM;
   return (
-    <li className="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-5">
-      <div className="flex items-start justify-between gap-3">
+    <li className="flex flex-col gap-4 rounded-3xl border border-line bg-surface p-5 transition-colors hover:border-edge">
+      <div className="flex items-start gap-3">
+        <InstansiBadge nama={f.instansi} />
         <div className="min-w-0">
-          <p className="font-display text-[18px] leading-snug">{f.jabatan}</p>
-          <p className="text-[14px] text-muted">
+          <p className="truncate text-[13px] text-muted" title={f.instansi}>
             {f.instansi}
-            {f.pusat_daerah ? ` · ${f.pusat_daerah}` : ""}
           </p>
+          <h3 className="font-display text-[18px] leading-snug">{f.jabatan}</h3>
         </div>
-        <span className={`shrink-0 rounded-lg px-2.5 py-1 text-[12px] font-semibold ${hanyaCat(f) ? "bg-ok text-on-ok" : "border border-accent text-accent-ink"}`}>
-          {hanyaCat(f) ? "Hanya tes CAT" : "Ada tes tambahan"}
+      </div>
+
+      <div className="flex flex-wrap gap-1.5 text-[12px] font-semibold">
+        <span className={`rounded-full px-2.5 py-1 ${f.jenis_formasi === "Umum" ? "border border-edge text-muted" : "bg-select text-fg"}`}>Formasi {f.jenis_formasi}</span>
+        {f.jenjang && <span className="rounded-full border border-edge px-2.5 py-1 text-muted">{f.jenjang}</span>}
+        <span className={`rounded-full px-2.5 py-1 ${hanyaCat(f) ? "bg-ok text-on-ok" : belum ? "border border-dashed border-edge text-muted" : "border border-accent text-accent-ink"}`}>
+          {hanyaCat(f) ? "Hanya CAT" : belum ? "Tes belum diumumkan" : "Ada tes tambahan"}
         </span>
       </div>
-      <dl className="grid grid-cols-3 gap-2 text-center">
+
+      <dl className="grid grid-cols-3 gap-2">
         {(
           [
-            ["Kuota", f.kebutuhan || "-"],
-            ["Prodi", f.jml_prodi || "-"],
-            ["Rasio", fmtRasio(rasio(f.kebutuhan, f.jml_prodi))],
+            ["Kuota", f.kebutuhan ? f.kebutuhan.toLocaleString("id-ID") : "-", ""],
+            ["Gaji/bulan", fmtGaji(f.gaji_min, f.gaji_max), ""],
+            ["Rasio", fmtRasio(rasio(f.kebutuhan, f.jml_prodi)), f.jml_prodi ? `${f.jml_prodi} prodi` : ""],
           ] as const
-        ).map(([k, v]) => (
-          <div key={k} className="rounded-xl bg-bg px-2 py-2">
-            <dt className="text-[11px] text-muted">{k}</dt>
-            <dd className="font-display text-[18px] tabular-nums">{v}</dd>
+        ).map(([k, v, sub]) => (
+          <div key={k} className="min-w-0 rounded-2xl bg-bg px-3 py-2.5">
+            <dt className="text-[11px] font-medium text-muted">{k}</dt>
+            <dd className={`font-display tabular-nums ${v.length > 8 ? "text-[14px] leading-tight" : "text-[20px]"}`}>{v}</dd>
+            {sub && <dd className="text-[11px] text-muted">{sub}</dd>}
           </div>
         ))}
       </dl>
-      <p className="text-[13px] leading-[1.5] text-muted">
-        <span className="font-medium text-fg">Lokasi:</span> {f.lokasi || "-"} · <span className="font-medium text-fg">{f.jenis_formasi}</span>
-        {f.tahun ? ` · ${f.tahun}` : ""}
-      </p>
-      <details className="text-[13px] leading-[1.5]">
-        <summary className="text-muted">
-          Kualifikasi pendidikan{" "}
-          {jurusan && <span className={cocok === 2 ? "text-ok" : cocok ? "text-accent-ink" : "text-muted"}>{cocok === 2 ? "(jurusanmu tercantum)" : cocok ? "(mirip, cek persis)" : ""}</span>}
-        </summary>
-        <p className="mt-1.5 whitespace-pre-line">{f.pendidikan}</p>
-      </details>
-      {(f.syarat || f.tes_tambahan) && (
-        <p className="text-[13px] text-muted">
-          {f.syarat && (
-            <>
-              <span className="font-medium text-fg">Syarat:</span> {f.syarat}.{" "}
-            </>
-          )}
-          {f.tes_tambahan && (
-            <>
-              <span className="font-medium text-fg">Tes tambahan:</span> {f.tes_tambahan}.
-            </>
-          )}
+
+      {lokasi && (
+        <p className="flex items-start gap-2 text-[13px] leading-[1.5]">
+          <Icon.Pin className="mt-0.5 shrink-0 text-muted" />
+          <span>{lokasi}</span>
         </p>
       )}
+
+      <details className="group rounded-2xl border border-line">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 text-[13px] font-medium">
+          <span>
+            Kualifikasi pendidikan <span className="text-muted">· {prodi.length} prodi</span>
+          </span>
+          <span className="flex items-center gap-2">
+            {jurusan && cocok > 0 && (
+              <span className={`rounded-full px-2 py-0.5 text-[11px] ${cocok === 2 ? "bg-ok text-on-ok" : "border border-accent text-accent-ink"}`}>{cocok === 2 ? "Jurusanmu ada" : "Mirip"}</span>
+            )}
+            <Icon.Chevron className="text-muted transition-transform group-open:rotate-180" />
+          </span>
+        </summary>
+        <ul className="flex max-h-[220px] flex-wrap gap-1.5 overflow-y-auto px-3.5 pb-3.5">
+          {prodi.map((p) => (
+            <li key={p} className={`rounded-lg px-2 py-1 text-[12px] ${kunci && p.toLowerCase().includes(kunci) ? "bg-ok text-on-ok" : "bg-bg"}`}>
+              {p}
+            </li>
+          ))}
+        </ul>
+      </details>
+
+      {(f.syarat || (f.tes_tambahan && !belum)) && (
+        <dl className="grid gap-1.5 text-[13px] leading-[1.5]">
+          {f.syarat && (
+            <div className="grid grid-cols-[92px_1fr] gap-2">
+              <dt className="text-muted">Syarat</dt>
+              <dd>{f.syarat}</dd>
+            </div>
+          )}
+          {f.tes_tambahan && !belum && (
+            <div className="grid grid-cols-[92px_1fr] gap-2">
+              <dt className="text-muted">Tes tambahan</dt>
+              <dd>{f.tes_tambahan}</dd>
+            </div>
+          )}
+        </dl>
+      )}
+
       {alasan && (
         <p className="flex flex-wrap gap-1.5">
           {alasan.map((a) => (
@@ -407,7 +614,7 @@ function Rekomendasi({ jurusan, jenjang, onAdd }: { jurusan: string; jenjang: st
   useEffect(() => {
     const k = kataKunci(jurusan).replace(/[%,()]/g, "");
     if (!supabase || !k) return setRows([]);
-    let q = supabase.from("formasi").select(COLS).ilike("pendidikan", `%${k}%`).limit(300);
+    let q = supabase.from("formasi").select("*").ilike("pendidikan", `%${k}%`).limit(300);
     if (jenjang) q = q.ilike("jenjang", `%${jenjang}%`);
     q.then(({ data, error: e }) => (e ? setError(e.message) : setRows(data as Formasi[])));
   }, [jurusan, jenjang]);

@@ -170,6 +170,16 @@ test("formasi: CSV, normalisasi, kecocokan jurusan, rekomendasi, kesiapan", asyn
   assert.equal(items[0].jml_prodi, 2); // kolom jml_prodi tidak ada → dihitung dari teks
   const nol = f.toFormasi(f.parseCsv("instansi,jabatan,pendidikan,jml_prodi\nBPS,Statistisi,Lihat Lampiran 1,0\n"), 2026).items[0];
   assert.equal(nol.jml_prodi, 0); // 0 eksplisit = belum diketahui, rasio jadi "-"
+  assert.equal(f.tanpaLampiran("Kantor pusat (12 unit penempatan, lihat Lampiran I)"), "Kantor pusat (12 unit penempatan)");
+  assert.equal(f.tanpaLampiran("Seluruh Indonesia (lihat lampiran)"), "Seluruh Indonesia");
+  assert.equal(f.tanpaLampiran("Seluruh Indonesia (rincian penempatan di Lampiran 1)"), "Seluruh Indonesia");
+  const g = f.toFormasi(f.parseCsv("instansi,jabatan,pendidikan,gaji_min,gaji_max\nBPKP,Auditor,S-1 Akuntansi,\"9.600.000,00\",11500000\nBPS,Statistisi,S-1 Statistika,,\n"), 2026).items;
+  assert.deepEqual([g[0].gaji_min, g[0].gaji_max, g[1].gaji_min], [9600000, 11500000, null]);
+  assert.equal(f.fmtGaji(9600000, 11500000), "Rp9,6–11,5 jt");
+  assert.equal(f.fmtGaji(null, null), "-");
+  assert.equal(f.instansiInfo("Kementerian Hukum").singkat, "Kemenkum");
+  assert.equal(f.instansiInfo("Kementerian Hak Asasi Manusia").singkat, "KemenHAM");
+  assert.equal(f.instansiInfo("Pemerintah Kota Bandung").singkat, "PKB");
   assert.equal(f.matchJurusan("S-1 Akuntansi; S-1 Manajemen", "S1 Akuntansi"), 2);
   assert.equal(f.matchJurusan("S-1 Teknik Informatika", "Informatika"), 2);
   assert.equal(f.matchJurusan("S-1 Teknik Informatika", "Sastra Inggris"), 0);

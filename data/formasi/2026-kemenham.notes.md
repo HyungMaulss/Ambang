@@ -9,3 +9,10 @@
 - `jenjang`: Pranata Humas dan Pranata Komputer menerima D-IV dan S-1, diisi "S-1/D-IV" (konvensi sama dengan file lain).
 - `tes_tambahan`: SKB = CAT substansi jabatan (50%) + tes praktik kerja (40%) + wawancara (10%), berlaku untuk semua jabatan.
 - Pengadministrasi Perkantoran (SLTA) tidak punya syarat IPK. Dokumen tidak menyebut syarat nilai ijazah minimal.
+
+## Gaji
+- Sumber: Lampiran II "Deskripsi Jabatan dan Rentang Penghasilan", kolom "Rentang Penghasilan" (per bulan). 8 dari 8 jabatan terisi:
+  - Widyaiswara Ahli Pertama: Rp7.498.750–9.363.950
+  - Analis HAM, Auditor, Analis Kebijakan, Pengelola PBJ, Pranata Humas, dan Pranata Komputer Ahli Pertama: Rp7.380.850–9.170.350
+  - Pengadministrasi Perkantoran: Rp5.318.250–6.777.650
+- Catatan bertanda bintang di bawah tabel: "Selama menjadi CPNS, gaji pokok dan tunjangan kinerja diberikan sebesar 80%". Tidak jelas apakah rentang di tabel adalah nilai PNS penuh atau sudah 80%. Angka disalin apa adanya tanpa dihitung ulang.

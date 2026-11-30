@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AdminHeader, Notice } from "@/components/admin-ui";
 import { InlineLoader, LoadError } from "@/components/loading";
 import { Spinner } from "@/components/ui";
-import { fmtRasio, parseCsv, rasio, TEMPLATE_HEADER, toFormasi, type Formasi } from "@/lib/formasi";
+import { fmtGaji, fmtRasio, parseCsv, rasio, TEMPLATE_HEADER, toFormasi, type Formasi } from "@/lib/formasi";
 import { authedFetch } from "@/lib/supabase";
 
 const BATCH = 500;
@@ -115,7 +115,7 @@ export default function AdminFormasiPage() {
                 <table className="w-full min-w-[640px] text-left text-[13px]">
                   <thead className="text-muted">
                     <tr>
-                      {["Jabatan", "Instansi", "Lokasi", "Kuota", "Prodi", "Rasio", "Tes tambahan"].map((h) => (
+                      {["Jabatan", "Instansi", "Lokasi", "Kuota", "Prodi", "Rasio", "Gaji", "Tes tambahan"].map((h) => (
                         <th key={h} className="py-1.5 pr-3 font-medium">
                           {h}
                         </th>
@@ -131,6 +131,7 @@ export default function AdminFormasiPage() {
                         <td className="py-1.5 pr-3">{f.kebutuhan}</td>
                         <td className="py-1.5 pr-3">{f.jml_prodi || "-"}</td>
                         <td className="py-1.5 pr-3">{fmtRasio(rasio(f.kebutuhan, f.jml_prodi))}</td>
+                        <td className="py-1.5 pr-3">{fmtGaji(f.gaji_min, f.gaji_max)}</td>
                         <td className="py-1.5 pr-3">{f.tes_tambahan || "Hanya CAT"}</td>
                       </tr>
                     ))}
