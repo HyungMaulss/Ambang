@@ -177,6 +177,8 @@ test("formasi: CSV, normalisasi, kecocokan jurusan, rekomendasi, kesiapan", asyn
   assert.deepEqual([g[0].gaji_min, g[0].gaji_max, g[1].gaji_min], [9600000, 11500000, null]);
   assert.equal(f.fmtGaji(9600000, 11500000), "Rp9,6–11,5 jt");
   assert.equal(f.fmtGaji(null, null), "-");
+  assert.equal(f.fmtJuta(6791100, 9414528), "6,8–9,4");
+  assert.equal(f.fmtJuta(null, null), "–");
   assert.equal(f.instansiInfo("Kementerian Hukum").singkat, "Kemenkum");
   assert.equal(f.instansiInfo("Kementerian Hak Asasi Manusia").singkat, "KemenHAM");
   assert.equal(f.instansiInfo("Pemerintah Kota Bandung").singkat, "PKB");

@@ -8,7 +8,7 @@ import { ProgressBar } from "@/components/materi-ui";
 import { Icon, Spinner } from "@/components/ui";
 import { listAttempts, storage } from "@/lib/bank";
 import {
-  fmtGaji,
+  fmtJuta,
   fmtRasio,
   guessJenjang,
   hanyaCat,
@@ -177,11 +177,11 @@ function ProdiCombobox({ value, onChange, onPick }: { value: string; onChange: (
           onFocus={() => setOpen(true)}
           onBlur={() => setOpen(false)}
           onKeyDown={(e) => {
+            if (e.key === "Escape") return setOpen(false);
             if (!show) return;
             if (e.key === "ArrowDown") (e.preventDefault(), setAktif((a) => Math.min(opsi.length - 1, a + 1)));
             else if (e.key === "ArrowUp") (e.preventDefault(), setAktif((a) => Math.max(0, a - 1)));
             else if (e.key === "Enter" && aktif >= 0) (e.preventDefault(), pick(opsi[aktif]));
-            else if (e.key === "Escape") setOpen(false);
           }}
         />
         {cari && (
@@ -375,7 +375,7 @@ function CekFormasi({ jurusan, jenjang, onAdd, added }: { jurusan: string; jenja
               <Spinner /> Memuat formasi…
             </p>
           )}
-          <ul className={`grid gap-3 transition-opacity md:grid-cols-2 ${reload ? "pointer-events-none opacity-40" : ""}`} aria-busy={reload}>
+          <ul className={`grid grid-cols-1 gap-3 transition-opacity md:grid-cols-2 ${reload ? "pointer-events-none opacity-40" : ""}`} aria-busy={reload}>
             {rows.map((f) => (
               <FormasiCard key={f.id} f={f} jurusan={jurusan} onAdd={onAdd} added={added.has(`f${f.id}`)} />
             ))}
@@ -409,10 +409,11 @@ function InstansiBadge({ nama }: { nama: string }) {
   );
 }
 
-function Chips({ f }: { f: Formasi }) {
+function Chips({ f, cocok }: { f: Formasi; cocok?: boolean }) {
   const belum = f.tes_tambahan === BELUM;
   return (
     <div className="flex flex-wrap gap-1.5 text-[12px] font-semibold">
+      {cocok && <span className="rounded-full bg-ok px-2.5 py-1 text-on-ok">Jurusanmu ada</span>}
       <span className={`rounded-full px-2.5 py-1 ${f.jenis_formasi === "Umum" ? "border border-edge text-muted" : "bg-select text-fg"}`}>Formasi {f.jenis_formasi}</span>
       {f.jenjang && <span className="rounded-full border border-edge px-2.5 py-1 text-muted">{f.jenjang}</span>}
       <span className={`rounded-full px-2.5 py-1 ${hanyaCat(f) ? "bg-ok text-on-ok" : belum ? "border border-dashed border-edge text-muted" : "border border-accent text-accent-ink"}`}>
@@ -422,21 +423,22 @@ function Chips({ f }: { f: Formasi }) {
   );
 }
 
+/** Angka utama dengan bentuk seragam: label, nilai (ukuran sama), satuan. */
 function Angka({ f, besar }: { f: Formasi; besar?: boolean }) {
+  const gaji = fmtJuta(f.gaji_min, f.gaji_max);
+  const items: [string, string, string][] = [
+    ["Kuota", f.kebutuhan ? f.kebutuhan.toLocaleString("id-ID") : "–", "kursi"],
+    ["Gaji", gaji, gaji === "–" ? "tidak dicantumkan" : "juta/bulan"],
+    ["Rasio", fmtRasio(rasio(f.kebutuhan, f.jml_prodi)).replace("-", "–"), "kursi/prodi"],
+  ];
+  if (besar) items.push(["Prodi", f.jml_prodi ? String(f.jml_prodi) : "–", "boleh melamar"]);
   return (
     <dl className={`grid gap-2 ${besar ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
-      {(
-        [
-          ["Kuota", f.kebutuhan ? f.kebutuhan.toLocaleString("id-ID") : "-", ""],
-          ["Gaji/bulan", fmtGaji(f.gaji_min, f.gaji_max), ""],
-          ["Rasio", fmtRasio(rasio(f.kebutuhan, f.jml_prodi)), besar ? "kursi per prodi" : f.jml_prodi ? `${f.jml_prodi} prodi` : ""],
-          ...(besar ? ([["Prodi", f.jml_prodi ? String(f.jml_prodi) : "-", "boleh melamar"]] as const) : []),
-        ] as const
-      ).map(([k, v, sub]) => (
-        <div key={k} className="min-w-0 rounded-2xl bg-bg px-3 py-2.5">
-          <dt className="text-[11px] font-medium text-muted">{k}</dt>
-          <dd className={`font-display tabular-nums ${v.length > 8 ? "text-[14px] leading-tight" : "text-[20px]"}`}>{v}</dd>
-          {sub && <dd className="text-[11px] text-muted">{sub}</dd>}
+      {items.map(([k, v, unit]) => (
+        <div key={k} className={`flex min-w-0 flex-col rounded-2xl px-3 py-3 ${besar ? "bg-surface" : "bg-bg"}`}>
+          <dt className="text-[12px] font-medium text-muted">{k}</dt>
+          <dd className="mt-0.5 font-display text-[18px] leading-tight whitespace-nowrap tabular-nums sm:text-[20px]">{v}</dd>
+          <dd className="mt-0.5 truncate text-[11px] text-muted">{unit}</dd>
         </div>
       ))}
     </dl>
@@ -451,7 +453,7 @@ function FormasiCard({ f, jurusan, onAdd, added, alasan }: { f: Formasi; jurusan
   return (
     <li
       onClick={() => setOpen(true)}
-      className="group/card flex cursor-pointer flex-col gap-4 rounded-3xl border border-line bg-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:border-edge hover:shadow-xl"
+      className="group/card flex min-w-0 cursor-pointer flex-col gap-4 rounded-3xl border border-line bg-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:border-edge hover:shadow-xl"
     >
       <div className="flex items-start gap-3">
         <InstansiBadge nama={f.instansi} />
@@ -461,10 +463,9 @@ function FormasiCard({ f, jurusan, onAdd, added, alasan }: { f: Formasi; jurusan
           </p>
           <h3 className="font-display text-[18px] leading-snug">{f.jabatan}</h3>
         </div>
-        {jurusan && cocok === 2 && <span className="shrink-0 rounded-full bg-ok px-2 py-0.5 text-[11px] font-semibold text-on-ok">Jurusanmu ada</span>}
       </div>
 
-      <Chips f={f} />
+      <Chips f={f} cocok={!!jurusan && cocok === 2} />
       <Angka f={f} />
 
       {lokasi && (
@@ -484,8 +485,8 @@ function FormasiCard({ f, jurusan, onAdd, added, alasan }: { f: Formasi; jurusan
         </p>
       )}
 
-      <div className="mt-auto grid grid-cols-2 gap-2" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="btn btn-secondary py-2.5 text-[14px]" onClick={() => setOpen(true)} aria-haspopup="dialog">
+      <div className="mt-auto grid grid-cols-[auto_1fr] gap-2" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="btn btn-secondary px-5 py-2.5 text-[14px]" onClick={() => setOpen(true)} aria-haspopup="dialog">
           Detail
         </button>
         <button type="button" className="btn btn-secondary justify-between py-2.5 text-[14px]" disabled={added} onClick={() => onAdd(f)}>
@@ -790,7 +791,7 @@ function Rekomendasi({ jurusan, jenjang, onAdd }: { jurusan: string; jenjang: st
           </p>
         )}
         {rek.length > 0 && (
-          <ul className="grid gap-3 md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {rek.map(({ f, alasan }) => (
               <FormasiCard key={f.id} f={f} jurusan={jurusan} onAdd={onAdd} added={false} alasan={alasan} />
             ))}

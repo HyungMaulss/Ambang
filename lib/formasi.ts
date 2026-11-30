@@ -115,6 +115,9 @@ const num = (v: string) => Math.max(0, Math.round(Number(v.replace(/[^\d]/g, "")
 export const rasio = (kuota: number, prodi: number) => (prodi > 0 ? kuota / prodi : null);
 const jt = (n: number) => (n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 });
 /** Rentang gaji ringkas, mis. "Rp9,6–11,5 jt". "-" bila instansi tidak mencantumkannya. */
+/** Angka gaji dalam juta tanpa "Rp", untuk kotak angka: "9,6–11,5". "–" bila tidak dicantumkan. */
+export const fmtJuta = (min?: number | null, max?: number | null) =>
+  !min && !max ? "–" : min && max && min !== max ? `${jt(min)}–${jt(max)}` : jt((min || max)!);
 export const fmtGaji = (min?: number | null, max?: number | null) =>
   !min && !max ? "-" : min && max && min !== max ? `Rp${jt(min)}–${jt(max)} jt` : `Rp${jt((min || max)!)} jt`;
 
