@@ -37,7 +37,7 @@ export default function StatistikPage() {
 
   if (supabase && user === null)
     return (
-      <Empty title="Masuk untuk melihat statistik." body="Riwayat latihan dan tryout disimpan per akun.">
+      <Empty title="Masuk untuk melihat statistik." body="Riwayat latihan dan tryout tersimpan di akunmu, jadi bisa dilihat dari perangkat mana saja.">
         <Link href="/masuk" className="btn btn-primary">
           Masuk <Icon.Arrow />
         </Link>
@@ -46,7 +46,7 @@ export default function StatistikPage() {
   if (!rows && !error) return <LoadingOverlay label="Memuat statistik" hint="Mengambil riwayat latihan dan tryout Anda." />;
   if (rows && !rows.length)
     return (
-      <Empty title="Belum ada riwayat." body="Selesaikan satu latihan atau tryout, lalu kembali ke sini.">
+      <Empty title="Belum ada riwayat." body="Kerjakan satu latihan atau tryout dulu. Grafiknya muncul di sini setelah itu.">
         <Link href="/latihan" className="btn btn-primary">
           Mulai latihan <Icon.Arrow />
         </Link>
@@ -62,7 +62,7 @@ export default function StatistikPage() {
       {error && <p className="text-danger">{error}</p>}
 
       {latest && (
-        <section className="grid gap-px overflow-hidden rounded-none border border-line bg-line md:grid-cols-3">
+        <section className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
           {latest.score_breakdown!.groups.map((g, i) => {
             const gap = (g.passing ?? 0) - g.score;
             return (
@@ -107,7 +107,7 @@ export default function StatistikPage() {
             </Link>
           </p>
         )}
-        <p className="text-[13px] text-muted">Batang kuning = lewat ambang batas di semua subtes.</p>
+        <p className="text-[13px] text-muted">Batang kuning berarti lolos ambang batas di ketiga subtes.</p>
       </section>
 
       <section className="flex flex-col gap-5">

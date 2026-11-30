@@ -72,7 +72,7 @@ export default function MasterMenuPage() {
       {!panel && <Notice msg={msg} />}
 
       {menus && (
-        <div className="border border-line">
+        <div className="overflow-hidden rounded-2xl border border-line">
           <div className="hidden grid-cols-[70px_minmax(0,1fr)_minmax(0,1fr)_120px] gap-4 border-b border-line bg-surface px-4 py-2.5 text-[12px] font-medium text-muted md:grid">
             <span>Urutan</span>
             <span>Menu</span>

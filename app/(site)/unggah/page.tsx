@@ -219,7 +219,7 @@ function PreviewCard({ n, p, onChange, onRemove }: { n: number; p: ParsedQuestio
   const setOpt = (label: string, patch: Partial<{ body: string; score: number }>) =>
     onChange((x) => ({ ...x, options: opts.map((o) => (o.label === label ? { ...o, ...patch } : o)) }));
   return (
-    <div className={`anim-fade-up flex flex-col gap-3 rounded-none border p-4 md:p-5 ${p.errors.length ? "border-danger/60" : "border-line"}`}>
+    <div className={`anim-fade-up flex flex-col gap-3 rounded-md border p-4 md:p-5 ${p.errors.length ? "border-danger/60" : "border-line"}`}>
       <div className="flex items-center justify-between gap-3">
         <span className="font-display text-[14px] font-medium text-muted">
           Soal {n} · {p.type === "weighted" ? "TKP berbobot" : "satu kunci"}
@@ -248,7 +248,7 @@ function PreviewCard({ n, p, onChange, onRemove }: { n: number; p: ParsedQuestio
                 aria-label={`Jadikan ${o.label} kunci`}
                 aria-pressed={o.score === 5}
                 onClick={() => onChange((x) => ({ ...x, options: opts.map((y) => ({ ...y, score: y.label === o.label ? 5 : 0 })) }))}
-                className={`flex size-9 shrink-0 items-center justify-center rounded-none border font-display text-[14px] transition-colors ${
+                className={`flex size-9 shrink-0 items-center justify-center rounded-md border font-display text-[14px] transition-colors ${
                   o.score === 5 ? "border-accent bg-accent text-on-accent" : "border-line hover:border-fg"
                 }`}
               >

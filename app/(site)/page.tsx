@@ -8,9 +8,9 @@ import config from "@/data/soal-contoh.json";
 
 const PG = config.examConfig.passing_grade as Record<string, number>;
 const TERMS: Record<string, string> = {
-  TWK: "Tes Wawasan Kebangsaan — 30 soal, nilai benar 5, salah 0.",
-  TIU: "Tes Intelegensia Umum — 35 soal, nilai benar 5, salah 0.",
-  TKP: "Tes Karakteristik Pribadi — 45 soal, tiap opsi bernilai 1–5, tidak ada jawaban salah.",
+  TWK: "Tes Wawasan Kebangsaan: 30 soal, benar dapat 5, salah 0.",
+  TIU: "Tes Intelegensia Umum: 35 soal, benar dapat 5, salah 0.",
+  TKP: "Tes Karakteristik Pribadi: 45 soal, setiap pilihan bernilai 1 sampai 5.",
 };
 
 function Connector() {
@@ -66,9 +66,9 @@ function ThresholdVisual() {
 
 export default function Beranda() {
   const steps = [
-    ["01", "Pilih kategori", "TWK, TIU, TKP, atau soal pribadi hasil konversi Word/PDF."],
-    ["02", "Kerjakan & cek", "Mode latihan langsung dinilai, atau tryout 110 soal bertimer."],
-    ["03", "Pahami pembahasan", "Pembahasan singkat di tiap soal, AI untuk penjelasan yang lebih dalam."],
+    ["01", "Baca materinya", "Penjelasan ringkas dan contoh soal untuk setiap kategori SKD."],
+    ["02", "Latihan sampai lulus", "Lima soal per sub-materi. Dapat 60% ke atas, materinya tercentang hijau."],
+    ["03", "Uji diri di tryout", "110 soal dalam 100 menit, lalu baca pembahasan semua soal sekaligus."],
   ];
   const ribbon = ["Tes Wawasan Kebangsaan", "Tes Intelegensia Umum", "Tes Karakteristik Pribadi", "Excel Lab", "Tryout 100 menit"];
 
@@ -89,13 +89,12 @@ export default function Beranda() {
               Latihan sampai
               <br />
               lewat{" "}
-              <span className="group inline-block rounded-none bg-accent px-2 pb-1 text-on-accent transition-transform duration-300 hover:-rotate-2 md:px-3.5">
+              <span className="group inline-block rounded-lg bg-accent px-2 pb-1 text-on-accent transition-transform duration-300 hover:-rotate-2 md:px-3.5">
                 ambang.
               </span>
             </h1>
             <p className="anim-fade-up max-w-[500px] text-[16px] leading-[1.55] text-muted md:text-[18px]" style={{ animationDelay: "160ms" }}>
-              Bank soal TWK, TIU, dan TKP dengan pembahasan, tryout bertimer 100 menit, dan lab rumus Excel. Gratis, untuk belajar mandiri bersama
-              teman.
+              Baca materinya, kerjakan latihannya, lalu coba tryout 100 menit yang rasanya mirip ujian asli. Ada juga lab rumus Excel. Semuanya gratis.
             </p>
             <div className="anim-fade-up flex flex-col gap-2.5 sm:flex-row sm:gap-3" style={{ animationDelay: "240ms" }}>
               <Link href="/latihan" className="btn btn-primary justify-between sm:justify-center">
@@ -156,7 +155,7 @@ export default function Beranda() {
             satu tujuan.
           </h2>
           <p className="max-w-[380px] text-[16px] leading-[1.55] text-muted">
-            Semua berjalan ringan di browser. Server hanya menyimpan akun, skor, dan cache pembahasan.
+            Ringan dibuka di HP. Yang disimpan di server cuma akun, skor, dan pembahasan.
           </p>
         </Reveal>
         <Modules />
@@ -168,7 +167,7 @@ export default function Beranda() {
     return (
       <div className="flex flex-col gap-3">
         <p className="eyebrow">Ambang batas formasi umum · acuan KepmenPANRB 321/2024</p>
-        <div className="grid grid-cols-3 overflow-hidden rounded-none border border-line lg:inline-flex lg:w-auto lg:self-start">
+        <div className="grid grid-cols-3 overflow-hidden rounded-xl border border-line lg:inline-flex lg:w-auto lg:self-start">
           {Object.entries(PG).map(([code, v], i) => (
             <div
               key={code}

@@ -1,144 +1,250 @@
 "use client";
 
 import Link from "next/link";
-import { ProgressBar, StatusIcon, statusText } from "@/components/materi-ui";
-import { Icon } from "@/components/ui";
+import { useEffect, useState } from "react";
+import { Mascot } from "@/components/mascot";
+import { ProgressBar, ProgressRing, StatusIcon, statusText } from "@/components/materi-ui";
+import { Icon, LogoMark } from "@/components/ui";
 import { ALL_SUBS, MODULES, PASS_PCT } from "@/lib/materi";
-import { useProgress } from "@/lib/progress";
-import { stats } from "@/lib/progress-core";
+import { localDay, useActivity, useProgress } from "@/lib/progress";
+import { cheer, lastWeek, stats, streak } from "@/lib/progress-core";
 import { supabase, useUser } from "@/lib/supabase";
+
+const DAY = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+
+function greeting(h: number) {
+  if (h < 11) return "Selamat pagi";
+  if (h < 15) return "Selamat siang";
+  if (h < 18) return "Selamat sore";
+  return "Selamat malam";
+}
 
 export default function MateriPage() {
   const progress = useProgress();
+  const days = useActivity();
   const user = useUser();
+  // jam & tanggal dihitung di browser agar sapaan sesuai zona waktu pengguna
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), []);
+
   const all = stats(ALL_SUBS.map((x) => x.sub.id), progress);
-  // sub-materi pertama yang belum hijau, untuk tombol "Lanjutkan belajar"
+  const today = now ? localDay(now) : "";
+  const run = today ? streak(days, today) : 0;
+  const week = today ? lastWeek(days, today) : [];
+  const peak = Math.max(1, ...week.map((d) => d.count));
+  const scores = Object.values(progress)
+    .map((e) => e.score)
+    .filter((v): v is number => v !== undefined);
+  const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
   const next = ALL_SUBS.find((x) => progress[x.sub.id]?.status !== "selesai");
+  const firstName = (user?.user_metadata?.full_name as string | undefined)?.split(" ")[0];
+  const certs = [
+    ...MODULES.map((m) => ({ id: m.slug, code: m.id, title: m.judul, s: stats(m.subs.map((x) => x.id), progress) })),
+    { id: "semua", code: "Lengkap", title: "Seluruh materi", s: all },
+  ];
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
-      <div className="anim-fade-up grid gap-8 lg:grid-cols-[1fr_420px] lg:items-end">
-        <div>
-          <p className="eyebrow">Materi &amp; latihan</p>
-          <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">Belajar per materi.</h1>
-          <p className="mt-4 max-w-[560px] text-[16px] leading-[1.6] text-muted">
-            Baca materi dan contoh soal, lalu kerjakan latihan singkat di setiap sub-materi. Lulus latihan (nilai ≥ {PASS_PCT}%) memberi ceklis hijau.
-            Selesaikan satu modul untuk membuka sertifikatnya.
-          </p>
-        </div>
-        <div className="flex flex-col gap-3 border border-edge bg-surface p-5">
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <p className="text-[13px] font-medium text-muted">Progres keseluruhan</p>
-              <p className="font-display text-[44px] leading-none tabular-nums">{all.pct}%</p>
+      {/* Dasbor atas */}
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
+        {/* Panel sapaan dengan maskot */}
+        <section className="inverse anim-fade-up relative flex min-w-0 flex-col gap-5 overflow-hidden rounded-3xl p-6 md:p-7">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[14px] text-muted">{now ? greeting(now.getHours()) : "Halo"}</p>
+              <h1 className="mt-1 font-display text-[30px] leading-[1.1] tracking-[-0.03em] md:text-[34px]">
+                {firstName ? `Halo, ${firstName}!` : "Halo, pejuang NIP!"}
+              </h1>
             </div>
-            <p className="text-right text-[13px] text-muted">
-              {all.done} dari {all.total} selesai
-              <br />
-              {all.going} sedang berjalan
-            </p>
+            <Mascot size={118} mood={all.complete ? "bangga" : "senang"} className="-mt-2 -mr-2 shrink-0" />
           </div>
-          <ProgressBar done={all.done} going={all.going} total={all.total} thick />
-          {next ? (
-            <Link href={`/latihan/${next.modul.slug}/${next.sub.slug}`} className="btn btn-primary mt-1 justify-between">
-              <span className="truncate">{all.done || all.going ? "Lanjutkan" : "Mulai"}: {next.sub.judul.split(":")[0]}</span>
-              <Icon.Arrow />
-            </Link>
-          ) : (
-            <Link href="/latihan/sertifikat/semua" className="btn btn-accent mt-1 justify-between">
-              Lihat sertifikat lengkap <Icon.Arrow />
-            </Link>
-          )}
-          {supabase && user === null && <p className="text-[13px] text-muted">Progres tersimpan di perangkat ini. Masuk agar progres ikut akun Anda.</p>}
+          {/* gelembung ucapan Ambi */}
+          <p className="relative rounded-2xl bg-surface px-4 py-3 text-[15px] leading-[1.55] before:absolute before:-top-2 before:right-12 before:size-4 before:rotate-45 before:bg-surface">
+            {cheer({ ...all, streak: run })}
+          </p>
+          <dl className="grid grid-cols-2 gap-2.5">
+            {(
+              [
+                ["Selesai", `${all.done}/${all.total}`],
+                ["Sedang berjalan", String(all.going)],
+                ["Rata-rata latihan", avg === null ? "-" : `${avg}%`],
+                ["Hari beruntun", `${run} hari`],
+              ] as const
+            ).map(([k, v]) => (
+              <div key={k} className="rounded-2xl bg-surface px-4 py-3">
+                <dt className="text-[12px] text-muted">{k}</dt>
+                <dd className="font-display text-[22px] leading-tight tabular-nums">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          {supabase && user === null && <p className="text-[13px] text-muted">Progres tersimpan di perangkat ini. Masuk supaya ikut ke akunmu.</p>}
+        </section>
+
+        <div className="grid min-w-0 gap-5 md:grid-cols-2">
+          {/* Lanjutkan */}
+          <section className="anim-fade-up flex min-w-0 flex-col gap-4 rounded-3xl border border-line bg-surface p-6" style={{ animationDelay: "60ms" }}>
+            <div className="flex items-center gap-4">
+              <ProgressRing pct={all.pct} size={72} />
+              <div className="min-w-0">
+                <p className="text-[13px] text-muted">Progres keseluruhan</p>
+                <p className="font-display text-[19px] leading-tight">{all.done ? `${all.done} sub-materi beres` : "Belum ada yang selesai"}</p>
+              </div>
+            </div>
+            <ProgressBar done={all.done} going={all.going} total={all.total} />
+            {next ? (
+              <div className="mt-auto flex flex-col gap-3 rounded-2xl bg-select p-4">
+                <p className="text-[13px] text-muted">{all.done || all.going ? "Lanjutkan dari sini" : "Rekomendasi pertama"}</p>
+                <p className="font-medium leading-snug">
+                  <span className="text-accent-ink">{next.modul.id} · </span>
+                  {next.sub.judul}
+                </p>
+                <Link href={`/latihan/${next.modul.slug}/${next.sub.slug}`} className="btn btn-primary justify-between">
+                  {progress[next.sub.id] ? "Lanjutkan" : "Mulai belajar"} <Icon.Arrow />
+                </Link>
+              </div>
+            ) : (
+              <Link href="/latihan/sertifikat/semua" className="btn btn-accent mt-auto justify-between">
+                Ambil sertifikat lengkap <Icon.Arrow />
+              </Link>
+            )}
+          </section>
+
+          {/* Aktivitas 7 hari */}
+          <section className="anim-fade-up flex min-w-0 flex-col gap-4 rounded-3xl border border-line bg-surface p-6" style={{ animationDelay: "120ms" }}>
+            <div>
+              <p className="font-display text-[19px]">Aktivitas minggu ini</p>
+              <p className="text-[13px] text-muted">Materi yang dibuka atau dikerjakan per hari, di perangkat ini.</p>
+            </div>
+            <div className="flex h-36 items-end gap-2" role="img" aria-label={`Aktivitas 7 hari: ${week.map((d) => d.count).join(", ")}`}>
+              {week.map((d) => {
+                const isToday = d.day === today;
+                const label = DAY[new Date(`${d.day}T00:00:00`).getDay()];
+                return (
+                  <div key={d.day} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+                    <span className="text-[11px] tabular-nums text-muted">{d.count || ""}</span>
+                    <span
+                      className={`w-full max-w-9 rounded-lg transition-[height] duration-700 ${d.active ? (isToday ? "bg-accent" : "bg-fg/80") : "bg-line"}`}
+                      style={{ height: `${d.active ? Math.max(12, (d.count / peak) * 100) : 8}%` }}
+                    />
+                    <span className={`text-[12px] ${isToday ? "font-semibold text-fg" : "text-muted"}`}>{label}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-auto text-[13px] text-muted">{run ? `Beruntun ${run} hari. Jangan putus hari ini.` : "Belajar hari ini untuk memulai rantai hari beruntun."}</p>
+          </section>
         </div>
       </div>
 
-      <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-muted" aria-label="Keterangan status">
-        <li className="flex items-center gap-2">
-          <StatusIcon size="sm" entry={{ status: "selesai", at: "" }} /> Selesai: lulus latihan
-        </li>
-        <li className="flex items-center gap-2">
-          <StatusIcon size="sm" entry={{ status: "baca", at: "" }} /> Berjalan: dibaca, latihan dilewati, atau belum lulus
-        </li>
-        <li className="flex items-center gap-2">
-          <StatusIcon size="sm" /> Belum dimulai
-        </li>
-      </ul>
-
-      <div className="grid gap-6 xl:grid-cols-2">
-        {MODULES.map((m, mi) => {
-          const s = stats(
-            m.subs.map((x) => x.id),
-            progress,
-          );
-          return (
-            <section key={m.id} className="anim-fade-up flex flex-col border border-edge" style={{ animationDelay: `${mi * 60}ms` }}>
-              <div className="flex flex-col gap-3 border-b border-edge p-5 md:p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="font-display text-[14px] font-semibold text-accent-ink">{m.id}</p>
-                    <h2 className="font-display text-[24px] leading-tight tracking-[-0.02em]">{m.judul}</h2>
+      {/* Modul */}
+      <section className="flex flex-col gap-5">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="font-display text-[28px] tracking-[-0.02em]">Modul belajar</h2>
+            <p className="mt-1 text-[15px] text-muted">Lulus latihan sub-materi (nilai minimal {PASS_PCT}%) untuk tanda hijau.</p>
+          </div>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted" aria-label="Keterangan status">
+            <li className="flex items-center gap-1.5">
+              <StatusIcon size="sm" entry={{ status: "selesai", at: "" }} /> Selesai
+            </li>
+            <li className="flex items-center gap-1.5">
+              <StatusIcon size="sm" entry={{ status: "baca", at: "" }} /> Berjalan
+            </li>
+            <li className="flex items-center gap-1.5">
+              <StatusIcon size="sm" /> Belum mulai
+            </li>
+          </ul>
+        </div>
+        <div className="grid gap-5 xl:grid-cols-2">
+          {MODULES.map((m, mi) => {
+            const s = stats(
+              m.subs.map((x) => x.id),
+              progress,
+            );
+            return (
+              <article key={m.id} className="anim-fade-up flex min-w-0 flex-col rounded-3xl border border-line bg-surface p-2" style={{ animationDelay: `${mi * 60}ms` }}>
+                <div className="flex items-center gap-4 p-4 md:p-5">
+                  <ProgressRing pct={s.pct} />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[13px] font-semibold text-accent-ink">
+                      {m.id} · {s.done}/{s.total} selesai
+                    </p>
+                    <h3 className="font-display text-[22px] leading-tight tracking-[-0.02em]">{m.judul}</h3>
+                    <p className="mt-1 text-[14px] leading-[1.5] text-muted">{m.ringkas}</p>
                   </div>
-                  <span className="font-display text-[24px] tabular-nums">{s.pct}%</span>
                 </div>
-                <p className="text-[14px] leading-[1.55] text-muted">{m.ringkas}</p>
-                <ProgressBar done={s.done} going={s.going} total={s.total} />
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
-                  <span>
-                    {s.done}/{s.total} sub-materi selesai
-                  </span>
-                  {s.complete ? (
-                    <Link href={`/latihan/sertifikat/${m.slug}`} className="btn btn-accent py-2 text-[13px]">
-                      Sertifikat {m.id} <Icon.Arrow />
-                    </Link>
-                  ) : (
-                    <span>Sertifikat terbuka setelah semua ceklis hijau</span>
-                  )}
-                </div>
-              </div>
-              <ol>
-                {m.subs.map((sub, i) => {
-                  const e = progress[sub.id];
-                  return (
-                    <li key={sub.id} className="border-b border-line last:border-b-0">
-                      <Link href={`/latihan/${m.slug}/${sub.slug}`} className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface md:px-6">
-                        <StatusIcon entry={e} />
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-medium group-hover:underline">
-                            {i + 1}. {sub.judul}
+                <ol className="flex flex-col gap-0.5">
+                  {m.subs.map((sub, i) => {
+                    const e = progress[sub.id];
+                    return (
+                      <li key={sub.id}>
+                        <Link href={`/latihan/${m.slug}/${sub.slug}`} className="group flex items-center gap-3.5 rounded-2xl px-3 py-3 transition-colors hover:bg-bg md:px-4">
+                          <StatusIcon entry={e} />
+                          <span className="min-w-0 flex-1">
+                            <span className="block font-medium">
+                              {i + 1}. {sub.judul}
+                            </span>
+                            <span className={`block text-[13px] ${e?.status === "selesai" ? "text-ok" : e ? "text-accent-ink" : "text-muted"}`}>
+                              {statusText(e)} · ±{sub.menit} menit
+                            </span>
                           </span>
-                          <span className={`block text-[13px] ${e?.status === "selesai" ? "text-ok" : e ? "text-accent-ink" : "text-muted"}`}>
-                            {statusText(e)} · ±{sub.menit} menit
+                          <span className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5">
+                            <Icon.Arrow />
                           </span>
-                        </span>
-                        <span className="shrink-0 text-muted transition-transform group-hover:translate-x-1">
-                          <Icon.Arrow />
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-            </section>
-          );
-        })}
-      </div>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Link href="/latihan/bebas" className="group flex flex-col gap-2 border border-edge p-5 transition-colors hover:bg-surface md:p-6">
-          <span className="font-display text-[20px]">Latihan bebas per kategori</span>
-          <span className="text-[14px] text-muted">Pilih kategori dan jumlah soal sendiri, tanpa memengaruhi progres materi.</span>
-        </Link>
-        <Link
-          href="/latihan/sertifikat/semua"
-          className={`group flex flex-col gap-2 border p-5 transition-colors md:p-6 ${all.complete ? "border-accent hover:bg-surface" : "border-edge hover:bg-surface"}`}
-        >
-          <span className="font-display text-[20px]">Sertifikat lengkap</span>
-          <span className="text-[14px] text-muted">
-            {all.complete ? "Semua materi selesai. Buka dan unduh sertifikat Anda." : `Selesaikan semua ${all.total} sub-materi untuk membukanya (${all.pct}% tercapai).`}
-          </span>
-        </Link>
-      </div>
+      {/* Sertifikat per kategori + lengkap */}
+      <section className="flex flex-col gap-5">
+        <div>
+          <h2 className="font-display text-[28px] tracking-[-0.02em]">Sertifikat</h2>
+          <p className="mt-1 text-[15px] text-muted">Satu sertifikat untuk tiap kategori yang tuntas, plus satu sertifikat lengkap.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-5">
+          {certs.map((c) => (
+            <Link
+              key={c.id}
+              href={`/latihan/sertifikat/${c.id}`}
+              className={`group flex min-w-0 flex-col gap-3 rounded-3xl border p-3 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 md:p-4 ${
+                c.s.complete ? "border-accent bg-surface" : "border-line"
+              }`}
+            >
+              <div
+                className={`flex aspect-[297/210] flex-col items-center justify-center gap-1 rounded-xl border px-2 text-center ${
+                  c.s.complete ? "border-[#c9962b] bg-[#fbf8f1] text-[#0b1626]" : "border-dashed border-edge text-muted"
+                }`}
+              >
+                <LogoMark size={14} className={c.s.complete ? "text-[#0b1626]" : "text-muted"} />
+                <span className="text-[9px] font-semibold tracking-[0.25em] uppercase">Sertifikat</span>
+                <span className="font-display text-[15px] leading-tight font-semibold">{c.code}</span>
+              </div>
+              <div className="min-w-0">
+                <p className="truncate font-medium">{c.title}</p>
+                <p className={`text-[13px] ${c.s.complete ? "text-ok" : "text-muted"}`}>{c.s.complete ? "Terbuka, siap diunduh" : `${c.s.done}/${c.s.total} · ${c.s.pct}%`}</p>
+              </div>
+              {!c.s.complete && <ProgressBar done={c.s.done} going={c.s.going} total={c.s.total} />}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <Link href="/latihan/bebas" className="group flex items-center justify-between gap-4 rounded-3xl border border-line p-5 transition-colors hover:bg-surface md:p-6">
+        <span className="min-w-0">
+          <span className="block font-display text-[20px]">Latihan bebas</span>
+          <span className="text-[14px] text-muted">Pilih kategori dan jumlah soal sendiri. Tidak mengubah progres modul.</span>
+        </span>
+        <span className="shrink-0 transition-transform group-hover:translate-x-1">
+          <Icon.Arrow />
+        </span>
+      </Link>
     </div>
   );
 }

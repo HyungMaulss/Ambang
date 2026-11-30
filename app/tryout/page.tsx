@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CountUp } from "@/components/count-up";
 import { AiPanel, ExplainButton, ReportButton } from "@/components/explain";
@@ -22,6 +23,7 @@ const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${Str
 
 export default function TryoutPage() {
   const user = useUser();
+  const router = useRouter();
   const [config, setConfig] = useState<ExamConfig | null>(null);
   const [phase, setPhase] = useState<Phase>("intro");
   const [state, setState] = useState<Saved | null>(null);
@@ -76,7 +78,7 @@ export default function TryoutPage() {
         localStorage.removeItem(KEY);
       } catch {}
     } catch (e) {
-      setError(`Gagal mengumpulkan: ${(e as Error).message}. Jawaban aman di perangkat ini — coba lagi.`);
+      setError(`Gagal mengumpulkan: ${(e as Error).message}. Jawabanmu masih aman di perangkat ini, coba lagi.`);
     } finally {
       setBusy(false);
     }
@@ -164,12 +166,20 @@ export default function TryoutPage() {
           />
         )}
         <div className="mx-auto flex max-w-[760px] flex-col gap-8 px-5 py-10 md:py-16">
+          {/* Kembali hanya ada sebelum tryout dimulai; setelah mulai, keluar lewat tombol Selesai/Kumpulkan */}
+          <button
+            type="button"
+            onClick={() => (history.length > 1 ? router.back() : router.push("/"))}
+            className="link -mb-4 self-start text-[14px] text-muted hover:text-fg"
+          >
+            ← Kembali
+          </button>
           <div className="anim-fade-up">
             <p className="eyebrow">Simulasi CAT</p>
             <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">{config?.name ?? "Tryout SKD"}</h1>
           </div>
           {config ? (
-            <div className="anim-fade-up grid grid-cols-3 overflow-hidden rounded-none border border-line" style={{ animationDelay: "80ms" }}>
+            <div className="anim-fade-up grid grid-cols-3 overflow-hidden rounded-xl border border-line" style={{ animationDelay: "80ms" }}>
               {config.per_category_count.map((p, i) => (
                 <div key={p.category} className={`flex flex-col gap-0.5 px-4 py-3.5 md:px-5 ${i ? "border-l border-line" : ""}`}>
                   <span className="text-[12px] font-medium tracking-[0.06em] text-muted">{p.category}</span>
@@ -216,7 +226,7 @@ export default function TryoutPage() {
             <h1 className="mt-3 font-display text-[56px] leading-none tracking-[-0.04em] md:text-[84px]">
               <CountUp value={b.total} duration={1200} />
             </h1>
-            <p className={`mt-4 inline-block rounded-none px-3 py-1.5 text-[15px] font-medium ${b.passed ? "bg-accent text-on-accent" : "border border-line"}`}>
+            <p className={`mt-4 inline-block rounded-md px-3 py-1.5 text-[15px] font-medium ${b.passed ? "bg-accent text-on-accent" : "border border-line"}`}>
               {b.passed ? "Lewat ambang batas di semua subtes" : "Belum lewat ambang batas di semua subtes"}
             </p>
           </div>
@@ -306,7 +316,7 @@ export default function TryoutPage() {
       role="timer"
       aria-label={`Sisa waktu ${fmt(left)}`}
       // 5 menit terakhir: berubah merah tanpa berkedip (kedipan melelahkan mata dan menambah panik)
-      className={`flex items-center gap-2.5 rounded-none px-3 py-2 md:px-3.5 ${low ? "bg-danger text-bg" : "bg-accent text-on-accent"}`}
+      className={`flex items-center gap-2.5 rounded-md px-3 py-2 md:px-3.5 ${low ? "bg-danger text-bg" : "bg-accent text-on-accent"}`}
     >
       <span className="hidden text-[12px] font-medium tracking-[0.04em] uppercase md:inline">Sisa waktu</span>
       <span className="font-display text-[19px] font-medium tracking-[-0.02em] tabular-nums md:text-[22px]">{fmt(left)}</span>
@@ -334,7 +344,7 @@ export default function TryoutPage() {
       {/* Topbar */}
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-bg px-5 py-3.5 md:px-10 md:py-[18px]">
         <div className="flex items-center gap-3 md:gap-5">
-          <Link href="/" aria-label="Ambang — beranda" className="hidden md:block">
+          <Link href="/" aria-label="Ambang, ke beranda" className="hidden md:block">
             <Logo />
           </Link>
           <LogoMark size={26} className="text-fg md:hidden" />
@@ -353,7 +363,7 @@ export default function TryoutPage() {
               A+
             </button>
           </div>
-          {phase === "exam" ? timer :<span className="rounded-none bg-accent px-3 py-2 font-display text-[19px] font-medium text-on-accent">{result?.breakdown.total}</span>}
+          {phase === "exam" ? timer :<span className="rounded-md bg-accent px-3 py-2 font-display text-[19px] font-medium text-on-accent">{result?.breakdown.total}</span>}
           <span className="hidden md:inline-flex">
             {phase === "exam" ? (
               <button type="button" className="btn btn-secondary" onClick={() => confirmRef.current?.showModal()} disabled={busy}>
@@ -432,7 +442,7 @@ export default function TryoutPage() {
             </button>
             {phase === "exam" && (
               <button type="button" aria-pressed={flagged} onClick={flag} className="btn btn-secondary py-3.5 pr-[18px] pl-4">
-                <span className={`size-3.5 rounded-none border-[1.5px] border-accent transition-colors ${flagged ? "bg-accent" : ""}`} />
+                <span className={`size-3.5 rounded-[4px] border-[1.5px] border-accent transition-colors ${flagged ? "bg-accent" : ""}`} />
                 Ragu-ragu
               </button>
             )}
@@ -457,7 +467,7 @@ export default function TryoutPage() {
         </button>
         {phase === "exam" && (
           <button type="button" aria-label={flagged ? "Hapus tanda ragu-ragu" : "Tandai ragu-ragu"} aria-pressed={flagged} className="icon-btn size-12" onClick={flag}>
-            <span className={`size-4 rounded-none border-[1.5px] border-accent transition-colors ${flagged ? "bg-accent" : ""}`} />
+            <span className={`size-4 rounded-[4px] border-[1.5px] border-accent transition-colors ${flagged ? "bg-accent" : ""}`} />
           </button>
         )}
         <div className="flex-1">
@@ -466,7 +476,7 @@ export default function TryoutPage() {
       </nav>
 
       {/* Daftar soal (mobile) */}
-      <dialog ref={listRef} aria-label="Daftar soal" className="m-auto mb-0 w-full max-w-none rounded-none border border-line bg-bg p-5 text-fg" onClick={(e) => e.target === listRef.current && listRef.current?.close()}>
+      <dialog ref={listRef} aria-label="Daftar soal" className="m-auto mb-0 w-full max-w-none rounded-t-2xl border border-line bg-bg p-5 text-fg" onClick={(e) => e.target === listRef.current && listRef.current?.close()}>
         <div className="mb-4 flex justify-end">
           <button type="button" aria-label="Tutup" className="icon-btn" onClick={() => listRef.current?.close()}>
             <Icon.Close />
@@ -481,7 +491,7 @@ export default function TryoutPage() {
       </dialog>
 
       {/* Konfirmasi kumpulkan */}
-      <dialog ref={confirmRef} aria-label="Kumpulkan tryout" className="m-auto w-[min(440px,calc(100vw-32px))] rounded-none border border-line bg-bg p-6 text-fg">
+      <dialog ref={confirmRef} aria-label="Kumpulkan tryout" className="m-auto w-[min(440px,calc(100vw-32px))] rounded-2xl border border-line bg-bg p-6 text-fg">
         <h2 className="font-display text-[26px] tracking-[-0.02em]">Kumpulkan sekarang?</h2>
         <p className="mt-3 text-[15px] leading-[1.55] text-muted">
           {counts.unanswered ? `${counts.unanswered} soal belum dijawab dan akan bernilai 0. ` : "Semua soal sudah dijawab. "}
@@ -529,7 +539,7 @@ function QuestionPanel({
   return (
     <>
       <h2 className="font-display text-[20px] tracking-[-0.02em]">Daftar soal</h2>
-      <div className="flex rounded-none border border-edge p-1" role="tablist" aria-label="Subtes">
+      <div className="flex rounded-lg border border-edge p-1" role="tablist" aria-label="Subtes">
         {groups.map((g) => (
           <button
             key={g}
@@ -537,7 +547,7 @@ function QuestionPanel({
             type="button"
             aria-selected={view === g}
             onClick={() => setView(g)}
-            className={`flex-1 rounded-none p-2 text-[14px] font-medium transition-colors duration-200 ${view === g ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
+            className={`flex-1 rounded-md p-2 text-[14px] font-medium transition-colors duration-200 ${view === g ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
           >
             {g}
           </button>
@@ -565,7 +575,7 @@ function QuestionPanel({
               onClick={() => onPick(i)}
               aria-label={`Soal ${i + 1}${answered ? ", terjawab" : ""}${flagged ? ", ragu-ragu" : ""}`}
               aria-current={current ? "step" : undefined}
-              className={`flex aspect-square items-center justify-center rounded-none text-[14px] font-semibold tabular-nums transition-colors duration-150 ${cls}`}
+              className={`flex aspect-square items-center justify-center rounded-md text-[14px] font-semibold tabular-nums transition-colors duration-150 ${cls}`}
             >
               {i + 1}
             </button>
@@ -574,15 +584,15 @@ function QuestionPanel({
       </div>
       {result ? (
         <ul className="flex flex-col gap-2.5 text-[14px] text-muted">
-          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none bg-fg" /> Nilai penuh</li>
-          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none border border-edge bg-surface" /> Kurang tepat</li>
-          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none border border-dashed border-edge" /> Tidak dijawab</li>
+          <li className="flex items-center gap-2.5"><span className="size-4 rounded-[5px] bg-fg" /> Nilai penuh</li>
+          <li className="flex items-center gap-2.5"><span className="size-4 rounded-[5px] border border-edge bg-surface" /> Kurang tepat</li>
+          <li className="flex items-center gap-2.5"><span className="size-4 rounded-[5px] border border-dashed border-edge" /> Tidak dijawab</li>
         </ul>
       ) : (
         <ul className="flex flex-col gap-2.5 text-[14px] text-muted">
-          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none bg-fg" /> Terjawab · {counts.answered}</li>
-          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none bg-accent" /> Ragu-ragu · {counts.flagged}</li>
-          <li className="flex items-center gap-2.5"><span className="size-4 rounded-none border border-edge" /> Belum · {counts.empty}</li>
+          <li className="flex items-center gap-2.5"><span className="size-4 rounded-[5px] bg-fg" /> Terjawab · {counts.answered}</li>
+          <li className="flex items-center gap-2.5"><span className="size-4 rounded-[5px] bg-accent" /> Ragu-ragu · {counts.flagged}</li>
+          <li className="flex items-center gap-2.5"><span className="size-4 rounded-[5px] border border-edge" /> Belum · {counts.empty}</li>
         </ul>
       )}
       <div className="hidden flex-1 md:block" />
@@ -598,7 +608,7 @@ function Shell({ children, right }: { children: React.ReactNode; right?: React.R
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="flex items-center justify-between border-b border-line px-5 py-3.5 md:px-10 md:py-[18px]">
-        <Link href="/" aria-label="Ambang — beranda">
+        <Link href="/" aria-label="Ambang, ke beranda">
           <Logo />
         </Link>
         {right}

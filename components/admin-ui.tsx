@@ -19,7 +19,7 @@ export function AdminHeader({ title, desc, children }: { title: string; desc: st
 /** Angka ringkas di atas daftar. */
 export function Stats({ items }: { items: [string, number | string][] }) {
   return (
-    <dl className="grid grid-cols-2 border border-line sm:grid-cols-4">
+    <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-4">
       {items.map(([k, v], i) => (
         <div key={k} className={`px-4 py-3 ${i % 2 ? "border-l" : ""} ${i > 1 ? "border-t sm:border-t-0" : ""} ${i > 0 && i % 2 === 0 ? "sm:border-l" : ""} border-line`}>
           <dt className="text-[12px] font-medium text-muted">{k}</dt>
@@ -32,7 +32,7 @@ export function Stats({ items }: { items: [string, number | string][] }) {
 
 export function Badge({ children, tone = "line" }: { children: React.ReactNode; tone?: "line" | "accent" | "danger" }) {
   const cls = { line: "border-line text-muted", accent: "border-accent bg-accent text-on-accent", danger: "border-danger/60 text-danger" }[tone];
-  return <span className={`inline-flex max-w-full items-center border px-1.5 py-0.5 text-[11px] leading-tight font-medium break-words ${cls}`}>{children}</span>;
+  return <span className={`inline-flex max-w-full items-center rounded border px-1.5 py-0.5 text-[11px] leading-tight font-medium break-words ${cls}`}>{children}</span>;
 }
 
 /** Panel samping untuk form tambah/ubah/detail. Penuh layar di ponsel, 520 px di desktop. Esc dan klik latar menutup. */
@@ -50,7 +50,7 @@ export function Drawer({ open, title, onClose, children }: { open: boolean; titl
       aria-label={title}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-0 ml-auto h-dvh max-h-none w-full max-w-none border-l border-line bg-bg p-0 text-fg sm:w-[min(560px,92vw)]"
+      className="m-0 ml-auto h-dvh max-h-none w-full max-w-none border-l border-line bg-bg p-0 text-fg sm:w-[min(560px,92vw)] sm:rounded-l-2xl"
     >
       {open && (
         <div className="flex h-full flex-col">
@@ -71,7 +71,7 @@ export function Drawer({ open, title, onClose, children }: { open: boolean; titl
 export function Notice({ msg }: { msg: { ok: boolean; text: string } | null }) {
   if (!msg) return null;
   return (
-    <p role="status" className={`anim-fade-up border-l-2 pl-3 text-[14px] break-words ${msg.ok ? "border-accent" : "border-danger text-danger"}`}>
+    <p role="status" className={`anim-fade-up rounded-lg border-l-4 bg-surface px-3 py-2 text-[14px] break-words ${msg.ok ? "border-ok" : "border-danger text-danger"}`}>
       {msg.text}
     </p>
   );

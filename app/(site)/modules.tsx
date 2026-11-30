@@ -6,29 +6,29 @@ import { Icon } from "@/components/ui";
 
 const MODULES = [
   {
-    title: "Bank soal per kategori",
-    desc: "Latihan per subkategori dengan pembahasan langsung setelah menjawab. Soal TKP dinilai berbobot 1–5, bukan benar-salah.",
+    title: "Materi dan latihan",
+    desc: "Belajar per sub-materi, lalu kerjakan lima soal latihan dengan pembahasan langsung. Progres dan sertifikat per kategori ikut tercatat.",
     tags: ["TWK", "TIU", "TKP", "Psikotes"],
-    cta: "Buka bank soal",
+    cta: "Buka materi",
     href: "/latihan",
   },
   {
     title: "Tryout bertimer",
-    desc: "110 soal dalam 100 menit, navigasi nomor, tandai ragu-ragu. Jawaban tersimpan di perangkat bila koneksi putus.",
+    desc: "110 soal dalam 100 menit. Bisa lompat nomor dan tandai ragu-ragu. Kalau internet putus, jawaban tetap aman di perangkat.",
     tags: ["30 TWK", "35 TIU", "45 TKP", "100 menit"],
     cta: "Mulai tryout",
     href: "/tryout",
   },
   {
     title: "Pembahasan AI",
-    desc: "Tombol “Jelaskan lebih dalam” muncul setelah menjawab. Hasilnya disimpan untuk semua pengguna, jadi soal yang sama tak perlu ditanya ulang.",
+    desc: "Masih bingung setelah baca pembahasan? Tekan “Jelaskan lebih dalam”. Penjelasan yang sudah pernah dibuat langsung muncul untuk pengguna lain.",
     tags: ["Di-cache", "Kuota harian", "Bisa keliru"],
     cta: "Coba di latihan",
     href: "/latihan",
   },
   {
     title: "Excel Lab",
-    desc: "Materi rumus bertahap dan grid praktik di browser. Aktifkan “Nilai pekerjaan saya” bila ingin dicek; pemisah , dan ; sama-sama diterima.",
+    desc: "Belajar rumus dari yang paling dasar, lalu praktik di lembar kerja mirip Excel. Pakai koma atau titik koma, dua-duanya jalan.",
     tags: ["IF", "XLOOKUP", "SUMIFS", "TEXT"],
     cta: "Buka Excel Lab",
     href: "/excel",
@@ -45,7 +45,7 @@ export function Modules() {
         return (
           <div
             key={m.title}
-            className={`rounded-none transition-colors duration-300 ${isOpen ? "inverse" : "rounded-none border-b border-line hover:bg-surface"}`}
+            className={`rounded-xl transition-colors duration-300 ${isOpen ? "inverse" : "border-b border-line hover:bg-surface"}`}
           >
             <button
               type="button"

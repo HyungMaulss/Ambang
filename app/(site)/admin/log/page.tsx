@@ -110,7 +110,7 @@ export default function LogPage() {
               role="tab"
               aria-selected={group === g.id}
               onClick={() => setGroup(g.id)}
-              className={`shrink-0 border px-3 py-2 text-[13px] font-medium transition-colors ${group === g.id ? "border-fg bg-fg text-bg" : "border-line text-muted hover:text-fg"}`}
+              className={`shrink-0 rounded-lg border px-3 py-2 text-[13px] font-medium transition-colors ${group === g.id ? "border-fg bg-fg text-bg" : "border-line text-muted hover:text-fg"}`}
             >
               {g.label}
             </button>
@@ -128,7 +128,7 @@ export default function LogPage() {
       )}
 
       {logs && !logs.length && !error && (
-        <div className="border border-dashed border-line p-8 text-center">
+        <div className="rounded-2xl border border-dashed border-line p-8 text-center">
           <p className="font-medium">Belum ada aktivitas{group || q ? " yang cocok" : ""}.</p>
           <p className="mt-1 text-[14px] text-muted">Aktivitas tercatat sejak fitur log aktif: masuk, perubahan akun, latihan, dan tryout.</p>
         </div>

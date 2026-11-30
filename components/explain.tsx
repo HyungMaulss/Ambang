@@ -56,7 +56,7 @@ export function AiPanel({ content, error, questionId }: { content?: string; erro
       ) : (
         <>
           <p className="eyebrow flex items-center gap-2">
-            <Icon.Sparkle /> Dibuat AI — bisa keliru
+            <Icon.Sparkle /> Dibuat AI, bisa saja keliru
           </p>
           <p className="mt-3 text-[15px] leading-[1.6] whitespace-pre-line">{content}</p>
           <div className="mt-3">

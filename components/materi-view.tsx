@@ -42,7 +42,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
     setLoading(true);
     setError("");
     try {
-      const qs = await practiceSet(sub.id, QUIZ_SIZE);
+      const qs = await practiceSet(sub.bank ?? sub.id, QUIZ_SIZE);
       if (!qs.length) throw new Error("Belum ada soal latihan untuk sub-materi ini.");
       setOutcome(null);
       setQuiz(qs);
@@ -77,7 +77,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
           <Link href="/latihan" className="link self-start text-[14px] text-muted hover:text-fg">
             ← Semua materi
           </Link>
-          <div className="flex flex-col gap-2 border border-edge p-4">
+          <div className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
             <p className="font-display text-[14px] font-semibold text-accent-ink">{modul.id}</p>
             <p className="font-display text-[18px] leading-tight">{modul.judul}</p>
             <ProgressBar done={s.done} going={s.going} total={s.total} />
@@ -92,8 +92,8 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
                   <Link
                     href={`/latihan/${modul.slug}/${x.slug}`}
                     aria-current={x.id === sub.id ? "page" : undefined}
-                    className={`flex items-start gap-3 border-l-2 px-3 py-2.5 text-[14px] transition-colors ${
-                      x.id === sub.id ? "border-accent bg-surface font-medium" : "border-transparent text-muted hover:text-fg"
+                    className={`flex items-start gap-3 rounded-lg px-3 py-2.5 text-[14px] transition-colors ${
+                      x.id === sub.id ? "bg-select font-medium text-fg" : "text-muted hover:bg-surface hover:text-fg"
                     }`}
                   >
                     <StatusIcon size="sm" entry={progress[x.id]} />
@@ -134,7 +134,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
               </p>
             ))}
             {b.poin && (
-              <ul className="flex flex-col gap-2 border-l-2 border-accent pl-4">
+              <ul className="flex flex-col gap-2 rounded-xl bg-surface p-4 pl-5 [&>li]:relative [&>li]:before:absolute [&>li]:before:top-[0.65em] [&>li]:before:-left-3 [&>li]:before:size-1.5 [&>li]:before:rounded-full [&>li]:before:bg-accent">
                 {b.poin.map((p) => (
                   <li key={p} className="text-[16px] leading-[1.6]">
                     {p}
@@ -154,7 +154,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
         </section>
 
         {/* Latihan: wajib lulus untuk ceklis hijau, boleh dilewati (kuning) */}
-        <section id="latihan" className="flex scroll-mt-6 flex-col gap-4 border border-edge bg-surface p-5 md:p-7">
+        <section id="latihan" className="flex scroll-mt-6 flex-col gap-4 rounded-2xl border border-line bg-surface p-5 md:p-7">
           {quiz && !outcome ? (
             <PracticeSession
               key={quiz.map((q) => q.id).join()}
@@ -174,7 +174,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
                 </p>
               </div>
               {outcome && (
-                <div className={`anim-fade-up flex flex-col gap-1 border-l-4 py-1 pl-4 ${outcome.pass ? "border-ok" : "border-accent"}`} role="status">
+                <div className={`anim-fade-up flex flex-col gap-1 rounded-xl border-l-4 bg-bg py-3 pr-4 pl-4 ${outcome.pass ? "border-ok" : "border-accent"}`} role="status">
                   <p className={`font-display text-[20px] ${outcome.pass ? "text-ok" : "text-accent-ink"}`}>
                     {outcome.pass ? `Lulus! Nilai ${Math.round(outcome.pct)}%` : `Nilai ${Math.round(outcome.pct)}%, butuh ${PASS_PCT}%`}
                   </p>
@@ -247,7 +247,7 @@ function ContohSoal({ c, n }: { c: Contoh; n: number }) {
   const done = picked !== null;
   const max = c.bobot ? Math.max(...c.bobot) : 0;
   return (
-    <div className="flex flex-col gap-3 border border-edge p-4 md:p-5">
+    <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 md:p-5">
       <p className="text-[13px] font-medium text-muted">Contoh {n}</p>
       <p className="text-[17px] leading-[1.55] font-medium [text-wrap:pretty]">{c.soal}</p>
       <div className="flex flex-col gap-1.5" role="group" aria-label={`Pilihan contoh ${n}`}>
@@ -261,7 +261,7 @@ function ContohSoal({ c, n }: { c: Contoh; n: number }) {
               type="button"
               disabled={done}
               onClick={() => setPicked(i)}
-              className={`flex items-start gap-3 border px-3 py-2.5 text-left text-[15px] leading-[1.5] transition-colors disabled:cursor-default ${tone}`}
+              className={`flex items-start gap-3 rounded-xl border px-3 py-2.5 text-left text-[15px] leading-[1.5] transition-colors disabled:cursor-default ${tone}`}
             >
               <span className="w-5 shrink-0 font-display font-semibold">{"ABCDE"[i]}</span>
               <span className="flex-1">{o}</span>
@@ -271,7 +271,7 @@ function ContohSoal({ c, n }: { c: Contoh; n: number }) {
         })}
       </div>
       {done && (
-        <div className="anim-fade-up flex flex-col gap-2 border-l-2 border-accent pl-4" aria-live="polite">
+        <div className="anim-fade-up flex flex-col gap-2 rounded-xl bg-bg p-4" aria-live="polite">
           <p className="text-[14px] font-semibold">
             {c.bobot ? `Nilai pilihan Anda: ${c.bobot[picked]} dari ${max}` : picked === c.kunci ? "Benar." : `Belum tepat. Jawaban: ${"ABCDE"[c.kunci ?? 0]}.`}
           </p>

@@ -8,8 +8,10 @@ export type Contoh = { soal: string; opsi: string[]; kunci?: number; bobot?: num
 export type Bagian = { judul: string; isi: string[]; poin?: string[] };
 
 export type SubMateri = {
-  /** Sama dengan id subkategori bank soal, dipakai untuk mengambil soal latihan. */
+  /** Kunci progres; sama dengan id subkategori bank soal kecuali `bank` diisi. */
   id: string;
+  /** Subkategori bank soal untuk latihan bila berbeda dari id (materi tambahan yang memakai bank induknya). */
+  bank?: string;
   slug: string;
   judul: string;
   ringkas: string;

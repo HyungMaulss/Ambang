@@ -65,7 +65,7 @@ export function CertificateView({ scope }: { scope: string }) {
           </p>
         </div>
         <ProgressBar done={s.done} going={s.going} total={s.total} thick />
-        <ul className="flex flex-col border border-edge">
+        <ul className="flex flex-col overflow-hidden rounded-2xl border border-line">
           {items
             .filter((x) => progress[x.sub.id]?.status !== "selesai")
             .map(({ modul: m, sub }) => (
@@ -107,7 +107,7 @@ export function CertificateView({ scope }: { scope: string }) {
 
       {/* Kertas sertifikat: warna tetap (tidak ikut tema) agar sama di layar dan saat dicetak */}
       <div className="print-area [container-type:inline-size]">
-        <div className="relative aspect-[297/210] w-full overflow-hidden bg-[#fbf8f1] text-[#0b1626] shadow-[0_30px_80px_-40px_rgb(0_0_0/0.6)]">
+        <div className="relative aspect-[297/210] w-full overflow-hidden rounded-lg bg-[#fbf8f1] text-[#0b1626] shadow-[0_30px_80px_-40px_rgb(0_0_0/0.6)]">
           <div className="absolute inset-[2.2cqw] border-[0.35cqw] border-[#0b1626]" />
           <div className="absolute inset-[3cqw] border-[0.12cqw] border-[#c9962b]" />
           <div className="absolute top-[3cqw] left-[6cqw] h-[1.1cqw] w-[18cqw] bg-[#c9962b]" />

@@ -93,7 +93,7 @@ export default function MasterRolePage() {
       {error && <LoadError message={error} onRetry={load} />}
 
       {data && (
-        <div className="border border-line">
+        <div className="overflow-hidden rounded-2xl border border-line">
           <div className="hidden grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)_80px] gap-4 border-b border-line bg-surface px-4 py-2.5 text-[12px] font-medium text-muted md:grid">
             <span>Role</span>
             <span>Akses menu</span>

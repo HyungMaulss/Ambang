@@ -26,7 +26,7 @@ export default function ExcelIndex() {
           <Reveal key={l.slug} delay={i * 60}>
             <Link
               href={`/excel/${l.slug}`}
-              className="group flex items-center gap-4 border-b border-line px-2 py-6 transition-colors duration-200 hover:bg-surface md:gap-8 md:px-9"
+              className="group flex items-center gap-4 rounded-xl border-b border-line px-2 py-6 transition-colors duration-200 hover:bg-surface md:gap-8 md:px-9"
             >
               <span className="font-display text-[15px] font-medium text-muted transition-colors group-hover:text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
               <span className="flex flex-1 flex-col gap-1">

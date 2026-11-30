@@ -56,8 +56,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   key={t.href}
                   href={t.href}
                   aria-current={on ? "page" : undefined}
-                  className={`group shrink-0 px-3 py-2.5 text-[14px] font-medium whitespace-nowrap transition-colors lg:border-l-2 lg:px-4 lg:py-3 ${
-                    on ? "bg-fg text-bg lg:border-accent lg:bg-surface lg:text-fg" : "text-muted hover:text-fg lg:border-transparent lg:hover:border-line"
+                  className={`group shrink-0 rounded-lg px-3 py-2.5 text-[14px] font-medium whitespace-nowrap transition-colors lg:px-4 lg:py-3 ${
+                    on ? "bg-fg text-bg lg:bg-select lg:text-fg" : "text-muted hover:bg-surface hover:text-fg"
                   }`}
                 >
                   {t.label}

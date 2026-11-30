@@ -124,7 +124,7 @@ test("materi: setiap sub-materi punya id bank soal yang valid, slug unik, dan co
     const slugs = new Set(m.subs.map((s) => s.slug));
     assert.equal(slugs.size, m.subs.length, `slug ganda di ${m.id}`);
     for (const s of m.subs) {
-      assert.ok(cats.has(s.id), `${s.id} tidak ada di kategori bank soal`);
+      assert.ok(cats.has(s.bank ?? s.id), `${s.id} tidak punya kategori bank soal yang valid`);
       assert.ok(s.bagian.length && s.contoh.length, `${s.id} tanpa isi`);
       for (const c of s.contoh) {
         assert.equal(c.opsi.length, 5, `${s.id}: opsi harus 5`);
@@ -133,4 +133,18 @@ test("materi: setiap sub-materi punya id bank soal yang valid, slug unik, dan co
       }
     }
   }
+});
+
+test("streak, grafik 7 hari, dan kalimat penyemangat", async () => {
+  const { streak, lastWeek, cheer } = await import("./progress-core.ts");
+  const days = { "2026-11-30": 2, "2026-11-29": 0, "2026-11-28": 1, "2026-11-26": 4 };
+  assert.equal(streak(days, "2026-11-30"), 3);
+  assert.equal(streak(days, "2026-12-01"), 3); // hari ini belum belajar: hitung sampai kemarin
+  assert.equal(streak(days, "2026-12-03"), 0);
+  const w = lastWeek(days, "2026-11-30");
+  assert.equal(w.length, 7);
+  assert.deepEqual(w[6], { day: "2026-11-30", count: 2, active: true });
+  assert.equal(w[0].day, "2026-11-24");
+  assert.match(cheer({ done: 0, going: 0, total: 18, streak: 0 }), /Mulai dari satu/);
+  assert.match(cheer({ done: 18, going: 0, total: 18, streak: 5 }), /Semua materi beres/);
 });

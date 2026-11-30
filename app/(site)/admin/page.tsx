@@ -130,7 +130,7 @@ export default function MasterAkunPage() {
             </select>
           </div>
 
-          <div className="border border-line">
+          <div className="overflow-hidden rounded-2xl border border-line">
             <div className="hidden grid-cols-[minmax(0,2fr)_120px_100px_110px_130px] gap-4 border-b border-line bg-surface px-4 py-2.5 text-[12px] font-medium text-muted md:grid">
               <span>Akun</span>
               <span>Role</span>

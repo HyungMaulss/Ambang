@@ -100,7 +100,7 @@ export function Tip({ label, children, side = "top" }: { label: ReactNode; child
         <Tooltip.Content
           side={side}
           sideOffset={8}
-          className="tooltip z-50 max-w-[300px] rounded-none bg-fg px-3 py-2 text-[12px] leading-snug font-medium text-bg"
+          className="tooltip z-50 max-w-[300px] rounded-md bg-fg px-3 py-2 text-[12px] leading-snug font-medium text-bg"
         >
           {label}
         </Tooltip.Content>
@@ -162,9 +162,9 @@ export function OptionButton({
       onClick={onClick}
       disabled={disabled}
       aria-pressed={state === "selected"}
-      className={`group flex w-full items-center gap-4 rounded-none border py-3.5 pr-4 pl-3.5 text-left transition-[background-color,border-color,box-shadow] duration-200 disabled:cursor-default ${box}`}
+      className={`group flex w-full items-center gap-4 rounded-xl border py-3.5 pr-4 pl-3.5 text-left transition-[background-color,border-color,box-shadow] duration-200 disabled:cursor-default ${box}`}
     >
-      <span className={`flex size-8 shrink-0 items-center justify-center rounded-none border font-display text-[15px] font-semibold no-underline transition-colors duration-200 ${key}`}>
+      <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg border font-display text-[15px] font-semibold no-underline transition-colors duration-200 ${key}`}>
         {label}
       </span>
       {/* --qs = skala teks pilihan peserta (A− / A+ di tryout); default 1 */}
@@ -175,7 +175,7 @@ export function OptionButton({
         </span>
       )}
       {score !== undefined && (
-        <span className="rounded-none border border-current/30 px-2 py-0.5 text-[12px] font-medium no-underline opacity-80">+{score}</span>
+        <span className="rounded-sm border border-current/30 px-2 py-0.5 text-[12px] font-medium no-underline opacity-80">+{score}</span>
       )}
     </button>
   );

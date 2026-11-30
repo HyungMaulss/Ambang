@@ -17,7 +17,7 @@ export function Footer() {
             </a>
           </Tip>
         </p>
-        <p>Tidak berafiliasi dengan BKN atau KemenPANRB. Soal unggahan pengguna tetap milik pengunggahnya.</p>
+        <p>Ambang tidak berafiliasi dengan BKN maupun KemenPANRB. Soal yang diunggah pengguna tetap milik pengunggahnya.</p>
       </div>
     </footer>
   );

@@ -43,7 +43,7 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
   return (
     <div className="flex flex-col gap-6">
       {/* Ringkasan */}
-      <div className="grid grid-cols-3 border border-edge">
+      <div className="grid grid-cols-3 overflow-hidden rounded-2xl border border-line bg-surface">
         {(
           [
             ["Benar", count("benar"), "text-fg"],
@@ -74,7 +74,7 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
               role="tab"
               aria-selected={filter === f.id}
               onClick={() => setFilter(f.id)}
-              className={`shrink-0 border px-3.5 py-2 text-[14px] font-medium transition-colors ${filter === f.id ? "border-fg bg-fg text-bg" : "border-edge text-muted hover:text-fg"}`}
+              className={`shrink-0 rounded-lg border px-3.5 py-2 text-[14px] font-medium transition-colors ${filter === f.id ? "border-fg bg-fg text-bg" : "border-edge text-muted hover:text-fg"}`}
             >
               {f.label}
               <span className="ml-1.5 tabular-nums opacity-70">{f.id ? count(f.id) : inGroup.length}</span>
@@ -90,7 +90,7 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
                   type="button"
                   aria-pressed={group === g}
                   onClick={() => setGroup(g)}
-                  className={`border px-3 py-1.5 text-[13px] font-medium transition-colors ${group === g ? "border-select-ring bg-select text-fg" : "border-edge text-muted hover:text-fg"}`}
+                  className={`rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors ${group === g ? "border-select-ring bg-select text-fg" : "border-edge text-muted hover:text-fg"}`}
                 >
                   {g || "Semua subtes"}
                 </button>
@@ -121,12 +121,12 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
                   kosong: { text: "Tidak dijawab · 0", cls: "border-edge text-muted" },
                 }[status];
           return (
-            <li key={q.id} className={`flex flex-col gap-4 border bg-surface p-4 md:p-6 ${status === "salah" && q.type !== "weighted" ? "border-danger/60" : "border-edge"}`}>
+            <li key={q.id} className={`flex flex-col gap-4 rounded-2xl border bg-surface p-4 md:p-6 ${status === "salah" && q.type !== "weighted" ? "border-danger/60" : "border-edge"}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-[14px] text-muted">
                   <span className="font-display text-[16px] font-semibold text-fg">No. {i + 1}</span> · {q.categoryName}
                 </p>
-                <span className={`border px-2.5 py-1 text-[13px] font-semibold ${badge.cls}`}>{badge.text}</span>
+                <span className={`rounded-md border px-2.5 py-1 text-[13px] font-semibold ${badge.cls}`}>{badge.text}</span>
               </div>
 
               <p className="text-[17px] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line">{q.body}</p>
@@ -139,12 +139,12 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
                   return (
                     <li
                       key={o.id}
-                      className={`flex items-start gap-3 border px-3 py-2.5 text-[15px] leading-[1.5] ${
+                      className={`flex items-start gap-3 rounded-xl border px-3 py-2.5 text-[15px] leading-[1.5] ${
                         isKey ? "border-accent bg-accent/10" : wrongPick ? "border-danger bg-danger/10" : "border-edge/60"
                       }`}
                     >
                       <span
-                        className={`flex size-7 shrink-0 items-center justify-center border font-display text-[13px] font-semibold ${
+                        className={`flex size-7 shrink-0 items-center justify-center rounded-md border font-display text-[13px] font-semibold ${
                           isKey ? "border-accent bg-accent text-on-accent" : wrongPick ? "border-danger text-danger" : "border-edge text-muted"
                         }`}
                       >
@@ -152,8 +152,8 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
                       </span>
                       <span className={`flex-1 pt-0.5 ${wrongPick ? "line-through decoration-danger/70" : ""} ${!isKey && !isPick ? "text-muted" : ""}`}>{o.body}</span>
                       <span className="flex shrink-0 flex-wrap justify-end gap-1 pt-0.5">
-                        {isPick && <span className="border border-current px-1.5 py-0.5 text-[11px] font-semibold">Jawaban Anda</span>}
-                        {isKey && q.type !== "weighted" && <span className="border border-accent px-1.5 py-0.5 text-[11px] font-semibold text-accent-ink">Kunci</span>}
+                        {isPick && <span className="rounded border border-current px-1.5 py-0.5 text-[11px] font-semibold">Jawaban Anda</span>}
+                        {isKey && q.type !== "weighted" && <span className="rounded border border-accent px-1.5 py-0.5 text-[11px] font-semibold text-accent-ink">Kunci</span>}
                         {q.type === "weighted" && <span className="px-1 text-[12px] font-semibold tabular-nums text-muted">+{it.scores[o.label] ?? 0}</span>}
                       </span>
                     </li>
@@ -163,7 +163,7 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
               {!label && <p className="-mt-2 text-[13px] text-muted">Anda tidak menjawab soal ini.</p>}
 
               {showExpl && (
-                <div className="border-l-2 border-accent pl-4">
+                <div className="rounded-xl bg-bg p-4">
                   <p className="text-[13px] font-semibold text-accent-ink">Pembahasan singkat</p>
                   <p className="mt-1 text-[15px] leading-[1.6] whitespace-pre-line">{it.explanation || "Belum ada pembahasan singkat untuk soal ini. Coba penjelasan AI."}</p>
                 </div>
@@ -185,7 +185,7 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
             </li>
           );
         })}
-        {!shown.length && <li className="border border-dashed border-edge p-8 text-center text-[15px] text-muted">Tidak ada soal untuk saringan ini.</li>}
+        {!shown.length && <li className="rounded-2xl border border-dashed border-edge p-8 text-center text-[15px] text-muted">Tidak ada soal untuk saringan ini.</li>}
       </ol>
     </div>
   );

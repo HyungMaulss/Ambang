@@ -770,7 +770,7 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
               ["Delete", "kosongkan sel terpilih"],
             ].map(([k, d]) => (
               <li key={k}>
-                <kbd className="font-mono text-fg">{k}</kbd> — {d}
+                <kbd className="font-mono text-fg">{k}</kbd>: {d}
               </li>
             ))}
           </ul>

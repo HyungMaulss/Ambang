@@ -89,7 +89,7 @@ export default function LatihanBebasPage() {
               <div
                 key={p.id}
                 style={{ animationDelay: `${i * 60}ms` }}
-                className={`anim-fade-up flex flex-col gap-4 rounded-none border p-5 transition-all duration-300 ${
+                className={`anim-fade-up flex flex-col gap-4 rounded-2xl border p-5 transition-all duration-300 ${
                   active ? "inverse border-transparent" : "lift border-line"
                 }`}
               >
@@ -124,7 +124,7 @@ export default function LatihanBebasPage() {
       </div>
       {catError && <LoadError message={catError} onRetry={loadCats} />}
       {cats && !cats.length && (
-        <div className="border border-dashed border-line p-6">
+        <div className="rounded-2xl border border-dashed border-line p-6">
           <p className="font-medium">Belum ada kategori soal.</p>
           <p className="mt-1 text-[14px] text-muted">Bank soal di database masih kosong. Superadmin perlu menjalankan npm run import-soal.</p>
         </div>
@@ -135,7 +135,7 @@ export default function LatihanBebasPage() {
       <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
           <span className="text-[14px] text-muted">Jumlah soal</span>
-          <div className="flex rounded-none border border-line p-1" role="radiogroup" aria-label="Jumlah soal">
+          <div className="flex rounded-lg border border-line p-1" role="radiogroup" aria-label="Jumlah soal">
             {COUNTS.map((n) => (
               <button
                 key={n}
@@ -143,7 +143,7 @@ export default function LatihanBebasPage() {
                 role="radio"
                 aria-checked={count === n}
                 onClick={() => setCount(n)}
-                className={`min-w-12 rounded-none px-3 py-2 text-[14px] font-medium transition-colors ${count === n ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
+                className={`min-w-12 rounded-md px-3 py-2 text-[14px] font-medium transition-colors ${count === n ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
               >
                 {n}
               </button>

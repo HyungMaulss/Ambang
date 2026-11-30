@@ -46,7 +46,7 @@ function AuthButton() {
           tabIndex={0}
           role="img"
           aria-label={`Akun ${name}`}
-          className="flex size-11 shrink-0 items-center justify-center rounded-none border border-line bg-surface font-display text-[17px] text-fg"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface font-display text-[17px] text-fg"
         >
           {name.trim().charAt(0).toUpperCase()}
         </span>
@@ -71,17 +71,17 @@ export function Header() {
 
   return (
     <header className="relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-4 md:px-10 md:py-7 xl:px-20">
-      <Link href="/" aria-label="Ambang — beranda">
+      <Link href="/" aria-label="Ambang, ke beranda">
         <Logo />
       </Link>
 
-      <nav aria-label="Utama" className="hidden gap-0.5 rounded-none border border-line bg-surface p-[5px] lg:flex">
+      <nav aria-label="Utama" className="hidden gap-0.5 rounded-xl border border-line bg-surface p-[5px] lg:flex">
         {links.map((n) => (
           <Link
             key={n.href}
             href={n.href}
             aria-current={isActive(path, n.href) ? "page" : undefined}
-            className={`rounded-none px-4 py-[9px] text-[14px] font-medium transition-colors duration-200 ${
+            className={`rounded-lg px-4 py-[9px] text-[14px] font-medium transition-colors duration-200 ${
               isActive(path, n.href) ? "bg-fg text-bg" : "text-muted hover:bg-bg hover:text-fg"
             }`}
           >

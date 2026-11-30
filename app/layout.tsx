@@ -8,7 +8,7 @@ const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-br
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
 export const metadata: Metadata = {
-  title: { default: "Ambang — Latihan SKD & Excel", template: "%s · Ambang" },
+  title: { default: "Ambang · Latihan SKD & Excel", template: "%s · Ambang" },
   description: "Latihan SKD & Excel sampai lewat ambang batas.",
 };
 

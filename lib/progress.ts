@@ -17,6 +17,20 @@ const emit = () => listeners.forEach((f) => f());
 const keyFor = (s: string) => `ambang:progress:${s}`;
 const EMPTY: Progress = {};
 
+// Hari aktif belajar (tanggal lokal → jumlah perubahan progres), untuk streak dan grafik 7 hari di dasbor.
+// Hanya disimpan di perangkat; cukup untuk penyemangat, bukan catatan resmi.
+let days: Record<string, number> = {};
+const EMPTY_DAYS: Record<string, number> = {};
+const daysKey = (s: string) => `ambang:days:${s}`;
+export const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function touchDay(changed: boolean) {
+  const t = localDay();
+  const next = { ...days, [t]: (days[t] ?? 0) + (changed ? 1 : 0) };
+  // simpan 60 hari terakhir saja
+  days = Object.fromEntries(Object.entries(next).sort(([a], [b]) => (a < b ? 1 : -1)).slice(0, 60));
+  storage.set(daysKey(scope || "tamu"), days);
+}
+
 type Row = { lesson_id: string; status: Status; score: number | null; updated_at: string };
 const toRow = (uid: string, id: string, e: Entry) => ({ user_id: uid, lesson_id: id, status: e.status, score: e.score ?? null, updated_at: e.at });
 
@@ -29,6 +43,7 @@ async function switchTo(uid: string | null) {
   // progres tamu di perangkat ini ikut dibawa saat masuk (biasanya orang yang sama)
   state = uid ? mergeProgress(storage.get<Progress>(keyFor(uid), {}), guest) : storage.get<Progress>(keyFor("tamu"), {});
   storage.set(keyFor(scope), state);
+  days = storage.get(daysKey(scope), {});
   emit();
   if (!uid || !supabase) return;
 
@@ -56,13 +71,25 @@ export function markProgress(id: string, status: Status, score?: number) {
   start();
   const before = state[id];
   const merged = mergeEntry(before, { status, score, at: new Date().toISOString() })!;
-  if (before && before.status === merged.status && before.score === merged.score) return merged;
+  const changed = !(before && before.status === merged.status && before.score === merged.score);
+  touchDay(changed);
+  if (!changed) return emit(), merged;
   state = { ...state, [id]: merged };
   storage.set(keyFor(scope || "tamu"), state);
   emit();
   if (merged.status === "selesai" && before?.status !== "selesai") logEvent("materi.selesai", { materi: id, skor: Math.round(merged.score ?? 0) });
   if (userId && supabase) supabase.from("learning_progress").upsert(toRow(userId, id, merged)).then(() => {});
   return merged;
+}
+
+/** Hari aktif belajar di perangkat ini: { "2026-11-30": 3, ... }. */
+export function useActivity(): Record<string, number> {
+  useEffect(start, []);
+  return useSyncExternalStore(
+    (f) => (listeners.add(f), () => listeners.delete(f)),
+    () => days,
+    () => EMPTY_DAYS,
+  );
 }
 
 /** Progres semua sub-materi milik akun aktif (atau tamu). */
