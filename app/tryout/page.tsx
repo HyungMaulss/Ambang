@@ -7,13 +7,14 @@ import { AiPanel, ExplainButton, ReportButton } from "@/components/explain";
 import { ThemeToggle } from "@/components/header";
 import { reviewState } from "@/components/practice";
 import { LoadingOverlay } from "@/components/loading";
+import { ReviewList, type ReviewItem } from "@/components/review-list";
 import { Icon, Logo, LogoMark, OptionButton, Spinner, Tip } from "@/components/ui";
 import { DEMO, getConfig, startTryout, storage, submitTryout, type ExamConfig, type Review, type TryoutSession } from "@/lib/bank";
 import type { Breakdown } from "@/lib/scoring";
 import { supabase, useUser } from "@/lib/supabase";
 
 type Saved = { session: TryoutSession; answers: Record<string, string>; flags: Record<string, boolean>; idx: number };
-type Phase = "intro" | "exam" | "result" | "review";
+type Phase = "intro" | "exam" | "result" | "review" | "summary";
 const KEY = "ambang:tryout"; // C4: jawaban tersimpan lokal sampai berhasil dikumpulkan
 const SCALES = [0.9, 1, 1.15, 1.3]; // pilihan ukuran teks soal
 
@@ -247,8 +248,11 @@ export default function TryoutPage() {
             })}
           </div>
           <div className="flex flex-col gap-2.5 sm:flex-row">
-            <button type="button" onClick={() => (setPhase("review"), go(0))} className="btn btn-primary justify-between">
-              Tinjau jawaban <Icon.Arrow />
+            <button type="button" onClick={() => (setPhase("summary"), window.scrollTo({ top: 0 }))} className="btn btn-primary justify-between">
+              Ringkasan &amp; pembahasan <Icon.Arrow />
+            </button>
+            <button type="button" onClick={() => (setPhase("review"), go(0))} className="btn btn-secondary">
+              Tinjau per soal
             </button>
             <button type="button" onClick={begin} disabled={busy} className="btn btn-secondary justify-between">
               Tryout lagi <Icon.Arrow />
@@ -257,6 +261,33 @@ export default function TryoutPage() {
               Lihat statistik <Icon.Arrow />
             </Link>
           </div>
+        </div>
+      </Shell>
+    );
+  }
+
+  /* ---------- Ringkasan & pembahasan semua soal ---------- */
+  if (phase === "summary" && result) {
+    const items: ReviewItem[] = session.questions.map((x) => ({
+      q: x,
+      picked: state.answers[x.id],
+      scores: result.review[x.id]?.scores ?? {},
+      explanation: result.review[x.id]?.explanation ?? "",
+    }));
+    return (
+      <Shell right={<ThemeToggle size={44} />}>
+        <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-5 py-8 md:py-12">
+          <button type="button" onClick={() => setPhase("result")} className="link self-start text-[14px] text-muted hover:text-fg">
+            ← Kembali ke hasil
+          </button>
+          <div className="anim-fade-up">
+            <p className="eyebrow">Ringkasan tryout · skor {result.breakdown.total}</p>
+            <h1 className="mt-3 font-display text-[34px] leading-[1.1] tracking-[-0.03em] md:text-[44px]">Pembahasan semua soal</h1>
+            <p className="mt-3 max-w-[620px] text-[16px] leading-[1.55] text-muted">
+              Pembahasan singkat tampil di setiap soal. Mulai dari yang salah agar waktu belajar lebih efektif, lalu minta penjelasan AI bila masih kurang jelas.
+            </p>
+          </div>
+          <ReviewList items={items} onOpen={(i) => (setPhase("review"), go(i))} />
         </div>
       </Shell>
     );

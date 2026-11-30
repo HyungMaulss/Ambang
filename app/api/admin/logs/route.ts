@@ -6,7 +6,7 @@ const GROUPS: Record<string, string[]> = {
   login: ["auth."],
   akun: ["akun."],
   akses: ["role.", "menu."],
-  belajar: ["latihan.", "tryout.", "excel."],
+  belajar: ["latihan.", "tryout.", "excel.", "materi.", "sertifikat."],
 };
 
 /** Log terbaru, 50 per halaman. ?group=login|akun|akses|belajar, ?q=email, ?before=<id> untuk halaman berikutnya. */

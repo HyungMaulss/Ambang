@@ -1,0 +1,286 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { practiceSet, type Question } from "@/lib/bank";
+import { findSub, PASS_PCT, type Contoh } from "@/lib/materi";
+import { markProgress, useProgress } from "@/lib/progress";
+import { quizStatus, stats } from "@/lib/progress-core";
+import type { Breakdown } from "@/lib/scoring";
+import { LoadingOverlay } from "./loading";
+import { ProgressBar, StatusIcon, statusText } from "./materi-ui";
+import { PracticeSession } from "./practice";
+import { Icon } from "./ui";
+
+const QUIZ_SIZE = 5;
+
+export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug: string }) {
+  const found = findSub(modulSlug, subSlug)!;
+  const { modul, sub, prev, next } = found;
+  const progress = useProgress();
+  const router = useRouter();
+  const [quiz, setQuiz] = useState<Question[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [outcome, setOutcome] = useState<{ pct: number; pass: boolean } | null>(null);
+  const entry = progress[sub.id];
+  const s = stats(
+    modul.subs.map((x) => x.id),
+    progress,
+  );
+  const nextHref = next ? `/latihan/${modul.slug}/${next.slug}` : "/latihan";
+
+  // membuka materi = kuning (sedang dipelajari); tidak menurunkan status yang sudah lebih tinggi
+  useEffect(() => {
+    markProgress(sub.id, "baca");
+    setQuiz(null);
+    setOutcome(null);
+  }, [sub.id]);
+
+  const startQuiz = async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const qs = await practiceSet(sub.id, QUIZ_SIZE);
+      if (!qs.length) throw new Error("Belum ada soal latihan untuk sub-materi ini.");
+      setOutcome(null);
+      setQuiz(qs);
+      document.getElementById("latihan")?.scrollIntoView({ behavior: "smooth" });
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onFinish = (b: Breakdown) => {
+    const score = b.groups.reduce((t, g) => t + g.score, 0);
+    const max = b.groups.reduce((t, g) => t + g.max, 0);
+    const pct = max ? (score / max) * 100 : 0;
+    markProgress(sub.id, quizStatus(pct, PASS_PCT), pct);
+    setOutcome({ pct, pass: pct >= PASS_PCT });
+  };
+
+  const skip = () => {
+    markProgress(sub.id, "lewati");
+    router.push(nextHref);
+  };
+
+  return (
+    <div className="mx-auto grid max-w-[1440px] gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 lg:grid-cols-[300px_minmax(0,1fr)] xl:px-20">
+      {loading && <LoadingOverlay label="Menyiapkan latihan" hint={`Mengambil ${QUIZ_SIZE} soal ${sub.judul.split(":")[0]}.`} />}
+
+      {/* Daftar sub-materi modul ini */}
+      <aside className="order-last lg:order-first">
+        <div className="flex flex-col gap-4 lg:sticky lg:top-6">
+          <Link href="/latihan" className="link self-start text-[14px] text-muted hover:text-fg">
+            ← Semua materi
+          </Link>
+          <div className="flex flex-col gap-2 border border-edge p-4">
+            <p className="font-display text-[14px] font-semibold text-accent-ink">{modul.id}</p>
+            <p className="font-display text-[18px] leading-tight">{modul.judul}</p>
+            <ProgressBar done={s.done} going={s.going} total={s.total} />
+            <p className="text-[13px] text-muted">
+              {s.pct}% · {s.done}/{s.total} selesai
+            </p>
+          </div>
+          <nav aria-label={`Sub-materi ${modul.id}`}>
+            <ol className="flex flex-col">
+              {modul.subs.map((x, i) => (
+                <li key={x.id}>
+                  <Link
+                    href={`/latihan/${modul.slug}/${x.slug}`}
+                    aria-current={x.id === sub.id ? "page" : undefined}
+                    className={`flex items-start gap-3 border-l-2 px-3 py-2.5 text-[14px] transition-colors ${
+                      x.id === sub.id ? "border-accent bg-surface font-medium" : "border-transparent text-muted hover:text-fg"
+                    }`}
+                  >
+                    <StatusIcon size="sm" entry={progress[x.id]} />
+                    <span>
+                      {i + 1}. {x.judul.split(":")[0]}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          {s.complete && (
+            <Link href={`/latihan/sertifikat/${modul.slug}`} className="btn btn-accent justify-between">
+              Sertifikat {modul.id} <Icon.Arrow />
+            </Link>
+          )}
+        </div>
+      </aside>
+
+      <article className="flex min-w-0 flex-col gap-8">
+        <header className="anim-fade-up flex flex-col gap-3 border-b border-line pb-6">
+          <p className="text-[14px] text-muted">
+            {modul.judul} · sub-materi {modul.subs.indexOf(sub) + 1} dari {modul.subs.length} · ±{sub.menit} menit
+          </p>
+          <h1 className="font-display text-[30px] leading-[1.12] tracking-[-0.03em] md:text-[40px]">{sub.judul}</h1>
+          <p className="max-w-[680px] text-[17px] leading-[1.6] text-muted">{sub.ringkas}</p>
+          <p className={`flex items-center gap-2 text-[14px] font-medium ${entry?.status === "selesai" ? "text-ok" : "text-accent-ink"}`}>
+            <StatusIcon size="sm" entry={entry} /> {statusText(entry)}
+          </p>
+        </header>
+
+        {sub.bagian.map((b) => (
+          <section key={b.judul} className="flex max-w-[720px] flex-col gap-3">
+            <h2 className="font-display text-[22px] tracking-[-0.02em]">{b.judul}</h2>
+            {b.isi.map((p, i) => (
+              <p key={i} className="text-[17px] leading-[1.7] [text-wrap:pretty]">
+                {p}
+              </p>
+            ))}
+            {b.poin && (
+              <ul className="flex flex-col gap-2 border-l-2 border-accent pl-4">
+                {b.poin.map((p) => (
+                  <li key={p} className="text-[16px] leading-[1.6]">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        <section className="flex max-w-[720px] flex-col gap-4">
+          <h2 className="font-display text-[22px] tracking-[-0.02em]">Contoh soal</h2>
+          <p className="-mt-2 text-[15px] text-muted">Pilih jawaban untuk melihat pembahasannya. Contoh soal tidak dinilai.</p>
+          {sub.contoh.map((c, i) => (
+            <ContohSoal key={`${sub.id}-${i}`} c={c} n={i + 1} />
+          ))}
+        </section>
+
+        {/* Latihan: wajib lulus untuk ceklis hijau, boleh dilewati (kuning) */}
+        <section id="latihan" className="flex scroll-mt-6 flex-col gap-4 border border-edge bg-surface p-5 md:p-7">
+          {quiz && !outcome ? (
+            <PracticeSession
+              key={quiz.map((q) => q.id).join()}
+              questions={quiz}
+              onFinish={onFinish}
+              onExit={() => setQuiz(null)}
+              exitLabel="Kembali ke materi"
+            />
+          ) : (
+            <>
+              <div>
+                <p className="eyebrow">Latihan sub-materi</p>
+                <h2 className="mt-2 font-display text-[24px] leading-tight">{QUIZ_SIZE} soal untuk mengunci pemahaman</h2>
+                <p className="mt-2 max-w-[620px] text-[15px] leading-[1.6] text-muted">
+                  Lulus bila nilai minimal {PASS_PCT}%: sub-materi mendapat ceklis hijau. Melewati latihan tetap boleh, tetapi statusnya kuning (belum selesai)
+                  dan tidak dihitung untuk sertifikat.
+                </p>
+              </div>
+              {outcome && (
+                <div className={`anim-fade-up flex flex-col gap-1 border-l-4 py-1 pl-4 ${outcome.pass ? "border-ok" : "border-accent"}`} role="status">
+                  <p className={`font-display text-[20px] ${outcome.pass ? "text-ok" : "text-accent-ink"}`}>
+                    {outcome.pass ? `Lulus! Nilai ${Math.round(outcome.pct)}%` : `Nilai ${Math.round(outcome.pct)}%, butuh ${PASS_PCT}%`}
+                  </p>
+                  <p className="text-[15px] text-muted">
+                    {outcome.pass ? "Sub-materi ini mendapat ceklis hijau." : "Baca ulang bagian yang belum dikuasai, lalu ulangi latihan dengan soal yang diacak ulang."}
+                  </p>
+                </div>
+              )}
+              {entry?.status === "selesai" && !outcome && (
+                <p className="text-[15px] font-medium text-ok">Sudah lulus dengan nilai terbaik {Math.round(entry.score ?? 0)}%. Anda boleh mengulang untuk berlatih.</p>
+              )}
+              {error && <p className="text-[14px] text-danger">{error}</p>}
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+                {outcome?.pass ? (
+                  <Link href={nextHref} className="btn btn-accent justify-between">
+                    {next ? `Lanjut: ${next.judul.split(":")[0]}` : "Kembali ke semua materi"} <Icon.Arrow />
+                  </Link>
+                ) : (
+                  <button type="button" onClick={startQuiz} disabled={loading} className="btn btn-accent justify-between">
+                    {outcome || entry?.status === "kurang" ? "Ulangi latihan" : entry?.status === "selesai" ? "Latihan lagi" : "Mulai latihan"} <Icon.Arrow />
+                  </button>
+                )}
+                {outcome?.pass && (
+                  <button type="button" onClick={startQuiz} disabled={loading} className="btn btn-secondary">
+                    Latihan lagi
+                  </button>
+                )}
+                {entry?.status !== "selesai" && !outcome?.pass && (
+                  <button type="button" onClick={skip} className="btn btn-secondary">
+                    Lewati latihan{next ? "" : " dan kembali"}
+                  </button>
+                )}
+              </div>
+            </>
+          )}
+        </section>
+
+        <nav className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:justify-between" aria-label="Navigasi sub-materi">
+          {prev ? (
+            <Link href={`/latihan/${modul.slug}/${prev.slug}`} className="btn btn-secondary justify-start">
+              ← {prev.judul.split(":")[0]}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link href={nextHref} className="btn btn-secondary justify-between">
+              {next.judul.split(":")[0]} <Icon.Arrow />
+            </Link>
+          )}
+        </nav>
+
+        <section className="max-w-[720px] text-[13px] leading-[1.6] text-muted">
+          <p className="font-medium text-fg">Rujukan</p>
+          <ul className="mt-1 list-disc pl-5">
+            {sub.rujukan.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+          <p className="mt-2">Materi ditulis ulang oleh Ambang dari sumber resmi di atas. Selalu cek pengumuman dan kisi-kisi terbaru dari panitia seleksi.</p>
+        </section>
+      </article>
+    </div>
+  );
+}
+
+/** Contoh soal interaktif: pilih jawaban untuk membuka pembahasan. TKP menampilkan bobot tiap opsi. */
+function ContohSoal({ c, n }: { c: Contoh; n: number }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  const done = picked !== null;
+  const max = c.bobot ? Math.max(...c.bobot) : 0;
+  return (
+    <div className="flex flex-col gap-3 border border-edge p-4 md:p-5">
+      <p className="text-[13px] font-medium text-muted">Contoh {n}</p>
+      <p className="text-[17px] leading-[1.55] font-medium [text-wrap:pretty]">{c.soal}</p>
+      <div className="flex flex-col gap-1.5" role="group" aria-label={`Pilihan contoh ${n}`}>
+        {c.opsi.map((o, i) => {
+          const isKey = c.bobot ? c.bobot[i] === max : c.kunci === i;
+          const isPick = picked === i;
+          const tone = !done ? "border-edge hover:border-fg hover:bg-select/40" : isKey ? "border-accent bg-accent/10" : isPick ? "border-danger bg-danger/10" : "border-edge/50 text-muted";
+          return (
+            <button
+              key={i}
+              type="button"
+              disabled={done}
+              onClick={() => setPicked(i)}
+              className={`flex items-start gap-3 border px-3 py-2.5 text-left text-[15px] leading-[1.5] transition-colors disabled:cursor-default ${tone}`}
+            >
+              <span className="w-5 shrink-0 font-display font-semibold">{"ABCDE"[i]}</span>
+              <span className="flex-1">{o}</span>
+              {done && c.bobot && <span className="shrink-0 text-[13px] font-semibold tabular-nums">+{c.bobot[i]}</span>}
+            </button>
+          );
+        })}
+      </div>
+      {done && (
+        <div className="anim-fade-up flex flex-col gap-2 border-l-2 border-accent pl-4" aria-live="polite">
+          <p className="text-[14px] font-semibold">
+            {c.bobot ? `Nilai pilihan Anda: ${c.bobot[picked]} dari ${max}` : picked === c.kunci ? "Benar." : `Belum tepat. Jawaban: ${"ABCDE"[c.kunci ?? 0]}.`}
+          </p>
+          <p className="text-[15px] leading-[1.6]">{c.bahas}</p>
+          <button type="button" className="link self-start text-[13px] text-muted hover:text-fg" onClick={() => setPicked(null)}>
+            Coba lagi
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { checkAnswer, savePractice, type Question } from "@/lib/bank";
 import { scoreAnswers, type Breakdown } from "@/lib/scoring";
 import { AiPanel, ExplainButton, ReportButton } from "./explain";
+import { ReviewList } from "./review-list";
 import { Icon, OptionButton, Spinner, type OptionState } from "./ui";
 
 type Result = { scores: Record<string, number>; explanation: string };
@@ -17,7 +18,20 @@ export function reviewState(q: Question, label: string, picked: string | undefin
   return isPicked ? "wrong" : "muted";
 }
 
-export function PracticeSession({ questions, onExit, local = false }: { questions: Question[]; onExit: () => void; local?: boolean }) {
+export function PracticeSession({
+  questions,
+  onExit,
+  local = false,
+  onFinish,
+  exitLabel = "Pilih kategori lain",
+}: {
+  questions: Question[];
+  onExit: () => void;
+  local?: boolean;
+  /** Dipanggil sekali saat latihan selesai, mis. untuk mencatat progres materi. */
+  onFinish?: (b: Breakdown) => void;
+  exitLabel?: string;
+}) {
   const [idx, setIdx] = useState(0);
   const [picks, setPicks] = useState<Record<string, string>>({});
   const [results, setResults] = useState<Record<string, Result>>({});
@@ -57,8 +71,9 @@ export function PracticeSession({ questions, onExit, local = false }: { question
     }));
     const b = scoreAnswers(scored, picks);
     setDone(b);
+    onFinish?.(b);
     if (!local) savePractice(b, startedAt.current).catch(() => {});
-  }, [questions, results, picks, local]);
+  }, [questions, results, picks, local, onFinish]);
 
   const next = useCallback(() => (idx + 1 < questions.length ? setIdx(idx + 1) : finish()), [idx, questions.length, finish]);
 
@@ -73,14 +88,40 @@ export function PracticeSession({ questions, onExit, local = false }: { question
     return () => window.removeEventListener("keydown", onKey);
   }, [q, res, pick, next, done]);
 
+  const [reviewing, setReviewing] = useState(false);
   const retry = () => {
     setIdx(0);
     setPicks({});
     setResults({});
     setDone(null);
+    setReviewing(false);
     startedAt.current = new Date().toISOString();
   };
-  if (done) return <PracticeSummary b={done} onExit={onExit} onRetry={retry} saved={!local} />;
+  if (done && reviewing)
+    return (
+      <div className="mx-auto flex max-w-[860px] flex-col gap-6 px-5 pb-16 md:px-0">
+        <button type="button" onClick={() => setReviewing(false)} className="link self-start text-[14px] text-muted hover:text-fg">
+          ← Kembali ke hasil
+        </button>
+        <div className="anim-fade-up">
+          <p className="eyebrow">Ringkasan latihan</p>
+          <h2 className="mt-3 font-display text-[32px] leading-[1.1] tracking-[-0.03em] md:text-[40px]">Pembahasan semua soal</h2>
+        </div>
+        <ReviewList
+          items={questions.map((x) => ({ q: x, picked: picks[x.id], scores: results[x.id]?.scores ?? {}, explanation: results[x.id]?.explanation ?? "" }))}
+          aiDisabledReason={local ? "Soal unggahan sekali pakai tidak dikirim ke server, jadi tanpa AI." : undefined}
+        />
+        <div className="flex flex-col gap-2.5 sm:flex-row">
+          <button type="button" onClick={retry} className="btn btn-primary">
+            Latihan lagi
+          </button>
+          <button type="button" onClick={onExit} className="btn btn-secondary">
+            {exitLabel}
+          </button>
+        </div>
+      </div>
+    );
+  if (done) return <PracticeSummary b={done} onExit={onExit} onRetry={retry} onReview={() => (setReviewing(true), window.scrollTo({ top: 0 }))} saved={!local} exitLabel={exitLabel} />;
   if (!q) return null;
 
   return (
@@ -150,7 +191,7 @@ export function PracticeSession({ questions, onExit, local = false }: { question
   );
 }
 
-function PracticeSummary({ b, onExit, onRetry, saved }: { b: Breakdown; onExit: () => void; onRetry: () => void; saved: boolean }) {
+function PracticeSummary({ b, onExit, onRetry, onReview, saved, exitLabel }: { b: Breakdown; onExit: () => void; onRetry: () => void; onReview: () => void; saved: boolean; exitLabel: string }) {
   const score = b.groups.reduce((s, g) => s + g.score, 0);
   const max = b.groups.reduce((s, g) => s + g.max, 0);
   return (
@@ -175,12 +216,15 @@ function PracticeSummary({ b, onExit, onRetry, saved }: { b: Breakdown; onExit: 
         ))}
       </div>
       <p className="text-[14px] text-muted">{saved ? "Ringkasan tersimpan di Statistik (bila sudah masuk atau di mode demo)." : "Latihan sekali pakai: tidak ada yang disimpan."}</p>
-      <div className="flex flex-col gap-2.5 sm:flex-row">
-        <button type="button" onClick={onRetry} className="btn btn-primary justify-between">
-          Latihan lagi <Icon.Arrow />
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+        <button type="button" onClick={onReview} className="btn btn-accent justify-between">
+          Lihat pembahasan semua soal <Icon.Arrow />
         </button>
-        <button type="button" onClick={onExit} className="btn btn-secondary justify-between">
-          Pilih kategori lain <Icon.Arrow />
+        <button type="button" onClick={onRetry} className="btn btn-primary">
+          Latihan lagi
+        </button>
+        <button type="button" onClick={onExit} className="btn btn-secondary">
+          {exitLabel}
         </button>
       </div>
     </div>

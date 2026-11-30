@@ -1,174 +1,144 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { PracticeSession } from "@/components/practice";
-import { LoadError, LoadingOverlay } from "@/components/loading";
-import { Icon, Tip } from "@/components/ui";
-import { DEMO, getCategories, practiceSet, storage, type Category, type Question } from "@/lib/bank";
+import { ProgressBar, StatusIcon, statusText } from "@/components/materi-ui";
+import { Icon } from "@/components/ui";
+import { ALL_SUBS, MODULES, PASS_PCT } from "@/lib/materi";
+import { useProgress } from "@/lib/progress";
+import { stats } from "@/lib/progress-core";
 import { supabase, useUser } from "@/lib/supabase";
 
-const COUNTS = [5, 10, 20];
-
-export default function LatihanPage() {
+export default function MateriPage() {
+  const progress = useProgress();
   const user = useUser();
-  const [cats, setCats] = useState<Category[] | null>(null);
-  const [catError, setCatError] = useState("");
-  const [sel, setSel] = useState("TWK");
-  const [count, setCount] = useState(10);
-  const [questions, setQuestions] = useState<Question[] | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [guestUsed, setGuestUsed] = useState(false);
-
-  useEffect(() => {
-    loadCats();
-    setGuestUsed(storage.get("ambang:guest-used", false));
-  }, []);
-
-  function loadCats() {
-    setCatError("");
-    getCategories()
-      .then(setCats)
-      .catch((e) => setCatError(e.message));
-  }
-
-  const isGuest = !!supabase && user === null;
-  const blocked = isGuest && guestUsed;
-  const parents = (cats ?? []).filter((c) => !c.parent_id);
-
-  const start = async () => {
-    setLoading(true);
-    setError("");
-    try {
-      const qs = await practiceSet(sel, count);
-      if (!qs.length) throw new Error("Belum ada soal terbit di kategori ini.");
-      if (isGuest) storage.set("ambang:guest-used", true);
-      setQuestions(qs);
-      window.scrollTo({ top: 0 });
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  if (questions)
-    return (
-      <div className="pt-4 md:pt-8">
-        <PracticeSession questions={questions} onExit={() => setQuestions(null)} />
-      </div>
-    );
+  const all = stats(ALL_SUBS.map((x) => x.sub.id), progress);
+  // sub-materi pertama yang belum hijau, untuk tombol "Lanjutkan belajar"
+  const next = ALL_SUBS.find((x) => progress[x.sub.id]?.status !== "selesai");
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
-      <div className="anim-fade-up flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="anim-fade-up grid gap-8 lg:grid-cols-[1fr_420px] lg:items-end">
         <div>
-          <p className="eyebrow">Mode latihan</p>
-          <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">Pilih kategori.</h1>
+          <p className="eyebrow">Materi &amp; latihan</p>
+          <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">Belajar per materi.</h1>
+          <p className="mt-4 max-w-[560px] text-[16px] leading-[1.6] text-muted">
+            Baca materi dan contoh soal, lalu kerjakan latihan singkat di setiap sub-materi. Lulus latihan (nilai ≥ {PASS_PCT}%) memberi ceklis hijau.
+            Selesaikan satu modul untuk membuka sertifikatnya.
+          </p>
         </div>
-        <p className="max-w-[420px] text-[16px] leading-[1.55] text-muted">
-          Pembahasan muncul langsung setelah Anda menjawab. Soal TKP dinilai berbobot 1–5, bukan benar-salah.
-        </p>
-      </div>
-
-      {DEMO && (
-        <p className="card px-4 py-3 text-[14px] text-muted">
-          <strong className="text-fg">Mode demo.</strong> Supabase belum dikonfigurasi, jadi yang tampil adalah soal contoh orisinal dan riwayat disimpan di
-          perangkat ini saja.
-        </p>
-      )}
-
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-        {[...parents, ...(user ? [{ id: "PRIBADI", parent_id: null, name: "Soal pribadi saya", tooltip_text: "Soal yang Anda simpan dari unggahan Word/PDF." }] : [])].map(
-          (p, i) => {
-            const subs = (cats ?? []).filter((c) => c.parent_id === p.id);
-            const active = sel === p.id || subs.some((s) => s.id === sel);
-            return (
-              <div
-                key={p.id}
-                style={{ animationDelay: `${i * 60}ms` }}
-                className={`anim-fade-up flex flex-col gap-4 rounded-none border p-5 transition-all duration-300 ${
-                  active ? "inverse border-transparent" : "lift border-line"
-                }`}
-              >
-                <button type="button" onClick={() => setSel(p.id)} className="flex items-start justify-between gap-3 text-left" aria-pressed={sel === p.id}>
-                  <span>
-                    <span className={`font-display text-[14px] font-medium ${active ? "text-accent-ink" : "text-muted"}`}>{p.id === "PRIBADI" ? "Unggahan" : p.id}</span>
-                    <span className="mt-1 block font-display text-[22px] leading-tight tracking-[-0.02em]">{p.name}</span>
-                  </span>
-                  <span className={`mt-1 size-4 shrink-0 rounded-full border-2 transition-colors ${sel === p.id ? "border-accent bg-accent" : "border-line"}`} />
-                </button>
-                {p.tooltip_text && <p className="text-[14px] leading-[1.5] text-muted">{p.tooltip_text}</p>}
-                {subs.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {subs.map((s) => (
-                      <Tip key={s.id} label={s.tooltip_text ?? s.name}>
-                        <button
-                          type="button"
-                          onClick={() => setSel(s.id)}
-                          aria-pressed={sel === s.id}
-                          className={`tag transition-colors ${sel === s.id ? "border-accent bg-accent text-on-accent" : "hover:border-fg"}`}
-                        >
-                          {s.name}
-                        </button>
-                      </Tip>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          },
-        )}
-      </div>
-      {catError && <LoadError message={catError} onRetry={loadCats} />}
-      {cats && !cats.length && (
-        <div className="border border-dashed border-line p-6">
-          <p className="font-medium">Belum ada kategori soal.</p>
-          <p className="mt-1 text-[14px] text-muted">Bank soal di database masih kosong. Superadmin perlu menjalankan npm run import-soal.</p>
-        </div>
-      )}
-      {!cats && !catError && <LoadingOverlay label="Memuat kategori soal" hint="Mengambil TWK, TIU, TKP, dan subkategorinya." />}
-      {loading && <LoadingOverlay label={`Menyiapkan ${count} soal`} hint="Soal diacak dari kategori yang Anda pilih." />}
-
-      <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-3">
-          <span className="text-[14px] text-muted">Jumlah soal</span>
-          <div className="flex rounded-none border border-line p-1" role="radiogroup" aria-label="Jumlah soal">
-            {COUNTS.map((n) => (
-              <button
-                key={n}
-                type="button"
-                role="radio"
-                aria-checked={count === n}
-                onClick={() => setCount(n)}
-                className={`min-w-12 rounded-none px-3 py-2 text-[14px] font-medium transition-colors ${count === n ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
-              >
-                {n}
-              </button>
-            ))}
+        <div className="flex flex-col gap-3 border border-edge bg-surface p-5">
+          <div className="flex items-end justify-between gap-3">
+            <div>
+              <p className="text-[13px] font-medium text-muted">Progres keseluruhan</p>
+              <p className="font-display text-[44px] leading-none tabular-nums">{all.pct}%</p>
+            </div>
+            <p className="text-right text-[13px] text-muted">
+              {all.done} dari {all.total} selesai
+              <br />
+              {all.going} sedang berjalan
+            </p>
           </div>
-        </div>
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <Link href="/unggah" className="link text-[14px] text-muted hover:text-fg">
-            Punya soal sendiri? Unggah Word/PDF
-          </Link>
-          <button type="button" onClick={start} disabled={loading || blocked || !cats?.length} className="btn btn-primary justify-between">
-            Mulai latihan <Icon.Arrow />
-          </button>
+          <ProgressBar done={all.done} going={all.going} total={all.total} thick />
+          {next ? (
+            <Link href={`/latihan/${next.modul.slug}/${next.sub.slug}`} className="btn btn-primary mt-1 justify-between">
+              <span className="truncate">{all.done || all.going ? "Lanjutkan" : "Mulai"}: {next.sub.judul.split(":")[0]}</span>
+              <Icon.Arrow />
+            </Link>
+          ) : (
+            <Link href="/latihan/sertifikat/semua" className="btn btn-accent mt-1 justify-between">
+              Lihat sertifikat lengkap <Icon.Arrow />
+            </Link>
+          )}
+          {supabase && user === null && <p className="text-[13px] text-muted">Progres tersimpan di perangkat ini. Masuk agar progres ikut akun Anda.</p>}
         </div>
       </div>
-      {blocked && (
-        <p className="text-[14px] text-muted">
-          Latihan tamu sudah dipakai.{" "}
-          <Link href="/masuk" className="text-fg underline">
-            Masuk
-          </Link>{" "}
-          untuk lanjut dan menyimpan riwayat.
-        </p>
-      )}
-      {isGuest && !blocked && <p className="text-[14px] text-muted">Mode tamu: satu latihan gratis tanpa login, riwayat tidak disimpan.</p>}
-      {error && <p className="text-[14px] text-danger">{error}</p>}
+
+      <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-muted" aria-label="Keterangan status">
+        <li className="flex items-center gap-2">
+          <StatusIcon size="sm" entry={{ status: "selesai", at: "" }} /> Selesai: lulus latihan
+        </li>
+        <li className="flex items-center gap-2">
+          <StatusIcon size="sm" entry={{ status: "baca", at: "" }} /> Berjalan: dibaca, latihan dilewati, atau belum lulus
+        </li>
+        <li className="flex items-center gap-2">
+          <StatusIcon size="sm" /> Belum dimulai
+        </li>
+      </ul>
+
+      <div className="grid gap-6 xl:grid-cols-2">
+        {MODULES.map((m, mi) => {
+          const s = stats(
+            m.subs.map((x) => x.id),
+            progress,
+          );
+          return (
+            <section key={m.id} className="anim-fade-up flex flex-col border border-edge" style={{ animationDelay: `${mi * 60}ms` }}>
+              <div className="flex flex-col gap-3 border-b border-edge p-5 md:p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="font-display text-[14px] font-semibold text-accent-ink">{m.id}</p>
+                    <h2 className="font-display text-[24px] leading-tight tracking-[-0.02em]">{m.judul}</h2>
+                  </div>
+                  <span className="font-display text-[24px] tabular-nums">{s.pct}%</span>
+                </div>
+                <p className="text-[14px] leading-[1.55] text-muted">{m.ringkas}</p>
+                <ProgressBar done={s.done} going={s.going} total={s.total} />
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
+                  <span>
+                    {s.done}/{s.total} sub-materi selesai
+                  </span>
+                  {s.complete ? (
+                    <Link href={`/latihan/sertifikat/${m.slug}`} className="btn btn-accent py-2 text-[13px]">
+                      Sertifikat {m.id} <Icon.Arrow />
+                    </Link>
+                  ) : (
+                    <span>Sertifikat terbuka setelah semua ceklis hijau</span>
+                  )}
+                </div>
+              </div>
+              <ol>
+                {m.subs.map((sub, i) => {
+                  const e = progress[sub.id];
+                  return (
+                    <li key={sub.id} className="border-b border-line last:border-b-0">
+                      <Link href={`/latihan/${m.slug}/${sub.slug}`} className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface md:px-6">
+                        <StatusIcon entry={e} />
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-medium group-hover:underline">
+                            {i + 1}. {sub.judul}
+                          </span>
+                          <span className={`block text-[13px] ${e?.status === "selesai" ? "text-ok" : e ? "text-accent-ink" : "text-muted"}`}>
+                            {statusText(e)} · ±{sub.menit} menit
+                          </span>
+                        </span>
+                        <span className="shrink-0 text-muted transition-transform group-hover:translate-x-1">
+                          <Icon.Arrow />
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          );
+        })}
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Link href="/latihan/bebas" className="group flex flex-col gap-2 border border-edge p-5 transition-colors hover:bg-surface md:p-6">
+          <span className="font-display text-[20px]">Latihan bebas per kategori</span>
+          <span className="text-[14px] text-muted">Pilih kategori dan jumlah soal sendiri, tanpa memengaruhi progres materi.</span>
+        </Link>
+        <Link
+          href="/latihan/sertifikat/semua"
+          className={`group flex flex-col gap-2 border p-5 transition-colors md:p-6 ${all.complete ? "border-accent hover:bg-surface" : "border-edge hover:bg-surface"}`}
+        >
+          <span className="font-display text-[20px]">Sertifikat lengkap</span>
+          <span className="text-[14px] text-muted">
+            {all.complete ? "Semua materi selesai. Buka dan unduh sertifikat Anda." : `Selesaikan semua ${all.total} sub-materi untuk membukanya (${all.pct}% tercapai).`}
+          </span>
+        </Link>
+      </div>
     </div>
   );
 }

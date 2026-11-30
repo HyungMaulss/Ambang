@@ -2,7 +2,7 @@
 // Menu hanya boleh menunjuk halaman yang benar-benar ada agar navigasi tidak berisi tautan mati.
 export const PAGES = [
   { path: "/", label: "Beranda" },
-  { path: "/latihan", label: "Latihan" },
+  { path: "/latihan", label: "Materi" },
   { path: "/tryout", label: "Tryout" },
   { path: "/excel", label: "Excel Lab" },
   { path: "/statistik", label: "Statistik" },

@@ -34,6 +34,8 @@ const LABELS: Record<string, string> = {
   "latihan.selesai": "Menyelesaikan latihan",
   "tryout.selesai": "Menyelesaikan tryout",
   "excel.dinilai": "Menilai latihan Excel",
+  "materi.selesai": "Menyelesaikan materi",
+  "sertifikat.terbit": "Membuka sertifikat",
 };
 const danger = (a: string) => a.endsWith(".hapus") || a === "akun.nonaktifkan";
 

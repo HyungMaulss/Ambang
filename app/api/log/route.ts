@@ -1,7 +1,7 @@
 import { logActivity, serviceClient, userFromRequest } from "@/lib/admin-server";
 
 // Peristiwa yang boleh dicatat dari browser. Selain ini ditolak, dan pelakunya selalu akun pemilik token (bukan isian klien).
-const ALLOWED = new Set(["auth.masuk", "auth.keluar", "latihan.selesai", "tryout.selesai", "excel.dinilai"]);
+const ALLOWED = new Set(["auth.masuk", "auth.keluar", "latihan.selesai", "tryout.selesai", "excel.dinilai", "materi.selesai", "sertifikat.terbit"]);
 
 export async function POST(req: Request) {
   const admin = serviceClient();

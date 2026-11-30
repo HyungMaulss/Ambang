@@ -19,6 +19,8 @@
   --accent-ink: #8a5a00;
   --select-bg: #e3edff;
   --select-ring: #0b1626;
+  --ok: #15803d;
+  --on-ok: #ffffff;
   --danger: #b3412e;
   --glow: rgb(31 111 178 / 0.08);
   color-scheme: light;
@@ -34,6 +36,8 @@
   --accent-ink: #f2c14e;
   --select-bg: #1b3a66;
   --select-ring: #f2c14e;
+  --ok: #4ade80;
+  --on-ok: #0b1626;
   --danger: #ff9e8f;
   --glow: rgb(124 195 238 / 0.12);
   color-scheme: dark;
@@ -51,6 +55,8 @@
   --accent-ink: #f2c14e;
   --select-bg: #1b3a66;
   --select-ring: #f2c14e;
+  --ok: #4ade80;
+  --on-ok: #0b1626;
   background-color: var(--bg);
   color: var(--fg);
 }
@@ -65,6 +71,8 @@
   --accent-ink: #8a5a00;
   --select-bg: #e3edff;
   --select-ring: #0b1626;
+  --ok: #15803d;
+  --on-ok: #ffffff;
 }
 
 @theme inline {
@@ -76,6 +84,8 @@
   --color-edge: var(--edge);
   --color-select: var(--select-bg);
   --color-select-ring: var(--select-ring);
+  --color-ok: var(--ok);
+  --color-on-ok: var(--on-ok);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-accent-ink: var(--accent-ink);
@@ -418,5 +428,48 @@ dialog[open] {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Sertifikat: saat dicetak/disimpan PDF hanya kertas sertifikat yang tampil, A4 lanskap, warna tetap */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  /* animasi transform yang tertahan (fill-mode) membuat induk menjadi acuan posisi fixed, sehingga kertas bergeser */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .print-area {
+    position: fixed;
+    inset: 0;
+    width: 100vw !important;
+    height: 100vh;
+    max-width: none !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* kertas memenuhi satu halaman A4 lanskap persis */
+  .print-area > div {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    box-shadow: none;
   }
 }

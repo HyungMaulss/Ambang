@@ -104,3 +104,33 @@ test("menuForPath: beranda hanya cocok persis, menu lain cocok awalan terpanjang
   assert.equal(menuForPath(menus, "/excellent"), undefined);
   assert.equal(menuForPath(menus, "/admin"), undefined);
 });
+
+test("progres materi: status tidak turun, nilai terbaik disimpan, persen dari yang selesai", async () => {
+  const { mergeEntry, quizStatus, stats } = await import("./progress-core.ts");
+  const done = { status: "selesai" as const, score: 80, at: "2026-01-02" };
+  assert.deepEqual(mergeEntry(done, { status: "baca", at: "2026-01-03" }), { ...done, at: "2026-01-03" });
+  assert.equal(mergeEntry({ status: "kurang", score: 40, at: "a" }, { status: "kurang", score: 20, at: "b" })?.score, 40);
+  assert.equal(quizStatus(60, 60), "selesai");
+  assert.equal(quizStatus(59.9, 60), "kurang");
+  const s = stats(["A", "B", "C", "D"], { A: done, B: { status: "lewati", at: "x" } });
+  assert.deepEqual(s, { total: 4, done: 1, going: 1, pct: 25, complete: false });
+});
+
+test("materi: setiap sub-materi punya id bank soal yang valid, slug unik, dan contoh soal yang konsisten", async () => {
+  const { MODULES } = await import("./materi/index.ts");
+  const { readFileSync } = await import("node:fs");
+  const cats = new Set(JSON.parse(readFileSync(new URL("../data/soal-contoh.json", import.meta.url), "utf8")).categories.map((c: { id: string }) => c.id));
+  for (const m of MODULES) {
+    const slugs = new Set(m.subs.map((s) => s.slug));
+    assert.equal(slugs.size, m.subs.length, `slug ganda di ${m.id}`);
+    for (const s of m.subs) {
+      assert.ok(cats.has(s.id), `${s.id} tidak ada di kategori bank soal`);
+      assert.ok(s.bagian.length && s.contoh.length, `${s.id} tanpa isi`);
+      for (const c of s.contoh) {
+        assert.equal(c.opsi.length, 5, `${s.id}: opsi harus 5`);
+        if (c.bobot) assert.equal(c.bobot.length, 5);
+        else assert.ok(c.kunci !== undefined && c.kunci >= 0 && c.kunci < 5, `${s.id}: kunci tidak valid`);
+      }
+    }
+  }
+});
