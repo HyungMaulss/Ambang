@@ -181,7 +181,16 @@ test("formasi: CSV, normalisasi, kecocokan jurusan, rekomendasi, kesiapan", asyn
   assert.equal(f.instansiInfo("Kementerian Hak Asasi Manusia").singkat, "KemenHAM");
   assert.equal(f.instansiInfo("Pemerintah Kota Bandung").singkat, "PKB");
   assert.equal(f.matchJurusan("S-1 Akuntansi; S-1 Manajemen", "S1 Akuntansi"), 2);
-  assert.equal(f.matchJurusan("S-1 Teknik Informatika", "Informatika"), 2);
+  assert.equal(f.matchJurusan("S-1 Teknik Informatika", "Informatika"), 1); // mirip, bukan prodi yang sama
+  assert.equal(f.matchJurusan("S-1 Informatika; S-1 Teknik Informatika", "S-1 Informatika"), 2);
+  assert.equal(f.prodiSama("S-1 Teknik Informatika", "S-1 Informatika"), false);
+  assert.equal(f.prodiSama("S-1 Informatika", "S1 informatika"), true);
+  assert.equal(f.prodiSama("D-III Informatika", "Informatika"), true); // tanpa jenjang = jenjang apa saja
+  const re = new RegExp(f.polaProdi("S-1 Informatika"), "i");
+  assert.ok(re.test("S-1 Sistem Informasi; S-1 Informatika; S-1 Ilmu Komputer"));
+  assert.ok(!re.test("S-1 Teknik Informatika; D-IV Informatika"));
+  assert.ok(new RegExp(f.polaProdi("Informatika"), "i").test("D-IV Informatika"));
+  assert.ok(!new RegExp(f.polaProdi("Informatika"), "i").test("S-1 Manajemen Informatika"));
   assert.equal(f.matchJurusan("S-1 Teknik Informatika", "Sastra Inggris"), 0);
   const rek = f.rekomendasi(items, "akuntansi");
   assert.equal(rek.length, 1);

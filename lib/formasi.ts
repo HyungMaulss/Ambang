@@ -202,15 +202,40 @@ export function guessJenjang(p: string) {
   return ({ "D-1": "D-I", "D-2": "D-II", "D-3": "D-III", "D-4": "D-IV" } as Record<string, string>)[j] ?? (j === "SLTA" ? "SMA" : j);
 }
 
-/** Kecocokan kualifikasi dengan jurusan pengguna: 2 = frasa persis ada, 1 = semua kata penting ada, 0 = tidak cocok. */
+// Awalan jenjang di nama prodi: "S-1 ", "D-III ", "SMK ", "Profesi ".
+const JENJANG_AWAL = /^((s|d)\s*-?\s*[0-9iv]+|sma|smk|slta|profesi)\s+/i;
+const normProdi = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\b([sd]) (\d|i{1,3}v?|iv)\b/g, "$1$2")
+    .trim();
+export const tanpaJenjang = (p: string) => p.trim().replace(JENJANG_AWAL, "");
+
+/** Prodi sama persis: "S-1 Informatika" ≠ "S-1 Teknik Informatika". Jurusan tanpa jenjang cocok dengan jenjang apa saja. */
+export function prodiSama(prodi: string, jurusan: string) {
+  const j = jurusan.trim();
+  if (!j) return false;
+  return JENJANG_AWAL.test(j) ? normProdi(prodi) === normProdi(j) : normProdi(tanpaJenjang(prodi)) === normProdi(j);
+}
+
+/** Regex Postgres (dipakai dengan imatch) untuk mencari prodi yang persis sama di kolom pendidikan "A; B; C". */
+export function polaProdi(jurusan: string) {
+  const j = jurusan.trim();
+  if (!j) return "";
+  const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+  const m = j.match(JENJANG_AWAL);
+  const jenjang = m ? m[1].replace(/^([a-z]+)\s*-?\s*/i, (_, h: string) => `${esc(h)}\\s*-?\\s*`) : "(([a-z]{1,3}\\s*-?\\s*[0-9iv]+)|sma|smk|slta|profesi)";
+  return `(^|;|\\n)\\s*${m ? jenjang + "\\s+" : `(${jenjang}\\s+)?`}${esc(tanpaJenjang(j))}\\s*(;|\\n|$)`;
+}
+
+/** Kecocokan kualifikasi dengan jurusan pengguna: 2 = prodinya tercantum persis, 1 = hanya mirip (mis. Teknik Informatika), 0 = tidak. */
 export function matchJurusan(pendidikan: string, jurusan: string) {
-  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  const p = norm(pendidikan);
-  const j = norm(jurusan.replace(/^(s|d)\s*-?\s*[0-9iv]+\s*/i, ""));
+  const j = normProdi(tanpaJenjang(jurusan));
   if (!j) return 0;
-  if (p.includes(j)) return 2;
-  const words = j.split(" ").filter((w) => w.length > 2 && !["ilmu", "dan", "pendidikan"].includes(w));
-  return words.length && words.every((w) => p.includes(w)) ? 1 : 0;
+  const list = pendidikan.split(/[;\n]+/);
+  if (list.some((p) => prodiSama(p, jurusan))) return 2;
+  return list.some((p) => normProdi(p).includes(j)) ? 1 : 0;
 }
 
 export const hanyaCat = (f: Pick<Formasi, "tes_tambahan">) => !f.tes_tambahan.trim();
@@ -219,14 +244,14 @@ export const hanyaCat = (f: Pick<Formasi, "tes_tambahan">) => !f.tes_tambahan.tr
 export function rekomendasi(list: Formasi[], jurusan: string, limit = 6) {
   return list
     .map((f) => ({ f, cocok: matchJurusan(f.pendidikan, jurusan), r: rasio(f.kebutuhan, f.jml_prodi) }))
-    .filter((x) => x.cocok > 0)
+    .filter((x) => x.cocok === 2) // hanya prodi yang tercantum persis
     .sort((a, b) => b.cocok - a.cocok || (b.r ?? 0) - (a.r ?? 0) || b.f.kebutuhan - a.f.kebutuhan)
     .slice(0, limit)
     .map(({ f, cocok, r }) => ({
       f,
       rasio: r,
       alasan: [
-        cocok === 2 ? "Jurusanmu tercantum" : "Kualifikasi mirip, cek persis",
+        "Jurusanmu tercantum",
         r !== null ? `Rasio ${fmtRasio(r)}` : "",
         f.kebutuhan >= 10 ? `Kuota ${f.kebutuhan}` : "",
         hanyaCat(f) ? "Cukup tes CAT" : "",
