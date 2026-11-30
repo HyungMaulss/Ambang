@@ -1,4 +1,5 @@
 import { TWK_LEMBAGA, TWK_SEJARAH } from "./tambahan.ts";
+import { TWK_HAM } from "./tambahan-2.ts";
 import type { Modul } from "./types.ts";
 
 export const TWK: Modul = {
@@ -79,6 +80,7 @@ export const TWK: Modul = {
       rujukan: ["UUD NRI Tahun 1945 (naskah setelah amandemen keempat)", "Keppres No. 24 Tahun 2016 tentang Hari Lahir Pancasila", "Kisi-kisi SKD CPNS dalam KepmenPANRB tentang nilai ambang batas SKD"],
     },
     TWK_LEMBAGA,
+    TWK_HAM,
     {
       id: "TWK-NAS",
       slug: "nasionalisme",

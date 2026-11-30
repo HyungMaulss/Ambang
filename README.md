@@ -14,7 +14,7 @@ Tanpa `.env.local`, aplikasi berjalan dalam **mode demo**: 146 soal orisinal (`d
 
 ## Aktifkan Supabase + AI
 
-1. Buat proyek di Supabase, buka **SQL Editor**, jalankan `supabase/schema.sql`, lalu `supabase/rbac.sql` (tabel master role & menu) `supabase/logs.sql` (log aktivitas), dan `supabase/progress.sql` (progres materi ikut akun; tanpa tabel ini progres tersimpan di perangkat).
+1. Buat proyek di Supabase, buka **SQL Editor**, jalankan `supabase/schema.sql`, lalu `supabase/rbac.sql` (tabel master role & menu) `supabase/logs.sql` (log aktivitas), dan `supabase/progress.sql` (progres materi ikut akun; tanpa tabel ini progres tersimpan di perangkat), dan `supabase/formasi.sql` (data Cek Formasi, diisi lewat Admin → Data formasi dengan CSV).
 2. Salin `.env.example` menjadi `.env.local`, lalu isi URL, anon key, service role key, dan `GEMINI_API_KEY` (dari Google AI Studio).
 3. Impor kategori dan semua soal bawaan: `npm run import-soal` (file CSV/JSON lain: `npm run import-soal -- soal.csv`; formatnya ada di kepala `scripts/import-soal.mjs`).
 4. Buat superadmin: `npm run create-superadmin -- email@anda.com "SandiKuat123" "Nama Anda"`. Masuk di `/masuk` (tab Kata sandi), lalu buka `/admin`: **Master akun** (buat, ubah role, atur ulang kata sandi, nonaktifkan, hapus, lihat riwayat skor), **Master role** (role dan menu yang boleh diakses), **Master menu** (menu navigasi, urutan, aktif/nonaktif), dan **Log aktivitas** (masuk/keluar, perubahan akun/role/menu, latihan, tryout, dan nilai Excel). Bila email sudah terdaftar, tambahkan `--reset-sandi` untuk sekaligus mengganti kata sandinya; di PowerShell jalankan langsung `node --env-file=.env.local scripts/create-superadmin.mjs <email> "<sandi>" "<nama>" --reset-sandi` karena PowerShell membuang `--` sebelum argumen npm.
@@ -22,6 +22,8 @@ Tanpa `.env.local`, aplikasi berjalan dalam **mode demo**: 146 soal orisinal (`d
 6. Di Vercel, isi env yang sama. `SUPABASE_SERVICE_ROLE_KEY` dan `GEMINI_API_KEY` **jangan** diberi awalan `NEXT_PUBLIC_`.
 
 ## Keputusan desain penting
+
+- **Formasi (`/formasi`)**: BKN menolak akses otomatis ke API formasinya ("bot access not allowed"), jadi data tidak ditarik dari SSCASN. Superadmin mengimpor CSV dari SSCASN/pengumuman resmi di Admin → Data formasi. "Saring pilihanku" mengadaptasi cara saring dari panduan Pilih Formasi CPNS @asn.motion (rasio = kuota ÷ jumlah prodi, tiga pertanyaan, peringkat); rasio hanya alat bantu.
 
 - **Materi (LMS) di `/latihan`**: 4 modul (TWK, TIU, TKP, Psikotes) dengan 15 sub-materi di `lib/materi/`. Tiap sub-materi berisi penjelasan, contoh soal interaktif, dan latihan 5 soal dari bank soal. Lulus latihan (nilai ≥ 60%) = ceklis hijau; dibuka, dilewati, atau belum lulus = kuning. Sertifikat per modul dan sertifikat lengkap terbuka setelah semua sub-materi hijau, bisa dicetak atau disimpan PDF. Latihan bebas per kategori pindah ke `/latihan/bebas`.
 - **Sumber materi**: ditulis orisinal dari sumber resmi publik (UUD 1945, undang-undang, kisi-kisi SKD). Peraturan perundang-undangan bukan ciptaan yang dilindungi (UU 28/2014 Pasal 42); modul bimbel dan PDF pihak lain tidak disalin.

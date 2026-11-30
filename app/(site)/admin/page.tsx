@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AdminHeader, Badge, DangerZone, Drawer, Notice, Stats } from "@/components/admin-ui";
-import { LoadError, LoadingOverlay } from "@/components/loading";
+import { InlineLoader, LoadError, LoadingOverlay } from "@/components/loading";
 import { Spinner } from "@/components/ui";
 import type { Breakdown } from "@/lib/scoring";
 import { authedFetch, supabase, useUser } from "@/lib/supabase";
@@ -363,11 +363,7 @@ function UserDetail({ id, self, roles, onChanged, onDeleted }: { id: string; sel
 
   if (error) return <LoadError message={error} onRetry={load} />;
   if (!d)
-    return (
-      <div className="flex items-center justify-center gap-2 py-16 text-muted" role="status">
-        <Spinner /> Memuat detail akun…
-      </div>
-    );
+    return <InlineLoader label="Memuat detail akun…" minHeight={420} />;
 
   const tryouts = d.attempts.filter((a) => a.mode === "tryout" && a.score_breakdown);
   const practices = d.attempts.filter((a) => a.mode === "practice" && a.score_breakdown);

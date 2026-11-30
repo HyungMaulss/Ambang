@@ -10,6 +10,7 @@ const TABS = [
   { href: "/admin", label: "Master akun", hint: "Akun & riwayat skor" },
   { href: "/admin/role", label: "Master role", hint: "Hak akses menu" },
   { href: "/admin/menu", label: "Master menu", hint: "Navigasi situs" },
+  { href: "/admin/formasi", label: "Data formasi", hint: "Impor CSV formasi" },
   { href: "/admin/log", label: "Log aktivitas", hint: "Jejak aksi pengguna" },
 ];
 

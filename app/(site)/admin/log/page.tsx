@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AdminHeader, Badge } from "@/components/admin-ui";
-import { LoadError } from "@/components/loading";
+import { InlineLoader, LoadError } from "@/components/loading";
 import { Spinner } from "@/components/ui";
 import { authedFetch } from "@/lib/supabase";
 
@@ -31,6 +31,8 @@ const LABELS: Record<string, string> = {
   "menu.buat": "Membuat menu",
   "menu.ubah": "Mengubah menu",
   "menu.hapus": "Menghapus menu",
+  "formasi.impor": "Mengimpor data formasi",
+  "formasi.hapus": "Menghapus data formasi",
   "latihan.selesai": "Menyelesaikan latihan",
   "tryout.selesai": "Menyelesaikan tryout",
   "excel.dinilai": "Menilai latihan Excel",
@@ -122,9 +124,7 @@ export default function LogPage() {
       {error && <LoadError message={error} onRetry={() => fetchLogs()} />}
 
       {!logs && !error && (
-        <div className="flex items-center justify-center gap-2 py-16 text-muted" role="status">
-          <Spinner /> Memuat log…
-        </div>
+        <InlineLoader label="Memuat log aktivitas…" />
       )}
 
       {logs && !logs.length && !error && (

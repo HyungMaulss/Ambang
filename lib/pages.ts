@@ -5,6 +5,7 @@ export const PAGES = [
   { path: "/latihan", label: "Materi" },
   { path: "/tryout", label: "Tryout" },
   { path: "/excel", label: "Excel Lab" },
+  { path: "/formasi", label: "Formasi" },
   { path: "/statistik", label: "Statistik" },
   { path: "/unggah", label: "Unggah soal" },
 ] as const;

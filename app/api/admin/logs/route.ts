@@ -5,7 +5,7 @@ const PAGE = 50;
 const GROUPS: Record<string, string[]> = {
   login: ["auth."],
   akun: ["akun."],
-  akses: ["role.", "menu."],
+  akses: ["role.", "menu.", "formasi."],
   belajar: ["latihan.", "tryout.", "excel.", "materi.", "sertifikat."],
 };
 

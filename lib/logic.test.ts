@@ -148,3 +148,53 @@ test("streak, grafik 7 hari, dan kalimat penyemangat", async () => {
   assert.match(cheer({ done: 0, going: 0, total: 18, streak: 0 }), /Mulai dari satu/);
   assert.match(cheer({ done: 18, going: 0, total: 18, streak: 5 }), /Semua materi beres/);
 });
+
+test("contoh soal tambahan hanya untuk sub-materi yang ada", async () => {
+  const { MODULES } = await import("./materi/index.ts");
+  const { CONTOH_EXTRA } = await import("./materi/tambahan-2.ts");
+  const ids = new Set(MODULES.flatMap((m) => m.subs.map((s) => s.id)));
+  for (const k of Object.keys(CONTOH_EXTRA)) assert.ok(ids.has(k), `CONTOH_EXTRA berisi id tak dikenal: ${k}`);
+});
+
+test("formasi: CSV, normalisasi, kecocokan jurusan, rekomendasi, kesiapan", async () => {
+  const f = await import("./formasi.ts");
+  const csv = 'Instansi;Jabatan;Lokasi;Kualifikasi Pendidikan;Jumlah Kebutuhan;Tes Tambahan\n"Kementerian A";Analis Keuangan;Jakarta;"S-1 Akuntansi; S-1 Manajemen";12;-\nPemkab B;Pranata Komputer;"Kab. B, Jawa";S-1 Teknik Informatika;3;Tes praktik\n;;;;;\n';
+  const rows = f.parseCsv(csv);
+  assert.equal(rows.length, 3); // baris kosong dibuang
+  assert.equal(rows[1][3], "S-1 Akuntansi; S-1 Manajemen"); // titik koma di dalam kutip tidak memecah
+  const { items, errors } = f.toFormasi(rows, 2026);
+  assert.equal(errors.length, 0);
+  assert.equal(items[0].jenjang, "S-1");
+  assert.equal(items[0].tes_tambahan, ""); // "-" berarti tidak ada tes tambahan
+  assert.equal(items[1].lokasi, "Kab. B, Jawa");
+  assert.equal(f.matchJurusan("S-1 Akuntansi; S-1 Manajemen", "S1 Akuntansi"), 2);
+  assert.equal(f.matchJurusan("S-1 Teknik Informatika", "Informatika"), 2);
+  assert.equal(f.matchJurusan("S-1 Teknik Informatika", "Sastra Inggris"), 0);
+  const rek = f.rekomendasi(items, "akuntansi");
+  assert.equal(rek.length, 1);
+  assert.deepEqual(rek[0].alasan, ["Jurusanmu tercantum", "Rasio 6,00", "Kuota 12", "Cukup tes CAT"]);
+  assert.equal(f.toFormasi([["nama", "jabatan"]], 2026).errors.length, 1);
+  assert.equal(f.kesiapan({ best: null, materiPct: 0, tryoutCount: 0 }).level, "Baru mulai");
+  assert.equal(f.kesiapan({ best: { total: 400, passed: true }, materiPct: 80, tryoutCount: 3 }).level, "Siap bersaing");
+  assert.equal(f.guessJenjang("D3 Keperawatan"), "D-III");
+});
+
+test("saring pilihanku mengikuti contoh lengkap A–I (rasio, coret, peringkat)", async () => {
+  const { saring, countProdi, guessPusatDaerah } = await import("./formasi.ts");
+  type J = "" | "ya" | "tidak" | "tidak-ada";
+  const mk = (id: string, kuota: number, prodi: number, j: J, sy: J, lo: J) =>
+    ({ id, jabatan: id, instansi: "", pusat_daerah: "", lokasi: "", kuota, prodi, syarat: "", jurusan: j, syaratSiap: sy, lokasiSiap: lo, catatan: "" }) as const;
+  const list = [
+    mk("A", 5, 4, "ya", "tidak-ada", "ya"), mk("B", 8, 16, "ya", "tidak", "ya"), mk("C", 1, 1, "ya", "tidak-ada", "ya"),
+    mk("D", 4, 2, "ya", "tidak-ada", "tidak"), mk("E", 6, 15, "ya", "tidak-ada", "ya"), mk("F", 3, 2, "ya", "tidak-ada", "ya"),
+    mk("G", 2, 5, "ya", "tidak", "tidak"), mk("H", 7, 4, "ya", "tidak", "ya"), mk("I", 10, 2, "tidak", "tidak-ada", "ya"),
+  ];
+  const h = saring(list.map((x) => ({ ...x })));
+  assert.deepEqual(h.map((x) => x.peringkat), [2, null, 3, null, 4, 1, null, null, null]);
+  assert.equal(h[6].alasan, "syarat belum siap, lokasi belum siap");
+  assert.equal(h[8].alasan, "jurusan beda");
+  assert.equal(saring([{ ...list[0], kuota: null }])[0].status, "Lengkapi dulu");
+  assert.equal(countProdi("S-1 Akuntansi; S-1 Manajemen;\nS-1 Ekonomi"), 3);
+  assert.equal(guessPusatDaerah("Pemerintah Kabupaten Sleman"), "Daerah");
+  assert.equal(guessPusatDaerah("Kementerian Keuangan"), "Pusat");
+});

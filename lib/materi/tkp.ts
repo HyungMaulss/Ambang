@@ -1,3 +1,4 @@
+import { TKP_KARAKTER } from "./tambahan-2.ts";
 import type { Bagian, Modul } from "./types.ts";
 
 // Bagian pembuka yang sama untuk setiap sub-materi TKP: cara penilaian berbobot.
@@ -234,5 +235,6 @@ export const TKP: Modul = {
       ],
       rujukan: ["Kisi-kisi SKD CPNS: karakteristik pribadi (anti radikalisme)", "UUD NRI Tahun 1945"],
     },
+    TKP_KARAKTER,
   ],
 };

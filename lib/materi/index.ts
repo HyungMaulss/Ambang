@@ -1,4 +1,5 @@
 import { PSI } from "./psi.ts";
+import { CONTOH_EXTRA } from "./tambahan-2.ts";
 import { TIU } from "./tiu.ts";
 import { TKP } from "./tkp.ts";
 import { TWK } from "./twk.ts";
@@ -6,7 +7,11 @@ import type { Modul, SubMateri } from "./types.ts";
 
 export type { Bagian, Contoh, Modul, SubMateri } from "./types.ts";
 
-export const MODULES: Modul[] = [TWK, TIU, TKP, PSI];
+// contoh soal tambahan digabung ke sub-materinya
+export const MODULES: Modul[] = [TWK, TIU, TKP, PSI].map((m) => ({
+  ...m,
+  subs: m.subs.map((s) => ({ ...s, contoh: [...s.contoh, ...(CONTOH_EXTRA[s.id] ?? [])] })),
+}));
 
 /** Nilai minimal latihan sub-materi agar dihitung selesai (ceklis hijau). */
 export const PASS_PCT = 60;

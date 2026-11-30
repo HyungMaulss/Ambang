@@ -1,0 +1,225 @@
+// Logika formasi tanpa React/Supabase (bisa dites): baca CSV impor admin, normalisasi baris, kecocokan jurusan,
+// rekomendasi, kesiapan, dan "Saring pilihanku" (cara saring diadaptasi dari panduan Pilih Formasi @asn.motion).
+
+export type Formasi = {
+  id?: number;
+  tahun: number;
+  instansi: string;
+  jabatan: string;
+  lokasi: string;
+  pendidikan: string; // kualifikasi, mis. "S-1 Akuntansi; S-1 Manajemen"
+  jenjang: string; // SMA, D-III, S-1, S-2, ...
+  jenis_formasi: string; // Umum, Cumlaude, Disabilitas, ...
+  kebutuhan: number; // kuota
+  jml_prodi: number; // jumlah prodi yang boleh melamar (0 = belum diketahui)
+  pusat_daerah: string; // Pusat (kementerian/lembaga) atau Daerah (pemprov/pemkab/pemkot)
+  syarat: string; // syarat tambahan, mis. TOEFL, STR; kosong = tidak ada
+  tes_tambahan: string; // kosong = hanya tes CAT (SKD & SKB berbasis CAT)
+};
+
+/** CSV sederhana yang aman untuk tanda kutip dan baris baru dalam kutip. Pemisah koma atau titik koma dideteksi dari baris judul. */
+export function parseCsv(text: string): string[][] {
+  const src = text.replace(/^﻿/, "");
+  const nl = src.indexOf("\n");
+  const firstLine = nl === -1 ? src : src.slice(0, nl);
+  const sep = (firstLine.match(/;/g)?.length ?? 0) > (firstLine.match(/,/g)?.length ?? 0) ? ";" : ",";
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = "";
+  let quoted = false;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (quoted) {
+      if (c === '"' && src[i + 1] === '"') (cell += '"', i++);
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === sep) (row.push(cell), (cell = ""));
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && src[i + 1] === "\n") i++;
+      row.push(cell);
+      if (row.some((x) => x.trim() !== "")) rows.push(row);
+      row = [];
+      cell = "";
+    } else cell += c;
+  }
+  row.push(cell);
+  if (row.some((x) => x.trim() !== "")) rows.push(row);
+  return rows;
+}
+
+// Nama kolom yang diterima (huruf kecil tanpa spasi/tanda baca) → kolom tabel. Termasuk nama kolom ala Excel @asn.motion.
+const ALIASES: Record<string, keyof Formasi> = {
+  tahun: "tahun",
+  instansi: "instansi",
+  namainstansi: "instansi",
+  jabatan: "jabatan",
+  namajabatan: "jabatan",
+  namajabatanformasi: "jabatan",
+  lokasi: "lokasi",
+  unitkerja: "lokasi",
+  lokasiformasi: "lokasi",
+  lokasipenempatan: "lokasi",
+  pendidikan: "pendidikan",
+  kualifikasipendidikan: "pendidikan",
+  jurusan: "pendidikan",
+  prodi: "pendidikan",
+  jenjang: "jenjang",
+  jenjangpendidikan: "jenjang",
+  jenisformasi: "jenis_formasi",
+  jenis: "jenis_formasi",
+  kebutuhan: "kebutuhan",
+  kuota: "kebutuhan",
+  jumlahkebutuhan: "kebutuhan",
+  jumlahformasi: "kebutuhan",
+  formasi: "kebutuhan",
+  jmlprodi: "jml_prodi",
+  jmlprodibolehdaftar: "jml_prodi",
+  jumlahprodi: "jml_prodi",
+  pusatdaerah: "pusat_daerah",
+  syarat: "syarat",
+  syarattambahan: "syarat",
+  testambahan: "tes_tambahan",
+  seleksitambahan: "tes_tambahan",
+  tahapantambahan: "tes_tambahan",
+};
+const key = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+
+export const TEMPLATE_HEADER = "tahun,instansi,jabatan,pusat_daerah,lokasi,pendidikan,jenjang,jenis_formasi,kebutuhan,jml_prodi,syarat,tes_tambahan";
+
+/** Banyak prodi dalam teks kualifikasi (dipisah titik koma atau baris baru). */
+export const countProdi = (p: string) =>
+  p
+    .split(/[;\n]+/)
+    .map((x) => x.trim())
+    .filter(Boolean).length;
+const dash = (v: string) => v.replace(/^(-|tidak ada|tidak|none)$/i, "");
+const num = (v: string) => Math.max(0, Math.round(Number(v.replace(/[^\d]/g, "")) || 0));
+
+/** Rasio kursi per prodi (alat bantu dari panduan @asn.motion, bukan aturan resmi). null bila jumlah prodi belum diketahui. */
+export const rasio = (kuota: number, prodi: number) => (prodi > 0 ? kuota / prodi : null);
+export const fmtRasio = (r: number | null) => (r === null ? "-" : r.toFixed(2).replace(".", ","));
+
+/** Ubah hasil CSV jadi baris formasi + daftar kesalahan per baris (nomor baris sesuai file). */
+export function toFormasi(rows: string[][], defaultYear: number) {
+  const [head, ...body] = rows;
+  const cols = (head ?? []).map((h) => ALIASES[key(h)]);
+  const missing = (["instansi", "jabatan", "pendidikan"] as const).filter((c) => !cols.includes(c));
+  if (missing.length) return { items: [] as Formasi[], errors: [`Kolom wajib tidak ada: ${missing.join(", ")}.`] };
+  const items: Formasi[] = [];
+  const errors: string[] = [];
+  body.forEach((r, i) => {
+    const get = (c: keyof Formasi) => (r[cols.indexOf(c)] ?? "").trim();
+    const pendidikan = get("pendidikan");
+    const f: Formasi = {
+      tahun: Number(get("tahun")) || defaultYear,
+      instansi: get("instansi"),
+      jabatan: get("jabatan"),
+      lokasi: get("lokasi"),
+      pendidikan,
+      jenjang: get("jenjang") || guessJenjang(pendidikan),
+      jenis_formasi: get("jenis_formasi") || "Umum",
+      kebutuhan: num(get("kebutuhan")),
+      jml_prodi: num(get("jml_prodi")) || countProdi(pendidikan),
+      pusat_daerah: get("pusat_daerah") || guessPusatDaerah(get("instansi")),
+      syarat: dash(get("syarat")),
+      tes_tambahan: dash(get("tes_tambahan")),
+    };
+    if (!f.instansi || !f.jabatan || !f.pendidikan) errors.push(`Baris ${i + 2}: instansi, jabatan, dan pendidikan wajib diisi.`);
+    else items.push(f);
+  });
+  return { items, errors };
+}
+
+/** Kementerian/lembaga = Pusat; pemerintah provinsi/kabupaten/kota = Daerah. */
+export function guessPusatDaerah(instansi: string) {
+  if (!instansi) return "";
+  return /(pemerintah (provinsi|kabupaten|kota)|pemprov|pemkab|pemkot|kabupaten|provinsi|\bkota\b)/i.test(instansi) ? "Daerah" : "Pusat";
+}
+
+/** Tebak jenjang dari teks kualifikasi, mis. "S-1 Akuntansi" → "S-1". */
+export function guessJenjang(p: string) {
+  const m = p.toUpperCase().match(/\b(SMA|SMK|SLTA|D-?I{1,3}V?|D-?[1-4]|S-?[1-3])\b/);
+  if (!m) return "";
+  const j = m[1].replace(/^D-?/, "D-").replace(/^S-?/, "S-");
+  return ({ "D-1": "D-I", "D-2": "D-II", "D-3": "D-III", "D-4": "D-IV" } as Record<string, string>)[j] ?? (j === "SLTA" ? "SMA" : j);
+}
+
+/** Kecocokan kualifikasi dengan jurusan pengguna: 2 = frasa persis ada, 1 = semua kata penting ada, 0 = tidak cocok. */
+export function matchJurusan(pendidikan: string, jurusan: string) {
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const p = norm(pendidikan);
+  const j = norm(jurusan.replace(/^(s|d)\s*-?\s*[0-9iv]+\s*/i, ""));
+  if (!j) return 0;
+  if (p.includes(j)) return 2;
+  const words = j.split(" ").filter((w) => w.length > 2 && !["ilmu", "dan", "pendidikan"].includes(w));
+  return words.length && words.every((w) => p.includes(w)) ? 1 : 0;
+}
+
+export const hanyaCat = (f: Pick<Formasi, "tes_tambahan">) => !f.tes_tambahan.trim();
+
+/** Urutan rekomendasi: kecocokan jurusan, lalu rasio kursi per prodi, lalu kuota. Alasan ditampilkan apa adanya. */
+export function rekomendasi(list: Formasi[], jurusan: string, limit = 6) {
+  return list
+    .map((f) => ({ f, cocok: matchJurusan(f.pendidikan, jurusan), r: rasio(f.kebutuhan, f.jml_prodi) }))
+    .filter((x) => x.cocok > 0)
+    .sort((a, b) => b.cocok - a.cocok || (b.r ?? 0) - (a.r ?? 0) || b.f.kebutuhan - a.f.kebutuhan)
+    .slice(0, limit)
+    .map(({ f, cocok, r }) => ({
+      f,
+      rasio: r,
+      alasan: [
+        cocok === 2 ? "Jurusanmu tercantum" : "Kualifikasi mirip, cek persis",
+        r !== null ? `Rasio ${fmtRasio(r)}` : "",
+        f.kebutuhan >= 10 ? `Kuota ${f.kebutuhan}` : "",
+        hanyaCat(f) ? "Cukup tes CAT" : "",
+      ].filter(Boolean),
+    }));
+}
+
+/** Tingkat kesiapan dari tryout terbaik dan progres materi, plus kalimat penyemangat yang jujur. */
+export function kesiapan(input: { best: { total: number; passed: boolean } | null; materiPct: number; tryoutCount: number }) {
+  const { best, materiPct, tryoutCount } = input;
+  if (best?.passed && materiPct >= 70)
+    return { level: "Siap bersaing", pct: 100, pesan: "Skormu sudah lewat ambang batas dan materi hampir tuntas. Jaga ritme, ulangi tryout seminggu sekali." };
+  if (best?.passed) return { level: "Hampir siap", pct: 80, pesan: "Kamu pernah lolos ambang batas. Rapikan materi yang masih kuning supaya hasilnya stabil, bukan kebetulan." };
+  if (tryoutCount > 0 || materiPct >= 30)
+    return { level: "Sedang naik", pct: Math.max(35, Math.min(70, materiPct)), pesan: "Pondasinya sudah ada. Fokus ke subtes yang paling jauh dari ambang, sedikit demi sedikit tiap hari." };
+  return { level: "Baru mulai", pct: 10, pesan: "Formasi impian dimulai dari satu sub-materi hari ini. Coba juga satu tryout untuk tahu posisimu." };
+}
+
+/* ---------- Saring pilihanku ---------- */
+
+export type Jawab = "" | "ya" | "tidak" | "tidak-ada";
+export type Kandidat = {
+  id: string;
+  jabatan: string;
+  instansi: string;
+  pusat_daerah: string;
+  lokasi: string;
+  kuota: number | null;
+  prodi: number | null;
+  syarat: string;
+  jurusan: Jawab; // jurusan persis sama?
+  syaratSiap: Jawab; // syarat tambahan sudah siap? (ya / tidak / tidak-ada)
+  lokasiSiap: Jawab; // siap tinggal di lokasinya?
+  catatan: string;
+};
+export type Hasil = { status: "Lanjut" | "Coret" | "Lengkapi dulu"; alasan: string; rasio: number | null; peringkat: number | null };
+
+/** Status tiap kandidat + peringkat. Satu jawaban "tidak" langsung dicoret; yang lolos diurutkan rasio, lalu kuota, lalu urutan tulis. */
+export function saring(list: Kandidat[]): Hasil[] {
+  const base = list.map((k): Hasil => {
+    const r = k.kuota !== null && k.prodi ? k.kuota / k.prodi : null;
+    const gugur = [k.jurusan === "tidak" && "jurusan beda", k.syaratSiap === "tidak" && "syarat belum siap", k.lokasiSiap === "tidak" && "lokasi belum siap"].filter(Boolean);
+    if (gugur.length) return { status: "Coret", alasan: gugur.join(", "), rasio: r, peringkat: null };
+    if (k.kuota === null || !k.prodi || !k.jurusan || !k.syaratSiap || !k.lokasiSiap) return { status: "Lengkapi dulu", alasan: "masih ada isian kosong", rasio: r, peringkat: null };
+    return { status: "Lanjut", alasan: "lolos saringan", rasio: r, peringkat: null };
+  });
+  base
+    .map((h, i) => ({ h, i, k: list[i] }))
+    .filter((x) => x.h.status === "Lanjut")
+    .sort((a, b) => (b.h.rasio ?? 0) - (a.h.rasio ?? 0) || (b.k.kuota ?? 0) - (a.k.kuota ?? 0) || a.i - b.i)
+    .forEach((x, n) => (x.h.peringkat = n + 1));
+  return base;
+}
