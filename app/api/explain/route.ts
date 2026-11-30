@@ -7,7 +7,9 @@ import { createClient } from "@supabase/supabase-js";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const geminiKey = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+// seri 2.5 sudah ditutup untuk akun baru (404); 3.5-flash teruji ±3 detik
+const MODEL = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash";
+const AI_TIMEOUT_MS = 25_000;
 const LIMIT = Number(process.env.AI_DAILY_LIMIT || 20);
 
 const fail = (status: number, error: string) => Response.json({ error }, { status });
@@ -72,11 +74,19 @@ export async function POST(req: Request) {
 
   let content: string | undefined;
   try {
-    const ai = new GoogleGenAI({ apiKey: geminiKey });
-    const res = await ai.models.generateContent({ model: MODEL, contents: prompt });
+    const ai = new GoogleGenAI({ apiKey: geminiKey.trim() });
+    const res = await Promise.race([
+      ai.models.generateContent({ model: MODEL, contents: prompt }),
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), AI_TIMEOUT_MS)),
+    ]);
     content = res.text?.trim();
   } catch (e) {
-    console.error("gemini", e);
+    const m = String((e as Error).message ?? e);
+    console.error("gemini", MODEL, m);
+    if (m === "timeout") return fail(504, "AI terlalu lama menjawab. Coba lagi sebentar lagi; pembahasan singkat tetap bisa dibaca.");
+    if (/no longer available|not found|NOT_FOUND/i.test(m)) return fail(502, `Model AI "${MODEL}" tidak tersedia. Superadmin perlu mengganti GEMINI_MODEL di pengaturan server.`);
+    if (/API key|PERMISSION_DENIED|UNAUTHENTICATED/i.test(m)) return fail(502, "Kunci GEMINI_API_KEY di server tidak valid.");
+    if (/quota|RESOURCE_EXHAUSTED|429/i.test(m)) return fail(429, "Kuota layanan AI sedang habis. Coba lagi nanti.");
   }
   if (!content) return fail(502, "Layanan AI sedang tidak tersedia. Pembahasan singkat tetap bisa dibaca.");
 
