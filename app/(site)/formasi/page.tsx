@@ -15,7 +15,9 @@ import {
   instansiInfo,
   kesiapan,
   matchJurusan,
+  polaLokasi,
   polaProdi,
+  saranLokasi,
   prodiSama,
   tanpaJenjang,
   rasio,
@@ -42,10 +44,12 @@ export default function FormasiPage() {
   const [tab, setTab] = useState<Tab>("cek");
   const [jurusan, setJurusan] = useState("");
   const [jenjang, setJenjang] = useState("");
+  const [lokasi, setLokasi] = useState("");
   const [list, setList] = useState<Kandidat[]>([]);
   useEffect(() => {
     setJurusan(storage.get("ambang:jurusan", ""));
     setJenjang(storage.get("ambang:jenjang", ""));
+    setLokasi(storage.get("ambang:lokasi", ""));
     setList(storage.get<Kandidat[]>("ambang:saring", []));
   }, []);
   // Jenjang yang dipilih ikut menentukan prodi: S-1 + "Informatika" → hanya "S-1 Informatika", bukan "D-IV Informatika".
@@ -81,8 +85,11 @@ export default function FormasiPage() {
       </header>
 
       {/* Jurusan dipakai di semua tab */}
-      <section className="grid gap-3 rounded-3xl border border-line bg-surface p-5 sm:grid-cols-[1fr_160px] md:p-6">
-        <ProdiCombobox
+      <section className="grid gap-3 rounded-3xl border border-line bg-surface p-5 md:grid-cols-[1.3fr_1fr_160px] md:p-6">
+        <Saran
+          label="Jurusan di ijazahmu"
+          placeholder="Ketik jurusan, mis. Akuntansi"
+          load={saranProdi}
           value={jurusan}
           onChange={(v) => (setJurusan(v), storage.set("ambang:jurusan", v))}
           onPick={(p) => {
@@ -91,6 +98,15 @@ export default function FormasiPage() {
             storage.set("ambang:jurusan", p);
             if (JENJANG.includes(j)) (setJenjang(j), storage.set("ambang:jenjang", j));
           }}
+        />
+        <Saran
+          label="Lokasi penempatan"
+          placeholder="Provinsi, pulau, atau kota"
+          load={opsiLokasi}
+          minChars={0}
+          value={lokasi}
+          onChange={(v) => (setLokasi(v), storage.set("ambang:lokasi", v))}
+          onPick={(v) => (setLokasi(v), storage.set("ambang:lokasi", v))}
         />
         <label className="flex flex-col gap-1.5 text-[14px] font-medium">
           Jenjang
@@ -125,41 +141,62 @@ export default function FormasiPage() {
         ))}
       </div>
 
-      {tab === "cek" && <CekFormasi jurusan={cari} jenjang={jenjang} onAdd={addFromFormasi} added={new Set(list.map((k) => k.id))} />}
+      {tab === "cek" && <CekFormasi jurusan={cari} jenjang={jenjang} lokasi={lokasi} onAdd={addFromFormasi} added={new Set(list.map((k) => k.id))} />}
       {tab === "saring" && <SaringPilihan list={list} save={saveList} />}
-      {tab === "rekomendasi" && <Rekomendasi jurusan={cari} jenjang={jenjang} onAdd={addFromFormasi} />}
+      {tab === "rekomendasi" && <Rekomendasi jurusan={cari} jenjang={jenjang} lokasi={lokasi} onAdd={addFromFormasi} />}
     </div>
   );
 }
 
-/* ---------- Pilih jurusan ---------- */
+/* ---------- Kotak isian dengan saran (jurusan, lokasi) ---------- */
 
-/** Kotak jurusan dengan saran dari seluruh prodi di data formasi. Tetap boleh mengetik bebas. */
-function ProdiCombobox({ value, onChange, onPick }: { value: string; onChange: (v: string) => void; onPick: (p: string) => void }) {
+type Opsi = { value: string; label: string; badge?: string; hint?: string };
+
+/** Kotak isian dengan daftar saran yang bisa dipilih pakai klik atau keyboard. Tetap boleh mengetik bebas. */
+function Saran({
+  label,
+  placeholder,
+  value,
+  onChange,
+  onPick,
+  load,
+  minChars = 2,
+}: {
+  label: string;
+  placeholder: string;
+  value: string;
+  onChange: (v: string) => void;
+  onPick: (v: string) => void;
+  load: (q: string) => Promise<Opsi[]> | Opsi[];
+  minChars?: number;
+}) {
   const id = useId();
   const [open, setOpen] = useState(false);
-  const [opsi, setOpsi] = useState<string[]>([]);
+  const [opsi, setOpsi] = useState<Opsi[]>([]);
   const [aktif, setAktif] = useState(-1);
   const [cari, setCari] = useState(false);
-  const k = kataKunci(value).replace(/[%,()*]/g, "");
+  const loadRef = useRef(load);
+  loadRef.current = load;
 
   useEffect(() => {
-    if (!supabase || k.length < 2) return setOpsi([]);
+    if (value.trim().length < minChars) return setOpsi([]);
     setCari(true);
+    let batal = false;
     const t = setTimeout(async () => {
-      const { data } = await supabase!.from("formasi_prodi").select("prodi").ilike("prodi", `%${k}%`).order("prodi").limit(40);
-      setOpsi(((data as { prodi: string }[]) ?? []).map((d) => d.prodi));
+      const hasil = await loadRef.current(value);
+      if (batal) return;
+      setOpsi(hasil);
       setAktif(-1);
       setCari(false);
     }, 200);
-    return () => (clearTimeout(t), setCari(false));
-  }, [k]);
+    return () => ((batal = true), clearTimeout(t), setCari(false));
+  }, [value, minChars]);
 
-  const pick = (p: string) => (onPick(p), setOpen(false));
+  const pick = (v: string) => (onPick(v), setOpen(false));
   const show = open && opsi.length > 0;
   return (
-    <div className="relative flex flex-col gap-1.5 text-[14px] font-medium">
-      <label htmlFor={id}>Jurusan di ijazahmu</label>
+    <div className="relative flex min-w-0 flex-col gap-1.5 text-[14px] font-medium">
+      <label htmlFor={id}>{label}</label>
       <div className="relative">
         <Icon.Search className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
         <input
@@ -170,8 +207,8 @@ function ProdiCombobox({ value, onChange, onPick }: { value: string; onChange: (
           aria-autocomplete="list"
           aria-activedescendant={aktif >= 0 ? `${id}-${aktif}` : undefined}
           autoComplete="off"
-          className="field pl-9 font-normal"
-          placeholder="Ketik jurusan, mis. Akuntansi"
+          className="field pr-10 pl-9 font-normal"
+          placeholder={placeholder}
           value={value}
           onChange={(e) => (onChange(e.target.value), setOpen(true))}
           onFocus={() => setOpen(true)}
@@ -181,39 +218,63 @@ function ProdiCombobox({ value, onChange, onPick }: { value: string; onChange: (
             if (!show) return;
             if (e.key === "ArrowDown") (e.preventDefault(), setAktif((a) => Math.min(opsi.length - 1, a + 1)));
             else if (e.key === "ArrowUp") (e.preventDefault(), setAktif((a) => Math.max(0, a - 1)));
-            else if (e.key === "Enter" && aktif >= 0) (e.preventDefault(), pick(opsi[aktif]));
+            else if (e.key === "Enter" && aktif >= 0) (e.preventDefault(), pick(opsi[aktif].value));
           }}
         />
-        {cari && (
-          <span className="absolute top-1/2 right-3 flex -translate-y-1/2 text-muted" aria-label="Mencari saran">
-            <Spinner />
-          </span>
-        )}
+        <span className="absolute top-1/2 right-2 flex -translate-y-1/2 items-center text-muted">
+          {cari ? (
+            <span className="px-1.5" aria-label="Mencari saran">
+              <Spinner />
+            </span>
+          ) : (
+            value && (
+              <button type="button" aria-label={`Kosongkan ${label.toLowerCase()}`} className="grid size-7 place-items-center rounded-lg hover:bg-select hover:text-fg" onClick={() => onPick("")}>
+                <Icon.Close width={14} height={14} />
+              </button>
+            )
+          )}
+        </span>
       </div>
       {show && (
-        <ul id={`${id}-list`} role="listbox" className="absolute top-full right-0 left-0 z-30 mt-1.5 max-h-[300px] overflow-y-auto rounded-2xl border border-edge bg-surface p-1.5 shadow-xl">
-          {opsi.map((p, i) => {
-            const j = guessJenjang(p);
-            return (
-              <li
-                key={p}
-                id={`${id}-${i}`}
-                role="option"
-                aria-selected={i === aktif}
-                onMouseDown={(e) => (e.preventDefault(), pick(p))}
-                onMouseEnter={() => setAktif(i)}
-                className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-normal ${i === aktif ? "bg-select" : ""}`}
-              >
-                {j && <span className="w-12 shrink-0 rounded-md border border-edge py-0.5 text-center text-[11px] font-semibold text-muted">{j}</span>}
-                <span>{j ? p.replace(/^\S+\s+/, "") : p}</span>
-              </li>
-            );
-          })}
+        <ul id={`${id}-list`} role="listbox" className="absolute top-full right-0 left-0 z-30 mt-1.5 max-h-[320px] overflow-y-auto rounded-2xl border border-edge bg-surface p-1.5 shadow-xl">
+          {opsi.map((o, i) => (
+            <li
+              key={o.value}
+              id={`${id}-${i}`}
+              role="option"
+              aria-selected={i === aktif}
+              onMouseDown={(e) => (e.preventDefault(), pick(o.value))}
+              onMouseEnter={() => setAktif(i)}
+              className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-normal ${i === aktif ? "bg-select" : ""}`}
+            >
+              {o.badge && <span className="w-16 shrink-0 rounded-md border border-edge px-1 py-0.5 text-center text-[11px] font-semibold text-muted">{o.badge}</span>}
+              <span className="min-w-0 flex-1">{o.label}</span>
+              {o.hint && <span className="shrink-0 text-[12px] text-muted">{o.hint}</span>}
+            </li>
+          ))}
         </ul>
       )}
     </div>
   );
 }
+
+async function saranProdi(q: string): Promise<Opsi[]> {
+  const k = kataKunci(q).replace(/[%,()*]/g, "");
+  if (!supabase || k.length < 2) return [];
+  const { data } = await supabase.from("formasi_prodi").select("prodi").ilike("prodi", `%${k}%`).order("prodi").limit(40);
+  return ((data as { prodi: string }[]) ?? []).map(({ prodi }) => {
+    const j = guessJenjang(prodi);
+    return { value: prodi, label: j ? prodi.replace(/^\S+\s+/, "") : prodi, badge: j || undefined };
+  });
+}
+
+const opsiLokasi = (q: string): Opsi[] =>
+  saranLokasi(q).map((o) => ({
+    value: o.label,
+    label: o.label,
+    badge: o.jenis,
+    hint: o.jenis === "Provinsi" || o.jenis === "Wilayah" ? "+ seluruh Indonesia" : undefined,
+  }));
 
 /* ---------- Cek formasi ---------- */
 
@@ -226,7 +287,7 @@ const URUT: [Urut, string][] = [
 ];
 const BELUM = "Belum diumumkan";
 
-function CekFormasi({ jurusan, jenjang, onAdd, added }: { jurusan: string; jenjang: string; onAdd: (f: Formasi) => void; added: Set<string> }) {
+function CekFormasi({ jurusan, jenjang, lokasi, onAdd, added }: { jurusan: string; jenjang: string; lokasi: string; onAdd: (f: Formasi) => void; added: Set<string> }) {
   const [tes, setTes] = useState<"" | "cat" | "tambahan">("");
   const [q, setQ] = useState("");
   const [instansi, setInstansi] = useState("");
@@ -260,6 +321,7 @@ function CekFormasi({ jurusan, jenjang, onAdd, added }: { jurusan: string; jenja
       if (jurusan.trim()) query = query.filter("pendidikan", "imatch", polaProdi(jurusan));
       if (jenjang) query = query.ilike("jenjang", `%${jenjang}%`); // "S-1/D-IV" muncul di filter S-1 dan D-IV
       if (instansi) query = query.eq("instansi", instansi);
+      if (lokasi.trim()) query = query.filter("lokasi", "imatch", polaLokasi(lokasi));
       if (tes === "cat") query = query.eq("tes_tambahan", "");
       if (tes === "tambahan") query = query.neq("tes_tambahan", "").neq("tes_tambahan", BELUM);
       const s = q.trim().replace(/[%,()*]/g, "");
@@ -282,7 +344,7 @@ function CekFormasi({ jurusan, jenjang, onAdd, added }: { jurusan: string; jenja
       setCount(c ?? 0);
       setRows((prev) => (from ? [...(prev ?? []), ...(data as Formasi[])] : (data as Formasi[])));
     },
-    [jurusan, jenjang, instansi, tes, q, urut],
+    [jurusan, jenjang, lokasi, instansi, tes, q, urut],
   );
   useEffect(() => {
     setReload(true); // tampilkan "Memuat" segera, termasuk selama jeda ketik
@@ -306,12 +368,12 @@ function CekFormasi({ jurusan, jenjang, onAdd, added }: { jurusan: string; jenja
         <label className="relative">
           <span className="sr-only">Cari jabatan, instansi, atau lokasi</span>
           <Icon.Search className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
-          <input className="field pl-9" placeholder="Cari jabatan, instansi, lokasi" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="field pl-9" placeholder="Cari jabatan atau instansi" value={q} onChange={(e) => setQ(e.target.value)} />
         </label>
         <label>
           <span className="sr-only">Kementerian atau lembaga</span>
           <select className="field" value={instansi} onChange={(e) => setInstansi(e.target.value)}>
-            <option value="">Semua kementerian/lembaga</option>
+            <option value="">Semua instansi</option>
             {daftarInstansi.map((d) => (
               <option key={d.instansi} value={d.instansi}>
                 {instansiInfo(d.instansi).singkat} · {d.instansi}
@@ -720,7 +782,7 @@ function Pilih({ label, value, onChange, opsi }: { label: string; value: Jawab; 
 
 /* ---------- Rekomendasi & kesiapan ---------- */
 
-function Rekomendasi({ jurusan, jenjang, onAdd }: { jurusan: string; jenjang: string; onAdd: (f: Formasi) => void }) {
+function Rekomendasi({ jurusan, jenjang, lokasi, onAdd }: { jurusan: string; jenjang: string; lokasi: string; onAdd: (f: Formasi) => void }) {
   const progress = useProgress();
   const [attempts, setAttempts] = useState<Awaited<ReturnType<typeof listAttempts>> | null>(null);
   const [rows, setRows] = useState<Formasi[] | null>(null);
@@ -736,8 +798,9 @@ function Rekomendasi({ jurusan, jenjang, onAdd }: { jurusan: string; jenjang: st
     setRows(null);
     let q = supabase.from("formasi").select("*").filter("pendidikan", "imatch", polaProdi(jurusan)).limit(300);
     if (jenjang) q = q.ilike("jenjang", `%${jenjang}%`);
+    if (lokasi.trim()) q = q.filter("lokasi", "imatch", polaLokasi(lokasi));
     q.then(({ data, error: e }) => (e ? setError(e.message) : setRows(data as Formasi[])));
-  }, [jurusan, jenjang]);
+  }, [jurusan, jenjang, lokasi]);
 
   const tryouts = (attempts ?? []).filter((a) => a.mode === "tryout" && a.score_breakdown);
   const best = tryouts.map((a) => a.score_breakdown!).sort((a, b) => b.total - a.total)[0] ?? null;

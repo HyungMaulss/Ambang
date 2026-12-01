@@ -182,6 +182,18 @@ test("formasi: CSV, normalisasi, kecocokan jurusan, rekomendasi, kesiapan", asyn
   assert.equal(f.instansiInfo("Kementerian Hukum").singkat, "Kemenkum");
   assert.equal(f.instansiInfo("Kementerian Hak Asasi Manusia").singkat, "KemenHAM");
   assert.equal(f.instansiInfo("Pemerintah Kota Bandung").singkat, "PKB");
+  const jabar = new RegExp(f.polaLokasi("Jawa Barat"), "i");
+  assert.ok(jabar.test("Kejaksaan Negeri Tipe B (Banten, Jawa Barat)"));
+  assert.ok(jabar.test("Regional Jawa"));
+  assert.ok(jabar.test("Kantor pusat Jakarta dan Perwakilan BPKP di seluruh Indonesia")); // nasional ikut
+  assert.ok(!jabar.test("Regional Sumatera"));
+  assert.ok(new RegExp(f.polaLokasi("Jawa Tengah"), "i").test("Subbidkimbio Bidlabfor Polda Jateng"));
+  assert.ok(new RegExp(f.polaLokasi("Jakarta / kantor pusat"), "i").test("Unit Pusat Kementerian Hukum"));
+  assert.ok(new RegExp(f.polaLokasi("bea cukai"), "i").test("Kantor Bea  Cukai")); // teks bebas, spasi longgar
+  assert.equal(f.saranLokasi("").some((o) => o.jenis === "Provinsi"), false);
+  assert.deepEqual(f.saranLokasi("kalimantan t").map((o) => o.label), ["Kalimantan Tengah", "Kalimantan Timur"]);
+  assert.equal(new Set(f.LOKASI.map((o) => o.label)).size, f.LOKASI.length); // label unik
+  assert.ok(new RegExp(f.polaLokasi("Pulau Papua"), "i").test("Bidlabfor Polda Papua Selatan"));
   assert.equal(f.matchJurusan("S-1 Akuntansi; S-1 Manajemen", "S1 Akuntansi"), 2);
   assert.equal(f.matchJurusan("S-1 Teknik Informatika", "Informatika"), 1); // mirip, bukan prodi yang sama
   assert.equal(f.matchJurusan("S-1 Informatika; S-1 Teknik Informatika", "S-1 Informatika"), 2);

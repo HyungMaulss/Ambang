@@ -308,3 +308,59 @@ export function saring(list: Kandidat[]): Hasil[] {
     .forEach((x, n) => (x.h.peringkat = n + 1));
   return base;
 }
+
+/* ---------- Lokasi penempatan ---------- */
+
+// Kolom lokasi berupa teks bebas ("Regional Jawa", "Kantor pusat Jakarta", "seluruh Indonesia"), jadi filter memakai pola teks.
+const NASIONAL = "se(luruh)?[- ]?indonesia";
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+const PUSAT = "jakarta|(kantor|unit)\\s+pusat";
+const PULAU: Record<string, { regional: string; prov: string[] }> = {
+  Sumatera: { regional: "regional sumatera", prov: ["Aceh", "Sumatera Utara", "Sumatera Barat", "Riau", "Kepulauan Riau", "Jambi", "Sumatera Selatan", "Bangka Belitung", "Bengkulu", "Lampung"] },
+  Jawa: { regional: "regional jawa", prov: ["DKI Jakarta", "Jawa Barat", "Banten", "Jawa Tengah", "Yogyakarta", "Jawa Timur"] },
+  Kalimantan: { regional: "regional kalimantan", prov: ["Kalimantan Barat", "Kalimantan Tengah", "Kalimantan Selatan", "Kalimantan Timur", "Kalimantan Utara"] },
+  "Bali & Nusa Tenggara": { regional: "regional sulawesi", prov: ["Bali", "Nusa Tenggara Barat", "Nusa Tenggara Timur"] },
+  Sulawesi: { regional: "regional sulawesi", prov: ["Sulawesi Utara", "Gorontalo", "Sulawesi Tengah", "Sulawesi Barat", "Sulawesi Selatan", "Sulawesi Tenggara"] },
+  Maluku: { regional: "regional sulawesi", prov: ["Maluku", "Maluku Utara"] },
+  Papua: { regional: "regional sulawesi", prov: ["Papua", "Papua Barat", "Papua Barat Daya", "Papua Tengah", "Papua Pegunungan", "Papua Selatan"] },
+};
+// "Jakarta" juga cocok dengan unit/kantor pusat, yang hampir selalu di Jakarta.
+// Singkatan yang dipakai di data (mis. "Polda Jateng", "Biddokkes Polda DIY").
+const SINGKATAN_PROV: Record<string, string> = {
+  "Sumatera Utara": "sumut", "Sumatera Barat": "sumbar", "Sumatera Selatan": "sumsel", "Kepulauan Riau": "kepri", "Bangka Belitung": "babel",
+  "Jawa Barat": "jabar", "Jawa Tengah": "jateng", "Jawa Timur": "jatim", Yogyakarta: "diy",
+  "Kalimantan Barat": "kalbar", "Kalimantan Tengah": "kalteng", "Kalimantan Selatan": "kalsel", "Kalimantan Timur": "kaltim", "Kalimantan Utara": "kaltara",
+  "Nusa Tenggara Barat": "ntb", "Nusa Tenggara Timur": "ntt",
+  "Sulawesi Utara": "sulut", "Sulawesi Tengah": "sulteng", "Sulawesi Barat": "sulbar", "Sulawesi Selatan": "sulsel", "Sulawesi Tenggara": "sultra",
+  "Maluku Utara": "malut",
+};
+const namaPola = (p: string) => (p === "DKI Jakarta" ? `${PUSAT}|dki` : [esc(p), SINGKATAN_PROV[p]].filter(Boolean).join("|"));
+
+export type OpsiLokasi = { label: string; jenis: "Nasional" | "Wilayah" | "Provinsi" | "Lainnya"; pola: string };
+export const LOKASI: OpsiLokasi[] = [
+  { label: "Seluruh Indonesia", jenis: "Nasional", pola: NASIONAL },
+  { label: "Jakarta / kantor pusat", jenis: "Lainnya", pola: PUSAT },
+  { label: "Luar negeri (Perwakilan RI)", jenis: "Lainnya", pola: "luar\\s+negeri|perwakilan\\s+ri" },
+  ...Object.entries(PULAU).map(([pulau, { regional, prov }]) => ({
+    // label wilayah dibedakan dari provinsi bernama sama (Papua, Maluku)
+    label: pulau === "Maluku" ? "Kepulauan Maluku" : pulau.includes("&") ? pulau : `Pulau ${pulau}`,
+    jenis: "Wilayah" as const,
+    pola: [esc(regional), ...prov.map(namaPola), NASIONAL].join("|"),
+  })),
+  ...Object.values(PULAU).flatMap(({ regional, prov }) =>
+    prov.map((p) => ({ label: p, jenis: "Provinsi" as const, pola: [namaPola(p), esc(regional), NASIONAL].join("|") })),
+  ),
+];
+
+/** Regex Postgres (imatch) untuk kolom lokasi. Pilihan dari daftar ikut menyertakan formasi "seluruh Indonesia"/regional; teks bebas dicari apa adanya. */
+export function polaLokasi(value: string) {
+  const v = value.trim();
+  if (!v) return "";
+  return LOKASI.find((o) => o.label.toLowerCase() === v.toLowerCase())?.pola ?? esc(v);
+}
+
+/** Saran lokasi untuk kotak isian: kosong = pilihan umum, selain itu yang labelnya mengandung teks. */
+export function saranLokasi(q: string, max = 12) {
+  const k = q.trim().toLowerCase();
+  return (k ? LOKASI.filter((o) => o.label.toLowerCase().includes(k)) : LOKASI.filter((o) => o.jenis !== "Provinsi")).slice(0, max);
+}
