@@ -3,6 +3,7 @@ import { CountUp } from "@/components/count-up";
 import { Reveal } from "@/components/reveal";
 import { Tilt } from "@/components/tilt";
 import { Icon, Term } from "@/components/ui";
+import { Lanjutkan } from "./lanjutkan";
 import { Modules } from "./modules";
 import config from "@/data/soal-contoh.json";
 
@@ -74,6 +75,9 @@ export default function Beranda() {
 
   return (
     <>
+      {/* Sambutan untuk yang sudah mulai belajar; tidak muncul untuk pengunjung baru */}
+      <Lanjutkan />
+
       {/* Hero */}
       <section className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-8 md:px-10 md:pt-14 lg:grid-cols-[620px_1fr] xl:px-20">
         <div className="flex flex-col justify-between gap-12 lg:h-[640px]">
