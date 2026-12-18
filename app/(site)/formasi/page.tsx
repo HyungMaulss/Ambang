@@ -572,7 +572,8 @@ function Angka({ f, besar }: { f: Formasi; besar?: boolean }) {
     gaji !== "–"
       ? ["Penghasilan", gaji, "juta/bulan"]
       : pokok
-        ? ["Gaji pokok", fmtJuta(pokok, null), "belum + tunjangan"]
+        ? // satuan dibuat sependek kolom lain supaya tidak terpotong di HP; kata "pokok" di labelnya yang menandai angka ini belum lengkap
+          ["Gaji pokok", fmtJuta(pokok, null), "juta/bulan"]
         : ["Gaji", "–", "belum diumumkan"];
   const items: [string, string, string][] = [
     ["Kuota", f.kebutuhan ? f.kebutuhan.toLocaleString("id-ID") : "–", "kursi"],
@@ -711,26 +712,26 @@ function FormasiModal({ f, jurusan, added, onAdd, onClose }: { f: Formasi; jurus
                     <>
                       <p className="font-display text-[22px] leading-tight">{fmtGaji(p.pokok, null)}</p>
                       <p className="text-[14px] leading-[1.55] text-muted">
-                        Gaji pokok golongan {p.golongan} menurut PP 5/2024, jenjang {f.jenjang}. Ini belum termasuk tunjangan kinerja, yang besarnya berbeda tiap
-                        instansi. Selama setahun pertama sebagai CPNS dibayar {Math.round(CPNS_PERSEN * 100)}%, yaitu sekitar{" "}
-                        {fmtGaji(Math.round(p.pokok * CPNS_PERSEN), null)}.
+                        Gaji pokok golongan {p.golongan} menurut PP 5/2024, jenjang {f.jenjang}. Selama setahun pertama sebagai CPNS dibayar{" "}
+                        {Math.round(CPNS_PERSEN * 100)}%, yaitu sekitar {fmtGaji(Math.round(p.pokok * CPNS_PERSEN), null)}.
                       </p>
                       <p className="text-[14px] leading-[1.55] text-muted">
-                        Sebagai pembanding: di 123 formasi yang instansinya mencantumkan angka, penghasilannya 2–4 kali gaji pokok. Untuk jabatan ini kira-kira{" "}
+                        Belum termasuk tunjangan kinerja. Di 123 formasi yang instansinya mencantumkan angka, penghasilannya 2–4 kali gaji pokok, jadi untuk jabatan
+                        ini kira-kira{" "}
                         <strong className="font-semibold text-fg">
                           {fmtGaji(p.pokok * 2, null)}–{fmtGaji(p.pokok * 4, null)}
                         </strong>
-                        , tapi angka pastinya bergantung tunjangan kinerja instansi ini dan tidak bisa ditebak dari jenjang saja.
+                        . Angka pastinya bergantung tunjangan kinerja instansi ini.
                       </p>
                     </>
                   );
                 })()}
                 <p className="text-[14px] leading-[1.55] text-muted">
-                  Instansi ini belum mencantumkan rentang penghasilannya. BKN menampilkan Estimasi Gaji tiap jabatan, sudah termasuk tunjangan, di{" "}
+                  Angka lengkapnya ada di{" "}
                   <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer" className="link text-fg">
                     daftar formasi SSCASN
                   </a>
-                  . Cari &quot;{f.jabatan}&quot; di sana, lalu pilih instansinya.
+                  : cari &quot;{f.jabatan}&quot;, lalu pilih instansinya.
                 </p>
               </>
             )}
