@@ -697,8 +697,9 @@ function FormasiModal({ f, jurusan, added, onAdd, onClose }: { f: Formasi; jurus
               <>
                 <p className="font-display text-[22px] leading-tight">{fmtGaji(f.gaji_min, f.gaji_max)}</p>
                 <p className="text-[14px] leading-[1.55] text-muted">
-                  Rentang penghasilan dari pengumuman instansi: gaji pokok ditambah tunjangan kinerja dan tunjangan lain. Selama setahun pertama sebagai CPNS, gaji
-                  pokok dan tunjangan kinerja dibayar 80%.
+                  Rentang penghasilan dari pengumuman instansi: gaji pokok ditambah tunjangan kinerja. Rentang ini membentang sepanjang karier di golongan tersebut,
+                  jadi pelamar baru mulai dari ujung bawahnya, bukan tengah atau atasnya. Selama setahun pertama sebagai CPNS dibayar {Math.round(CPNS_PERSEN * 100)}%
+                  {f.gaji_min ? `, jadi sekitar ${fmtGaji(Math.round(f.gaji_min * CPNS_PERSEN), null)} per bulan` : ""}.
                 </p>
               </>
             ) : (
@@ -711,8 +712,15 @@ function FormasiModal({ f, jurusan, added, onAdd, onClose }: { f: Formasi; jurus
                       <p className="font-display text-[22px] leading-tight">{fmtGaji(p.pokok, null)}</p>
                       <p className="text-[14px] leading-[1.55] text-muted">
                         Gaji pokok golongan {p.golongan} menurut PP 5/2024, jenjang {f.jenjang}. Ini belum termasuk tunjangan kinerja, yang besarnya berbeda tiap
-                        instansi dan biasanya jauh lebih besar dari gaji pokoknya. Selama setahun pertama sebagai CPNS dibayar {Math.round(CPNS_PERSEN * 100)}%, yaitu
-                        sekitar {fmtGaji(Math.round(p.pokok * CPNS_PERSEN), null)}.
+                        instansi. Selama setahun pertama sebagai CPNS dibayar {Math.round(CPNS_PERSEN * 100)}%, yaitu sekitar{" "}
+                        {fmtGaji(Math.round(p.pokok * CPNS_PERSEN), null)}.
+                      </p>
+                      <p className="text-[14px] leading-[1.55] text-muted">
+                        Sebagai pembanding: di 123 formasi yang instansinya mencantumkan angka, penghasilannya 2–4 kali gaji pokok. Untuk jabatan ini kira-kira{" "}
+                        <strong className="font-semibold text-fg">
+                          {fmtGaji(p.pokok * 2, null)}–{fmtGaji(p.pokok * 4, null)}
+                        </strong>
+                        , tapi angka pastinya bergantung tunjangan kinerja instansi ini dan tidak bisa ditebak dari jenjang saja.
                       </p>
                     </>
                   );
