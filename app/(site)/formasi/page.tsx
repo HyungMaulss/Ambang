@@ -10,6 +10,7 @@ import { Icon, Spinner } from "@/components/ui";
 import { listAttempts, storage } from "@/lib/bank";
 import {
   cocokProdi,
+  fmtGaji,
   fmtJuta,
   fmtRasio,
   guessJenjang,
@@ -565,7 +566,7 @@ function Angka({ f, besar }: { f: Formasi; besar?: boolean }) {
   const gaji = fmtJuta(f.gaji_min, f.gaji_max);
   const items: [string, string, string][] = [
     ["Kuota", f.kebutuhan ? f.kebutuhan.toLocaleString("id-ID") : "–", "kursi"],
-    ["Gaji", gaji, gaji === "–" ? "tidak dicantumkan" : "juta/bulan"],
+    ["Gaji", gaji, gaji === "–" ? "belum diumumkan" : "juta/bulan"],
     ["Rasio", fmtRasio(rasio(f.kebutuhan, f.jml_prodi)).replace("-", "–"), "kursi/prodi"],
   ];
   if (besar) items.push(["Prodi", f.jml_prodi ? String(f.jml_prodi) : "–", "boleh melamar"]);
@@ -680,6 +681,22 @@ function FormasiModal({ f, jurusan, added, onAdd, onClose }: { f: Formasi; jurus
         <div className="flex flex-col gap-6 overflow-y-auto px-5 py-5 md:px-6">
           <Chips f={f} />
           <Angka f={f} besar />
+
+          <Bagian judul="Penghasilan per bulan">
+            {f.gaji_min || f.gaji_max ? (
+              <>
+                <p className="font-display text-[22px] leading-tight">{fmtGaji(f.gaji_min, f.gaji_max)}</p>
+                <p className="text-[14px] leading-[1.55] text-muted">
+                  Rentang penghasilan dari pengumuman instansi: gaji pokok ditambah tunjangan kinerja dan tunjangan lain. Selama setahun pertama sebagai CPNS, gaji
+                  pokok dan tunjangan kinerja dibayar 80%.
+                </p>
+              </>
+            ) : (
+              <p className="text-[14px] leading-[1.55] text-muted">
+                Instansi ini belum mencantumkan angkanya di pengumuman. Rentang penghasilan tiap jabatan bisa dilihat di sscasn.bkn.go.id saat pendaftaran dibuka.
+              </p>
+            )}
+          </Bagian>
 
           <Bagian judul="Lokasi penempatan">
             <p className="flex items-start gap-2 text-[15px] leading-[1.55]">
