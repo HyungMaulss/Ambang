@@ -693,7 +693,11 @@ function FormasiModal({ f, jurusan, added, onAdd, onClose }: { f: Formasi; jurus
               </>
             ) : (
               <p className="text-[14px] leading-[1.55] text-muted">
-                Instansi ini belum mencantumkan angkanya di pengumuman. Rentang penghasilan tiap jabatan bisa dilihat di sscasn.bkn.go.id saat pendaftaran dibuka.
+                Instansi ini belum mencantumkan angkanya di pengumumannya. BKN menampilkan Estimasi Gaji tiap jabatan di{" "}
+                <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer" className="link text-fg">
+                  daftar formasi SSCASN
+                </a>
+                . Cari &quot;{f.jabatan}&quot; di sana, lalu pilih instansinya.
               </p>
             )}
           </Bagian>
