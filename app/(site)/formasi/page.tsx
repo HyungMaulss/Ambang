@@ -9,9 +9,13 @@ import { ProgressBar } from "@/components/materi-ui";
 import { Icon, Spinner } from "@/components/ui";
 import { listAttempts, storage } from "@/lib/bank";
 import {
+  cocokProdi,
   fmtJuta,
   fmtRasio,
   guessJenjang,
+  JENIS,
+  jenisUtama,
+  varianJenis,
   hanyaCat,
   instansiInfo,
   kesiapan,
@@ -20,6 +24,7 @@ import {
   polaProdi,
   saranLokasi,
   prodiSama,
+  prodiSepadan,
   tanpaJenjang,
   rasio,
   rekomendasi,
@@ -47,10 +52,13 @@ export default function FormasiPage() {
   const [jenjang, setJenjang] = useState("");
   const [lokasi, setLokasi] = useState("");
   const [list, setList] = useState<Kandidat[]>([]);
+  // Padanan pendidikan: nama prodi berbeda untuk program yang sama (lihat lib/padanan.ts). Bisa dimatikan.
+  const [padanan, setPadanan] = useState(true);
   useEffect(() => {
     setJurusan(storage.get("ambang:jurusan", ""));
     setJenjang(storage.get("ambang:jenjang", ""));
     setLokasi(storage.get("ambang:lokasi", ""));
+    setPadanan(storage.get("ambang:padanan", true));
     setList(storage.get<Kandidat[]>("ambang:saring", []));
   }, []);
   // Jenjang yang dipilih ikut menentukan prodi: S-1 + "Informatika" → hanya "S-1 Informatika", bukan "D-IV Informatika".
@@ -119,6 +127,20 @@ export default function FormasiPage() {
             ))}
           </select>
         </label>
+        <label className="flex items-start gap-2.5 text-[14px] md:col-span-3">
+          <input
+            type="checkbox"
+            className="mt-0.5 size-4 shrink-0 accent-[var(--accent)]"
+            checked={padanan}
+            onChange={(e) => (setPadanan(e.target.checked), storage.set("ambang:padanan", e.target.checked))}
+          />
+          <span>
+            Ikutkan padanan nama jurusan
+            <span className="block text-[13px] text-muted">
+              Nama lain untuk program yang sama ikut dicari, mis. Hukum juga mencari Ilmu Hukum. Hasilnya diberi tanda dan ditaruh setelah yang namanya persis.
+            </span>
+          </span>
+        </label>
       </section>
 
       <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 md:mx-0 md:px-0" role="tablist" aria-label="Bagian formasi">
@@ -142,9 +164,9 @@ export default function FormasiPage() {
         ))}
       </div>
 
-      {tab === "cek" && <CekFormasi jurusan={cari} jenjang={jenjang} lokasi={lokasi} onAdd={addFromFormasi} added={new Set(list.map((k) => k.id))} />}
+      {tab === "cek" && <CekFormasi jurusan={cari} jenjang={jenjang} lokasi={lokasi} padanan={padanan} onAdd={addFromFormasi} added={new Set(list.map((k) => k.id))} />}
       {tab === "saring" && <SaringPilihan list={list} save={saveList} />}
-      {tab === "rekomendasi" && <Rekomendasi jurusan={cari} jenjang={jenjang} lokasi={lokasi} onAdd={addFromFormasi} />}
+      {tab === "rekomendasi" && <Rekomendasi jurusan={cari} jenjang={jenjang} lokasi={lokasi} padanan={padanan} onAdd={addFromFormasi} />}
     </div>
   );
 }
@@ -288,8 +310,12 @@ const URUT: [Urut, string][] = [
 ];
 const BELUM = "Belum diumumkan";
 
-function CekFormasi({ jurusan, jenjang, lokasi, onAdd, added }: { jurusan: string; jenjang: string; lokasi: string; onAdd: (f: Formasi) => void; added: Set<string> }) {
+function CekFormasi({ jurusan, jenjang, lokasi, padanan, onAdd, added }: { jurusan: string; jenjang: string; lokasi: string; padanan: boolean; onAdd: (f: Formasi) => void; added: Set<string> }) {
   const [tes, setTes] = useState<"" | "cat" | "tambahan">("");
+  const [jenis, setJenis] = useState("");
+  // jumlah hasil yang namanya persis; sisanya hasil padanan yang ditaruh sesudahnya
+  const persisCount = useRef(0);
+  const [adaGaji, setAdaGaji] = useState(true);
   const [q, setQ] = useState("");
   const [instansi, setInstansi] = useState("");
   const [urut, setUrut] = useState<Urut>("kuota");
@@ -308,6 +334,12 @@ function CekFormasi({ jurusan, jenjang, lokasi, onAdd, added }: { jurusan: strin
       .select("instansi,kuota")
       .order("instansi")
       .then(({ data }) => setDaftarInstansi((data as { instansi: string; kuota: number }[]) ?? []));
+    // Urutan gaji hanya berguna kalau instansi memang mencantumkannya; di data 2026 sebagian besar kosong.
+    if (!supabase) return;
+    Promise.all([
+      supabase.from("formasi").select("*", { count: "exact", head: true }),
+      supabase.from("formasi").select("*", { count: "exact", head: true }).not("gaji_max", "is", null),
+    ]).then(([all, gaji]) => setAdaGaji((gaji.count ?? 0) >= (all.count ?? 0) * 0.3));
   }, []);
 
   const fetchPage = useCallback(
@@ -317,20 +349,57 @@ function CekFormasi({ jurusan, jenjang, lokasi, onAdd, added }: { jurusan: strin
       setBusy(true);
       if (!from) setReload(true);
       setError("");
-      let query = supabase.from("formasi").select("*", { count: "exact" });
-      // prodi harus tercantum persis: "S-1 Informatika" tidak ikut menampilkan "S-1 Teknik Informatika"
-      if (jurusan.trim()) query = query.filter("pendidikan", "imatch", polaProdi(jurusan));
-      if (jenjang) query = query.ilike("jenjang", `%${jenjang}%`); // "S-1/D-IV" muncul di filter S-1 dan D-IV
-      if (instansi) query = query.eq("instansi", instansi);
-      if (lokasi.trim()) query = query.filter("lokasi", "imatch", polaLokasi(lokasi));
-      if (tes === "cat") query = query.eq("tes_tambahan", "");
-      if (tes === "tambahan") query = query.neq("tes_tambahan", "").neq("tes_tambahan", BELUM);
-      const s = q.trim().replace(/[%,()*]/g, "");
-      if (s) query = query.or(`instansi.ilike.*${s}*,lokasi.ilike.*${s}*,jabatan.ilike.*${s}*`);
-      if (urut === "gaji") query = query.order("gaji_max", { ascending: false, nullsFirst: false });
-      if (urut === "rasio") query = query.order("rasio", { ascending: false, nullsFirst: false });
-      if (urut === "az") query = query.order("instansi").order("jabatan");
-      const { data, count: c, error: e } = await query.order("kebutuhan", { ascending: false }).order("id").range(from, from + PAGE - 1);
+      // Filter yang sama untuk kedua segmen; hanya syarat prodinya yang berbeda.
+      const db = supabase;
+      const dasar = () => {
+        let query = db.from("formasi").select("*", { count: "exact" });
+        if (jenjang) query = query.ilike("jenjang", `%${jenjang}%`); // "S-1/D-IV" muncul di filter S-1 dan D-IV
+        if (instansi) query = query.eq("instansi", instansi);
+        if (jenis) query = query.in("jenis_formasi", varianJenis(jenis));
+        if (lokasi.trim()) query = query.filter("lokasi", "imatch", polaLokasi(lokasi));
+        if (tes === "cat") query = query.eq("tes_tambahan", "");
+        if (tes === "tambahan") query = query.neq("tes_tambahan", "").neq("tes_tambahan", BELUM);
+        const s = q.trim().replace(/[%,()*]/g, "");
+        if (s) query = query.or(`instansi.ilike.*${s}*,lokasi.ilike.*${s}*,jabatan.ilike.*${s}*`);
+        if (urut === "gaji") query = query.order("gaji_max", { ascending: false, nullsFirst: false });
+        if (urut === "rasio") query = query.order("rasio", { ascending: false, nullsFirst: false });
+        if (urut === "az") query = query.order("instansi").order("jabatan");
+        return query.order("kebutuhan", { ascending: false }).order("id");
+      };
+      const persis = polaProdi(jurusan, false);
+      const luas = polaProdi(jurusan, true);
+      // Dua segmen hanya perlu saat padanan menambah sesuatu; kalau tidak, satu query seperti biasa.
+      const bertingkat = !!jurusan.trim() && padanan && luas !== persis;
+      const segA = () => (jurusan.trim() ? dasar().filter("pendidikan", "imatch", persis) : dasar());
+      // segmen padanan: cocok dengan pola luas TAPI bukan yang sudah tampil di segmen persis
+      const segB = () => dasar().filter("pendidikan", "imatch", luas).not("pendidikan", "imatch", persis);
+
+      let data: Formasi[] = [];
+      let c = 0;
+      let e: { message: string } | null = null;
+      if (!bertingkat) {
+        const r = await segA().range(from, from + PAGE - 1);
+        (data = (r.data as Formasi[]) ?? []), (c = r.count ?? 0), (e = r.error);
+      } else {
+        if (!from) {
+          // halaman pertama: hitung kedua segmen sekaligus supaya gulir tak berujung tahu batasnya
+          const [a, b] = await Promise.all([segA().range(0, PAGE - 1), segB().range(0, 0)]);
+          persisCount.current = a.count ?? 0;
+          data = (a.data as Formasi[]) ?? [];
+          c = (a.count ?? 0) + (b.count ?? 0);
+          e = a.error ?? b.error;
+          // segmen persis lebih pendek dari satu halaman: sambung dengan awal segmen padanan
+          if (!e && data.length < PAGE) {
+            const sisa = await segB().range(0, PAGE - data.length - 1);
+            (data = [...data, ...((sisa.data as Formasi[]) ?? [])]), (e = sisa.error);
+          }
+        } else {
+          const a = persisCount.current;
+          const r = from < a ? await segA().range(from, Math.min(from + PAGE, a) - 1) : await segB().range(from - a, from - a + PAGE - 1);
+          (data = (r.data as Formasi[]) ?? []), (e = r.error);
+          c = count;
+        }
+      }
       if (id !== req.current) return; // filter sudah berganti, hasil lama dibuang
       setBusy(false);
       setReload(false);
@@ -342,10 +411,12 @@ function CekFormasi({ jurusan, jenjang, lokasi, onAdd, added }: { jurusan: strin
               ? "Data formasi belum disiapkan admin."
               : e.message,
         );
-      setCount(c ?? 0);
-      setRows((prev) => (from ? [...(prev ?? []), ...(data as Formasi[])] : (data as Formasi[])));
+      setCount(c);
+      setRows((prev) => (from ? [...(prev ?? []), ...data] : data));
     },
-    [jurusan, jenjang, lokasi, instansi, tes, q, urut],
+    // count sengaja tidak ikut: ia hanya dibaca untuk halaman lanjutan dan tidak boleh memicu muat ulang
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [jurusan, jenjang, lokasi, instansi, jenis, tes, q, urut, padanan],
   );
   useEffect(() => {
     setReload(true); // tampilkan "Memuat" segera, termasuk selama jeda ketik
@@ -385,13 +456,27 @@ function CekFormasi({ jurusan, jenjang, lokasi, onAdd, added }: { jurusan: strin
         <label>
           <span className="sr-only">Urutkan</span>
           <select className="field" value={urut} onChange={(e) => setUrut(e.target.value as Urut)}>
-            {URUT.map(([k, label]) => (
+            {URUT.filter(([k]) => k !== "gaji" || adaGaji).map(([k, label]) => (
               <option key={k} value={k}>
                 Urut: {label}
               </option>
             ))}
           </select>
         </label>
+      </div>
+
+      <div className="-mx-5 flex gap-1.5 overflow-x-auto px-5 md:mx-0 md:px-0" role="group" aria-label="Saring jenis formasi">
+        {["", ...JENIS].map((k) => (
+          <button
+            key={k || "semua"}
+            type="button"
+            aria-pressed={jenis === k}
+            onClick={() => setJenis(k)}
+            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${jenis === k ? "border-select-ring bg-select text-fg" : "border-line text-muted hover:text-fg"}`}
+          >
+            {k || "Semua jenis"}
+          </button>
+        ))}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -414,41 +499,27 @@ function CekFormasi({ jurusan, jenjang, lokasi, onAdd, added }: { jurusan: strin
             </button>
           ))}
         </div>
-        {reload && rows ? (
-          <p className="flex items-center gap-2 text-[14px] text-muted" role="status">
-            <Spinner /> Memuat…
-          </p>
-        ) : (
-          rows && rows.length > 0 && <p className="text-[14px] text-muted">{count.toLocaleString("id-ID")} formasi</p>
-        )}
+        {!reload && rows && rows.length > 0 && <p className="text-[14px] text-muted">{count.toLocaleString("id-ID")} formasi</p>}
       </div>
 
       {error && <LoadError message={error} onRetry={() => fetchPage(0)} />}
       {!rows && !error && <SkeletonCards cards={6} label="Mencari formasi" />}
-      {rows && !rows.length && !error && (
+      {reload && rows && !error && <SkeletonCards cards={6} label="Mencari formasi" />}
+      {rows && !reload && !rows.length && !error && (
         <div className="rounded-3xl border border-dashed border-line p-8 text-center">
           <p className="font-medium">{supabase ? "Belum ada formasi yang cocok." : "Data formasi belum tersedia di mode demo."}</p>
           <p className="mt-1 text-[14px] text-muted">Coba jurusan yang lebih singkat, ganti jenjang, atau longgarkan filter.</p>
         </div>
       )}
-      {rows && rows.length > 0 && (
+      {rows && rows.length > 0 && !reload && (
         <>
-          {reload && (
-            <p role="status" className="sticky top-20 z-10 -mb-[52px] flex w-fit items-center gap-2 self-center rounded-full border border-edge bg-surface px-4 py-2.5 text-[14px] font-medium shadow-lg">
-              <Spinner /> Memuat formasi…
-            </p>
-          )}
-          <ul className={`grid grid-cols-1 gap-3 transition-opacity md:grid-cols-2 ${reload ? "pointer-events-none opacity-40" : ""}`} aria-busy={reload}>
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {rows.map((f) => (
               <FormasiCard key={f.id} f={f} jurusan={jurusan} onAdd={onAdd} added={added.has(`f${f.id}`)} />
             ))}
           </ul>
+          {busy && more && <SkeletonCards cards={2} lines={2} label="Memuat formasi berikutnya" />}
           <div ref={sentinel} className="flex min-h-12 items-center justify-center text-[14px] text-muted">
-            {busy && more && (
-              <>
-                <Spinner /> <span className="ml-2">Memuat formasi berikutnya…</span>
-              </>
-            )}
             {!more && rows.length > PAGE && "Sudah semua."}
           </div>
         </>
@@ -472,12 +543,15 @@ function InstansiBadge({ nama }: { nama: string }) {
   );
 }
 
-function Chips({ f, cocok }: { f: Formasi; cocok?: boolean }) {
+function Chips({ f, cocok, lewat }: { f: Formasi; cocok?: boolean; lewat?: string }) {
   const belum = f.tes_tambahan === BELUM;
+  const jenis = jenisUtama(f.jenis_formasi);
   return (
     <div className="flex flex-wrap gap-1.5 text-[12px] font-semibold">
       {cocok && <span className="rounded-full bg-ok px-2.5 py-1 text-on-ok">Jurusanmu ada</span>}
-      <span className={`rounded-full px-2.5 py-1 ${f.jenis_formasi === "Umum" ? "border border-edge text-muted" : "bg-select text-fg"}`}>Formasi {f.jenis_formasi}</span>
+      {/* nama di pengumuman berbeda dari ijazah, tapi programnya sama: sebutkan namanya supaya bisa dicek sendiri */}
+      {lewat && <span className="rounded-full border border-accent px-2.5 py-1 text-accent-ink">Padanan · {lewat}</span>}
+      <span className={`rounded-full px-2.5 py-1 ${jenis === "Umum" ? "border border-edge text-muted" : "bg-select text-fg"}`}>Formasi {jenis}</span>
       {f.jenjang && <span className="rounded-full border border-edge px-2.5 py-1 text-muted">{f.jenjang}</span>}
       <span className={`rounded-full px-2.5 py-1 ${hanyaCat(f) ? "bg-ok text-on-ok" : belum ? "border border-dashed border-edge text-muted" : "border border-accent text-accent-ink"}`}>
         {hanyaCat(f) ? "Hanya CAT" : belum ? "Tes belum diumumkan" : "Ada tes tambahan"}
@@ -511,7 +585,7 @@ function Angka({ f, besar }: { f: Formasi; besar?: boolean }) {
 /** Kartu ringkas; klik di mana saja (atau tombol Detail) membuka modal berisi semua informasi. */
 function FormasiCard({ f, jurusan, onAdd, added, alasan }: { f: Formasi; jurusan: string; onAdd: (f: Formasi) => void; added: boolean; alasan?: string[] }) {
   const [open, setOpen] = useState(false);
-  const cocok = jurusan ? matchJurusan(f.pendidikan, jurusan) : 0;
+  const cocok = cocokProdi(f.pendidikan, jurusan);
   const lokasi = tanpaLampiran(f.lokasi);
   return (
     <li
@@ -528,7 +602,7 @@ function FormasiCard({ f, jurusan, onAdd, added, alasan }: { f: Formasi; jurusan
         </div>
       </div>
 
-      <Chips f={f} cocok={!!jurusan && cocok === 2} />
+      <Chips f={f} cocok={cocok.level === 2} lewat={cocok.level === 1 ? cocok.lewat : undefined} />
       <Angka f={f} />
 
       {lokasi && (
@@ -578,6 +652,8 @@ function FormasiModal({ f, jurusan, added, onAdd, onClose }: { f: Formasi; jurus
   }, []);
   const prodi = [...new Set(f.pendidikan.split(/[;\n]+/).map((x) => x.trim()).filter(Boolean))];
   const cocok = prodi.filter((p) => jurusan && prodiSama(p, jurusan));
+  // nama lain untuk program yang sama, supaya kartu hasil padanan tidak bilang "tidak tercantum"
+  const setara = cocok.length ? [] : prodi.filter((p) => jurusan && prodiSepadan(p, jurusan));
   const lokasi = tanpaLampiran(f.lokasi);
   const belum = f.tes_tambahan === BELUM;
   return (
@@ -614,13 +690,17 @@ function FormasiModal({ f, jurusan, added, onAdd, onClose }: { f: Formasi; jurus
 
           <Bagian judul={`Kualifikasi pendidikan · ${prodi.length} prodi`}>
             {jurusan && (
-              <p className={`text-[14px] ${cocok.length ? "text-ok" : "text-muted"}`}>
-                {cocok.length ? `Jurusanmu tercantum: ${cocok.join(", ")}` : `"${jurusan}" tidak tercantum persis di daftar ini.`}
+              <p className={`text-[14px] ${cocok.length ? "text-ok" : setara.length ? "text-accent-ink" : "text-muted"}`}>
+                {cocok.length
+                  ? `Jurusanmu tercantum: ${cocok.join(", ")}`
+                  : setara.length
+                    ? `Tercantum sebagai padanan: ${setara.join(", ")}. Pastikan nama di ijazahmu diterima instansi.`
+                    : `"${jurusan}" tidak tercantum persis di daftar ini.`}
               </p>
             )}
             <ul className="flex max-h-[260px] flex-wrap gap-1.5 overflow-y-auto">
               {prodi.map((p) => (
-                <li key={p} className={`rounded-lg px-2 py-1 text-[13px] ${cocok.includes(p) ? "bg-ok font-semibold text-on-ok" : "bg-surface"}`}>
+                <li key={p} className={`rounded-lg px-2 py-1 text-[13px] ${cocok.includes(p) ? "bg-ok font-semibold text-on-ok" : setara.includes(p) ? "border border-accent font-semibold text-accent-ink" : "bg-surface"}`}>
                   {p}
                 </li>
               ))}
@@ -783,7 +863,7 @@ function Pilih({ label, value, onChange, opsi }: { label: string; value: Jawab; 
 
 /* ---------- Rekomendasi & kesiapan ---------- */
 
-function Rekomendasi({ jurusan, jenjang, lokasi, onAdd }: { jurusan: string; jenjang: string; lokasi: string; onAdd: (f: Formasi) => void }) {
+function Rekomendasi({ jurusan, jenjang, lokasi, padanan, onAdd }: { jurusan: string; jenjang: string; lokasi: string; padanan: boolean; onAdd: (f: Formasi) => void }) {
   const progress = useProgress();
   const [attempts, setAttempts] = useState<Awaited<ReturnType<typeof listAttempts>> | null>(null);
   const [rows, setRows] = useState<Formasi[] | null>(null);
@@ -797,11 +877,11 @@ function Rekomendasi({ jurusan, jenjang, lokasi, onAdd }: { jurusan: string; jen
   useEffect(() => {
     if (!supabase || !jurusan.trim()) return setRows([]);
     setRows(null);
-    let q = supabase.from("formasi").select("*").filter("pendidikan", "imatch", polaProdi(jurusan)).limit(300);
+    let q = supabase.from("formasi").select("*").filter("pendidikan", "imatch", polaProdi(jurusan, padanan)).limit(300);
     if (jenjang) q = q.ilike("jenjang", `%${jenjang}%`);
     if (lokasi.trim()) q = q.filter("lokasi", "imatch", polaLokasi(lokasi));
     q.then(({ data, error: e }) => (e ? setError(e.message) : setRows(data as Formasi[])));
-  }, [jurusan, jenjang, lokasi]);
+  }, [jurusan, jenjang, lokasi, padanan]);
 
   const tryouts = (attempts ?? []).filter((a) => a.mode === "tryout" && a.score_breakdown);
   const best = tryouts.map((a) => a.score_breakdown!).sort((a, b) => b.total - a.total)[0] ?? null;

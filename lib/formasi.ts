@@ -1,3 +1,5 @@
+import { dasarProdi, padananProdi } from "./padanan.ts";
+
 // Logika formasi tanpa React/Supabase (bisa dites): baca CSV impor admin, normalisasi baris, kecocokan jurusan,
 // rekomendasi, kesiapan, dan "Saring pilihanku" (cara saring diadaptasi dari panduan Pilih Formasi @asn.motion).
 
@@ -222,39 +224,67 @@ export function prodiSama(prodi: string, jurusan: string) {
   return JENJANG_AWAL.test(j) ? normProdi(prodi) === normProdi(j) : normProdi(tanpaJenjang(prodi)) === normProdi(j);
 }
 
-/** Regex Postgres (dipakai dengan imatch) untuk mencari prodi yang persis sama di kolom pendidikan "A; B; C". */
-export function polaProdi(jurusan: string) {
+// Kata pengisi yang boleh ada di data walau pengguna tidak menuliskannya ("Ilmu Hukum" untuk "Hukum").
+const PENGISI = "(ilmu|studi|program\\s+studi|bidang|jurusan)\\s+";
+
+/**
+ * Regex Postgres (dipakai dengan imatch) untuk mencari prodi di kolom pendidikan "A; B; C".
+ * padanan = true ikut menyertakan nama lain untuk program yang sama (lihat lib/padanan.ts).
+ */
+export function polaProdi(jurusan: string, padanan = false) {
   const j = jurusan.trim();
   if (!j) return "";
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
   const m = j.match(JENJANG_AWAL);
   const jenjang = m ? m[1].replace(/^([a-z]+)\s*-?\s*/i, (_, h: string) => `${esc(h)}\\s*-?\\s*`) : "(([a-z]{1,3}\\s*-?\\s*[0-9iv]+)|sma|smk|slta|profesi)";
-  return `(^|;|\\n)\\s*${m ? jenjang + "\\s+" : `(${jenjang}\\s+)?`}${esc(tanpaJenjang(j))}\\s*(;|\\n|$)`;
+  const nama = padanan ? padananProdi(tanpaJenjang(j)) : [tanpaJenjang(j)];
+  // Hanya saat padanan menyala: nama boleh didahului kata pengisi dan diikuti "Umum",
+  // seperti penulisan instansi di data. Tanpa padanan, pencocokan tetap persis seperti sebelumnya.
+  const inti = nama.map((n) => (padanan ? `(${PENGISI})?${esc(n)}(\\s+umum)?` : esc(n))).join("|");
+  return `(^|;|\\n)\\s*${m ? jenjang + "\\s+" : `(${jenjang}\\s+)?`}(${inti})\\s*(;|\\n|$)`;
 }
 
-/** Kecocokan kualifikasi dengan jurusan pengguna: 2 = prodinya tercantum persis, 1 = hanya mirip (mis. Teknik Informatika), 0 = tidak. */
-export function matchJurusan(pendidikan: string, jurusan: string) {
-  const j = normProdi(tanpaJenjang(jurusan));
-  if (!j) return 0;
-  const list = pendidikan.split(/[;\n]+/);
-  if (list.some((p) => prodiSama(p, jurusan))) return 2;
-  return list.some((p) => normProdi(p).includes(j)) ? 1 : 0;
+/** Prodi sepadan: nama dasarnya sama atau terdaftar sebagai padanan. Jenjang tetap harus cocok bila ditulis. */
+export function prodiSepadan(prodi: string, jurusan: string) {
+  const j = jurusan.trim();
+  if (!j) return false;
+  if (JENJANG_AWAL.test(j) && guessJenjang(prodi) !== guessJenjang(j)) return false;
+  const d = dasarProdi(tanpaJenjang(prodi));
+  return !!d && padananProdi(tanpaJenjang(j)).includes(d);
 }
+
+export type Cocok = { level: 0 | 1 | 2; lewat: string };
+
+/**
+ * Kecocokan kualifikasi dengan jurusan pengguna.
+ * 2 = namanya tercantum persis, 1 = tercantum lewat padanan (lewat = nama di pengumuman), 0 = tidak.
+ */
+export function cocokProdi(pendidikan: string, jurusan: string): Cocok {
+  if (!jurusan.trim()) return { level: 0, lewat: "" };
+  const list = pendidikan.split(/[;\n]+/).map((p) => p.trim()).filter(Boolean);
+  if (list.some((p) => prodiSama(p, jurusan))) return { level: 2, lewat: "" };
+  const pad = list.find((p) => prodiSepadan(p, jurusan));
+  return pad ? { level: 1, lewat: pad } : { level: 0, lewat: "" };
+}
+
+/** Angka kecocokan saja; lihat cocokProdi bila perlu tahu lewat nama apa. */
+export const matchJurusan = (pendidikan: string, jurusan: string) => cocokProdi(pendidikan, jurusan).level;
 
 export const hanyaCat = (f: Pick<Formasi, "tes_tambahan">) => !f.tes_tambahan.trim();
 
 /** Urutan rekomendasi: kecocokan jurusan, lalu rasio kursi per prodi, lalu kuota. Alasan ditampilkan apa adanya. */
 export function rekomendasi(list: Formasi[], jurusan: string, limit = 6) {
   return list
-    .map((f) => ({ f, cocok: matchJurusan(f.pendidikan, jurusan), r: rasio(f.kebutuhan, f.jml_prodi) }))
-    .filter((x) => x.cocok === 2) // hanya prodi yang tercantum persis
-    .sort((a, b) => b.cocok - a.cocok || (b.r ?? 0) - (a.r ?? 0) || b.f.kebutuhan - a.f.kebutuhan)
+    .map((f) => ({ f, c: cocokProdi(f.pendidikan, jurusan), r: rasio(f.kebutuhan, f.jml_prodi) }))
+    .filter((x) => x.c.level > 0)
+    // yang namanya persis selalu di atas yang cocok lewat padanan
+    .sort((a, b) => b.c.level - a.c.level || (b.r ?? 0) - (a.r ?? 0) || b.f.kebutuhan - a.f.kebutuhan)
     .slice(0, limit)
-    .map(({ f, cocok, r }) => ({
+    .map(({ f, c, r }) => ({
       f,
       rasio: r,
       alasan: [
-        "Jurusanmu tercantum",
+        c.level === 2 ? "Jurusanmu tercantum" : `Padanan: ${c.lewat}`,
         r !== null ? `Rasio ${fmtRasio(r)}` : "",
         f.kebutuhan >= 10 ? `Kuota ${f.kebutuhan}` : "",
         hanyaCat(f) ? "Cukup tes CAT" : "",
@@ -364,3 +394,24 @@ export function saranLokasi(q: string, max = 12) {
   const k = q.trim().toLowerCase();
   return (k ? LOKASI.filter((o) => o.label.toLowerCase().includes(k)) : LOKASI.filter((o) => o.jenis !== "Provinsi")).slice(0, max);
 }
+
+/* ---------- Jenis formasi ---------- */
+
+// Instansi menulis jenis yang sama dengan nama berbeda ("Cumlaude" / "Cum laude" / "Putra/Putri Lulusan Terbaik").
+// Satu label dipakai di tampilan dan filter; varian aslinya dipakai saat menanyakan ke database.
+const JENIS_VARIAN: Record<string, string[]> = {
+  Umum: ["Umum"],
+  Cumlaude: ["Cumlaude", "Cum laude", "Putra/Putri Lulusan Terbaik"],
+  Disabilitas: ["Disabilitas", "Penyandang Disabilitas"],
+  "Putra/Putri Papua": ["Putra/Putri Papua", "Orang Asli Papua"],
+};
+export const JENIS = Object.keys(JENIS_VARIAN);
+
+/** Label seragam untuk jenis formasi apa adanya dari data. Jenis tak dikenal dibiarkan apa adanya. */
+export function jenisUtama(v: string) {
+  const t = v.trim();
+  return JENIS.find((label) => JENIS_VARIAN[label].some((x) => x.toLowerCase() === t.toLowerCase())) ?? t;
+}
+
+/** Semua penulisan yang dipakai instansi untuk satu label, untuk dipakai dengan .in() di query. */
+export const varianJenis = (label: string) => JENIS_VARIAN[label] ?? [label];
