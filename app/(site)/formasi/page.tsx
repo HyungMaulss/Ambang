@@ -35,6 +35,7 @@ import {
   type Jawab,
   type Kandidat,
 } from "@/lib/formasi";
+import { CPNS_PERSEN, gajiPokokAwal, pangkatAwal } from "@/lib/gaji-pokok";
 import { ALL_SUBS } from "@/lib/materi";
 import { useProgress } from "@/lib/progress";
 import { stats } from "@/lib/progress-core";
@@ -564,9 +565,18 @@ function Chips({ f, cocok, lewat }: { f: Formasi; cocok?: boolean; lewat?: strin
 /** Angka utama dengan bentuk seragam: label, nilai (ukuran sama), satuan. */
 function Angka({ f, besar }: { f: Formasi; besar?: boolean }) {
   const gaji = fmtJuta(f.gaji_min, f.gaji_max);
+  const pokok = gajiPokokAwal(f.jenjang);
+  // Dua hal yang berbeda, jadi labelnya dibedakan: penghasilan dari pengumuman instansi
+  // sudah termasuk tunjangan, sedangkan gaji pokok belum.
+  const uang: [string, string, string] =
+    gaji !== "–"
+      ? ["Penghasilan", gaji, "juta/bulan"]
+      : pokok
+        ? ["Gaji pokok", fmtJuta(pokok, null), "belum + tunjangan"]
+        : ["Gaji", "–", "belum diumumkan"];
   const items: [string, string, string][] = [
     ["Kuota", f.kebutuhan ? f.kebutuhan.toLocaleString("id-ID") : "–", "kursi"],
-    ["Gaji", gaji, gaji === "–" ? "belum diumumkan" : "juta/bulan"],
+    uang,
     ["Rasio", fmtRasio(rasio(f.kebutuhan, f.jml_prodi)).replace("-", "–"), "kursi/prodi"],
   ];
   if (besar) items.push(["Prodi", f.jml_prodi ? String(f.jml_prodi) : "–", "boleh melamar"]);
@@ -692,13 +702,29 @@ function FormasiModal({ f, jurusan, added, onAdd, onClose }: { f: Formasi; jurus
                 </p>
               </>
             ) : (
-              <p className="text-[14px] leading-[1.55] text-muted">
-                Instansi ini belum mencantumkan angkanya di pengumumannya. BKN menampilkan Estimasi Gaji tiap jabatan di{" "}
-                <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer" className="link text-fg">
-                  daftar formasi SSCASN
-                </a>
-                . Cari &quot;{f.jabatan}&quot; di sana, lalu pilih instansinya.
-              </p>
+              <>
+                {(() => {
+                  const p = pangkatAwal(f.jenjang);
+                  if (!p) return null;
+                  return (
+                    <>
+                      <p className="font-display text-[22px] leading-tight">{fmtGaji(p.pokok, null)}</p>
+                      <p className="text-[14px] leading-[1.55] text-muted">
+                        Gaji pokok golongan {p.golongan} menurut PP 5/2024, jenjang {f.jenjang}. Ini belum termasuk tunjangan kinerja, yang besarnya berbeda tiap
+                        instansi dan biasanya jauh lebih besar dari gaji pokoknya. Selama setahun pertama sebagai CPNS dibayar {Math.round(CPNS_PERSEN * 100)}%, yaitu
+                        sekitar {fmtGaji(Math.round(p.pokok * CPNS_PERSEN), null)}.
+                      </p>
+                    </>
+                  );
+                })()}
+                <p className="text-[14px] leading-[1.55] text-muted">
+                  Instansi ini belum mencantumkan rentang penghasilannya. BKN menampilkan Estimasi Gaji tiap jabatan, sudah termasuk tunjangan, di{" "}
+                  <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer" className="link text-fg">
+                    daftar formasi SSCASN
+                  </a>
+                  . Cari &quot;{f.jabatan}&quot; di sana, lalu pilih instansinya.
+                </p>
+              </>
             )}
           </Bagian>
 

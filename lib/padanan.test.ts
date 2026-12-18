@@ -63,3 +63,24 @@ test("jenis formasi yang ditulis berbeda dianggap satu", async () => {
   assert.equal(jenisUtama("Tenaga Ahli"), "Tenaga Ahli");
   assert.deepEqual(varianJenis("Disabilitas"), ["Disabilitas", "Penyandang Disabilitas"]);
 });
+
+test("gaji pokok dipetakan dari jenjang sesuai PP 5/2024", async () => {
+  const { gajiPokokAwal, pangkatAwal } = await import("./gaji-pokok.ts");
+  assert.equal(gajiPokokAwal("SMA"), 2_184_000);
+  assert.equal(gajiPokokAwal("D-III"), 2_485_900);
+  assert.equal(gajiPokokAwal("S-1"), 2_785_700);
+  assert.equal(gajiPokokAwal("D-IV"), 2_785_700);
+  assert.equal(gajiPokokAwal("S-2"), 2_903_600);
+  assert.equal(gajiPokokAwal("Profesi"), 2_903_600);
+  assert.equal(gajiPokokAwal("S-3"), 3_026_400);
+  // jenjang campuran memakai yang paling rendah supaya tidak kebesaran
+  assert.equal(gajiPokokAwal("S-1/D-IV"), 2_785_700);
+  assert.equal(gajiPokokAwal("Profesi/S-1"), 2_785_700);
+  assert.equal(gajiPokokAwal("Profesi/S-1/D-IV"), 2_785_700);
+  // golongan ikut dilaporkan, dan D-III memang mulai dari masa kerja 3 tahun
+  assert.deepEqual(pangkatAwal("D-III"), { golongan: "II/c", mkg: 3, pokok: 2_485_900 });
+  assert.equal(pangkatAwal("S-1")?.golongan, "III/a");
+  // jenjang yang tidak dikenali tidak ditebak
+  assert.equal(gajiPokokAwal(""), null);
+  assert.equal(gajiPokokAwal("S-9"), null);
+});
