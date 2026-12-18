@@ -135,21 +135,24 @@ export function PracticeSession({
         </span>
         <span className="tag text-muted">{q.categoryName}</span>
       </div>
-      <h2 key={q.id} className="anim-fade-up text-[20px] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line md:text-[24px]">
-        {q.body}
-      </h2>
-      <div className="flex flex-col gap-2.5" role="group" aria-label="Pilihan jawaban">
-        {q.options.map((o) => (
-          <OptionButton
-            key={o.id}
-            label={o.label}
-            body={o.body}
-            disabled={!!picks[q.id]}
-            onClick={() => pick(o.id)}
-            state={res ? reviewState(q, o.label, picks[q.id], res.scores) : picks[q.id] === o.id ? "selected" : "default"}
-            score={res && q.type === "weighted" ? res.scores[o.label] : undefined}
-          />
-        ))}
+      {/* Soal dan pilihannya masuk bersama saat berpindah nomor; --qs = ukuran teks pilihan peserta */}
+      <div key={q.id} className="q-in flex flex-col gap-6">
+        <h2 className="text-[calc(1.25rem*var(--qs,1))] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line md:text-[calc(1.5rem*var(--qs,1))]">
+          {q.body}
+        </h2>
+        <div className="flex flex-col gap-2.5" role="group" aria-label="Pilihan jawaban">
+          {q.options.map((o) => (
+            <OptionButton
+              key={o.id}
+              label={o.label}
+              body={o.body}
+              disabled={!!picks[q.id]}
+              onClick={() => pick(o.id)}
+              state={res ? reviewState(q, o.label, picks[q.id], res.scores) : picks[q.id] === o.id ? "selected" : "default"}
+              score={res && q.type === "weighted" ? res.scores[o.label] : undefined}
+            />
+          ))}
+        </div>
       </div>
       {loading && (
         <p className="flex items-center gap-2 text-[14px] text-muted">

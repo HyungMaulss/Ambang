@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AdminHeader, Badge } from "@/components/admin-ui";
-import { InlineLoader, LoadError } from "@/components/loading";
+import { LoadError } from "@/components/loading";
+import { SkeletonRows } from "@/components/skeleton";
 import { Spinner } from "@/components/ui";
 import { authedFetch } from "@/lib/supabase";
 
@@ -123,9 +124,7 @@ export default function LogPage() {
 
       {error && <LoadError message={error} onRetry={() => fetchLogs()} />}
 
-      {!logs && !error && (
-        <InlineLoader label="Memuat log aktivitas…" />
-      )}
+      {!logs && !error && <SkeletonRows rows={8} avatar label="Memuat log aktivitas" />}
 
       {logs && !logs.length && !error && (
         <div className="rounded-2xl border border-dashed border-line p-8 text-center">

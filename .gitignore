@@ -6,8 +6,10 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .playwright-mcp
-.next-prod
-.next-demo
+.next-*
 
 # PDF sumber formasi (besar, jangan di-commit)
 /*.pdf
+
+# Knowledge graph graphify (dibangun ulang dari kode, tidak perlu di-commit)
+graphify-out

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AdminHeader, Badge, DangerZone, Drawer, Notice } from "@/components/admin-ui";
-import { LoadError, LoadingOverlay } from "@/components/loading";
+import { LoadError } from "@/components/loading";
+import { SkeletonRows } from "@/components/skeleton";
 import { Spinner } from "@/components/ui";
 import type { Menu } from "@/lib/pages";
 import { authedFetch, invalidateAccess } from "@/lib/supabase";
@@ -83,7 +84,6 @@ export default function MasterRolePage() {
 
   return (
     <>
-      {!data && !error && <LoadingOverlay label="Memuat master role" hint="Mengambil role, hak akses menu, dan jumlah akun per role." />}
       <AdminHeader title="Master role" desc="Role menentukan menu yang bisa dibuka. Superadmin selalu bisa membuka semuanya.">
         <button type="button" className="btn btn-primary" onClick={() => open(null)} disabled={!data}>
           Tambah role
@@ -91,6 +91,8 @@ export default function MasterRolePage() {
       </AdminHeader>
 
       {error && <LoadError message={error} onRetry={load} />}
+
+      {!data && !error && <SkeletonRows rows={4} label="Memuat master role" />}
 
       {data && (
         <div className="overflow-hidden rounded-2xl border border-line">

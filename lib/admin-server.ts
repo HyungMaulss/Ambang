@@ -24,14 +24,29 @@ export async function userFromRequest(admin: SupabaseClient, req: Request) {
   return token ? (await admin.auth.getUser(token)).data.user : null;
 }
 
+/** Id pada payload JWT, tanpa verifikasi tanda tangan. */
+function unverifiedSub(token: string): string | null {
+  try {
+    return JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString()).sub ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /** Pastikan pemanggil login dan berperan superadmin. */
 export async function requireSuperadmin(req: Request): Promise<Gate> {
   const admin = serviceClient();
   if (!admin) return fail(503, "Fitur superadmin butuh Supabase (mode demo tidak mendukung).");
-  const user = await userFromRequest(admin, req);
+  const token = req.headers.get("authorization")?.replace(/^Bearer /, "") ?? "";
+  // Id dari payload JWT hanya dipakai untuk memulai query peran lebih awal (hemat satu perjalanan jaringan);
+  // getUser yang memverifikasi tanda tangannya, dan id keduanya wajib sama.
+  const claimed = token ? unverifiedSub(token) : null;
+  const readRole = (id: string) => admin.from("profiles").select("role").eq("id", id).single().then((r) => r.data?.role ?? null);
+  const [user, earlyRole] = await Promise.all([token ? admin.auth.getUser(token).then((r) => r.data.user) : null, claimed ? readRole(claimed) : null]);
   if (!user) return fail(401, "Masuk dulu.");
-  const { data } = await admin.from("profiles").select("role").eq("id", user.id).single();
-  if (data?.role !== "superadmin") return fail(403, "Khusus superadmin.");
+  // Dipakai hanya bila id-nya memang sama dengan milik token terverifikasi; kalau tidak, baca ulang seperti biasa.
+  const role = claimed === user.id ? earlyRole : await readRole(user.id);
+  if (role !== "superadmin") return fail(403, "Khusus superadmin.");
   const actor = { id: user.id, email: user.email ?? "" };
   return { admin, userId: user.id, email: actor.email, log: (action, target, detail) => logActivity(admin, actor, action, target, detail) };
 }

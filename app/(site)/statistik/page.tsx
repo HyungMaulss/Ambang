@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CountUp } from "@/components/count-up";
-import { LoadingOverlay } from "@/components/loading";
+import { Skeleton, SkeletonCards, SkeletonStats } from "@/components/skeleton";
 import { Icon, Tip } from "@/components/ui";
 import { DEMO, listAttempts, type Attempt } from "@/lib/bank";
 import { supabase, useUser } from "@/lib/supabase";
@@ -43,7 +43,15 @@ export default function StatistikPage() {
         </Link>
       </Empty>
     );
-  if (!rows && !error) return <LoadingOverlay label="Memuat statistik" hint="Mengambil riwayat latihan dan tryout Anda." />;
+  if (!rows && !error)
+    return (
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
+        <Skeleton className="h-12 w-[min(70%,420px)]" />
+        <SkeletonStats label="Memuat statistik" />
+        <Skeleton className="h-[220px] w-full rounded-2xl" />
+        <SkeletonCards cards={3} lines={2} />
+      </div>
+    );
   if (rows && !rows.length)
     return (
       <Empty title="Belum ada riwayat." body="Kerjakan satu latihan atau tryout dulu. Grafiknya muncul di sini setelah itu.">

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Mascot } from "@/components/mascot";
 import { ProgressBar, ProgressRing, StatusIcon, statusText } from "@/components/materi-ui";
+import { Skeleton } from "@/components/skeleton";
 import { Icon, LogoMark } from "@/components/ui";
 import { ALL_SUBS, MODULES, PASS_PCT } from "@/lib/materi";
-import { localDay, useActivity, useProgress } from "@/lib/progress";
+import { localDay, useActivity, useProgress, useProgressReady } from "@/lib/progress";
 import { cheer, lastWeek, stats, streak } from "@/lib/progress-core";
 import { supabase, useUser } from "@/lib/supabase";
 
@@ -21,6 +22,7 @@ function greeting(h: number) {
 
 export default function MateriPage() {
   const progress = useProgress();
+  const ready = useProgressReady();
   const days = useActivity();
   const user = useUser();
   // jam & tanggal dihitung di browser agar sapaan sesuai zona waktu pengguna
@@ -45,8 +47,17 @@ export default function MateriPage() {
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
-      {/* Dasbor atas */}
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
+      {/* Dasbor atas. Selagi progres dibaca, tampilkan skeleton: angka nol di sini terbaca sebagai "belum belajar apa pun". */}
+      {!ready && (
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]" role="status" aria-live="polite" aria-label="Memuat progres belajar">
+          <Skeleton className="h-[340px] rounded-3xl" />
+          <div className="grid min-w-0 gap-5 md:grid-cols-2">
+            <Skeleton className="h-[340px] rounded-3xl" />
+            <Skeleton className="h-[340px] rounded-3xl" />
+          </div>
+        </div>
+      )}
+      <div className={`grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] ${ready ? "" : "hidden"}`}>
         {/* Panel sapaan dengan maskot */}
         <section className="inverse anim-fade-up relative flex min-w-0 flex-col gap-5 overflow-hidden rounded-3xl p-6 md:p-7">
           <div className="flex items-start justify-between gap-3">
@@ -164,10 +175,11 @@ export default function MateriPage() {
             return (
               <article key={m.id} className="anim-fade-up flex min-w-0 flex-col rounded-3xl border border-line bg-surface p-2" style={{ animationDelay: `${mi * 60}ms` }}>
                 <div className="flex items-center gap-4 p-4 md:p-5">
-                  <ProgressRing pct={s.pct} />
+                  {ready ? <ProgressRing pct={s.pct} /> : <Skeleton className="size-16 shrink-0 rounded-full" />}
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] font-semibold text-accent-ink">
-                      {m.id} · {s.done}/{s.total} selesai
+                      {m.id}
+                      {ready ? ` · ${s.done}/${s.total} selesai` : ""}
                     </p>
                     <h3 className="font-display text-[22px] leading-tight tracking-[-0.02em]">{m.judul}</h3>
                     <p className="mt-1 text-[14px] leading-[1.5] text-muted">{m.ringkas}</p>
@@ -184,9 +196,13 @@ export default function MateriPage() {
                             <span className="block font-medium">
                               {i + 1}. {sub.judul}
                             </span>
-                            <span className={`block text-[13px] ${e?.status === "selesai" ? "text-ok" : e ? "text-accent-ink" : "text-muted"}`}>
-                              {statusText(e)} · ±{sub.menit} menit
-                            </span>
+                            {ready ? (
+                              <span className={`block text-[13px] ${e?.status === "selesai" ? "text-ok" : e ? "text-accent-ink" : "text-muted"}`}>
+                                {statusText(e)} · ±{sub.menit} menit
+                              </span>
+                            ) : (
+                              <Skeleton className="mt-1 h-3 w-40" />
+                            )}
                           </span>
                           <span className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5">
                             <Icon.Arrow />

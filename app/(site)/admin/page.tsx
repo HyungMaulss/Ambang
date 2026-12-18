@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AdminHeader, Badge, DangerZone, Drawer, Notice, Stats } from "@/components/admin-ui";
-import { InlineLoader, LoadError, LoadingOverlay } from "@/components/loading";
+import { LoadError } from "@/components/loading";
+import { Skeleton, SkeletonFilters, SkeletonRows, SkeletonStats } from "@/components/skeleton";
 import { Spinner } from "@/components/ui";
 import type { Breakdown } from "@/lib/scoring";
 import { authedFetch, supabase, useUser } from "@/lib/supabase";
@@ -93,7 +94,6 @@ export default function MasterAkunPage() {
 
   return (
     <>
-      {!rows && !error && <LoadingOverlay label="Memuat daftar akun" hint="Mengambil akun beserta ringkasan tryout dan latihan." />}
       <AdminHeader title="Master akun" desc="Buat akun, atur role dan status, atur ulang kata sandi, dan lihat riwayat skor pengguna.">
         <button type="button" className="btn btn-primary" onClick={() => setPanel("baru")}>
           Tambah akun
@@ -101,6 +101,14 @@ export default function MasterAkunPage() {
       </AdminHeader>
 
       {error && <LoadError message={error} onRetry={load} />}
+
+      {!rows && !error && (
+        <>
+          <SkeletonStats label="Memuat daftar akun" />
+          <SkeletonFilters />
+          <SkeletonRows rows={7} avatar />
+        </>
+      )}
 
       {rows && (
         <>
@@ -363,7 +371,19 @@ function UserDetail({ id, self, roles, onChanged, onDeleted }: { id: string; sel
 
   if (error) return <LoadError message={error} onRetry={load} />;
   if (!d)
-    return <InlineLoader label="Memuat detail akun…" minHeight={420} />;
+    return (
+      <div className="flex flex-col gap-5" role="status" aria-live="polite" aria-label="Memuat detail akun">
+        <div className="flex items-center gap-3">
+          <Skeleton className="size-12 shrink-0" />
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <Skeleton className="h-5 w-[min(60%,220px)]" />
+            <Skeleton className="h-3 w-[min(45%,180px)]" />
+          </div>
+        </div>
+        <SkeletonStats />
+        <SkeletonRows rows={4} />
+      </div>
+    );
 
   const tryouts = d.attempts.filter((a) => a.mode === "tryout" && a.score_breakdown);
   const practices = d.attempts.filter((a) => a.mode === "practice" && a.score_breakdown);

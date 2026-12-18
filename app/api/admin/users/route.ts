@@ -1,17 +1,24 @@
-import { requireSuperadmin, SLUG } from "@/lib/admin-server";
+import { requireSuperadmin, serviceClient, SLUG } from "@/lib/admin-server";
 
 type Breakdown = { total: number; passed: boolean } | null;
 
 /** Daftar akun + ringkasan skor. */
 export async function GET(req: Request) {
+  // Data diambil barengan dengan pemeriksaan hak akses, bukan sesudahnya: keduanya jalan serentak, bukan antre.
+  // shortcut: satu halaman 1000 akun dan semua attempt dimuat sekaligus — cukup untuk < 50 pengguna (BRD). Paginasi bila tumbuh.
+  const db = serviceClient();
+  const data = db
+    ? Promise.all([
+        db.auth.admin.listUsers({ perPage: 1000 }),
+        db.from("profiles").select("id, name, role"),
+        db.from("attempts").select("user_id, mode, finished_at, score_breakdown").not("finished_at", "is", null).order("finished_at", { ascending: false }),
+      ])
+    : null;
+  data?.catch(() => {}); // bila gerbang menolak duluan, kegagalannya tidak boleh jadi unhandled rejection
+
   const g = await requireSuperadmin(req);
   if ("error" in g) return g.error;
-  // shortcut: satu halaman 1000 akun dan semua attempt dimuat sekaligus — cukup untuk < 50 pengguna (BRD). Paginasi bila tumbuh.
-  const [{ data: list, error }, { data: profiles }, { data: attempts }] = await Promise.all([
-    g.admin.auth.admin.listUsers({ perPage: 1000 }),
-    g.admin.from("profiles").select("id, name, role"),
-    g.admin.from("attempts").select("user_id, mode, finished_at, score_breakdown").not("finished_at", "is", null).order("finished_at", { ascending: false }),
-  ]);
+  const [{ data: list, error }, { data: profiles }, { data: attempts }] = await data!;
   if (error) return Response.json({ error: error.message }, { status: 500 });
 
   const prof = new Map((profiles ?? []).map((p) => [p.id, p]));

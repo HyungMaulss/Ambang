@@ -19,6 +19,9 @@ const EMPTY: Progress = {};
 
 // Hari aktif belajar (tanggal lokal → jumlah perubahan progres), untuk streak dan grafik 7 hari di dasbor.
 // Hanya disimpan di perangkat; cukup untuk penyemangat, bukan catatan resmi.
+// false sampai progres perangkat selesai dibaca. Tanpa ini, halaman belajar sempat menampilkan nol
+// dan sertifikat sempat berkata "belum lengkap" kepada orang yang sudah menyelesaikan semuanya.
+let ready = false;
 let days: Record<string, number> = {};
 const EMPTY_DAYS: Record<string, number> = {};
 const daysKey = (s: string) => `ambang:days:${s}`;
@@ -44,6 +47,7 @@ async function switchTo(uid: string | null) {
   state = uid ? mergeProgress(storage.get<Progress>(keyFor(uid), {}), guest) : storage.get<Progress>(keyFor("tamu"), {});
   storage.set(keyFor(scope), state);
   days = storage.get(daysKey(scope), {});
+  ready = true;
   emit();
   if (!uid || !supabase) return;
 
@@ -89,6 +93,16 @@ export function useActivity(): Record<string, number> {
     (f) => (listeners.add(f), () => listeners.delete(f)),
     () => days,
     () => EMPTY_DAYS,
+  );
+}
+
+/** true setelah progres perangkat terbaca. Pakai untuk menampilkan skeleton, bukan angka nol. */
+export function useProgressReady(): boolean {
+  useEffect(start, []);
+  return useSyncExternalStore(
+    (f) => (listeners.add(f), () => listeners.delete(f)),
+    () => ready,
+    () => false,
   );
 }
 

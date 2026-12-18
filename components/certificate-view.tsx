@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { storage } from "@/lib/bank";
 import { ALL_SUBS, MODULES } from "@/lib/materi";
-import { useProgress } from "@/lib/progress";
+import { useProgress, useProgressReady } from "@/lib/progress";
 import { stats } from "@/lib/progress-core";
 import { logEvent, useUser } from "@/lib/supabase";
 import { ProgressBar, StatusIcon } from "./materi-ui";
+import { Skeleton } from "./skeleton";
 import { Icon, LogoMark } from "./ui";
 
 /** Kode pendek yang stabil untuk sertifikat yang sama (FNV-1a), agar mudah dirujuk. */
@@ -19,6 +20,7 @@ function code(input: string) {
 
 export function CertificateView({ scope }: { scope: string }) {
   const progress = useProgress();
+  const ready = useProgressReady();
   const user = useUser();
   const modul = MODULES.find((m) => m.slug === scope);
   const items = modul ? modul.subs.map((sub) => ({ modul, sub })) : ALL_SUBS;
@@ -50,6 +52,17 @@ export function CertificateView({ scope }: { scope: string }) {
     storage.set(key, true);
     logEvent("sertifikat.terbit", { modul: modul?.id ?? "SEMUA", nilai: avg });
   }, [s.complete, certCode, name, modul, avg]);
+
+  // Sebelum progres perangkat terbaca, s.complete selalu false: tanpa penjaga ini
+  // orang yang sudah menyelesaikan semua materi sempat dibilang belum lengkap.
+  if (!ready)
+    return (
+      <div className="mx-auto flex max-w-[760px] flex-col gap-6 px-5 py-12 md:py-16" role="status" aria-live="polite" aria-label="Memuat sertifikat">
+        <Skeleton className="h-4 w-32" />
+        <Skeleton className="h-10 w-[min(70%,420px)]" />
+        <Skeleton className="aspect-[1.414] w-full rounded-2xl" />
+      </div>
+    );
 
   if (!s.complete)
     return (

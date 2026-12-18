@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PracticeSession } from "@/components/practice";
 import { LoadError, LoadingOverlay } from "@/components/loading";
+import { Skeleton } from "@/components/skeleton";
 import { Icon, Tip } from "@/components/ui";
 import { DEMO, getCategories, practiceSet, storage, type Category, type Question } from "@/lib/bank";
 import { supabase, useUser } from "@/lib/supabase";
@@ -129,7 +130,13 @@ export default function LatihanBebasPage() {
           <p className="mt-1 text-[14px] text-muted">Bank soal di database masih kosong. Superadmin perlu menjalankan npm run import-soal.</p>
         </div>
       )}
-      {!cats && !catError && <LoadingOverlay label="Memuat kategori soal" hint="Mengambil TWK, TIU, TKP, dan subkategorinya." />}
+      {!cats && !catError && (
+        <div className="flex flex-wrap gap-2" role="status" aria-live="polite" aria-label="Memuat kategori soal">
+          {["w-40", "w-28", "w-36", "w-24", "w-32", "w-28", "w-44", "w-24"].map((w, i) => (
+            <Skeleton key={i} className={`h-10 rounded-full ${w}`} />
+          ))}
+        </div>
+      )}
       {loading && <LoadingOverlay label={`Menyiapkan ${count} soal`} hint="Soal diacak dari kategori yang Anda pilih." />}
 
       <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">

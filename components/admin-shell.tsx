@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LoadingOverlay } from "./loading";
+import { Skeleton, SkeletonRows } from "./skeleton";
 import { Icon } from "./ui";
 import { supabase, useRole, useUser } from "@/lib/supabase";
 
@@ -32,7 +32,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   if (!supabase)
     return <Gate title="Superadmin butuh Supabase." body="Isi env Supabase di .env.local, jalankan supabase/schema.sql, lalu buat superadmin dengan npm run create-superadmin." />;
-  if (user === undefined || (user && role === null)) return <LoadingOverlay label="Memeriksa akses" hint="Memastikan akun Anda superadmin." />;
+  if (user === undefined)
+    return (
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 pt-4 pb-20 md:px-10 md:pt-8 xl:px-20">
+        <Skeleton className="h-9 w-[min(60%,280px)]" />
+        <SkeletonRows rows={5} label="Memeriksa akses" />
+      </div>
+    );
   if (!user)
     return (
       <Gate title="Masuk sebagai superadmin." body="Halaman ini untuk mengelola akun, role, dan menu.">
@@ -41,7 +47,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </Link>
       </Gate>
     );
-  if (role !== "superadmin") return <Gate title="Khusus superadmin." body={`Akun ${user.email} tidak punya akses ke halaman ini.`} />;
+  // role === null berarti perannya masih dimuat: halaman tetap dirender agar permintaan datanya mulai sekarang,
+  // tidak menunggu satu perjalanan jaringan lagi. Server tetap memeriksa ulang di setiap route /api/admin/*.
+  if (role !== null && role !== "superadmin") return <Gate title="Khusus superadmin." body={`Akun ${user.email} tidak punya akses ke halaman ini.`} />;
 
   // Desktop: sidebar kiri yang menempel. Ponsel: tab horizontal yang bisa digeser.
   return (

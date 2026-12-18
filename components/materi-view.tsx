@@ -5,13 +5,15 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { practiceSet, type Question } from "@/lib/bank";
 import { findSub, PASS_PCT, type Contoh } from "@/lib/materi";
-import { markProgress, useProgress } from "@/lib/progress";
+import { markProgress, useProgress, useProgressReady } from "@/lib/progress";
 import { quizStatus, stats } from "@/lib/progress-core";
 import type { Breakdown } from "@/lib/scoring";
+import { useTextScale } from "@/lib/text-scale";
 import { LoadingOverlay } from "./loading";
 import { ProgressBar, StatusIcon, statusText } from "./materi-ui";
 import { PracticeSession } from "./practice";
-import { Icon } from "./ui";
+import { Skeleton } from "./skeleton";
+import { Icon, TextSize } from "./ui";
 
 const QUIZ_SIZE = 5;
 
@@ -20,6 +22,8 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
   const { modul, sub, prev, next } = found;
   const progress = useProgress();
   const router = useRouter();
+  const { scale, resize } = useTextScale();
+  const ready = useProgressReady();
   const [quiz, setQuiz] = useState<Question[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -80,10 +84,19 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
           <div className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
             <p className="font-display text-[14px] font-semibold text-accent-ink">{modul.id}</p>
             <p className="font-display text-[18px] leading-tight">{modul.judul}</p>
-            <ProgressBar done={s.done} going={s.going} total={s.total} />
-            <p className="text-[13px] text-muted">
-              {s.pct}% · {s.done}/{s.total} selesai
-            </p>
+            {ready ? (
+              <>
+                <ProgressBar done={s.done} going={s.going} total={s.total} />
+                <p className="text-[13px] text-muted">
+                  {s.pct}% · {s.done}/{s.total} selesai
+                </p>
+              </>
+            ) : (
+              <>
+                <Skeleton className="h-2 w-full rounded-full" />
+                <Skeleton className="h-3 w-28" />
+              </>
+            )}
           </div>
           <nav aria-label={`Sub-materi ${modul.id}`}>
             <ol className="flex flex-col">
@@ -113,30 +126,37 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
         </div>
       </aside>
 
-      <article className="flex min-w-0 flex-col gap-8">
+      <article className="flex min-w-0 flex-col gap-8" style={{ "--qs": scale } as React.CSSProperties}>
         <header className="anim-fade-up flex flex-col gap-3 border-b border-line pb-6">
-          <p className="text-[14px] text-muted">
-            {modul.judul} · sub-materi {modul.subs.indexOf(sub) + 1} dari {modul.subs.length} · ±{sub.menit} menit
-          </p>
+          <div className="flex items-start justify-between gap-4">
+            <p className="text-[14px] text-muted">
+              {modul.judul} · sub-materi {modul.subs.indexOf(sub) + 1} dari {modul.subs.length} · ±{sub.menit} menit
+            </p>
+            <TextSize scale={scale} resize={resize} size={38} />
+          </div>
           <h1 className="font-display text-[30px] leading-[1.12] tracking-[-0.03em] md:text-[40px]">{sub.judul}</h1>
-          <p className="max-w-[680px] text-[17px] leading-[1.6] text-muted">{sub.ringkas}</p>
-          <p className={`flex items-center gap-2 text-[14px] font-medium ${entry?.status === "selesai" ? "text-ok" : "text-accent-ink"}`}>
-            <StatusIcon size="sm" entry={entry} /> {statusText(entry)}
-          </p>
+          <p className="max-w-[680px] text-[calc(1.0625rem*var(--qs,1))] leading-[1.6] text-muted">{sub.ringkas}</p>
+          {ready ? (
+            <p className={`flex items-center gap-2 text-[14px] font-medium ${entry?.status === "selesai" ? "text-ok" : "text-accent-ink"}`}>
+              <StatusIcon size="sm" entry={entry} /> {statusText(entry)}
+            </p>
+          ) : (
+            <Skeleton className="h-4 w-36" />
+          )}
         </header>
 
         {sub.bagian.map((b) => (
           <section key={b.judul} className="flex max-w-[720px] flex-col gap-3">
             <h2 className="font-display text-[22px] tracking-[-0.02em]">{b.judul}</h2>
             {b.isi.map((p, i) => (
-              <p key={i} className="text-[17px] leading-[1.7] [text-wrap:pretty]">
+              <p key={i} className="text-[calc(1.0625rem*var(--qs,1))] leading-[1.7] [text-wrap:pretty]">
                 {p}
               </p>
             ))}
             {b.poin && (
               <ul className="flex flex-col gap-2 rounded-xl bg-surface p-4 pl-5 [&>li]:relative [&>li]:before:absolute [&>li]:before:top-[0.65em] [&>li]:before:-left-3 [&>li]:before:size-1.5 [&>li]:before:rounded-full [&>li]:before:bg-accent">
                 {b.poin.map((p) => (
-                  <li key={p} className="text-[16px] leading-[1.6]">
+                  <li key={p} className="text-[calc(1rem*var(--qs,1))] leading-[1.6]">
                     {p}
                   </li>
                 ))}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { InlineLoader } from "@/components/loading";
+import { SkeletonStats, SkeletonText } from "@/components/skeleton";
 import { ProgressBar, ProgressRing } from "@/components/materi-ui";
 import { Icon, Spinner } from "@/components/ui";
 import { ALL_SUBS, MODULES } from "@/lib/materi";
@@ -44,7 +44,14 @@ export default function ProfilPage() {
 
   if (!supabase)
     return <Gate title="Profil butuh akun." body="Mode demo tidak punya akun. Hubungkan Supabase untuk mengaktifkan login dan profil." />;
-  if (user === undefined) return <InlineLoader label="Memuat profil…" minHeight={420} />;
+  if (user === undefined)
+    return (
+      <div className="mx-auto flex w-full max-w-[720px] flex-col gap-6 px-5 py-10">
+        <SkeletonText lines={2} label="Memuat profil" />
+        <SkeletonStats />
+        <SkeletonText lines={4} />
+      </div>
+    );
   if (!user)
     return (
       <Gate title="Masuk dulu untuk melihat profil." body="Profil berisi data akun, kata sandi, dan ringkasan belajarmu.">

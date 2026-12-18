@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { InlineLoader, LoadError } from "@/components/loading";
+import { LoadError } from "@/components/loading";
+import { SkeletonCards } from "@/components/skeleton";
 import { Mascot } from "@/components/mascot";
 import { ProgressBar } from "@/components/materi-ui";
 import { Icon, Spinner } from "@/components/ui";
@@ -423,7 +424,7 @@ function CekFormasi({ jurusan, jenjang, lokasi, onAdd, added }: { jurusan: strin
       </div>
 
       {error && <LoadError message={error} onRetry={() => fetchPage(0)} />}
-      {!rows && !error && <InlineLoader label="Mencari formasi…" />}
+      {!rows && !error && <SkeletonCards cards={6} label="Mencari formasi" />}
       {rows && !rows.length && !error && (
         <div className="rounded-3xl border border-dashed border-line p-8 text-center">
           <p className="font-medium">{supabase ? "Belum ada formasi yang cocok." : "Data formasi belum tersedia di mode demo."}</p>
@@ -847,7 +848,7 @@ function Rekomendasi({ jurusan, jenjang, lokasi, onAdd }: { jurusan: string; jen
         <p className="text-[14px] text-muted">Jurusan yang cocok persis tampil duluan, lalu rasio dan kuota terbesar.</p>
         {!jurusan.trim() && <p className="rounded-2xl border border-dashed border-line p-6 text-[14px] text-muted">Isi jurusan di atas dulu untuk melihat rekomendasi.</p>}
         {jurusan.trim() && error && <p className="text-[14px] text-danger">{error}</p>}
-        {jurusan.trim() && !rows && !error && <InlineLoader label="Mencari rekomendasi…" minHeight={180} />}
+        {jurusan.trim() && !rows && !error && <SkeletonCards cards={3} lines={2} label="Mencari rekomendasi" />}
         {jurusan.trim() && rows && !rek.length && (
           <p className="rounded-2xl border border-dashed border-line p-6 text-[14px] text-muted">
             {supabase ? "Belum ada formasi yang cocok dengan jurusan ini di data Ambang." : "Data formasi belum tersedia di mode demo."}

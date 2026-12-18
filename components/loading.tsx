@@ -58,16 +58,6 @@ export function LoadingOverlay({ label, hint }: { label: string; hint?: string }
   );
 }
 
-/** Loader di dalam panel atau kartu: selalu di tengah area yang tersedia. */
-export function InlineLoader({ label, minHeight = 260 }: { label: string; minHeight?: number }) {
-  return (
-    <div className="flex flex-col items-center justify-center gap-3 text-center" style={{ minHeight }} role="status" aria-live="polite">
-      <BrandSpinner size={64} />
-      <p className="text-[14px] text-muted">{label}</p>
-    </div>
-  );
-}
-
 /** Pesan gagal memuat dengan tombol coba lagi. */
 export function LoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (

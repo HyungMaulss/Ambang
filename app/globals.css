@@ -379,9 +379,38 @@ body {
   }
 }
 
-/* Transisi halaman (app/(site)/template.tsx) */
+/* Transisi halaman (app/(site)/template.tsx): konten "menjelma" — naik sedikit, mengembang, dan menajam.
+   fill-mode backwards agar transform tidak tertahan setelah selesai (transform yang tertahan membuat elemen fixed ikut tergulir). */
+@keyframes morph-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(5px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
 .page-in {
-  animation: fade-up 0.45s ease backwards;
+  animation: morph-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Saat aplikasi pertama kali dibuka (muat halaman penuh, bukan pindah menu): seluruh layar memudar masuk.
+   Hanya opacity — transform/filter pada <body> akan merusak posisi fixed header dan overlay. */
+@keyframes app-in {
+  from { opacity: 0; }
+}
+.app-in {
+  animation: app-in 0.5s ease backwards;
+}
+
+/* Placeholder memuat (components/skeleton.tsx): kilau bergerak, hanya menganimasikan background-position */
+@keyframes skeleton-shimmer {
+  to { background-position: -200% 0; }
+}
+.skeleton {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--fg) 7%, transparent) 25%,
+    color-mix(in srgb, var(--fg) 15%, transparent) 37%,
+    color-mix(in srgb, var(--fg) 7%, transparent) 50%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
 }
 
 /* Indikator gulir di atas halaman */
@@ -563,4 +592,13 @@ dialog[open] {
 .bg-float-b { animation: bg-float-b 22s ease-in-out infinite; }
 @media print {
   .bg-float-a, .bg-float-b { display: none; }
+}
+
+/* Pergantian soal (tryout & latihan): cepat dan ringan — tidak ada blur, supaya teks tidak dirender ulang saat ujian berjalan */
+@keyframes q-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+.q-in {
+  animation: q-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }

@@ -8,17 +8,17 @@ import { AiPanel, ExplainButton, ReportButton } from "@/components/explain";
 import { ThemeToggle } from "@/components/header";
 import { reviewState } from "@/components/practice";
 import { LoadingOverlay } from "@/components/loading";
+import { Skeleton } from "@/components/skeleton";
 import { ReviewList, type ReviewItem } from "@/components/review-list";
-import { Icon, Logo, LogoMark, OptionButton, Spinner, Tip } from "@/components/ui";
+import { Icon, Logo, LogoMark, OptionButton, Spinner, TextSize, Tip } from "@/components/ui";
 import { DEMO, getConfig, startTryout, storage, submitTryout, type ExamConfig, type Review, type TryoutSession } from "@/lib/bank";
 import type { Breakdown } from "@/lib/scoring";
 import { supabase, useUser } from "@/lib/supabase";
+import { useTextScale } from "@/lib/text-scale";
 
 type Saved = { session: TryoutSession; answers: Record<string, string>; flags: Record<string, boolean>; idx: number };
 type Phase = "intro" | "exam" | "result" | "review" | "summary";
 const KEY = "ambang:tryout"; // C4: jawaban tersimpan lokal sampai berhasil dikumpulkan
-const SCALES = [0.9, 1, 1.15, 1.3]; // pilihan ukuran teks soal
-
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
 export default function TryoutPage() {
@@ -31,14 +31,8 @@ export default function TryoutPage() {
   const [leftRaw, setLeft] = useState<number | null>(null); // null = timer belum dihitung
   const left = leftRaw ?? 0;
   const [busy, setBusy] = useState(false);
-  // Ukuran teks soal & opsi pilihan peserta (A− / A+), diingat di perangkat
-  const [scale, setScale] = useState(1);
-  useEffect(() => setScale(storage.get("ambang:text-scale", 1)), []);
-  const resize = (dir: 1 | -1) => {
-    const next = SCALES[Math.min(SCALES.length - 1, Math.max(0, SCALES.indexOf(scale) + dir))] ?? 1;
-    setScale(next);
-    storage.set("ambang:text-scale", next);
-  };
+  // Ukuran teks soal & opsi pilihan peserta (A− / A+), diingat di perangkat dan dipakai juga di latihan dan materi
+  const { scale, resize } = useTextScale();
   const [error, setError] = useState("");
   const [view, setView] = useState<string>("");
   const [ai, setAi] = useState<Record<string, { content?: string; error?: string }>>({});
@@ -158,7 +152,6 @@ export default function TryoutPage() {
     const needLogin = !!supabase && user === null;
     return (
       <Shell right={<ThemeToggle size={44} />}>
-        {!config && !error && <LoadingOverlay label="Memuat paket tryout" hint="Mengambil jumlah soal, durasi, dan ambang batas." />}
         {busy && (
           <LoadingOverlay
             label="Menyiapkan tryout"
@@ -188,7 +181,9 @@ export default function TryoutPage() {
                 </div>
               ))}
             </div>
-          ) : null}
+          ) : (
+            !error && <Skeleton className="h-[108px] w-full rounded-xl" />
+          )}
           <ul className="anim-fade-up flex flex-col gap-2 text-[15px] leading-[1.55] text-muted" style={{ animationDelay: "160ms" }}>
             <li>· Waktu {config?.duration_min ?? 100} menit, berjalan terus walau halaman ditutup.</li>
             <li>· TWK & TIU: benar 5, salah/kosong 0. TKP: tiap opsi bernilai 1–5.</li>
@@ -355,14 +350,7 @@ export default function TryoutPage() {
           </span>
         </div>
         <div className="flex items-center gap-2 md:gap-3">
-          <div className="flex" role="group" aria-label={`Ukuran teks ${Math.round(scale * 100)}%`}>
-            <button type="button" className="icon-btn size-10 text-[13px] font-semibold md:size-11" onClick={() => resize(-1)} disabled={scale === SCALES[0]} aria-label="Perkecil teks">
-              A−
-            </button>
-            <button type="button" className="icon-btn -ml-px size-10 text-[16px] font-semibold md:size-11" onClick={() => resize(1)} disabled={scale === SCALES[SCALES.length - 1]} aria-label="Perbesar teks">
-              A+
-            </button>
-          </div>
+          <TextSize scale={scale} resize={resize} size={40} />
           {phase === "exam" ? timer :<span className="rounded-md bg-accent px-3 py-2 font-display text-[19px] font-medium text-on-accent">{result?.breakdown.total}</span>}
           <span className="hidden md:inline-flex">
             {phase === "exam" ? (
@@ -395,24 +383,24 @@ export default function TryoutPage() {
             {phase === "review" && !picked && <span className="tag text-danger">Tidak dijawab</span>}
           </div>
           {/* Huruf baca (bukan huruf judul yang rapat) agar soal panjang nyaman dibaca selama 100 menit */}
-          <h1
-            key={q.id}
-            className="anim-fade-up max-w-[720px] text-[calc(1.25rem*var(--qs,1))] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line md:text-[calc(1.5rem*var(--qs,1))]"
-          >
-            {q.body}
-          </h1>
-          <div className="flex max-w-[720px] flex-col gap-2 md:gap-2.5" role="group" aria-label="Pilihan jawaban">
-            {q.options.map((o) => (
-              <OptionButton
-                key={o.id}
-                label={o.label}
-                body={o.body}
-                onClick={() => answer(o.id)}
-                disabled={phase !== "exam"}
-                state={review ? reviewState(q, o.label, picked, review.scores) : picked === o.id ? "selected" : "default"}
-                score={review && q.type === "weighted" ? review.scores[o.label] : undefined}
-              />
-            ))}
+          {/* Satu pembungkus berkunci: soal dan pilihannya masuk bersama saat berpindah nomor */}
+          <div key={q.id} className="q-in flex flex-col gap-5 md:gap-7">
+            <h1 className="max-w-[720px] text-[calc(1.25rem*var(--qs,1))] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line md:text-[calc(1.5rem*var(--qs,1))]">
+              {q.body}
+            </h1>
+            <div className="flex max-w-[720px] flex-col gap-2 md:gap-2.5" role="group" aria-label="Pilihan jawaban">
+              {q.options.map((o) => (
+                <OptionButton
+                  key={o.id}
+                  label={o.label}
+                  body={o.body}
+                  onClick={() => answer(o.id)}
+                  disabled={phase !== "exam"}
+                  state={review ? reviewState(q, o.label, picked, review.scores) : picked === o.id ? "selected" : "default"}
+                  score={review && q.type === "weighted" ? review.scores[o.label] : undefined}
+                />
+              ))}
+            </div>
           </div>
 
           {review && (

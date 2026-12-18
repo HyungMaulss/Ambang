@@ -1,5 +1,6 @@
 import * as Tooltip from "@radix-ui/react-tooltip";
 import type { ReactNode, SVGProps } from "react";
+import { SCALES } from "@/lib/text-scale";
 
 /* Sistem logo v1: tiga batang (TWK, TIU, TKP) melewati garis ambang batas. Proporsi diukur dari lembar logo. */
 export function LogoMark({ size = 28, className = "" }: { size?: number; className?: string }) {
@@ -200,4 +201,18 @@ export function OptionButton({
 
 export function Spinner() {
   return <span className="inline-block size-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />;
+}
+
+/** Pasangan tombol A− / A+ untuk mengatur ukuran teks baca. Dipakai di tryout, latihan, dan materi. */
+export function TextSize({ scale, resize, size = 44 }: { scale: number; resize: (dir: 1 | -1) => void; size?: number }) {
+  return (
+    <div className="flex" role="group" aria-label={`Ukuran teks ${Math.round(scale * 100)}%`}>
+      <button type="button" className="icon-btn text-[13px] font-semibold" style={{ width: size, height: size }} onClick={() => resize(-1)} disabled={scale === SCALES[0]} aria-label="Perkecil teks">
+        A−
+      </button>
+      <button type="button" className="icon-btn -ml-px text-[16px] font-semibold" style={{ width: size, height: size }} onClick={() => resize(1)} disabled={scale === SCALES[SCALES.length - 1]} aria-label="Perbesar teks">
+        A+
+      </button>
+    </div>
+  );
 }

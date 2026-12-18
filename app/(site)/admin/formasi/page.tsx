@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AdminHeader, Notice } from "@/components/admin-ui";
-import { InlineLoader, LoadError } from "@/components/loading";
+import { LoadError } from "@/components/loading";
+import { SkeletonRows } from "@/components/skeleton";
 import { Spinner } from "@/components/ui";
 import { fmtGaji, fmtRasio, parseCsv, rasio, TEMPLATE_HEADER, toFormasi, type Formasi } from "@/lib/formasi";
 import { authedFetch } from "@/lib/supabase";
@@ -151,7 +152,7 @@ export default function AdminFormasiPage() {
       <section className="flex flex-col gap-3">
         <h2 className="font-display text-[20px]">Data tersimpan</h2>
         {error && <LoadError message={error} onRetry={load} />}
-        {!years && !error && <InlineLoader label="Memuat data formasi…" minHeight={160} />}
+        {!years && !error && <SkeletonRows rows={3} label="Memuat data formasi" />}
         {years && !years.length && <p className="rounded-2xl border border-dashed border-line p-6 text-[14px] text-muted">Belum ada data formasi. Impor CSV pertama di atas.</p>}
         {years && years.length > 0 && (
           <ul className="overflow-hidden rounded-2xl border border-line">

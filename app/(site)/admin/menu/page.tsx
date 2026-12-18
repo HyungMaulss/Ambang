@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AdminHeader, Badge, DangerZone, Drawer, Notice } from "@/components/admin-ui";
-import { LoadError, LoadingOverlay } from "@/components/loading";
+import { LoadError } from "@/components/loading";
+import { SkeletonRows } from "@/components/skeleton";
 import { Spinner } from "@/components/ui";
 import { PAGES, type Menu } from "@/lib/pages";
 import { authedFetch, invalidateAccess } from "@/lib/supabase";
@@ -61,7 +62,6 @@ export default function MasterMenuPage() {
 
   return (
     <>
-      {!menus && !error && <LoadingOverlay label="Memuat master menu" hint="Mengambil daftar menu navigasi." />}
       <AdminHeader title="Master menu" desc="Menu nonaktif disembunyikan dari semua role kecuali superadmin.">
         <button type="button" className="btn btn-primary" onClick={() => open(null)} disabled={!menus}>
           Tambah menu
@@ -70,6 +70,8 @@ export default function MasterMenuPage() {
 
       {error && <LoadError message={error} onRetry={load} />}
       {!panel && <Notice msg={msg} />}
+
+      {!menus && !error && <SkeletonRows rows={6} label="Memuat master menu" />}
 
       {menus && (
         <div className="overflow-hidden rounded-2xl border border-line">
