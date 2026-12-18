@@ -1,6 +1,7 @@
 # Logo sources
 
-All files from Wikimedia Commons, downscaled locally to 128px wide PNG.
+Most files from Wikimedia Commons, downscaled locally to 128px wide PNG.
+Exceptions are noted on their own line.
 
 - bgn: https://commons.wikimedia.org/wiki/File:Logo_Badan_Gizi_Nasional_(2024).svg | author: Budi Yunior | license: CC0
 - bkkbn: https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Kependudukan_dan_Pembangunan_Keluarga_-_BKKBN_(2024)_(cropped).svg | author: Irhas Prasetyo;Kementerian Kependudukan dan Pembangunan Keluarga/ Badan Kependudukan dan Keluarga Berencana Nasional | license: Public domain
@@ -17,7 +18,7 @@ All files from Wikimedia Commons, downscaled locally to 128px wide PNG.
 - kementan: https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Pertanian_Republik_Indonesia.svg | author: Ministry of Agriculture of the Republic of Indonesia | license: Public domain
 - kemlu: https://commons.wikimedia.org/wiki/File:Seal_of_the_Ministry_of_Foreign_Affairs_of_the_Republic_of_Indonesia_(2023_rev).svg | author: Ministry of Foreign Affairs of the Republic of Indonesia | license: Public domain
 - kkp: https://commons.wikimedia.org/wiki/File:Logo_of_the_Ministry_of_Maritime_Affairs_and_Fisheries_of_the_Republic_of_Indonesia_(cropped).svg | author: Ministry of Maritime Affairs and Fisheries, Indonesia. Vector by RaFaDa20631 | license: Public domain
-- ma: https://commons.wikimedia.org/wiki/File:Mahkamah_Agung_insignia.svg | author: Barkah Yusuf | license: Public domain
+- ma: https://www.mahkamahagung.go.id/assets/img/logo-mahkamah-agung.png | author: Mahkamah Agung Republik Indonesia | license: Public domain (lambang resmi lembaga negara) | note: lambang emas yang dipakai situs resmi MA, diunduh 2026-12-18 apa adanya (117x150). Menggantikan versi hijau dari Wikimedia Commons (File:Mahkamah_Agung_insignia.svg) yang sudah tidak dipakai MA.
 - polri: https://commons.wikimedia.org/wiki/File:Insignia_of_the_Indonesian_National_Police.svg | author: Indonesian National Police | license: Public domain
 
 ## Skipped
