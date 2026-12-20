@@ -1,4 +1,5 @@
 import { TIU_HITUNG } from "./tambahan.ts";
+import { TIU_PERSEN, TIU_SILOGISME } from "./tambahan-3.ts";
 import type { Modul } from "./types.ts";
 
 export const TIU: Modul = {
@@ -114,6 +115,8 @@ export const TIU: Modul = {
       rujukan: ["Kisi-kisi SKD CPNS: kemampuan numerik (berhitung, deret angka, perbandingan kuantitatif, soal cerita)"],
     },
     TIU_HITUNG,
+    TIU_PERSEN,
+    TIU_SILOGISME,
     {
       id: "TIU-LOG",
       slug: "logika",

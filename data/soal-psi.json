@@ -440,6 +440,258 @@
         0
       ],
       "explanation": "Banyaknya kubus kecil sama dengan 4 x 4 x 4 = 64, yaitu perbandingan volume kubus besar terhadap kubus kecil."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut: 1, 1, 2, 3, 5, 8, …. Bilangan berikutnya adalah …",
+      "options": [
+        "11",
+        "12",
+        "13",
+        "14",
+        "16"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Setiap suku adalah jumlah dua suku sebelumnya. Setelah 5 dan 8 menyusul 13."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut: 100, 50, 25, 12,5, …. Bilangan berikutnya adalah …",
+      "options": [
+        "5",
+        "6",
+        "6.25",
+        "7.5",
+        "8"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Setiap suku dibagi dua. Setengah dari 12,5 adalah 6,25."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret berikut: 3, 6, 5, 10, 9, 18, …. Bilangan berikutnya adalah …",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "19",
+        "20"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Polanya berselang-seling: dikali dua lalu dikurangi satu. Setelah 18 giliran dikurangi satu sehingga hasilnya 17."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Manakah yang tidak termasuk kelompoknya?",
+      "options": [
+        "Gitar",
+        "Biola",
+        "Seruling",
+        "Harpa",
+        "Kecapi"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Gitar, biola, harpa, dan kecapi dibunyikan dengan memetik atau menggesek dawai. Seruling dibunyikan dengan tiupan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Manakah yang tidak sekelompok dengan yang lain di antara tumbuhan berikut?",
+      "options": [
+        "Mawar",
+        "Melati",
+        "Anggrek",
+        "Cemara",
+        "Tulip"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Mawar, melati, anggrek, dan tulip adalah tanaman berbunga yang dikenal karena bunganya. Cemara adalah pohon yang dikenal karena daun jarumnya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "DOKTER : STETOSKOP = TUKANG KAYU : …",
+      "options": [
+        "kayu",
+        "gergaji",
+        "rumah",
+        "bengkel",
+        "paku"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah pekerja dan alat kerjanya. Stetoskop alat dokter sebagaimana gergaji alat tukang kayu, sedangkan kayu dan paku adalah bahan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "HAUS : MINUM = LELAH : …",
+      "options": [
+        "bekerja",
+        "istirahat",
+        "sakit",
+        "tidur siang",
+        "lemas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah keadaan dan tindakan yang mengatasinya. Haus diatasi dengan minum, lelah diatasi dengan istirahat."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jika kode untuk SATU adalah 1234 dan kode untuk TAS adalah 321, maka kode untuk USAT adalah …",
+      "options": [
+        "4213",
+        "4123",
+        "4231",
+        "4321",
+        "1423"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dari SATU = 1234 diperoleh S=1, A=2, T=3, U=4. Maka USAT tersusun dari 4, 1, 2, 3 sehingga kodenya 4123. Perhatikan urutan hurufnya, bukan abjadnya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah jam menunjukkan pukul 03.00. Besar sudut terkecil antara jarum pendek dan jarum panjang, dalam derajat, adalah …",
+      "options": [
+        "30",
+        "60",
+        "90",
+        "120",
+        "180"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Satu putaran penuh 360 derajat dibagi 12 angka menghasilkan 30 derajat tiap angka. Pada pukul tiga, jarak kedua jarum tiga angka, yaitu 3 x 30 = 90 derajat."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam sebuah kelas terdapat 30 siswa. Dua per lima di antaranya laki-laki. Jumlah siswa perempuan adalah …",
+      "options": [
+        "12",
+        "15",
+        "16",
+        "18",
+        "20"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Siswa laki-laki dua per lima dari 30, yaitu 12 orang. Sisanya perempuan, yaitu 30 - 12 = 18 orang."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah huruf F diputar 180 derajat searah jarum jam. Bentuk yang dihasilkan adalah …",
+      "options": [
+        "Huruf F tegak seperti semula",
+        "Huruf F terbalik atas-bawah sekaligus kiri-kanan",
+        "Huruf F tercermin kiri-kanan saja",
+        "Huruf F tercermin atas-bawah saja",
+        "Huruf E"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perputaran 180 derajat sama dengan membalik dua kali: atas-bawah sekaligus kiri-kanan. Pencerminan tunggal hanya membalik satu arah saja."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam tes kepribadian, pertanyaan serupa sering muncul berulang dengan kalimat berbeda. Cara menjawab yang paling tepat adalah …",
+      "options": [
+        "Mengingat jawaban sebelumnya lalu menirunya persis",
+        "Menjawab jujur sesuai diri sendiri sehingga jawabannya konsisten dengan sendirinya",
+        "Memilih jawaban yang terdengar paling ideal",
+        "Memvariasikan jawaban agar tidak terlihat kaku",
+        "Mengosongkan pertanyaan yang terasa berulang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengulangan memang dipakai untuk menguji konsistensi. Menjawab jujur membuat jawaban konsisten tanpa perlu diingat, sedangkan memilih yang terdengar ideal justru mudah terbaca tidak konsisten."
     }
   ]
 }

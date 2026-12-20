@@ -1,3 +1,4 @@
+import { PSI_ANALOGI, PSI_DERET, PSI_TELITI } from "./tambahan-3.ts";
 import type { Modul } from "./types.ts";
 
 export const PSI: Modul = {
@@ -47,5 +48,8 @@ export const PSI: Modul = {
       ],
       rujukan: ["Pengumuman seleksi kompetensi bidang instansi yang memakai psikotes"],
     },
+    PSI_DERET,
+    PSI_ANALOGI,
+    PSI_TELITI,
   ],
 };
