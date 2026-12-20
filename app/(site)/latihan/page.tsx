@@ -224,7 +224,7 @@ export default function MateriPage() {
           <h2 className="font-display text-[28px] tracking-[-0.02em]">Sertifikat</h2>
           <p className="mt-1 text-[15px] text-muted">Satu sertifikat untuk tiap kategori yang tuntas, plus satu sertifikat lengkap.</p>
         </div>
-        <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
           {certs.map((c) => (
             <Link
               key={c.id}
@@ -234,7 +234,7 @@ export default function MateriPage() {
               }`}
             >
               <div
-                className={`flex aspect-[297/210] flex-col items-center justify-center gap-1 rounded-xl border px-2 text-center ${
+                className={`mx-auto flex aspect-[297/210] w-full max-w-[260px] flex-col items-center justify-center gap-1 rounded-xl border px-2 text-center ${
                   c.s.complete ? "border-[#c9962b] bg-[#fbf8f1] text-[#0b1626]" : "border-dashed border-edge text-muted"
                 }`}
               >
