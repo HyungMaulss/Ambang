@@ -1,28 +1,41 @@
 import { requireSuperadmin, serviceClient, SLUG } from "@/lib/admin-server";
 
+const PAGE = 25;
+
 type Breakdown = { total: number; passed: boolean } | null;
 
 /** Daftar akun + ringkasan skor. */
 export async function GET(req: Request) {
   // Data diambil barengan dengan pemeriksaan hak akses, bukan sesudahnya: keduanya jalan serentak, bukan antre.
-  // shortcut: satu halaman 1000 akun dan semua attempt dimuat sekaligus — cukup untuk < 50 pengguna (BRD). Paginasi bila tumbuh.
   const db = serviceClient();
   const data = db
-    ? Promise.all([
-        db.auth.admin.listUsers({ perPage: 1000 }),
-        db.from("profiles").select("id, name, role"),
-        db.from("attempts").select("user_id, mode, finished_at, score_breakdown").not("finished_at", "is", null).order("finished_at", { ascending: false }),
-      ])
+    ? Promise.all([db.auth.admin.listUsers({ perPage: 1000 }), db.from("profiles").select("id, name, role")])
     : null;
   data?.catch(() => {}); // bila gerbang menolak duluan, kegagalannya tidak boleh jadi unhandled rejection
 
   const g = await requireSuperadmin(req);
   if ("error" in g) return g.error;
-  const [{ data: list, error }, { data: profiles }, { data: attempts }] = await data!;
+  const [{ data: list, error }, { data: profiles }] = await data!;
   if (error) return Response.json({ error: error.message }, { status: 500 });
 
+  // Urut dari yang terakhir masuk, lalu dipotong per halaman. Dipilih karena last_sign_in_at sudah ada di
+  // daftar akun, sehingga urutannya benar lintas halaman tanpa perlu membaca tabel attempts lebih dulu.
+  const semua = [...list.users].sort((a, b) => (b.last_sign_in_at ?? b.created_at).localeCompare(a.last_sign_in_at ?? a.created_at));
+  const from = Math.max(0, Number(new URL(req.url).searchParams.get("from")) || 0);
+  const halaman = semua.slice(from, from + PAGE);
+
+  // attempts hanya untuk akun di halaman ini; sebelumnya seluruh riwayat tryout ikut terbawa tiap kali halaman dibuka
+  const { data: attempts } = halaman.length
+    ? await g.admin
+        .from("attempts")
+        .select("user_id, mode, finished_at, score_breakdown")
+        .in("user_id", halaman.map((u) => u.id))
+        .not("finished_at", "is", null)
+        .order("finished_at", { ascending: false })
+    : { data: [] };
+
   const prof = new Map((profiles ?? []).map((p) => [p.id, p]));
-  const users = list.users.map((u) => {
+  const users = halaman.map((u) => {
     const mine = (attempts ?? []).filter((a) => a.user_id === u.id);
     const tryouts = mine.filter((a) => a.mode === "tryout").map((a) => a.score_breakdown as Breakdown).filter(Boolean) as NonNullable<Breakdown>[];
     return {
@@ -41,8 +54,7 @@ export async function GET(req: Request) {
       lastActivity: mine[0]?.finished_at ?? null,
     };
   });
-  users.sort((a, b) => (b.lastActivity ?? b.createdAt).localeCompare(a.lastActivity ?? a.createdAt));
-  return Response.json({ users });
+  return Response.json({ users, total: semua.length, more: from + PAGE < semua.length });
 }
 
 /** Buat akun pengguna baru (email + kata sandi, langsung aktif). */

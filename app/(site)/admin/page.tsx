@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AdminHeader, Badge, DangerZone, Drawer, Notice, Stats } from "@/components/admin-ui";
 import { LoadError } from "@/components/loading";
 import { Skeleton, SkeletonFilters, SkeletonRows, SkeletonStats } from "@/components/skeleton";
@@ -71,15 +71,34 @@ export default function MasterAkunPage() {
   const [status, setStatus] = useState<"" | "aktif" | "nonaktif">("");
   const [panel, setPanel] = useState<null | "baru" | string>(null);
   const [version, setVersion] = useState(0);
+  const [total, setTotal] = useState(0);
+  const [more, setMore] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const sentinel = useRef<HTMLDivElement>(null);
 
-  const load = useCallback(() => {
+  const load = useCallback((from = 0) => {
     setError("");
-    authedFetch("/api/admin/users")
-      .then((r) => setRows(r.users))
-      .catch((e) => setError(e.message));
+    setBusy(true);
+    authedFetch(`/api/admin/users?from=${from}`)
+      .then((r) => {
+        setRows((prev) => (from ? [...(prev ?? []), ...r.users] : r.users));
+        setTotal(r.total ?? r.users.length);
+        setMore(!!r.more);
+      })
+      .catch((e) => setError(e.message))
+      .finally(() => setBusy(false));
   }, []);
-  useEffect(load, [load]);
+  useEffect(() => load(), [load]);
   const changed = () => (load(), setVersion((v) => v + 1));
+
+  // gulir tak berujung: akun berikutnya diambil saat penanda mendekati layar
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el || !more || busy || error || !rows?.length) return;
+    const io = new IntersectionObserver((e) => e[0].isIntersecting && load(rows.length), { rootMargin: "600px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [more, busy, error, rows, load]);
 
   const roleName = (id: string) => roles.find((r) => r.id === id)?.name ?? id;
   const shown = useMemo(() => {
@@ -114,8 +133,8 @@ export default function MasterAkunPage() {
         <>
           <Stats
             items={[
-              ["Total akun", rows.length],
-              ["Aktif", rows.filter((r) => r.active).length],
+              ["Total akun", total || rows.length],
+              ["Dimuat", rows.length],
               ["Tryout selesai", rows.reduce((s, r) => s + r.tryoutCount, 0)],
               ["Latihan selesai", rows.reduce((s, r) => s + r.practiceCount, 0)],
             ]}
@@ -179,6 +198,8 @@ export default function MasterAkunPage() {
               {!shown.length && <li className="px-4 py-8 text-center text-[14px] text-muted">{rows.length ? "Tidak ada akun yang cocok dengan filter." : "Belum ada akun."}</li>}
             </ul>
           </div>
+          {busy && rows.length > 0 && <SkeletonRows rows={3} avatar label="Memuat akun berikutnya" />}
+          <div ref={sentinel} className="min-h-4" aria-hidden />
         </>
       )}
 
