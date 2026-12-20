@@ -1,5 +1,6 @@
 import { SKB_KEUANGAN, SKB_PELAYANAN, SKB_SIBER } from "./skb-2.ts";
 import { SKB_ADMINISTRASI, SKB_ANALISIS } from "./skb-3.ts";
+import { SKB_KEBIJAKAN } from "./skb-4.ts";
 import type { Modul, SubMateri } from "./types.ts";
 
 const ALUR: SubMateri = {
@@ -672,5 +673,5 @@ export const SKB: Modul = {
   slug: "skb",
   judul: "Seleksi Kompetensi Bidang",
   ringkas: "Tahap setelah SKD dan penentu enam puluh persen nilai akhir. Alur seleksi, manajemen ASN, SPBE, substansi informatika, wawancara, dan tes lanjutan.",
-  subs: [ALUR, PENGANTAR, ASN, SKB_ADMINISTRASI, SKB_PELAYANAN, SKB_KEUANGAN, SPBE, SKB_SIBER, INFORMATIKA, SKB_ANALISIS, WAWANCARA, TAMBAHAN],
+  subs: [ALUR, PENGANTAR, ASN, SKB_ADMINISTRASI, SKB_PELAYANAN, SKB_KEBIJAKAN, SKB_KEUANGAN, SPBE, SKB_SIBER, INFORMATIKA, SKB_ANALISIS, WAWANCARA, TAMBAHAN],
 };

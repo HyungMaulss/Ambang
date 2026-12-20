@@ -3926,6 +3926,321 @@
         0
       ],
       "explanation": "Data pribadi tidak dapat dikirim ke pihak luar tanpa dasar hukum dan perjanjian pemrosesan yang jelas."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rencana pembangunan jangka panjang nasional berjangka",
+      "options": [
+        "Lima tahun",
+        "Sepuluh tahun",
+        "Lima belas tahun",
+        "Dua puluh tahun",
+        "Dua puluh lima tahun"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "RPJPN ditetapkan dengan undang-undang dan dijabarkan menjadi empat RPJMN lima tahunan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dokumen yang menjadi dasar penyusunan anggaran tahunan pemerintah pusat adalah",
+      "options": [
+        "RPJPN",
+        "RPJMN",
+        "RKP",
+        "Renstra",
+        "Musrenbang"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rencana Kerja Pemerintah disusun tahunan dan menjadi dasar penyusunan rancangan APBN."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rencana strategis kementerian berpedoman pada",
+      "options": [
+        "RPJPN",
+        "RPJMN",
+        "RKP",
+        "Renja",
+        "Perjanjian kinerja"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Renstra lima tahunan menjabarkan RPJMN untuk ruang lingkup kementerian atau lembaga."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Forum berjenjang untuk menyusun rencana pembangunan dengan melibatkan masyarakat disebut",
+      "options": [
+        "Rapat koordinasi",
+        "Musrenbang",
+        "Rapat kerja",
+        "Konsultasi publik",
+        "Forum perangkat daerah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Musrenbang berlangsung dari desa, kecamatan, kabupaten atau kota, provinsi, sampai nasional."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tahap daur kebijakan ketika masalah mulai memperoleh perhatian pembuat kebijakan disebut",
+      "options": [
+        "Perumusan",
+        "Penyusunan agenda",
+        "Penetapan",
+        "Pelaksanaan",
+        "Evaluasi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penyusunan agenda mendahului perumusan pilihan tindakan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ukuran keberhasilan yang mencerminkan tugas pokok sebuah instansi disebut",
+      "options": [
+        "Perjanjian kinerja",
+        "Indikator kinerja utama",
+        "Laporan kinerja",
+        "Sasaran strategis",
+        "Rencana aksi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Indikator kinerja utama dipilih dari sasaran yang paling mewakili tugas pokok instansi."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Meningkatnya kemampuan peserta setelah mengikuti pelatihan merupakan contoh",
+      "options": [
+        "Masukan",
+        "Keluaran",
+        "Hasil",
+        "Dampak",
+        "Kegiatan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlah pelatihan adalah keluaran, sedangkan perubahan pada peserta adalah hasil."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pendekatan perencanaan yang menyusun rencana berdasarkan metode dan kerangka ilmiah disebut",
+      "options": [
+        "Politik",
+        "Teknokratik",
+        "Partisipatif",
+        "Atas bawah",
+        "Bawah atas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pendekatan politik berasal dari program kepala pemerintahan terpilih, sedangkan partisipatif melibatkan pemangku kepentingan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dokumen perencanaan daerah yang sejajar dengan RPJMN adalah",
+      "options": [
+        "RPJPD",
+        "RPJMD",
+        "RKPD",
+        "Renja perangkat daerah",
+        "APBD"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "RPJMD berjangka lima tahun dan memuat penjabaran visi misi kepala daerah terpilih."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Laporan kinerja instansi disusun dengan membandingkan capaian terhadap",
+      "options": [
+        "Anggaran yang tersedia",
+        "Perjanjian kinerja",
+        "Capaian tahun sebelumnya",
+        "Target instansi lain",
+        "Rencana strategis nasional"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perjanjian kinerja menjadi tolok ukur, sehingga capaian dapat dinilai secara jelas."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "RPJMN ditetapkan dengan",
+      "options": [
+        "Undang-undang",
+        "Peraturan presiden",
+        "Peraturan pemerintah",
+        "Keputusan menteri",
+        "Peraturan menteri"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "RPJPN ditetapkan dengan undang-undang, sedangkan RPJMN dengan peraturan presiden."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tahap daur kebijakan yang menilai apakah sasaran tercapai disebut",
+      "options": [
+        "Penyusunan agenda",
+        "Perumusan",
+        "Penetapan",
+        "Pelaksanaan",
+        "Evaluasi"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Hasil evaluasi menjadi masukan bagi penyusunan agenda kebijakan berikutnya."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah program berjalan sesuai rencana tetapi tidak mengubah keadaan yang hendak diperbaiki. Hal yang perlu ditinjau adalah",
+      "options": [
+        "Jumlah anggarannya",
+        "Keterkaitan antara keluaran program dan hasil yang diharapkan",
+        "Jumlah pegawai pelaksana",
+        "Lamanya pelaksanaan",
+        "Jumlah kegiatan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keluaran yang tercapai tanpa hasil menandakan rumusan programnya tidak menyentuh sebab masalahnya."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Renja kementerian berjangka waktu",
+      "options": [
+        "Satu tahun",
+        "Dua tahun",
+        "Lima tahun",
+        "Enam tahun",
+        "Dua puluh tahun"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Renja tahunan menjabarkan Renstra lima tahunan dan diselaraskan dengan RKP."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perencanaan yang menyelaraskan rencana tingkat pusat dan daerah disebut pendekatan",
+      "options": [
+        "Politik",
+        "Teknokratik",
+        "Partisipatif",
+        "Atas bawah dan bawah atas",
+        "Sektoral"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pendekatan ini memastikan rencana daerah sejalan dengan rencana nasional tanpa menghilangkan usulan dari bawah."
     }
   ]
 }

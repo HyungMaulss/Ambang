@@ -7769,6 +7769,426 @@
         0
       ],
       "explanation": "Bela negara bagi ASN berwujud pada pekerjaan yang dijalankan dengan benar pada saat dibutuhkan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perkara waris bagi yang beragama Islam menjadi kewenangan",
+      "options": [
+        "Pengadilan negeri",
+        "Pengadilan agama",
+        "Pengadilan tata usaha negara",
+        "Pengadilan militer",
+        "Mahkamah Konstitusi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Peradilan agama berwenang atas perkawinan, waris, wakaf, dan ekonomi syariah bagi yang beragama Islam."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tindak pidana yang dilakukan prajurit TNI diperiksa oleh",
+      "options": [
+        "Pengadilan negeri",
+        "Pengadilan militer",
+        "Pengadilan tinggi",
+        "Mahkamah Agung",
+        "Pengadilan tata usaha negara"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Peradilan militer adalah salah satu dari empat lingkungan peradilan di bawah Mahkamah Agung."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Upaya hukum terhadap putusan pengadilan tingkat pertama disebut",
+      "options": [
+        "Kasasi",
+        "Banding",
+        "Peninjauan kembali",
+        "Verzet",
+        "Grasi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Banding diajukan ke pengadilan tinggi, sedangkan kasasi diajukan ke Mahkamah Agung."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam pemeriksaan kasasi, Mahkamah Agung memeriksa",
+      "options": [
+        "Fakta perkaranya",
+        "Penerapan hukumnya",
+        "Saksi baru",
+        "Bukti baru",
+        "Keterangan terdakwa"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Fakta perkara diperiksa pada tingkat pertama dan banding, sedangkan kasasi memeriksa penerapan hukumnya."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Asas yang menyatakan tidak ada perbuatan yang dapat dipidana tanpa ketentuan yang mengaturnya lebih dahulu disebut asas",
+      "options": [
+        "Legalitas",
+        "Praduga tak bersalah",
+        "Persamaan di hadapan hukum",
+        "Nebis in idem",
+        "Retroaktif"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Asas legalitas melarang pemidanaan berdasarkan aturan yang dibuat setelah perbuatan terjadi."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hukum yang mengatur hubungan antara negara dan warga negara tergolong hukum",
+      "options": [
+        "Privat",
+        "Publik",
+        "Adat",
+        "Kebiasaan",
+        "Materiil"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hukum pidana, tata negara, dan administrasi negara termasuk hukum publik."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang berwenang melakukan penuntutan dalam perkara pidana adalah",
+      "options": [
+        "Kepolisian",
+        "Kejaksaan",
+        "Pengadilan",
+        "Advokat",
+        "Lembaga pemasyarakatan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kepolisian menyidik, kejaksaan menuntut, dan pengadilan memutus."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sidang pengadilan pada dasarnya bersifat",
+      "options": [
+        "Tertutup",
+        "Terbuka untuk umum",
+        "Hanya untuk para pihak",
+        "Rahasia",
+        "Terbatas bagi keluarga"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sidang terbuka untuk umum, kecuali perkara tertentu seperti kesusilaan dan perkara anak."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Desa dipimpin oleh kepala desa yang",
+      "options": [
+        "Diangkat bupati",
+        "Dipilih langsung oleh warga",
+        "Ditunjuk camat",
+        "Diangkat gubernur",
+        "Dipilih Badan Permusyawaratan Desa"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Inilah yang membedakan desa dari kelurahan, yang dipimpin lurah berstatus pegawai negeri sipil."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga di desa yang membahas rancangan peraturan desa bersama kepala desa adalah",
+      "options": [
+        "Lembaga kemasyarakatan desa",
+        "Badan Permusyawaratan Desa",
+        "Badan Usaha Milik Desa",
+        "Karang taruna",
+        "Lembaga adat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Badan Permusyawaratan Desa juga menyalurkan aspirasi warga dan mengawasi kinerja kepala desa."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Alokasi Dana Desa bersumber dari",
+      "options": [
+        "Anggaran pendapatan dan belanja negara",
+        "Dana perimbangan yang diterima kabupaten atau kota",
+        "Pendapatan asli desa",
+        "Hibah pihak ketiga",
+        "Swadaya masyarakat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Yang berasal dari APBN adalah Dana Desa. Keduanya berbeda sumber dan sering tertukar."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rencana Kerja Pemerintah Desa disusun untuk jangka waktu",
+      "options": [
+        "Satu tahun",
+        "Tiga tahun",
+        "Lima tahun",
+        "Enam tahun",
+        "Sepuluh tahun"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rencana jangka menengah desa berjangka enam tahun, dan rencana kerjanya tahunan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Badan usaha yang dibentuk desa untuk mengelola usaha dan aset desa disebut",
+      "options": [
+        "Koperasi desa",
+        "Badan Usaha Milik Desa",
+        "Lembaga keuangan desa",
+        "Perusahaan daerah",
+        "Unit usaha kecamatan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Badan Usaha Milik Desa dibentuk lewat musyawarah desa dan diatur dengan peraturan desa."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hal yang wajib dibahas dalam musyawarah desa antara lain",
+      "options": [
+        "Pengangkatan perangkat desa",
+        "Perencanaan pembangunan desa",
+        "Pembagian honor perangkat",
+        "Jadwal piket kantor desa",
+        "Pemilihan ketua rukun tetangga"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Musyawarah desa membahas hal strategis seperti penataan desa, perencanaan pembangunan, kerja sama, dan pelepasan aset."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Anggaran Pendapatan dan Belanja Desa ditetapkan dengan",
+      "options": [
+        "Keputusan kepala desa",
+        "Peraturan desa",
+        "Peraturan bupati",
+        "Keputusan camat",
+        "Peraturan daerah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Peraturan desa dibentuk kepala desa bersama Badan Permusyawaratan Desa."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Keputusan pejabat tata usaha negara dapat digugat karena bersifat",
+      "options": [
+        "Umum dan abstrak",
+        "Konkret, individual, dan final",
+        "Sementara",
+        "Tidak tertulis",
+        "Berlaku umum"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ketiga sifat itulah yang membuat keputusan menjadi objek sengketa tata usaha negara."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang berwenang memberi bantuan dan jasa hukum bagi pihak yang berperkara adalah",
+      "options": [
+        "Kejaksaan",
+        "Advokat",
+        "Kepolisian",
+        "Komisi Yudisial",
+        "Mahkamah Agung"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Advokat memberi jasa hukum, sedangkan kejaksaan mewakili kepentingan negara dalam penuntutan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peradilan dilaksanakan dengan asas",
+      "options": [
+        "Sederhana, cepat, dan biaya ringan",
+        "Tertutup dan rahasia",
+        "Berjenjang dan berbayar",
+        "Terbatas dan selektif",
+        "Mandiri dan tertutup"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Asas ini menjadi dasar penyederhanaan prosedur dan pembatasan biaya perkara."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pelaksana kewilayahan dalam perangkat desa antara lain",
+      "options": [
+        "Sekretaris desa",
+        "Kepala dusun",
+        "Bendahara desa",
+        "Ketua rukun warga",
+        "Ketua karang taruna"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perangkat desa terdiri atas sekretariat desa, pelaksana kewilayahan seperti kepala dusun, dan pelaksana teknis."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang warga menggugat keputusan bupati yang mencabut izin usahanya. Gugatan itu diajukan ke",
+      "options": [
+        "Pengadilan negeri",
+        "Pengadilan tata usaha negara",
+        "Pengadilan tinggi",
+        "Mahkamah Konstitusi",
+        "Mahkamah Agung"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keputusan pejabat pemerintahan yang merugikan seseorang digugat di peradilan tata usaha negara, setelah upaya administratif ditempuh."
     }
   ]
 }

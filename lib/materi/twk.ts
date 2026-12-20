@@ -7,6 +7,7 @@ import { TWK_EKONOMI, TWK_HIERARKI } from "./tambahan-10.ts";
 import { TWK_KALIMAT, TWK_WARGANEGARA } from "./tambahan-12.ts";
 import { TWK_ANTIKORUPSI, TWK_PERTAHANAN, TWK_SIMBOL } from "./tambahan-14.ts";
 import { TWK_TOKOH } from "./tambahan-15.ts";
+import { TWK_DESA, TWK_PERADILAN } from "./tambahan-17.ts";
 import type { Modul } from "./types.ts";
 
 export const TWK: Modul = {
@@ -90,6 +91,8 @@ export const TWK: Modul = {
     TWK_IDEOLOGI,
     TWK_HIERARKI,
     TWK_EKONOMI,
+    TWK_PERADILAN,
+    TWK_DESA,
     TWK_ASN,
     TWK_LUARNEGERI,
     TWK_TANDABACA,
