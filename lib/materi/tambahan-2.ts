@@ -83,7 +83,7 @@ export const TKP_KARAKTER: SubMateri = {
         "Mengeluhkan atasan kepada rekan setelah rapat",
         "Meminta maaf tanpa menanyakan apa yang perlu diperbaiki",
       ],
-      bobot: [2, 1, 5, 1, 3],
+      bobot: [3, 1, 5, 2, 4],
       bahas: "Tenang, menerima masukan, lalu bertindak memperbaiki adalah tanda kestabilan emosi dan kemauan belajar.",
     },
     {
@@ -95,7 +95,7 @@ export const TKP_KARAKTER: SubMateri = {
         "Meminta atasan menunda perubahan",
         "Mengikuti prosedur baru hanya untuk pekerjaan yang diawasi",
       ],
-      bobot: [1, 5, 3, 2, 2],
+      bobot: [1, 5, 4, 3, 2],
       bahas: "Adaptif dan proaktif belajar bernilai tertinggi. Menunggu orang lain masih wajar tetapi kurang inisiatif.",
     },
   ],
@@ -141,7 +141,7 @@ export const CONTOH_EXTRA: Record<string, Contoh[]> = {
     {
       soal: "Lima menit sebelum loket tutup, masih ada warga mengantre yang datang dari luar kota. Anda …",
       opsi: ["Menutup loket tepat waktu", "Meminta mereka datang besok", "Tetap melayani yang sudah mengantre sesuai kebijakan, atau mengatur jadwal prioritas bila memang tidak memungkinkan", "Melayani hanya yang berkasnya sederhana", "Menyerahkan ke petugas lain lalu pulang"],
-      bobot: [1, 2, 5, 3, 1],
+      bobot: [2, 1, 5, 4, 3],
       bahas: "Mengutamakan kebutuhan warga dengan tetap mengikuti kebijakan instansi bernilai tertinggi.",
     },
   ],
@@ -149,7 +149,7 @@ export const CONTOH_EXTRA: Record<string, Contoh[]> = {
     {
       soal: "Unit lain meminta data yang Anda kelola untuk program bersama. Anda …",
       opsi: ["Menolak karena bukan tugas Anda", "Memberikan semua data tanpa memeriksa izinnya", "Memastikan izin dan aturan berbagi data, lalu memberikan data yang diperlukan dan menawarkan koordinasi lanjutan", "Menunggu surat resmi tanpa memberi kabar", "Meminta imbalan bantuan di lain waktu"],
-      bobot: [1, 2, 5, 3, 1],
+      bobot: [2, 3, 5, 4, 1],
       bahas: "Bekerja sama lintas unit dengan tetap tertib aturan adalah jejaring kerja yang sehat.",
     },
   ],
@@ -157,7 +157,7 @@ export const CONTOH_EXTRA: Record<string, Contoh[]> = {
     {
       soal: "Rapat diadakan saat makan siang, padahal beberapa rekan sedang berpuasa. Anda sebagai penyelenggara …",
       opsi: ["Tetap menyediakan makanan seperti biasa", "Membatalkan rapat", "Menyesuaikan waktu atau menyediakan makanan untuk dibawa pulang agar semua nyaman", "Meminta yang berpuasa tidak ikut", "Membiarkan setiap orang mengatur sendiri"],
-      bobot: [2, 1, 5, 1, 3],
+      bobot: [3, 2, 5, 1, 4],
       bahas: "Menghormati keyakinan rekan dengan solusi yang adil bagi semua bernilai tertinggi.",
     },
   ],
@@ -165,7 +165,7 @@ export const CONTOH_EXTRA: Record<string, Contoh[]> = {
     {
       soal: "Anda menerima email yang meminta kata sandi akun kantor lewat sebuah tautan. Anda …",
       opsi: ["Mengisi kata sandi karena emailnya terlihat resmi", "Mengabaikannya", "Tidak mengisi, melaporkannya ke tim TI, dan mengingatkan rekan agar waspada", "Meneruskan email ke rekan untuk ditanyakan", "Mengganti kata sandi tanpa melapor"],
-      bobot: [1, 2, 5, 2, 3],
+      bobot: [1, 3, 5, 2, 4],
       bahas: "Itu ciri phishing. Melapor dan mencegah rekan lain tertipu bernilai tertinggi.",
     },
   ],
@@ -173,7 +173,7 @@ export const CONTOH_EXTRA: Record<string, Contoh[]> = {
     {
       soal: "Atasan memberi tugas mendadak saat Anda mengerjakan tugas lain yang tenggatnya besok. Anda …",
       opsi: ["Menolak tugas baru", "Mengerjakan tugas baru dan menunda tugas lama tanpa kabar", "Menyampaikan beban kerja Anda, menyepakati prioritas dengan atasan, lalu mengerjakan keduanya sesuai urutan", "Mengerjakan keduanya seadanya", "Meminta rekan mengerjakan tugas lama Anda"],
-      bobot: [1, 2, 5, 2, 3],
+      bobot: [1, 2, 5, 3, 4],
       bahas: "Komunikasi prioritas yang jelas menjaga kualitas dan tenggat, itu inti profesionalisme.",
     },
   ],
@@ -181,7 +181,7 @@ export const CONTOH_EXTRA: Record<string, Contoh[]> = {
     {
       soal: "Seorang kenalan rutin mengirim video yang mengajak membenci kelompok lain dan menolak Pancasila. Anda …",
       opsi: ["Menonton saja tanpa merespons", "Membagikannya ke grup keluarga", "Menolak dengan sopan, tidak menyebarkannya, dan melaporkan konten tersebut lewat kanal resmi", "Memblokir tanpa melakukan apa pun", "Berdebat panjang di kolom komentar"],
-      bobot: [2, 1, 5, 3, 2],
+      bobot: [2, 1, 5, 4, 3],
       bahas: "Menghentikan penyebaran dan melaporkan lewat kanal resmi adalah sikap anti radikalisme yang tepat.",
     },
   ],

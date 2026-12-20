@@ -122,3 +122,22 @@ test("huruf di tengah kalimat tidak disalahartikan sebagai opsi", async () => {
   assert.equal(q.options.length, 5);
   assert.deepEqual(q.errors, []);
 });
+
+test("contoh soal di materi: kunci dan bobotnya sah", async () => {
+  const { ALL_SUBS } = await import("./materi/index.ts");
+  let n = 0;
+  for (const { modul, sub } of ALL_SUBS) {
+    for (const c of sub.contoh) {
+      const di = `${modul.id}/${sub.slug}: ${c.soal.slice(0, 45)}`;
+      assert.ok(c.opsi.length >= 2, `pilihan terlalu sedikit — ${di}`);
+      assert.equal(new Set(c.opsi).size, c.opsi.length, `pilihan kembar — ${di}`);
+      assert.ok(c.bahas.trim().length > 10, `pembahasan kosong — ${di}`);
+      // satu soal memakai kunci (benar-salah) atau bobot (TKP), tidak keduanya dan tidak kosong
+      assert.notEqual(c.kunci === undefined, c.bobot === undefined, `harus pilih kunci atau bobot — ${di}`);
+      if (c.bobot) assert.deepEqual([...c.bobot].sort(), [1, 2, 3, 4, 5], `bobot TKP harus 1-5 lengkap tanpa kembar — ${di}`);
+      else assert.ok(c.kunci! >= 0 && c.kunci! < c.opsi.length, `kunci di luar jangkauan pilihan — ${di}`);
+      n++;
+    }
+  }
+  assert.ok(n >= 70, `contoh soal terlalu sedikit: ${n}`);
+});

@@ -1,4 +1,5 @@
 import { TKP_KARAKTER } from "./tambahan-2.ts";
+import { TKP_NETRALITAS, TKP_TEKANAN } from "./tambahan-4.ts";
 import type { Bagian, Modul } from "./types.ts";
 
 // Bagian pembuka yang sama untuk setiap sub-materi TKP: cara penilaian berbobot.
@@ -48,7 +49,7 @@ export const TKP: Modul = {
             "Menenangkannya, menjelaskan syarat yang kurang, dan memberi daftar tertulis agar ia bisa melengkapinya",
             "Menyuruhnya bertanya ke loket lain",
           ],
-          bobot: [1, 2, 3, 5, 2],
+          bobot: [1, 2, 4, 5, 3],
           bahas: "Nilai tertinggi: tetap melayani dengan tenang, sesuai aturan, dan memberi solusi konkret. Menerima berkas yang tidak lengkap melanggar prosedur.",
         },
       ],
@@ -83,7 +84,7 @@ export const TKP: Modul = {
             "Hanya berkenalan dengan atasan",
             "Mencari rekan dari daerah asal yang sama",
           ],
-          bobot: [2, 1, 5, 3, 2],
+          bobot: [2, 1, 5, 3, 4],
           bahas: "Sikap proaktif membangun relasi dengan semua rekan bernilai tertinggi. Memilih rekan berdasarkan daerah asal bersifat eksklusif.",
         },
       ],
@@ -118,7 +119,7 @@ export const TKP: Modul = {
             "Mengikuti adat setempat hanya bila diminta",
             "Menjelaskan bahwa adat daerah asal Anda lebih baik",
           ],
-          bobot: [1, 5, 2, 3, 1],
+          bobot: [2, 5, 3, 4, 1],
           bahas: "Adaptif dan menghargai budaya lain sambil tetap profesional bernilai tertinggi.",
         },
       ],
@@ -153,7 +154,7 @@ export const TKP: Modul = {
             "Menunggu pelatihan resmi diadakan",
             "Memakai aplikasi hanya bila diawasi atasan",
           ],
-          bobot: [1, 2, 5, 3, 2],
+          bobot: [1, 2, 5, 4, 3],
           bahas: "Belajar mandiri secara proaktif bernilai tertinggi. Menunggu pelatihan masih wajar tetapi kurang inisiatif.",
         },
       ],
@@ -188,7 +189,7 @@ export const TKP: Modul = {
             "Meminta perpanjangan waktu tanpa menjelaskan alasannya",
             "Memperbaikinya diam-diam setelah tenggat lewat",
           ],
-          bobot: [1, 5, 1, 3, 2],
+          bobot: [1, 5, 2, 3, 4],
           bahas: "Jujur mengakui dan langsung memperbaiki bernilai tertinggi. Menyalahkan orang lain dan menutupi kesalahan bernilai terendah.",
         },
       ],
@@ -229,12 +230,14 @@ export const TKP: Modul = {
             "Mengingatkan rekan tersebut, tidak menyebarkannya, dan melaporkannya kepada atasan atau pihak berwenang",
             "Membalas dengan kata-kata kasar",
           ],
-          bobot: [2, 2, 1, 5, 1],
+          bobot: [3, 4, 1, 5, 2],
           bahas: "Menolak, menghentikan penyebaran, dan melaporkan sesuai jalur bernilai tertinggi. Mengabaikan atau keluar grup tidak menyelesaikan masalah.",
         },
       ],
       rujukan: ["Kisi-kisi SKD CPNS: karakteristik pribadi (anti radikalisme)", "UUD NRI Tahun 1945"],
     },
+    TKP_TEKANAN,
+    TKP_NETRALITAS,
     TKP_KARAKTER,
   ],
 };
