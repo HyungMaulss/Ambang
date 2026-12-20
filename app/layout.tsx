@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { JejakMenu } from "@/components/jejak-menu";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
@@ -23,7 +24,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" suppressHydrationWarning className={`${bricolage.variable} ${jakarta.variable}`}>
       <body className="app-in min-h-dvh">
-        <Providers>{children}</Providers>
+        <Providers>
+          <JejakMenu />
+          {children}
+        </Providers>
       </body>
     </html>
   );

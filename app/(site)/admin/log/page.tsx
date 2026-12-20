@@ -3,14 +3,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AdminHeader, Badge } from "@/components/admin-ui";
 import { LoadError } from "@/components/loading";
-import { SkeletonRows } from "@/components/skeleton";
+import { SkeletonCards, SkeletonRows } from "@/components/skeleton";
 import { Spinner } from "@/components/ui";
 import { authedFetch } from "@/lib/supabase";
 
-type Log = { id: number; created_at: string; actor_email: string | null; action: string; target: string | null; detail: Record<string, unknown> | null };
+type Log = {
+  id: number;
+  created_at: string;
+  actor_email: string | null;
+  action: string;
+  target: string | null;
+  detail: Record<string, unknown> | null;
+  ip: string | null;
+  lokasi: string | null;
+};
 
 const GROUPS = [
   { id: "", label: "Semua" },
+  { id: "kunjungan", label: "Buka menu" },
   { id: "login", label: "Masuk & keluar" },
   { id: "akun", label: "Akun" },
   { id: "akses", label: "Role & menu" },
@@ -18,6 +28,7 @@ const GROUPS = [
 ];
 
 const LABELS: Record<string, string> = {
+  "menu.buka": "Membuka",
   "auth.masuk": "Masuk",
   "auth.keluar": "Keluar",
   "akun.buat": "Membuat akun",
@@ -53,21 +64,57 @@ const dayLabel = (s: string) => {
 };
 const fmt = (v: unknown) => (typeof v === "boolean" ? (v ? "ya" : "tidak") : Array.isArray(v) ? v.join(", ") || "-" : String(v));
 
+// Rentang waktu siap pakai. Bawaannya 3 hari supaya halaman tidak dibuka dengan seluruh riwayat.
+const RENTANG = [
+  { id: "1", label: "Hari ini", hari: 1 },
+  { id: "3", label: "3 hari", hari: 3 },
+  { id: "7", label: "7 hari", hari: 7 },
+  { id: "30", label: "30 hari", hari: 30 },
+  { id: "", label: "Semua", hari: 0 },
+];
+/** Awal hari ke-n ke belakang menurut jam perangkat pembaca, bukan jam server. */
+function awalHari(mundur: number) {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - mundur);
+  return d.toISOString();
+}
+const akhirHari = (tgl: string) => {
+  const d = new Date(`${tgl}T00:00:00`);
+  d.setDate(d.getDate() + 1);
+  return d.toISOString();
+};
+
 export default function LogPage() {
   const [group, setGroup] = useState("");
   const [q, setQ] = useState("");
+  const [rentang, setRentang] = useState("3"); // bawaan: 3 hari ke belakang
+  const [dari, setDari] = useState("");
+  const [sampai, setSampai] = useState("");
   const [logs, setLogs] = useState<Log[] | null>(null);
   const [more, setMore] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const seq = useRef(0);
+  const sentinel = useRef<HTMLDivElement>(null);
 
   const fetchLogs = useCallback(
     async (before?: number) => {
       const my = ++seq.current; // abaikan jawaban lama bila filter sudah berganti
       setBusy(true);
       setError("");
-      const p = new URLSearchParams({ ...(group && { group }), ...(q.trim() && { q: q.trim() }), ...(before && { before: String(before) }) });
+      // begitu salah satu tanggal diisi, rentang siap pakai diabaikan sepenuhnya supaya keduanya tidak bercampur
+      const sendiri = !!(dari || sampai);
+      const hari = RENTANG.find((r) => r.id === rentang)?.hari ?? 0;
+      const from = dari ? new Date(`${dari}T00:00:00`).toISOString() : sendiri || !hari ? "" : awalHari(hari - 1);
+      const to = sampai ? akhirHari(sampai) : "";
+      const p = new URLSearchParams({
+        ...(group && { group }),
+        ...(q.trim() && { q: q.trim() }),
+        ...(from && { from }),
+        ...(to && { to }),
+        ...(before && { before: String(before) }),
+      });
       try {
         const r = await authedFetch(`/api/admin/logs?${p}`);
         if (my !== seq.current) return;
@@ -79,7 +126,7 @@ export default function LogPage() {
         if (my === seq.current) setBusy(false);
       }
     },
-    [group, q],
+    [group, q, rentang, dari, sampai],
   );
 
   // muat ulang saat filter berubah; pencarian ditunda 300 ms agar tidak memanggil server di setiap ketukan
@@ -87,6 +134,15 @@ export default function LogPage() {
     const t = setTimeout(() => fetchLogs(), q ? 300 : 0);
     return () => clearTimeout(t);
   }, [fetchLogs, q]);
+
+  // gulir tak berujung: halaman berikutnya diambil saat penanda di bawah daftar mendekati layar
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el || !more || busy || error || !logs?.length) return;
+    const io = new IntersectionObserver((e) => e[0].isIntersecting && fetchLogs(logs[logs.length - 1].id), { rootMargin: "600px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [more, busy, error, logs, fetchLogs]);
 
   const days: [string, Log[]][] = [];
   for (const l of logs ?? []) {
@@ -119,7 +175,46 @@ export default function LogPage() {
             </button>
           ))}
         </div>
-        <input className="field md:max-w-[280px]" placeholder="Cari email…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Cari email pengguna" />
+        <input
+          className="field md:max-w-[280px]"
+          placeholder="Cari email, menu, IP, lokasi, detail…"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          aria-label="Cari di seluruh isi log"
+        />
+      </div>
+
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="-mx-5 flex gap-1 overflow-x-auto px-5 md:mx-0 md:px-0" role="group" aria-label="Rentang waktu">
+          {RENTANG.map((r) => (
+            <button
+              key={r.id || "semua"}
+              type="button"
+              aria-pressed={!dari && !sampai && rentang === r.id}
+              onClick={() => (setRentang(r.id), setDari(""), setSampai(""))}
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+                !dari && !sampai && rentang === r.id ? "border-select-ring bg-select text-fg" : "border-line text-muted hover:text-fg"
+              }`}
+            >
+              {r.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-2 text-[13px] text-muted">
+          <label className="flex items-center gap-1.5">
+            Dari
+            <input type="date" className="field w-auto py-1.5 text-[13px]" value={dari} max={sampai || undefined} onChange={(e) => setDari(e.target.value)} />
+          </label>
+          <label className="flex items-center gap-1.5">
+            sampai
+            <input type="date" className="field w-auto py-1.5 text-[13px]" value={sampai} min={dari || undefined} onChange={(e) => setSampai(e.target.value)} />
+          </label>
+          {(dari || sampai) && (
+            <button type="button" className="link shrink-0 text-fg" onClick={() => (setDari(""), setSampai(""))}>
+              Hapus
+            </button>
+          )}
+        </div>
       </div>
 
       {error && <LoadError message={error} onRetry={() => fetchLogs()} />}
@@ -128,8 +223,10 @@ export default function LogPage() {
 
       {logs && !logs.length && !error && (
         <div className="rounded-2xl border border-dashed border-line p-8 text-center">
-          <p className="font-medium">Belum ada aktivitas{group || q ? " yang cocok" : ""}.</p>
-          <p className="mt-1 text-[14px] text-muted">Aktivitas tercatat sejak fitur log aktif: masuk, perubahan akun, latihan, dan tryout.</p>
+          <p className="font-medium">Belum ada aktivitas{group || q || dari || sampai || rentang ? " yang cocok" : ""}.</p>
+          <p className="mt-1 text-[14px] text-muted">
+            {rentang || dari || sampai ? "Coba longgarkan rentang waktunya, mis. pilih Semua." : "Aktivitas tercatat sejak fitur log aktif: membuka menu, masuk, perubahan akun, latihan, dan tryout."}
+          </p>
         </div>
       )}
 
@@ -144,7 +241,7 @@ export default function LogPage() {
                 </time>
                 <div className="min-w-0">
                   <p className="text-[14px] leading-[1.5]">
-                    <span className="font-medium break-all">{l.actor_email ?? "(akun dihapus)"}</span>{" "}
+                    <span className="font-medium break-all">{l.actor_email ?? (l.ip ? `Tamu ${l.ip}` : "(akun dihapus)")}</span>{" "}
                     <span className={danger(l.action) ? "text-danger" : "text-muted"}>{(LABELS[l.action] ?? l.action).toLowerCase()}</span>
                     {l.target && (
                       <>
@@ -153,9 +250,11 @@ export default function LogPage() {
                       </>
                     )}
                   </p>
-                  {l.detail && Object.keys(l.detail).length > 0 && (
+                  {(l.lokasi || (l.ip && l.actor_email) || (l.detail && Object.keys(l.detail).length > 0)) && (
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
-                      {Object.entries(l.detail).map(([k, v]) => (
+                      {l.lokasi && <Badge>{l.lokasi}</Badge>}
+                      {l.ip && l.actor_email && <Badge>IP: {l.ip}</Badge>}
+                      {Object.entries(l.detail ?? {}).map(([k, v]) => (
                         <Badge key={k}>
                           {k.replace(/_/g, " ")}: {fmt(v)}
                         </Badge>
@@ -169,11 +268,9 @@ export default function LogPage() {
         </section>
       ))}
 
-      {more && (
-        <button type="button" className="btn btn-secondary self-center" disabled={busy} onClick={() => fetchLogs(logs?.[logs.length - 1]?.id)}>
-          {busy && <Spinner />} Muat lebih banyak
-        </button>
-      )}
+      {busy && logs?.length ? <SkeletonCards cards={2} lines={1} label="Memuat log berikutnya" /> : null}
+      <div ref={sentinel} className="min-h-4" aria-hidden />
+      {logs && logs.length > 0 && !more && <p className="self-center text-[13px] text-muted">Sudah semua untuk rentang ini.</p>}
     </>
   );
 }

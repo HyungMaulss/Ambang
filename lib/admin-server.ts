@@ -12,9 +12,32 @@ export function serviceClient() {
   return url && key ? createClient(url, key, { auth: { persistSession: false } }) : null;
 }
 
+export type Jejak = { ip: string | null; lokasi: string | null };
+
+/** IP dan kota/provinsi/negara pengunjung dari header yang dipasang Vercel. Kosong saat dijalankan lokal. */
+export function jejakDari(req: Request): Jejak {
+  const h = req.headers;
+  const ip = h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || null;
+  const lokasi =
+    [h.get("x-vercel-ip-city"), h.get("x-vercel-ip-country-region"), h.get("x-vercel-ip-country")]
+      .map((v) => (v ? decodeURIComponent(v) : ""))
+      .filter(Boolean)
+      .join(", ") || null;
+  return { ip, lokasi };
+}
+
 /** Catat log aktivitas. Gagal mencatat (mis. logs.sql belum dijalankan) tidak boleh menggagalkan aksi utamanya. */
-export async function logActivity(admin: SupabaseClient, actor: { id: string; email: string }, action: string, target?: string | null, detail?: Record<string, unknown>) {
-  const { error } = await admin.from("activity_logs").insert({ actor_id: actor.id, actor_email: actor.email, action, target: target ?? null, detail: detail ?? null });
+export async function logActivity(
+  admin: SupabaseClient,
+  actor: { id: string | null; email: string | null },
+  action: string,
+  target?: string | null,
+  detail?: Record<string, unknown>,
+  jejak?: Jejak,
+) {
+  const { error } = await admin
+    .from("activity_logs")
+    .insert({ actor_id: actor.id, actor_email: actor.email, action, target: target ?? null, detail: detail ?? null, ip: jejak?.ip ?? null, lokasi: jejak?.lokasi ?? null });
   if (error && error.code !== "42P01" && error.code !== "PGRST205") console.error("activity_logs", error.message);
 }
 
@@ -48,7 +71,8 @@ export async function requireSuperadmin(req: Request): Promise<Gate> {
   const role = claimed === user.id ? earlyRole : await readRole(user.id);
   if (role !== "superadmin") return fail(403, "Khusus superadmin.");
   const actor = { id: user.id, email: user.email ?? "" };
-  return { admin, userId: user.id, email: actor.email, log: (action, target, detail) => logActivity(admin, actor, action, target, detail) };
+  const jejak = jejakDari(req);
+  return { admin, userId: user.id, email: actor.email, log: (action, target, detail) => logActivity(admin, actor, action, target, detail, jejak) };
 }
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -65,6 +89,11 @@ export function dbError(error: { code?: string; message: string }) {
       { error: logs ? "Tabel log belum ada. Jalankan supabase/logs.sql di SQL Editor Supabase." : "Tabel role/menu belum ada. Jalankan supabase/rbac.sql di SQL Editor Supabase." },
       { status: 503 },
     );
+  }
+  // kolom baru belum dibuat: tabelnya ada, tapi skemanya versi lama
+  if (error.code === "42703" || /column .* does not exist/i.test(error.message)) {
+    const berkas = /activity_logs|\bip\b|lokasi|cari/.test(error.message) ? "supabase/logs.sql" : "supabase/formasi.sql";
+    return Response.json({ error: `Skema tabelnya masih versi lama. Jalankan ulang ${berkas} di SQL Editor Supabase.` }, { status: 503 });
   }
   if (error.code === "23505") return Response.json({ error: "Kode atau path ini sudah dipakai." }, { status: 409 });
   if (error.code === "23503") return Response.json({ error: "Data ini masih dipakai di tempat lain." }, { status: 409 });

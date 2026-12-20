@@ -13,3 +13,13 @@ create table if not exists activity_logs (
 create index if not exists activity_logs_created_idx on activity_logs (created_at desc);
 create index if not exists activity_logs_action_idx on activity_logs (action, created_at desc);
 alter table activity_logs enable row level security;
+
+-- 2026-12: kunjungan halaman (termasuk tamu), lokasi, dan pencarian seluruh kolom. Aman diulang.
+create extension if not exists pg_trgm;
+alter table activity_logs add column if not exists ip text;        -- tamu dikenali lewat ini; kosong untuk peristiwa lama
+alter table activity_logs add column if not exists lokasi text;    -- kota/provinsi/negara dari header Vercel, bukan koordinat
+-- satu kolom untuk dicari: email, aksi, sasaran, ip, lokasi, dan seluruh isi detail sekaligus
+alter table activity_logs add column if not exists cari text generated always as (
+  coalesce(actor_email, '') || ' ' || action || ' ' || coalesce(target, '') || ' ' || coalesce(ip, '') || ' ' || coalesce(lokasi, '') || ' ' || coalesce(detail::text, '')
+) stored;
+create index if not exists activity_logs_cari_trgm on activity_logs using gin (cari gin_trgm_ops);

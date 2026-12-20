@@ -97,12 +97,12 @@ export function useAccess() {
 export async function logEvent(action: string, detail?: Record<string, string | number | boolean>) {
   if (!supabase) return;
   try {
+    // tanpa token pun tetap dikirim: server yang memutuskan aksi mana boleh dicatat tamu (mis. menu.buka)
     const token = (await supabase.auth.getSession()).data.session?.access_token;
-    if (!token) return;
     await fetch("/api/log", {
       method: "POST",
       keepalive: true, // tetap terkirim walau halaman langsung berpindah
-      headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+      headers: { "content-type": "application/json", ...(token && { authorization: `Bearer ${token}` }) },
       body: JSON.stringify({ action, detail }),
     });
   } catch {}
