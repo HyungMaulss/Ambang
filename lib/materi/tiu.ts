@@ -5,6 +5,7 @@ import { TIU_FIGURAL } from "./tambahan-6.ts";
 import { TIU_ANALITIS, TIU_KUANTITATIF } from "./tambahan-7.ts";
 import { TIU_ALJABAR, TIU_KECEPATAN } from "./tambahan-8.ts";
 import { TIU_FPBKPK, TIU_TABEL } from "./tambahan-10.ts";
+import { TIU_BACAAN, TIU_BARISAN, TIU_PADANAN } from "./tambahan-12.ts";
 import type { Modul } from "./types.ts";
 
 export const TIU: Modul = {
@@ -128,9 +129,12 @@ export const TIU: Modul = {
     TIU_KUANTITATIF,
     TIU_GEOMETRI,
     TIU_HIMPUNAN,
+    TIU_BARISAN,
     TIU_FIGURAL,
     TIU_ANALITIS,
     TIU_SILOGISME,
+    TIU_PADANAN,
+    TIU_BACAAN,
     {
       id: "TIU-LOG",
       slug: "logika",

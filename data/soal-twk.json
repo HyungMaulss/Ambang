@@ -5774,6 +5774,258 @@
         0
       ],
       "explanation": "Indonesia diterima sebagai anggota PBB pada 28 September 1950, lalu sempat keluar pada 1965 dan kembali pada 1966."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kalimat berikut yang subjeknya tertutup kata depan adalah",
+      "options": [
+        "Rapat itu menghasilkan tiga keputusan",
+        "Dalam rapat itu menghasilkan tiga keputusan",
+        "Rapat tersebut berlangsung dua jam",
+        "Keputusan rapat itu diumumkan kemarin",
+        "Tiga keputusan dihasilkan rapat itu"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata depan dalam membuat frasa rapat itu menjadi keterangan, sehingga kalimatnya kehilangan subjek."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pasangan kata berikut yang keduanya baku adalah",
+      "options": [
+        "Apotek dan praktik",
+        "Apotik dan praktek",
+        "Apotek dan praktek",
+        "Apotik dan praktik",
+        "Apoteker dan praktisi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bentuk bakunya apotek dan praktik. Pilihan terakhir memang baku tetapi bukan pasangan yang diuji."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan kata depan di yang benar terdapat pada kalimat",
+      "options": [
+        "Di mana kamu tinggal",
+        "Dimana kamu tinggal",
+        "Di-mana kamu tinggal",
+        "Dimana-kamu tinggal",
+        "Di mana-kamu tinggal"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Di sebagai kata depan yang menunjukkan tempat ditulis terpisah. Di- sebagai awalan ditulis serangkai."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Kalimat berikut yang tidak logis adalah",
+      "options": [
+        "Kepada Bapak Camat kami persilakan",
+        "Waktu dan tempat kami persilakan",
+        "Acara berikutnya adalah sambutan",
+        "Hadirin dimohon berdiri",
+        "Acara ditutup dengan doa"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Yang dapat dipersilakan adalah orangnya, bukan waktu dan tempatnya."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kalimat berikut yang hemat kata adalah",
+      "options": [
+        "Para hadirin sekalian dimohon berdiri",
+        "Hadirin dimohon berdiri",
+        "Para hadirin semuanya dimohon berdiri",
+        "Hadirin sekalian dimohon berdiri",
+        "Semua para hadirin dimohon berdiri"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hadirin sudah bermakna jamak, sehingga para, sekalian, dan semuanya berlebih."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan paragraf berikut. Koperasi sekolah menjual alat tulis dengan harga terjangkau. Keuntungannya dipakai untuk kegiatan siswa. Pengurusnya dipilih setiap tahun. Harga seragam di pasar sedang naik.\n\nKalimat yang tidak padu adalah kalimat ke-",
+      "options": [
+        "Satu",
+        "Dua",
+        "Tiga",
+        "Empat",
+        "Tidak ada"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Kalimat keempat membicarakan harga seragam di pasar, yang keluar dari gagasan tentang koperasi sekolah."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan gelar yang benar adalah",
+      "options": [
+        "Dr. Siti Aminah, M.Pd.",
+        "dr Siti Aminah M.Pd",
+        "Dr Siti Aminah, M.Pd",
+        "DR. Siti Aminah, M.Pd.",
+        "Dr. Siti Aminah M,Pd."
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Setiap singkatan gelar diakhiri titik, dan gelar di belakang nama didahului koma."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Huruf kapital dipakai dengan tepat pada kalimat",
+      "options": [
+        "Ia berasal dari Suku Jawa",
+        "Ia berbicara dalam bahasa Jawa",
+        "Ia berasal dari pulau Jawa",
+        "Ia menyukai Masakan Jawa",
+        "Ia tinggal di Jalan merdeka"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nama bahasa diawali huruf kecil, sedangkan nama diri Jawa tetap kapital. Pulau pada Pulau Jawa dan Jalan pada Jalan Merdeka juga kapital karena bagian nama geografi."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Rincian berikut yang bentuknya seragam adalah",
+      "options": [
+        "Langkahnya meliputi perencanaan, melaksanakan, dan evaluasi",
+        "Langkahnya meliputi perencanaan, pelaksanaan, dan evaluasi",
+        "Langkahnya meliputi merencanakan, pelaksanaan, dan evaluasi",
+        "Langkahnya meliputi perencanaan, pelaksanaan, dan mengevaluasi",
+        "Langkahnya meliputi merencanakan, melaksanakan, dan evaluasi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ketiganya berbentuk kata benda berimbuhan pe-an. Mencampurnya dengan kata kerja membuat rincian tidak paralel."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kelompok kata serapan yang seluruhnya baku adalah",
+      "options": [
+        "Analisa, kwalitas, teknik",
+        "Analisis, kualitas, teknik",
+        "Analisa, kualitas, tehnik",
+        "Analisis, kwalitas, tehnik",
+        "Analisa, kwalitas, tehnik"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bentuk bakunya analisis, kualitas, dan teknik."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Kalimat berikut yang bermakna ganda adalah",
+      "options": [
+        "Guru baru itu mengajar di kelas tujuh",
+        "Guru itu mengajar di kelas tujuh",
+        "Guru tersebut baru mengajar di kelas tujuh",
+        "Guru kelas tujuh itu baru diangkat",
+        "Guru itu baru saja mengajar"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Guru baru dapat berarti guru yang baru diangkat atau guru yang baru datang, bergantung penempatan katanya."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ide pokok sebuah paragraf paling tepat ditemukan dengan cara",
+      "options": [
+        "Membaca kalimat terakhir saja",
+        "Menemukan kalimat yang dapat berdiri sendiri tanpa kalimat lain",
+        "Menghitung jumlah kalimat penjelas",
+        "Mencari kata yang paling sering muncul",
+        "Membaca judul bacaan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kalimat utama berdiri sendiri, sedangkan kalimat penjelas selalu bergantung padanya. Ide pokoknya adalah isi kalimat utama itu."
     }
   ]
 }

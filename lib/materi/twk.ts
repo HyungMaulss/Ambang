@@ -4,6 +4,7 @@ import { TWK_DEMOKRASI, TWK_NUSANTARA } from "./tambahan-4.ts";
 import { TWK_IDEOLOGI, TWK_OTONOMI } from "./tambahan-5.ts";
 import { TWK_ASN, TWK_LUARNEGERI, TWK_TANDABACA } from "./tambahan-8.ts";
 import { TWK_EKONOMI, TWK_HIERARKI } from "./tambahan-10.ts";
+import { TWK_KALIMAT, TWK_WARGANEGARA } from "./tambahan-12.ts";
 import type { Modul } from "./types.ts";
 
 export const TWK: Modul = {
@@ -90,10 +91,12 @@ export const TWK: Modul = {
     TWK_ASN,
     TWK_LUARNEGERI,
     TWK_TANDABACA,
+    TWK_KALIMAT,
     TWK_OTONOMI,
     TWK_DEMOKRASI,
     TWK_NUSANTARA,
     TWK_HAM,
+    TWK_WARGANEGARA,
     {
       id: "TWK-NAS",
       slug: "nasionalisme",

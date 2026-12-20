@@ -5438,6 +5438,300 @@
         5
       ],
       "explanation": "Membawa laporan hanya berlaku bagi sebagian peserta, sehingga tidak membawanya tidak menentukan status keanggotaan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Suku ke-12 dari barisan aritmetika 5, 9, 13, 17, … adalah",
+      "options": [
+        "45",
+        "47",
+        "49",
+        "51",
+        "53"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Suku pertamanya 5 dan bedanya 4. Suku ke-12 sama dengan 5 ditambah 11 dikali 4."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jumlah 15 suku pertama dari barisan 2, 5, 8, 11, … adalah",
+      "options": [
+        "330",
+        "345",
+        "360",
+        "375",
+        "390"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bedanya 3. Jumlahnya 15 per 2 dikali 4 ditambah 42, yaitu 7,5 dikali 46 sama dengan 345."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Suku ke-7 dari barisan geometri 3, 6, 12, … adalah",
+      "options": [
+        "96",
+        "128",
+        "160",
+        "192",
+        "256"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rasionya 2. Suku ke-7 sama dengan 3 dikali 2 pangkat 6, yaitu 3 dikali 64."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jumlah tak hingga dari deret 27, 9, 3, 1, … adalah",
+      "options": [
+        "36",
+        "38.5",
+        "40.5",
+        "42",
+        "45"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rasionya sepertiga. Jumlahnya 27 dibagi dua pertiga, yaitu 40,5."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Suku tengah barisan aritmetika dengan suku pertama 8 dan suku terakhir 44, berjumlah sembilan suku, adalah",
+      "options": [
+        "24",
+        "26",
+        "28",
+        "30",
+        "32"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pada barisan dengan banyak suku ganjil, suku tengahnya adalah rata-rata suku pertama dan suku terakhir."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Di antara 4 dan 28 disisipkan lima bilangan sehingga terbentuk barisan aritmetika. Beda barisan barunya adalah",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Selisih kedua bilangan dibagi banyak sisipan ditambah satu, yaitu 24 dibagi 6."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Seorang menabung Rp50.000 pada bulan pertama dan menambah Rp10.000 tiap bulan. Jumlah tabungannya setelah 10 bulan adalah",
+      "options": [
+        "850000",
+        "900000",
+        "950000",
+        "1000000",
+        "1050000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Deret aritmetika dengan a 50.000 dan b 10.000. Jumlahnya 5 dikali 190.000 sama dengan 950.000."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah bola dijatuhkan dari ketinggian 24 meter dan tiap kali memantul setinggi setengah ketinggian sebelumnya. Panjang lintasan turun seluruhnya adalah",
+      "options": [
+        "36",
+        "40",
+        "44",
+        "48",
+        "52"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Lintasan turun membentuk deret geometri tak hingga dengan a 24 dan r setengah, sehingga jumlahnya 48 meter."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 36 persen dari 150 dikurangi 12 persen dari 200 adalah",
+      "options": [
+        "24",
+        "28",
+        "30",
+        "32",
+        "36"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "36 persen dari 150 sama dengan 54, dan 12 persen dari 200 sama dengan 24. Selisihnya 30."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah pekerjaan dapat diselesaikan A dalam 10 hari dan B dalam 15 hari. Bila dikerjakan bersama, selesai dalam",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Laju gabungan 1 per 10 ditambah 1 per 15 sama dengan 1 per 6."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Rata-rata nilai 8 siswa adalah 72. Setelah dua siswa bernilai 85 dan 91 bergabung, rata-rata barunya adalah",
+      "options": [
+        "74.4",
+        "75",
+        "75.2",
+        "76",
+        "76.4"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlah semula 576, ditambah 176 menjadi 752, dibagi sepuluh menghasilkan 75,2."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Luas trapesium dengan sisi sejajar 12 cm dan 20 cm serta tinggi 9 cm adalah",
+      "options": [
+        "128",
+        "136",
+        "144",
+        "152",
+        "160"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Luas trapesium sama dengan setengah jumlah sisi sejajar dikali tinggi."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah kolam berbentuk balok berukuran 6 m kali 4 m kali 1,5 m. Volume airnya bila terisi dua pertiga adalah",
+      "options": [
+        "20",
+        "22",
+        "24",
+        "26",
+        "28"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Volume penuhnya 36 meter kubik. Dua pertiganya 24 meter kubik."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Nilai x yang memenuhi 5 dikali x dikurangi 3 sama dengan 2 dikali x ditambah 12 adalah",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kurangi kedua ruas dengan 2x menjadi 3x dikurangi 3 sama dengan 12, sehingga 3x sama dengan 15."
     }
   ]
 }
