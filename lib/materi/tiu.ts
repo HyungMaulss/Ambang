@@ -7,6 +7,7 @@ import { TIU_ALJABAR, TIU_KECEPATAN } from "./tambahan-8.ts";
 import { TIU_FPBKPK, TIU_TABEL } from "./tambahan-10.ts";
 import { TIU_BACAAN, TIU_BARISAN, TIU_PADANAN } from "./tambahan-12.ts";
 import { TIU_FIGURAL2 } from "./tambahan-14.ts";
+import { TIU_ANALOGI, TIU_PANGKAT } from "./tambahan-15.ts";
 import type { Modul } from "./types.ts";
 
 export const TIU: Modul = {
@@ -131,11 +132,13 @@ export const TIU: Modul = {
     TIU_GEOMETRI,
     TIU_HIMPUNAN,
     TIU_BARISAN,
+    TIU_PANGKAT,
     TIU_FIGURAL,
     TIU_FIGURAL2,
     TIU_ANALITIS,
     TIU_SILOGISME,
     TIU_PADANAN,
+    TIU_ANALOGI,
     TIU_BACAAN,
     {
       id: "TIU-LOG",

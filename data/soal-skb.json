@@ -3359,6 +3359,573 @@
         0
       ],
       "explanation": "Data yang dikumpulkan untuk satu tujuan tidak dapat dipakai untuk tujuan lain tanpa dasar baru."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kewenangan yang diperoleh langsung dari peraturan perundang-undangan disebut",
+      "options": [
+        "Atribusi",
+        "Delegasi",
+        "Mandat",
+        "Dekonsentrasi",
+        "Desentralisasi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Delegasi mengalihkan kewenangan beserta tanggung jawabnya, sedangkan mandat tidak mengalihkan tanggung jawab."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada pemberian mandat, tanggung jawab atas keputusan tetap berada pada",
+      "options": [
+        "Penerima mandat",
+        "Pemberi mandat",
+        "Keduanya",
+        "Atasan penerima",
+        "Lembaga pengawas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penerima mandat bertindak atas nama pemberi, sehingga tanggung jawabnya tidak ikut berpindah."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Asas yang dilanggar ketika pejabat memakai kewenangannya untuk tujuan di luar yang ditetapkan adalah",
+      "options": [
+        "Kecermatan",
+        "Tidak menyalahgunakan kewenangan",
+        "Keterbukaan",
+        "Kemanfaatan",
+        "Kepastian hukum"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penggunaan kewenangan untuk tujuan lain termasuk penyalahgunaan, meski prosedurnya tampak benar."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Upaya administratif yang ditempuh warga sebelum mengajukan gugatan ke pengadilan tata usaha negara adalah",
+      "options": [
+        "Kasasi",
+        "Keberatan dan banding administratif",
+        "Peninjauan kembali",
+        "Praperadilan",
+        "Mediasi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keberatan diajukan kepada pejabat yang menetapkan, lalu banding kepada atasannya."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Arsip yang sudah tidak dipakai dalam kegiatan tetapi bernilai guna kesejarahan disebut arsip",
+      "options": [
+        "Aktif",
+        "Inaktif",
+        "Vital",
+        "Statis",
+        "Terjaga"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Arsip statis diserahkan ke lembaga kearsipan untuk dilestarikan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kegiatan penyusutan arsip meliputi",
+      "options": [
+        "Penyimpanan, peminjaman, dan penggandaan",
+        "Pemindahan, pemusnahan, dan penyerahan",
+        "Pencatatan, pelabelan, dan penataan",
+        "Pemeriksaan, perbaikan, dan penjilidan",
+        "Pengiriman, penerimaan, dan pengarsipan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penyusutan mengurangi jumlah arsip melalui pemindahan inaktif, pemusnahan, dan penyerahan arsip statis."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pemusnahan arsip wajib disertai",
+      "options": [
+        "Pengumuman di media",
+        "Berita acara dan daftar arsip yang dimusnahkan",
+        "Persetujuan seluruh pegawai",
+        "Izin pengadilan",
+        "Laporan ke kepolisian"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Berita acara dan daftar menjadi bukti bahwa pemusnahan dilakukan sesuai jadwal retensi."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Naskah dinas yang berisi pemberitahuan dan penjelasan mengenai hal tertentu kepada banyak pihak adalah",
+      "options": [
+        "Nota dinas",
+        "Surat edaran",
+        "Surat tugas",
+        "Berita acara",
+        "Surat keterangan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Surat edaran dipakai untuk menyampaikan pemberitahuan atau penjelasan yang berlaku umum."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jadwal retensi arsip menentukan",
+      "options": [
+        "Siapa yang boleh mengakses arsip",
+        "Berapa lama arsip disimpan dan tindakan sesudahnya",
+        "Bentuk penyimpanan arsip",
+        "Biaya pengelolaan arsip",
+        "Nama unit pengelola arsip"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tanpa jadwal retensi, arsip menumpuk dan penyusutannya tidak memiliki dasar."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Keputusan pejabat yang bersifat konkret, individual, dan final menimbulkan",
+      "options": [
+        "Akibat hukum bagi yang dituju",
+        "Kewajiban bagi seluruh warga",
+        "Perubahan peraturan",
+        "Kewenangan baru",
+        "Sanksi pidana"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sifat konkret, individual, dan final itulah yang membuat keputusan dapat digugat ke pengadilan tata usaha negara."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Istilah untuk beliau pada penandatanganan naskah dinas menunjukkan penandatanganan berdasarkan",
+      "options": [
+        "Atribusi",
+        "Mandat",
+        "Delegasi",
+        "Kuasa hukum",
+        "Persetujuan bersama"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penandatanganan atas nama dan untuk beliau dilakukan berdasarkan mandat dari pejabat yang berwenang."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Keputusan yang diambil oleh pejabat yang tidak berwenang mengandung",
+      "options": [
+        "Cacat substansi",
+        "Cacat wewenang",
+        "Cacat prosedur",
+        "Cacat administratif",
+        "Cacat formil"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tiga jenis cacat keputusan adalah cacat wewenang, cacat prosedur, dan cacat substansi."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Arsip yang menjadi syarat keberadaan instansi dan memerlukan perlindungan khusus disebut arsip",
+      "options": [
+        "Aktif",
+        "Inaktif",
+        "Statis",
+        "Vital",
+        "Duplikat"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Hilangnya arsip vital menghentikan kegiatan instansi karena tidak dapat digantikan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Asas kemanfaatan dalam administrasi pemerintahan menuntut keputusan",
+      "options": [
+        "Diambil secepat mungkin",
+        "Menimbang kepentingan yang saling berhadapan",
+        "Menguntungkan instansi",
+        "Sesuai keinginan pemohon",
+        "Diambil bersama-sama"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kemanfaatan menuntut penimbangan antara kepentingan perorangan, masyarakat, dan lingkungan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Berita acara dalam tata naskah dinas berfungsi untuk",
+      "options": [
+        "Memberi perintah",
+        "Mencatat suatu kejadian atau serah terima",
+        "Menyampaikan pemberitahuan umum",
+        "Menetapkan kebijakan",
+        "Meminta persetujuan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Berita acara ditandatangani para pihak sebagai bukti bahwa kejadian itu benar berlangsung."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Analisis yang menjawab pertanyaan apa yang telah terjadi disebut analisis",
+      "options": [
+        "Deskriptif",
+        "Diagnostik",
+        "Prediktif",
+        "Preskriptif",
+        "Komparatif"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Analisis deskriptif merangkum keadaan yang sudah berlalu tanpa menjelaskan sebabnya."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Analisis yang menyarankan tindakan yang sebaiknya diambil disebut analisis",
+      "options": [
+        "Deskriptif",
+        "Diagnostik",
+        "Prediktif",
+        "Preskriptif",
+        "Eksploratif"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Preskriptif berada satu tingkat di atas prediktif, karena tidak hanya memperkirakan tetapi juga menyarankan."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pembelajaran mesin yang memakai data berlabel disebut pembelajaran",
+      "options": [
+        "Terbimbing",
+        "Tanpa bimbingan",
+        "Penguatan",
+        "Mendalam",
+        "Berkelompok"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pembelajaran tanpa bimbingan mencari kelompok dalam data tanpa label."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kecenderungan model mewarisi ketimpangan yang ada dalam data latihnya disebut",
+      "options": [
+        "Bias data",
+        "Galat acak",
+        "Kelebihan muatan",
+        "Kebocoran data",
+        "Ketidakstabilan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bias data membuat keluaran model mengulang ketimpangan yang sudah ada, meski perhitungannya benar."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tempat penyimpanan terpusat yang menampung data mentah dalam berbagai bentuk disebut",
+      "options": [
+        "Gudang data",
+        "Danau data",
+        "Basis data transaksi",
+        "Arsip digital",
+        "Pusat pemulihan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Gudang data menyimpan data yang sudah terstruktur, sedangkan danau data menampung data mentah."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Data yang dapat diakses, dipakai, dan disebarluaskan secara bebas disebut",
+      "options": [
+        "Data pribadi",
+        "Data terbuka",
+        "Data terbatas",
+        "Data mentah",
+        "Metadata"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Data terbuka tetap harus bebas dari data pribadi yang dapat mengidentifikasi seseorang."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pihak dalam prinsip satu data yang bertugas menetapkan standar data disebut",
+      "options": [
+        "Produsen data",
+        "Walidata",
+        "Pembina data",
+        "Pengguna data",
+        "Wali arsip"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pembina data menetapkan standar, walidata memeriksa dan menyebarluaskan, dan produsen data menghasilkannya."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Keluaran model bahasa yang terdengar meyakinkan tetapi tidak benar sebaiknya diantisipasi dengan",
+      "options": [
+        "Mempercayainya karena rinci",
+        "Memeriksa ulang angka, kutipan aturan, dan nama",
+        "Mengulang pertanyaan yang sama",
+        "Memperpanjang pertanyaan",
+        "Memakainya untuk hal penting saja"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemeriksaan ulang pada bagian yang dapat diverifikasi adalah pengendalian paling murah dan paling berguna."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Warga berhak mengajukan keberatan atas keputusan yang",
+      "options": [
+        "Diambil oleh pejabat",
+        "Diambil semata-mata secara otomatis",
+        "Diumumkan secara terbuka",
+        "Didasarkan pada data statistik",
+        "Disusun oleh tim"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hak keberatan atas keputusan otomatis diatur dalam undang-undang pelindungan data pribadi."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Keterangan periode dan sumber pada setiap angka yang disampaikan kepada pimpinan diperlukan agar",
+      "options": [
+        "Laporan terlihat panjang",
+        "Angka dapat ditelusuri dan dibandingkan secara setara",
+        "Pimpinan tidak bertanya",
+        "Penyaji terlihat teliti",
+        "Data tidak dipersoalkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tanpa periode dan sumber, dua angka tidak dapat dibandingkan dan keputusannya berisiko keliru."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan yang benar tentang hubungan dua angka yang bergerak bersamaan adalah",
+      "options": [
+        "Pasti saling menyebabkan",
+        "Belum tentu saling menyebabkan",
+        "Selalu kebetulan",
+        "Tidak perlu diperiksa",
+        "Menunjukkan sebab akibat langsung"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dua hal dapat bergerak bersamaan karena sebab ketiga, atau kebetulan belaka."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah instansi hendak memakai layanan kecerdasan buatan dari penyedia luar untuk mengolah berkas warga. Langkah yang tepat lebih dahulu adalah",
+      "options": [
+        "Mencobanya dengan data sungguhan",
+        "Memastikan dasar hukum dan perjanjian pemrosesan data sebelum data pribadi dikirim",
+        "Memakainya untuk seluruh berkas",
+        "Meminta izin lisan pimpinan",
+        "Memakai akun pribadi pegawai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Data pribadi tidak dapat dikirim ke pihak luar tanpa dasar hukum dan perjanjian pemrosesan yang jelas."
     }
   ]
 }

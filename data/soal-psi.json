@@ -2897,6 +2897,258 @@
         0
       ],
       "explanation": "Nilai tes ketelitian dihitung dari ketepatan. Menebak asal menurunkan nilai lebih jauh daripada tidak menjawab."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada tes berbasis CAT, nilai SKD peserta dapat diketahui",
+      "options": [
+        "Sebulan kemudian",
+        "Segera setelah sesi berakhir",
+        "Setelah seluruh sesi nasional selesai",
+        "Lewat surat resmi",
+        "Tidak dapat diketahui peserta"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sistem CAT menampilkan nilai secara langsung melalui papan skor di lokasi ujian."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tindakan yang tepat terhadap soal yang belum terjawab pada menit terakhir SKD adalah",
+      "options": [
+        "Mengosongkannya",
+        "Mengisi seluruhnya meski menebak",
+        "Mengisi separuh saja",
+        "Memeriksa ulang jawaban lama",
+        "Menghitung perkiraan nilai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tidak ada pengurangan nilai untuk jawaban salah pada SKD, sehingga mengosongkan soal pasti bernilai nol."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Barang yang umumnya wajib dititipkan sebelum memasuki ruang ujian CAT adalah",
+      "options": [
+        "Kartu peserta",
+        "Alat komunikasi",
+        "Kartu tanda penduduk",
+        "Pakaian sesuai ketentuan",
+        "Sepatu"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Alat komunikasi dan alat bantu lain dititipkan di luar ruangan. Kartu peserta dan KTP justru wajib dibawa."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Persiapan sepekan sebelum ujian yang paling berpengaruh adalah",
+      "options": [
+        "Membaca materi baru",
+        "Menyesuaikan jam tidur dan berlatih dengan pengatur waktu",
+        "Mengikuti banyak kelas daring",
+        "Menghafal rumus tambahan",
+        "Mengerjakan soal tanpa batas waktu"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kesiapan fisik dan kebiasaan bekerja dalam tekanan waktu lebih menentukan daripada tambahan materi."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ketika satu soal sudah dikerjakan lebih dari dua menit dan belum selesai, sebaiknya",
+      "options": [
+        "Dilanjutkan sampai selesai",
+        "Ditandai lalu dilanjutkan ke soal berikutnya",
+        "Diulang dari awal",
+        "Dilewati seluruh soal sejenis",
+        "Dibiarkan kosong tanpa ditandai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Setiap soal bernilai sama, sehingga waktu lebih baik dipakai untuk soal yang dapat diselesaikan cepat."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan yang benar tentang jawaban pada tes kepribadian adalah",
+      "options": [
+        "Pilih jawaban yang terlihat paling baik",
+        "Jawablah jujur dan ajek pada pernyataan yang serupa",
+        "Jawaban boleh berbeda-beda agar sulit terbaca",
+        "Kosongkan yang meragukan",
+        "Pilih nilai tengah pada semua nomor"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Butir pembanding dalam alat ukur kepribadian justru menangkap jawaban yang dibuat-buat."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 6, 11, 21, 41, … adalah",
+      "options": [
+        "61",
+        "71",
+        "81",
+        "91",
+        "101"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Setiap suku dikali dua lalu dikurangi satu, sehingga 41 dikali 2 dikurangi 1 sama dengan 81."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 2, 3, 5, 7, 11, … adalah",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "17"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Deret bilangan prima berurutan, sehingga setelah 11 datang 13."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret huruf C, F, I, L, … adalah",
+      "options": [
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Setiap huruf melompat tiga, sehingga setelah L datang O."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dari lima kata berikut, yang tidak sekelompok adalah",
+      "options": [
+        "Meter",
+        "Liter",
+        "Kilogram",
+        "Timbangan",
+        "Detik"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Empat lainnya satuan, sedangkan timbangan adalah alat ukur."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dari lima bahan pangan berikut, yang tidak sekelompok adalah",
+      "options": [
+        "Mangga",
+        "Jambu",
+        "Rambutan",
+        "Kangkung",
+        "Durian"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Empat lainnya buah, sedangkan kangkung adalah sayuran."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah pekerjaan diselesaikan 6 orang dalam 12 hari. Bila dikerjakan 8 orang dengan kecepatan sama, waktunya menjadi",
+      "options": [
+        "8 hari",
+        "9 hari",
+        "10 hari",
+        "11 hari",
+        "16 hari"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hasil kali orang dan waktu tetap, yaitu 72. Dibagi 8 orang menghasilkan 9 hari."
     }
   ]
 }

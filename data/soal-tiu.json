@@ -5984,6 +5984,636 @@
         0
       ],
       "explanation": "Lingkaran hitam bertambah satu tiap langkah: satu, dua, tiga, empat, lalu lima pada gambar kelima."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 2 pangkat 6 dibagi 2 pangkat 3 adalah",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32",
+        "64"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Basis sama dibagi, pangkatnya dikurangkan menjadi 2 pangkat 3."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 5 pangkat 3 dikali 5 pangkat 2 adalah",
+      "options": [
+        "125",
+        "625",
+        "3125",
+        "15625",
+        "78125"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pangkatnya dijumlahkan menjadi 5 pangkat 5, yaitu 3.125."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 7 pangkat 0 ditambah 3 pangkat 2 adalah",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "16"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bilangan apa pun selain nol berpangkat nol hasilnya satu."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari akar 144 ditambah akar 81 adalah",
+      "options": [
+        "19",
+        "20",
+        "21",
+        "22",
+        "23"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Akar 144 sama dengan 12 dan akar 81 sama dengan 9."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Hasil dari 8 pangkat 4 dibagi 4 pangkat 5 adalah",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ubah ke basis 2: 2 pangkat 12 dibagi 2 pangkat 10 sama dengan 2 pangkat 2."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Hasil dari 27 pangkat dua pertiga adalah",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "18",
+        "27"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Akar pangkat tiga dari 27 sama dengan 3, lalu dipangkatkan dua menjadi 9."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dari 4 pangkat negatif 2 adalah",
+      "options": [
+        "0.0625",
+        "0.125",
+        "0.25",
+        "16",
+        "-16"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pangkat negatif berarti satu per 16, yaitu 0,0625."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari akar 169 dikurangi akar 25 adalah",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Akar 169 sama dengan 13 dan akar 25 sama dengan 5."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Hasil dari 3 akar 5 ditambah 7 akar 5 dalam bentuk n akar 5, nilai n adalah",
+      "options": [
+        "5",
+        "8",
+        "10",
+        "12",
+        "21"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Akar sejenis dapat dijumlahkan dengan menjumlahkan angka di depannya."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Akar 200 dapat disederhanakan menjadi n akar 2. Nilai n adalah",
+      "options": [
+        "5",
+        "10",
+        "20",
+        "25",
+        "50"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "200 sama dengan 100 dikali 2, dan akar 100 sama dengan 10."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dari akar 625 adalah",
+      "options": [
+        "15",
+        "20",
+        "25",
+        "35",
+        "45"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Bilangan berakhiran 5 akarnya juga berakhiran 5, dan 25 dikali 25 sama dengan 625."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Hasil dari 10 pangkat 5 dibagi 10 pangkat 2, lalu dibagi 10 adalah",
+      "options": [
+        "10",
+        "100",
+        "1000",
+        "10000",
+        "100000"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "10 pangkat 5 dibagi 10 pangkat 2 sama dengan 10 pangkat 3, lalu dibagi 10 menjadi 10 pangkat 2."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Nilai dari 2 pangkat 10 adalah",
+      "options": [
+        "512",
+        "1024",
+        "2048",
+        "4096",
+        "8192"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dua pangkat sepuluh sama dengan 1.024, angka yang berguna dihafal untuk soal pencarian biner."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari kuadrat 17 adalah",
+      "options": [
+        "259",
+        "269",
+        "279",
+        "289",
+        "299"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Mengenali kuadrat sampai dua puluh mempercepat soal akar dan pangkat."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Panjang sisi sebuah persegi yang luasnya 196 sentimeter persegi adalah",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sisi persegi sama dengan akar luasnya, dan akar 196 sama dengan 14."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pelukis berbanding kuas seperti penjahit berbanding",
+      "options": [
+        "Kain",
+        "Jarum",
+        "Baju",
+        "Pola",
+        "Benang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya pekerja dan alat utamanya. Kain dan benang adalah bahannya, bukan alatnya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kaki berbanding tubuh seperti roda berbanding",
+      "options": [
+        "Jalan",
+        "Mobil",
+        "Ban",
+        "Poros",
+        "Rem"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya bagian dan keseluruhan. Ban adalah bagian dari roda, bukan keseluruhannya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dingin berbanding beku seperti panas berbanding",
+      "options": [
+        "Hangat",
+        "Lebur",
+        "Api",
+        "Suhu",
+        "Uap"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya keadaan dan akibat lanjutannya pada zat."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Guru berbanding sekolah seperti dokter berbanding",
+      "options": [
+        "Pasien",
+        "Rumah sakit",
+        "Obat",
+        "Penyakit",
+        "Perawat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya pekerja dan tempat kerjanya, bukan pekerja dan orang yang dilayani."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Gandum berbanding roti seperti kedelai berbanding",
+      "options": [
+        "Kacang",
+        "Tempe",
+        "Sawah",
+        "Petani",
+        "Minyak"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya bahan mentah dan hasil olahannya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Biola berbanding gesek seperti seruling berbanding",
+      "options": [
+        "Tiup",
+        "Petik",
+        "Pukul",
+        "Nada",
+        "Lubang"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya alat musik dan cara memainkannya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata BONAFIDE adalah",
+      "options": [
+        "Terkenal",
+        "Dapat dipercaya",
+        "Mahal",
+        "Besar",
+        "Resmi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bonafide berarti dapat dipercaya, biasanya dipakai untuk lembaga atau perusahaan."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata EVOKASI adalah",
+      "options": [
+        "Penilaian",
+        "Penggugah rasa",
+        "Pemindahan",
+        "Peniruan",
+        "Pengaturan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Evokasi berarti menggugah rasa atau membangkitkan kenangan."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim dari kata PROGRESIF adalah",
+      "options": [
+        "Maju",
+        "Regresif",
+        "Agresif",
+        "Ekspresif",
+        "Produktif"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Progresif berarti maju, lawannya regresif yang berarti mundur."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim dari kata NOMADEN adalah",
+      "options": [
+        "Berpindah",
+        "Menetap",
+        "Berkelana",
+        "Terasing",
+        "Terpencil"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nomaden berarti berpindah-pindah tempat tinggal, lawannya menetap."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata LAIK adalah",
+      "options": [
+        "Lambat",
+        "Layak",
+        "Lalai",
+        "Langka",
+        "Lemah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Laik berarti layak atau memenuhi syarat, misalnya laik jalan dan laik terbang."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Antonim dari kata EKSPLISIT adalah",
+      "options": [
+        "Terang",
+        "Implisit",
+        "Tegas",
+        "Jelas",
+        "Nyata"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Eksplisit berarti tersurat dan tegas, lawannya implisit yang berarti tersirat."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata MITRA adalah",
+      "options": [
+        "Lawan",
+        "Rekan",
+        "Pesaing",
+        "Pelanggan",
+        "Bawahan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mitra berarti rekan kerja sama, bukan pihak yang dilayani."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Antonim dari kata STATIS adalah",
+      "options": [
+        "Tetap",
+        "Dinamis",
+        "Diam",
+        "Tenang",
+        "Mapan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Statis berarti tetap dan tidak berubah, lawannya dinamis yang berarti terus bergerak."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata KONVENSI adalah",
+      "options": [
+        "Perselisihan",
+        "Kesepakatan",
+        "Perubahan",
+        "Peraturan",
+        "Pertemuan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Konvensi berarti kesepakatan atau kebiasaan yang diterima bersama."
     }
   ]
 }
