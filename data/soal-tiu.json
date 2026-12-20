@@ -6614,6 +6614,1329 @@
         0
       ],
       "explanation": "Konvensi berarti kesepakatan atau kebiasaan yang diterima bersama."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 18 persen dari 350 adalah",
+      "options": [
+        "57",
+        "60",
+        "63",
+        "66",
+        "70"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "18 per 100 dikali 350 menghasilkan 63."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 144 dibagi 12 ditambah 15 dikali 3 adalah",
+      "options": [
+        "45",
+        "51",
+        "57",
+        "60",
+        "63"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pembagian dan perkalian dikerjakan lebih dahulu: 12 ditambah 45."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rata-rata dari 14, 21, 28, 35, dan 42 adalah",
+      "options": [
+        "24",
+        "26",
+        "28",
+        "30",
+        "32"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlahnya 140, dibagi lima menghasilkan 28."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah barang dijual Rp180.000 setelah potongan 25 persen. Harga sebelum potongan adalah",
+      "options": [
+        "200000",
+        "220000",
+        "225000",
+        "240000",
+        "250000"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Harga jual adalah 75 persen harga awal, sehingga 180.000 dibagi 0,75."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perbandingan umur kakak dan adik 5 banding 3. Bila selisih umurnya 8 tahun, umur kakak adalah",
+      "options": [
+        "16",
+        "18",
+        "20",
+        "24",
+        "25"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Selisih bagiannya 2, yang setara 8 tahun, sehingga tiap bagian 4 tahun dan kakak 20 tahun."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Keliling lingkaran dengan jari-jari 14 cm dan pi 22 per 7 adalah",
+      "options": [
+        "66",
+        "77",
+        "88",
+        "99",
+        "110"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Keliling sama dengan dua kali pi kali jari-jari."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah drum berisi 150 liter air. Setelah dipakai 40 persen, sisanya adalah",
+      "options": [
+        "80",
+        "85",
+        "90",
+        "95",
+        "100"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sisanya 60 persen dari 150 liter."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 0,75 ditambah tiga per empat adalah",
+      "options": [
+        "1",
+        "1.25",
+        "1.5",
+        "1.75",
+        "2"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tiga per empat sama dengan 0,75, sehingga jumlahnya 1,5."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pedagang membeli 40 kg beras seharga Rp480.000 dan menjualnya Rp14.000 per kg. Keuntungannya adalah",
+      "options": [
+        "60000",
+        "70000",
+        "80000",
+        "90000",
+        "100000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Penjualan 560.000 dikurangi pembelian 480.000."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari kuadrat 13 dikurangi kuadrat 7 adalah",
+      "options": [
+        "100",
+        "110",
+        "120",
+        "130",
+        "140"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "169 dikurangi 49 menghasilkan 120."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Dua angka berjumlah 48 dan berbanding 5 banding 7. Angka yang lebih besar adalah",
+      "options": [
+        "20",
+        "24",
+        "28",
+        "30",
+        "32"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlah bagiannya 12, dan bagian yang lebih besar 7 per 12 dikali 48."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Mobil berangkat pukul 06.45 dan tiba pukul 10.15 menempuh 245 km. Kecepatan rata-ratanya adalah",
+      "options": [
+        "60",
+        "65",
+        "70",
+        "75",
+        "80"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Lama perjalanan 3,5 jam, sehingga 245 dibagi 3,5 menghasilkan 70 km per jam."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Volume balok berukuran 12 cm, 8 cm, dan 5 cm adalah",
+      "options": [
+        "400",
+        "440",
+        "480",
+        "520",
+        "560"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Volume balok sama dengan panjang kali lebar kali tinggi."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang menabung Rp3.000.000 dengan bunga tunggal 8 persen setahun. Bunga selama 9 bulan adalah",
+      "options": [
+        "160000",
+        "180000",
+        "200000",
+        "220000",
+        "240000"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bunga setahun 240.000, untuk sembilan bulan dikali 9 per 12."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 5 per 8 dikurangi 1 per 4 adalah dalam desimal",
+      "options": [
+        "0.125",
+        "0.25",
+        "0.375",
+        "0.5",
+        "0.625"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Samakan penyebutnya menjadi 5 per 8 dikurangi 2 per 8, yaitu 3 per 8 atau 0,375."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Dari 50 siswa, 30 ikut basket, 22 ikut voli, dan 7 tidak ikut keduanya. Siswa yang ikut keduanya adalah",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "12"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Yang ikut sedikitnya satu ada 43, sehingga irisannya 52 dikurangi 43."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 36 dibagi 0,4 adalah",
+      "options": [
+        "80",
+        "85",
+        "90",
+        "95",
+        "100"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Membagi dengan 0,4 sama dengan mengali dengan 2,5."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah pekerjaan selesai dalam 20 hari oleh 15 orang. Setelah 8 hari, 5 orang berhenti. Sisa pekerjaan selesai dalam",
+      "options": [
+        "16",
+        "18",
+        "20",
+        "22",
+        "24"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sisa pekerjaan setara 15 orang selama 12 hari, yaitu 180 orang-hari, dibagi 10 orang menghasilkan 18 hari."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Suku ke-20 barisan aritmetika dengan suku pertama 7 dan beda 5 adalah",
+      "options": [
+        "97",
+        "100",
+        "102",
+        "105",
+        "107"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Suku ke-n sama dengan suku pertama ditambah n dikurangi satu dikali beda."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Peluang terambil kartu bergambar hati dari satu set kartu remi dalam persen adalah",
+      "options": [
+        "20",
+        "25",
+        "30",
+        "33",
+        "50"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kartu hati ada 13 dari 52 kartu, yaitu seperempat atau 25 persen."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 2,5 dikali 1,2 adalah",
+      "options": [
+        "2",
+        "2.5",
+        "3",
+        "3.5",
+        "4"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kalikan 25 dengan 12 menjadi 300, lalu tempatkan dua angka di belakang koma."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Luas jajar genjang dengan alas 15 cm dan tinggi 11 cm adalah",
+      "options": [
+        "150",
+        "155",
+        "160",
+        "165",
+        "170"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Luas jajar genjang sama dengan alas dikali tinggi."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jumlah bilangan genap dari 2 sampai 20 adalah",
+      "options": [
+        "100",
+        "105",
+        "110",
+        "115",
+        "120"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ada sepuluh suku, jumlahnya 10 per 2 dikali jumlah suku pertama dan terakhir."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Harga sebuah barang turun 20 persen lalu naik 20 persen. Dibanding harga semula, harga akhirnya",
+      "options": [
+        "4",
+        "5",
+        "96",
+        "100",
+        "104"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Harga akhirnya 96 persen dari harga semula, jadi masih lebih rendah empat persen."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari akar 324 adalah",
+      "options": [
+        "16",
+        "17",
+        "18",
+        "19",
+        "21"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "18 dikali 18 sama dengan 324."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata DIKOTOMI adalah",
+      "options": [
+        "Perpaduan",
+        "Pembagian atas dua kelompok",
+        "Perbandingan",
+        "Pengulangan",
+        "Penggabungan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Awalan di pada dikotomi berarti dua."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata ELABORASI adalah",
+      "options": [
+        "Penyederhanaan",
+        "Penggarapan secara tekun",
+        "Peniruan",
+        "Pembatalan",
+        "Pengulangan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Elaborasi berarti menggarap atau menguraikan secara cermat dan tekun."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata PROMINEN adalah",
+      "options": [
+        "Terpencil",
+        "Terkemuka",
+        "Terlambat",
+        "Terbatas",
+        "Tersembunyi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Prominen berarti menonjol atau terkemuka."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata SAHIH adalah",
+      "options": [
+        "Rusak",
+        "Sah",
+        "Samar",
+        "Sederhana",
+        "Sulit"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sahih berarti sah atau benar menurut ketentuan."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim dari kata ELASTIS adalah",
+      "options": [
+        "Lentur",
+        "Kaku",
+        "Lemah",
+        "Kuat",
+        "Luwes"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Elastis berarti lentur dan dapat kembali ke bentuk semula."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim dari kata IMIGRASI adalah",
+      "options": [
+        "Transmigrasi",
+        "Emigrasi",
+        "Urbanisasi",
+        "Migrasi",
+        "Repatriasi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Imigrasi masuk ke suatu negara, emigrasi keluar dari negara sendiri."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim dari kata SEKULER adalah",
+      "options": [
+        "Duniawi",
+        "Religius",
+        "Modern",
+        "Tradisional",
+        "Netral"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sekuler memisahkan urusan agama dari urusan kenegaraan."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim dari kata AKTUAL adalah",
+      "options": [
+        "Nyata",
+        "Kedaluwarsa",
+        "Terkini",
+        "Benar",
+        "Hangat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Aktual berarti baru dan sedang hangat, lawannya kedaluwarsa."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata FRIKSI adalah",
+      "options": [
+        "Kesepakatan",
+        "Perpecahan",
+        "Perpaduan",
+        "Ketenangan",
+        "Pertemuan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Friksi berarti gesekan atau perselisihan."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata INSINUASI adalah",
+      "options": [
+        "Pujian",
+        "Sindiran",
+        "Perintah",
+        "Permintaan",
+        "Penjelasan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Insinuasi adalah tuduhan atau sindiran yang disampaikan secara tidak langsung."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kaca berbanding pecah seperti kertas berbanding",
+      "options": [
+        "Tulis",
+        "Sobek",
+        "Putih",
+        "Tipis",
+        "Buku"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya benda dan cara ia rusak."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peneliti berbanding laboratorium seperti hakim berbanding",
+      "options": [
+        "Hukum",
+        "Pengadilan",
+        "Perkara",
+        "Pengacara",
+        "Putusan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya pekerja dan tempat ia menjalankan tugasnya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Benih berbanding tanaman seperti bayi berbanding",
+      "options": [
+        "Ibu",
+        "Dewasa",
+        "Susu",
+        "Lahir",
+        "Anak"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya tahap awal dan tahap matang dari makhluk yang sama."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tebal berbanding tipis seperti dangkal berbanding",
+      "options": [
+        "Luas",
+        "Dalam",
+        "Sempit",
+        "Rendah",
+        "Kering"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya pasangan berlawanan pada ukuran yang sama."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kompor berbanding memasak seperti setrika berbanding",
+      "options": [
+        "Panas",
+        "Melicinkan",
+        "Pakaian",
+        "Listrik",
+        "Kain"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya alat dan kegunaannya."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Semua pegawai yang terlambat dicatat. Dani tidak dicatat. Kesimpulannya adalah",
+      "options": [
+        "Dani terlambat",
+        "Dani tidak terlambat",
+        "Dani izin",
+        "Dani hadir lebih awal",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penyangkalan akibat menghasilkan penyangkalan sebab, sesuai pola modus tollens."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tidak ada mamalia yang bertelur selain beberapa jenis tertentu. Paus adalah mamalia. Yang pasti benar adalah",
+      "options": [
+        "Paus bertelur",
+        "Paus termasuk jenis tertentu itu",
+        "Paus adalah mamalia",
+        "Paus tidak bertelur",
+        "Tidak dapat disimpulkan dari premis"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Hanya pernyataan yang sudah tertulis di premis yang pasti benar; sisanya memerlukan keterangan tambahan."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jika anggaran disetujui maka kegiatan dilaksanakan. Kegiatan tidak dilaksanakan. Kesimpulannya adalah",
+      "options": [
+        "Anggaran disetujui",
+        "Anggaran tidak disetujui",
+        "Kegiatan ditunda",
+        "Anggaran dikurangi",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Modus tollens: akibat tidak terjadi, maka sebabnya juga tidak."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ingkaran dari pernyataan semua berkas sudah diperiksa adalah",
+      "options": [
+        "Semua berkas belum diperiksa",
+        "Tidak ada berkas yang diperiksa",
+        "Ada berkas yang belum diperiksa",
+        "Sebagian berkas diperiksa",
+        "Berkas diperiksa ulang"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ingkaran dari semua adalah ada yang tidak, bukan semua tidak."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua guru mengikuti pelatihan. Sebagian peserta pelatihan menerima sertifikat. Kesimpulan yang sah adalah",
+      "options": [
+        "Semua guru menerima sertifikat",
+        "Sebagian guru menerima sertifikat",
+        "Tidak ada guru yang menerima sertifikat",
+        "Semua penerima sertifikat adalah guru",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Peserta yang menerima sertifikat belum tentu termasuk kelompok guru."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Enam orang duduk melingkar. Ana berhadapan dengan Dina. Budi di sebelah kanan Ana. Citra di sebelah kiri Ana. Yang pasti tidak berhadapan dengan Budi adalah",
+      "options": [
+        "Ana",
+        "Citra",
+        "Dina",
+        "Eka",
+        "Fani"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ana berhadapan dengan Dina, sehingga Ana tidak mungkin berhadapan dengan Budi."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Rani lebih tinggi dari Sari. Tuti lebih pendek dari Sari. Umi lebih tinggi dari Rani. Urutan dari yang tertinggi adalah",
+      "options": [
+        "Umi, Rani, Sari, Tuti",
+        "Rani, Umi, Sari, Tuti",
+        "Umi, Sari, Rani, Tuti",
+        "Tuti, Sari, Rani, Umi",
+        "Tidak dapat ditentukan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rantai perbandingannya menghasilkan satu urutan: Umi, Rani, Sari, Tuti."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan jika hadir maka mendapat konsumsi setara dengan",
+      "options": [
+        "Tidak hadir atau mendapat konsumsi",
+        "Hadir dan mendapat konsumsi",
+        "Jika mendapat konsumsi maka hadir",
+        "Tidak hadir dan tidak mendapat konsumsi",
+        "Hadir atau mendapat konsumsi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Implikasi jika p maka q setara dengan bukan p atau q."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima berkas disusun. Berkas B di atas C. Berkas A di bawah C. Berkas D paling atas. Berkas E di bawah A. Berkas yang berada di tengah adalah",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Urutannya dari atas D, B, C, A, E, sehingga C berada pada urutan ketiga."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua anggota koperasi membayar iuran. Sebagian yang membayar iuran mendapat pinjaman. Pernyataan yang pasti benar adalah",
+      "options": [
+        "Semua anggota mendapat pinjaman",
+        "Sebagian anggota mendapat pinjaman",
+        "Semua penerima pinjaman adalah anggota",
+        "Semua anggota membayar iuran",
+        "Tidak ada anggota yang mendapat pinjaman"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Hanya pernyataan pertama premis yang pasti benar tanpa tambahan keterangan apa pun."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ingkaran dari pernyataan dia rajin dan pandai adalah",
+      "options": [
+        "Dia tidak rajin dan tidak pandai",
+        "Dia tidak rajin atau tidak pandai",
+        "Dia rajin tetapi tidak pandai",
+        "Dia pandai tetapi tidak rajin",
+        "Dia tidak rajin tetapi pandai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ingkaran dari p dan q adalah bukan p atau bukan q."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jika nilai TIU di bawah ambang batas maka peserta gugur. Peserta tidak gugur. Kesimpulannya adalah",
+      "options": [
+        "Nilai TIU di atas atau sama dengan ambang batas",
+        "Nilai TIU di bawah ambang batas",
+        "Peserta lulus seluruh tahapan",
+        "Nilai TIU tertinggi",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Akibat tidak terjadi, sehingga sebabnya pun tidak terjadi."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Semua ASN wajib netral. Pak Budi adalah ASN. Kesimpulannya adalah",
+      "options": [
+        "Pak Budi boleh berpolitik",
+        "Pak Budi wajib netral",
+        "Pak Budi tidak wajib netral",
+        "Pak Budi pejabat",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Silogisme kategoris sederhana: anggota kelompok mewarisi sifat kelompoknya."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Empat kota dihubungkan jalan. Jarak A ke B lebih jauh dari B ke C. Jarak B ke C lebih jauh dari C ke D. Yang pasti benar adalah",
+      "options": [
+        "Jarak A ke B lebih jauh dari C ke D",
+        "Jarak C ke D lebih jauh dari A ke B",
+        "Jarak A ke B sama dengan C ke D",
+        "Jarak B ke C paling jauh",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rantai perbandingan yang searah dapat disambungkan: A ke B lebih jauh dari C ke D."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan yang setara dengan jika tidak lengkap maka ditolak adalah",
+      "options": [
+        "Jika ditolak maka tidak lengkap",
+        "Jika lengkap maka diterima",
+        "Jika tidak ditolak maka lengkap",
+        "Lengkap dan ditolak",
+        "Tidak lengkap dan diterima"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kontraposisi menukar dan menyangkal kedua bagian, dan hanya kontraposisi yang setara."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret gambar berikut.\n\n◇   ◇◇   ◇◇◇   ◇◇◇◇   …\n\nBanyak belah ketupat pada gambar berikutnya adalah",
+      "options": [
+        "Tiga",
+        "Empat",
+        "Lima",
+        "Enam",
+        "Tujuh"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlahnya bertambah satu tiap langkah, sehingga setelah empat datang lima."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret gambar berikut.\n\n△○   ○△   △○   …\n\nGambar yang tepat melanjutkannya adalah",
+      "options": [
+        "△○",
+        "○△",
+        "△△",
+        "○○",
+        "△"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pola berselang-seling dengan dua bentuk yang bertukar tempat tiap langkah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan lima gambar berikut.\n\n1) ●●   2) ○○   3) ●○   4) ●●   5) ○○\n\nGambar yang tidak sekelompok adalah",
+      "options": [
+        "Gambar 1",
+        "Gambar 2",
+        "Gambar 3",
+        "Gambar 4",
+        "Gambar 5"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Empat gambar memuat dua lingkaran berwarna sama, sedangkan gambar ketiga berbeda warna."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut.\n\n△ △ △\n□ □ □\n○ ○ ?\n\nGambar yang tepat mengisi tanda tanya adalah",
+      "options": [
+        "△",
+        "□",
+        "○",
+        "◇",
+        "☆"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Setiap baris berisi bangun yang sama, sehingga baris ketiga seluruhnya lingkaran."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret gambar berikut.\n\n↑↑   ↑→   →→   …\n\nGambar yang tepat melanjutkannya adalah",
+      "options": [
+        "↑↑",
+        "↑→",
+        "→↓",
+        "↓↓",
+        "←↑"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Satu anak panah berputar sembilan puluh derajat tiap langkah, dimulai dari yang kanan, sehingga setelah kedua ke kanan yang kanan menjadi ke bawah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret gambar berikut.\n\n○○○○○   ○○○○   ○○○   …\n\nBanyak lingkaran pada gambar berikutnya adalah",
+      "options": [
+        "Satu",
+        "Dua",
+        "Tiga",
+        "Empat",
+        "Lima"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlahnya berkurang satu tiap langkah, sehingga setelah tiga datang dua."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan lima gambar berikut.\n\n1) □△   2) □○   3) □◇   4) ○△   5) □☆\n\nGambar yang tidak sekelompok adalah",
+      "options": [
+        "Gambar 1",
+        "Gambar 2",
+        "Gambar 3",
+        "Gambar 4",
+        "Gambar 5"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Empat gambar diawali persegi, sedangkan gambar keempat diawali lingkaran."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret gambar berikut.\n\n●○   ●●○   ●●●○   ●●●●○   …\n\nBanyak lingkaran hitam pada gambar berikutnya adalah",
+      "options": [
+        "Tiga",
+        "Empat",
+        "Lima",
+        "Enam",
+        "Tujuh"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Lingkaran hitam bertambah satu tiap langkah: satu, dua, tiga, empat, lalu lima."
     }
   ]
 }

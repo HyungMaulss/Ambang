@@ -7244,6 +7244,531 @@
         0
       ],
       "explanation": "Perhimpunan Indonesia memakai nama Indonesia lebih dahulu dibanding organisasi lain."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang berwenang memutus pembubaran partai politik adalah",
+      "options": [
+        "Mahkamah Agung",
+        "Mahkamah Konstitusi",
+        "DPR",
+        "Presiden",
+        "Komisi Pemilihan Umum"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Empat kewenangan MK meliputi menguji undang-undang, sengketa kewenangan lembaga negara, pembubaran partai politik, dan perselisihan hasil pemilu."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pemilihan presiden dan wakil presiden dilakukan secara",
+      "options": [
+        "Oleh MPR",
+        "Langsung oleh rakyat",
+        "Oleh DPR",
+        "Oleh DPD",
+        "Oleh partai politik"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sejak amandemen, presiden dan wakil presiden dipilih langsung dalam satu pasangan oleh rakyat."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Anggota Badan Pemeriksa Keuangan dipilih oleh DPR dengan memperhatikan pertimbangan",
+      "options": [
+        "Presiden",
+        "DPD",
+        "Mahkamah Agung",
+        "Komisi Yudisial",
+        "MPR"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Anggota BPK dipilih DPR dengan memperhatikan pertimbangan DPD, lalu diresmikan presiden."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kekuasaan kehakiman dilakukan oleh Mahkamah Agung dan",
+      "options": [
+        "Kejaksaan Agung",
+        "Mahkamah Konstitusi",
+        "Komisi Yudisial",
+        "Kepolisian",
+        "Pengadilan tinggi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Komisi Yudisial bukan pelaku kekuasaan kehakiman, melainkan lembaga yang menjaga kehormatan hakim."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Negara menjamin kemerdekaan tiap penduduk untuk memeluk agamanya diatur dalam UUD 1945 Pasal",
+      "options": [
+        "27",
+        "28",
+        "29",
+        "30",
+        "31"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 29 ayat 2 menjamin kemerdekaan memeluk agama dan beribadat menurut agama dan kepercayaannya."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sistem pemerintahan Indonesia setelah amandemen UUD 1945 adalah",
+      "options": [
+        "Parlementer",
+        "Presidensial",
+        "Semipresidensial",
+        "Monarki konstitusional",
+        "Demokrasi terpimpin"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Presiden adalah kepala negara sekaligus kepala pemerintahan dan tidak dapat dijatuhkan karena alasan politik semata."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang mengusulkan pemberhentian presiden kepada MPR adalah",
+      "options": [
+        "Mahkamah Konstitusi",
+        "DPR",
+        "DPD",
+        "Mahkamah Agung",
+        "Komisi Yudisial"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "DPR mengusulkan setelah pendapatnya diperiksa dan diputus Mahkamah Konstitusi."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pancasila sebagai ideologi terbuka berarti",
+      "options": [
+        "Nilainya dapat diganti",
+        "Nilai dasarnya tetap, penjabarannya menyesuaikan zaman",
+        "Dapat digabung dengan ideologi lain",
+        "Hanya berlaku bagi penyelenggara negara",
+        "Berubah setiap pergantian pemerintahan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keterbukaannya ada pada nilai instrumental dan praksis, bukan pada nilai dasarnya."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Urusan pemerintahan yang tetap menjadi kewenangan pusat meliputi",
+      "options": [
+        "Pendidikan dan kesehatan",
+        "Politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama",
+        "Pekerjaan umum dan perumahan",
+        "Pertanian dan perikanan",
+        "Perdagangan dan perindustrian"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Enam urusan absolut itu tidak diserahkan kepada daerah."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Asas pemilu yang berarti pemilih bebas menentukan pilihannya tanpa diketahui pihak lain adalah",
+      "options": [
+        "Langsung",
+        "Umum",
+        "Bebas",
+        "Rahasia",
+        "Jujur"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Bebas berarti tanpa paksaan, sedangkan rahasia berarti pilihannya tidak diketahui pihak lain."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pegawai yang menerima hadiah dari rekanan dan melaporkannya kepada unit berwenang",
+      "options": [
+        "Tetap dianggap melakukan suap",
+        "Terbebas dari ancaman pidana gratifikasi",
+        "Dikenai hukuman disiplin ringan",
+        "Wajib mengembalikan sendiri",
+        "Dipindahtugaskan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pelaporan dalam tenggat yang ditentukan menghapus unsur pidana gratifikasi."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perbuatan curang dalam pemborongan yang merugikan negara termasuk",
+      "options": [
+        "Maladministrasi",
+        "Tindak pidana korupsi",
+        "Pelanggaran disiplin ringan",
+        "Pelanggaran etika",
+        "Kesalahan administratif"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perbuatan curang adalah salah satu dari tujuh bentuk tindak pidana korupsi."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Integritas paling tepat digambarkan sebagai",
+      "options": [
+        "Kemampuan bekerja cepat",
+        "Keselarasan antara ucapan dan perbuatan meski tidak diawasi",
+        "Kepatuhan pada perintah atasan",
+        "Kemampuan menjaga rahasia",
+        "Ketaatan pada jadwal"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengawasan tidak mengubah perilaku orang yang berintegritas."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pegawai yang mengetahui rekannya menerima suap dan mendiamkannya",
+      "options": [
+        "Tidak melakukan pelanggaran",
+        "Turut bertanggung jawab karena membiarkan",
+        "Dianggap korban",
+        "Hanya melanggar etika",
+        "Wajib mengembalikan uangnya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Membiarkan penyimpangan yang diketahui bertentangan dengan kewajiban melaporkan."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai antikorupsi yang tercermin ketika pegawai menyelesaikan pekerjaannya tanpa meminta bantuan yang tidak perlu adalah",
+      "options": [
+        "Jujur",
+        "Mandiri",
+        "Peduli",
+        "Berani",
+        "Adil"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mandiri berarti tidak bergantung pada orang lain untuk hal yang mampu dikerjakan sendiri."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan kata bilangan yang benar adalah",
+      "options": [
+        "Ke-2, ke dua puluh, 2-an",
+        "Ke-2, kedua puluh, 2-an",
+        "Ke 2, ke-dua puluh, 2 an",
+        "Ke-2, ke dua puluh, 2 an",
+        "Ke2, kedua puluh, 2-an"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Angka dengan awalan ke ditulis memakai tanda hubung, sedangkan kata bilangan ditulis terpisah."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kalimat yang memakai tanda koma dengan benar adalah",
+      "options": [
+        "Karena hujan, acara ditunda",
+        "Acara ditunda, karena hujan",
+        "Karena hujan acara, ditunda",
+        "Acara, ditunda karena hujan",
+        "Karena, hujan acara ditunda"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Koma dipakai setelah anak kalimat yang mendahului induk kalimat."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan unsur serapan yang benar adalah",
+      "options": [
+        "Sistim, aktifitas, apotik",
+        "Sistem, aktivitas, apotek",
+        "Sistem, aktifitas, apotek",
+        "Sistim, aktivitas, apotik",
+        "Sistem, aktivitas, apotik"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bentuk bakunya sistem, aktivitas, dan apotek."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kata yang penulisannya tidak baku adalah",
+      "options": [
+        "Izin",
+        "Nasihat",
+        "Hakikat",
+        "Jadual",
+        "Risiko"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Bentuk bakunya jadwal, bukan jadual."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan kalimat berikut. Kepada para hadirin sekalian dimohon untuk berdiri.\n\nKalimat efektifnya adalah",
+      "options": [
+        "Kepada hadirin dimohon berdiri",
+        "Hadirin dimohon berdiri",
+        "Para hadirin dimohon untuk berdiri",
+        "Kepada para hadirin dimohon berdiri",
+        "Hadirin sekalian dimohon berdiri"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hadirin sudah jamak, dan kata kepada membuat subjeknya hilang."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dasar bela negara yang tercermin ketika warga menolak ajakan memisahkan diri dari NKRI adalah",
+      "options": [
+        "Cinta tanah air",
+        "Sadar berbangsa dan bernegara",
+        "Setia pada Pancasila sebagai ideologi negara",
+        "Rela berkorban",
+        "Kemampuan awal bela negara"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Menolak gagasan yang bertentangan dengan dasar negara adalah wujud kesetiaan pada ideologi negara."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Upaya bela negara diselenggarakan melalui, kecuali",
+      "options": [
+        "Pendidikan kewarganegaraan",
+        "Pelatihan dasar kemiliteran secara wajib",
+        "Pengabdian sebagai prajurit TNI",
+        "Pengabdian sesuai profesi",
+        "Pengabdian seluruh warga tanpa dasar hukum"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Setiap bentuk bela negara memiliki dasar hukum. Pengabdian tanpa dasar hukum bukan bentuk yang diatur."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ancaman terhadap keselamatan umum seperti bencana dan wabah tergolong ancaman",
+      "options": [
+        "Militer",
+        "Nonmiliter",
+        "Hibrida",
+        "Agresi",
+        "Spionase"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keselamatan umum termasuk bidang ancaman nonmiliter."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Spionase terhadap rahasia negara termasuk ancaman",
+      "options": [
+        "Nonmiliter",
+        "Militer",
+        "Ekonomi",
+        "Ideologi",
+        "Sosial budaya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Spionase, sabotase, dan aksi teror bersenjata termasuk kelompok ancaman militer."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bagi pegawai negeri, wujud bela negara yang paling sesuai saat menghadapi wabah adalah",
+      "options": [
+        "Mengikuti latihan kemiliteran",
+        "Menjalankan tugas pelayanan dengan disiplin dan tidak menyebarkan kabar yang keliru",
+        "Mengumpulkan sumbangan",
+        "Mengikuti upacara",
+        "Membagikan atribut kebangsaan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bela negara bagi ASN berwujud pada pekerjaan yang dijalankan dengan benar pada saat dibutuhkan."
     }
   ]
 }
