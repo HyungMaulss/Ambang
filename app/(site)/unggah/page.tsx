@@ -79,7 +79,7 @@ export default function UnggahPage() {
     setBusy(true);
     try {
       const parsed = parseSoal(await extractText(file));
-      if (!parsed.length) throw new Error("Tidak ada baris “Soal:” yang ditemukan. Pastikan dokumen mengikuti template.");
+      if (!parsed.length) throw new Error("Tidak ada soal yang terbaca. Dokumen perlu memakai baris “Soal:” atau soal bernomor “1.”, “2.”, dan seterusnya.");
       setItems(parsed);
       setFileName(file.name);
     } catch (e) {
@@ -106,7 +106,8 @@ export default function UnggahPage() {
         <p className="eyebrow">Unggah soal</p>
         <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">Word/PDF jadi latihan.</h1>
         <p className="mt-4 max-w-[600px] text-[16px] leading-[1.55] text-muted">
-          File diproses <strong className="text-fg">di browser Anda</strong> dan tidak dikirim ke server. Teks soal hanya disimpan kalau Anda memilihnya.
+          File diproses <strong className="text-fg">di browser Anda</strong> dan tidak dikirim ke server. Teks soal hanya disimpan kalau Anda memilihnya. Kumpulan
+          soal yang tidak mencantumkan kunci tetap bisa dipakai: kuncinya diisi sendiri di pratinjau.
         </p>
       </div>
 
@@ -121,7 +122,7 @@ export default function UnggahPage() {
         <label className="card lift group flex cursor-pointer items-center justify-between gap-4 p-5 focus-within:border-fg">
           <span>
             <span className="block font-medium">2. Pilih file .docx atau .pdf</span>
-            <span className="text-[14px] text-muted">Maks. 5 MB / 30 halaman. PDF scan tidak didukung.</span>
+            <span className="text-[14px] text-muted">Maks. 5 MB / 30 halaman. Soal bernomor “1.” juga terbaca. PDF scan tidak didukung.</span>
           </span>
           {busy ? <Spinner /> : <Icon.ArrowLg className="arrow shrink-0 transition-transform group-hover:translate-x-1" />}
           <input type="file" accept=".docx,.pdf" className="sr-only" onChange={(e) => onFile(e.currentTarget)} disabled={busy} />

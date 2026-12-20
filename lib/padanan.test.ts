@@ -84,3 +84,41 @@ test("gaji pokok dipetakan dari jenjang sesuai PP 5/2024", async () => {
   assert.equal(gajiPokokAwal(""), null);
   assert.equal(gajiPokokAwal("S-9"), null);
 });
+
+test("parser menerima soal bernomor dengan opsi menyatu dan membuang watermark", async () => {
+  const { parseSoal } = await import("./parse-soal.ts");
+  const hias = "www.ContohBimbel.com - situs latihan soal lengkap";
+  const txt = [
+    hias,
+    "1. BPUPKI bersidang kedua pada 10-17 Juli 1945. Panitia yang dibentuk adalah .... A. Panitia hukum dasar B. Panitia ekonomi C. Panitia kenegaraan D. Panitia bela negara E. Panitia kemerdekaan",
+    hias,
+    "2. Perhatikan pernyataan berikut:",
+    "1) Mengakui harkat manusia",
+    "2) Mengembangkan sikap adil",
+    "3) Menghormati hak orang lain",
+    "Yang merupakan pengamalan sila kedua adalah ..... A. 1), 2) B. 1), 3) C. 2), 3) D. 1) saja E. Semua benar",
+    hias,
+  ].join("\n");
+  const [a, b] = parseSoal(txt);
+  assert.equal(parseSoal(txt).length, 2);
+  assert.ok(a.body.startsWith("BPUPKI bersidang kedua"));
+  assert.deepEqual(a.options.map((o) => o.label), ["A", "B", "C", "D", "E"]);
+  assert.equal(a.options[0].body, "Panitia hukum dasar");
+  assert.equal(a.options[4].body, "Panitia kemerdekaan");
+  // watermark tidak boleh ikut ke teks soal
+  assert.ok(!a.body.includes("ContohBimbel"));
+  // daftar bernomor di dalam teks soal tidak memotong blok jadi soal baru
+  assert.ok(b.body.includes("Mengakui harkat manusia"));
+  assert.equal(b.options.length, 5);
+  // berkas tanpa kunci tetap dilaporkan supaya diisi sendiri di pratinjau
+  assert.ok(a.errors.some((e) => /Kunci/i.test(e)));
+});
+
+test("huruf di tengah kalimat tidak disalahartikan sebagai opsi", async () => {
+  const { parseSoal } = await import("./parse-soal.ts");
+  const txt = "Soal 1: Pasal 28 E, Pasal 28 F, dan Pasal 28 G mengatur hak.\nA. Benar\nB. Salah\nC. Ragu\nD. Tidak tahu\nE. Kosong\nKunci: A";
+  const [q] = parseSoal(txt);
+  assert.equal(q.body, "Pasal 28 E, Pasal 28 F, dan Pasal 28 G mengatur hak.");
+  assert.equal(q.options.length, 5);
+  assert.deepEqual(q.errors, []);
+});
