@@ -135,7 +135,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
             <TextSize scale={scale} resize={resize} size={38} />
           </div>
           <h1 className="font-display text-[30px] leading-[1.12] tracking-[-0.03em] md:text-[40px]">{sub.judul}</h1>
-          <p className="max-w-[680px] text-[calc(1.0625rem*var(--qs,1))] leading-[1.6] text-muted">{sub.ringkas}</p>
+          <p className="max-w-[62ch] text-[calc(1.0625rem*var(--qs,1))] leading-[1.65] text-muted">{sub.ringkas}</p>
           {ready ? (
             <p className={`flex items-center gap-2 text-[14px] font-medium ${entry?.status === "selesai" ? "text-ok" : "text-accent-ink"}`}>
               <StatusIcon size="sm" entry={entry} /> {statusText(entry)}
@@ -143,20 +143,32 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
           ) : (
             <Skeleton className="h-4 w-36" />
           )}
+          {sub.bagian.length > 2 && (
+            <nav aria-label="Isi halaman" className="mt-1 flex flex-wrap gap-2">
+              {sub.bagian.map((b, i) => (
+                <a key={b.judul} href={`#bagian-${i}`} className="tag text-[13px] transition-colors hover:border-fg">
+                  {i + 1}. {b.judul}
+                </a>
+              ))}
+            </nav>
+          )}
         </header>
 
-        {sub.bagian.map((b) => (
-          <section key={b.judul} className="flex max-w-[720px] flex-col gap-3">
-            <h2 className="font-display text-[22px] tracking-[-0.02em]">{b.judul}</h2>
+        {sub.bagian.map((b, bi) => (
+          <section key={b.judul} id={`bagian-${bi}`} className="flex max-w-[66ch] scroll-mt-6 flex-col gap-4">
+            <h2 className="flex items-baseline gap-3 font-display text-[calc(1.375rem*var(--qs,1))] leading-[1.25] tracking-[-0.02em]">
+              <span aria-hidden className="shrink-0 font-sans text-[13px] font-semibold text-accent-ink tabular-nums">{String(bi + 1).padStart(2, "0")}</span>
+              {b.judul}
+            </h2>
             {b.isi.map((p, i) => (
-              <p key={i} className="text-[calc(1.0625rem*var(--qs,1))] leading-[1.7] [text-wrap:pretty]">
+              <p key={i} className="text-[calc(1.0625rem*var(--qs,1))] leading-[1.75] [text-wrap:pretty]">
                 {p}
               </p>
             ))}
             {b.poin && (
-              <ul className="flex flex-col gap-2 rounded-xl bg-surface p-4 pl-5 [&>li]:relative [&>li]:before:absolute [&>li]:before:top-[0.65em] [&>li]:before:-left-3 [&>li]:before:size-1.5 [&>li]:before:rounded-full [&>li]:before:bg-accent">
+              <ul className="flex flex-col gap-2.5 border-l-2 border-line py-0.5 pl-5 [&>li]:relative [&>li]:before:absolute [&>li]:before:top-[0.6em] [&>li]:before:-left-[1.45rem] [&>li]:before:size-1.5 [&>li]:before:rounded-full [&>li]:before:bg-accent">
                 {b.poin.map((p) => (
-                  <li key={p} className="text-[calc(1rem*var(--qs,1))] leading-[1.6]">
+                  <li key={p} className="text-[calc(1rem*var(--qs,1))] leading-[1.65] [text-wrap:pretty]">
                     {p}
                   </li>
                 ))}
@@ -165,8 +177,8 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
           </section>
         ))}
 
-        <section className="flex max-w-[720px] flex-col gap-4">
-          <h2 className="font-display text-[22px] tracking-[-0.02em]">Contoh soal</h2>
+        <section className="flex max-w-[66ch] flex-col gap-4">
+          <h2 className="font-display text-[calc(1.375rem*var(--qs,1))] tracking-[-0.02em]">Contoh soal</h2>
           <p className="-mt-2 text-[15px] text-muted">Pilih jawaban untuk melihat pembahasannya. Contoh soal tidak dinilai.</p>
           {sub.contoh.map((c, i) => (
             <ContohSoal key={`${sub.id}-${i}`} c={c} n={i + 1} />

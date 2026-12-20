@@ -9,7 +9,7 @@ import { Icon, Tip } from "@/components/ui";
 import { DEMO, getCategories, practiceSet, storage, type Category, type Question } from "@/lib/bank";
 import { supabase, useUser } from "@/lib/supabase";
 
-const COUNTS = [5, 10, 20];
+const COUNTS = [5, 10, 20, 35, 50];
 
 export default function LatihanBebasPage() {
   const user = useUser();
