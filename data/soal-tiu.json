@@ -2330,6 +2330,447 @@
         5
       ],
       "explanation": "Empat kelompok pertama terdiri atas dua bentuk yang sama persis. Kelompok terakhir memuat dua bentuk yang berbeda."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Manakah hubungan yang tepat antara P dan Q?\n\nP = 3 pangkat 4\nQ = 4 pangkat 3",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "81 berbanding 64, sehingga P lebih besar. Pangkat yang lebih besar belum tentu memberi hasil lebih besar; yang menentukan adalah bilangan pokoknya."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Manakah hubungan yang tepat antara P dan Q?\n\nP = 15% dari 400\nQ = 25% dari 200",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "P sama dengan 60 dan Q sama dengan 50. Persentase yang lebih kecil dari bilangan yang jauh lebih besar dapat menghasilkan nilai lebih besar."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Manakah hubungan yang tepat antara P dan Q?\n\nP = 7/9\nQ = 5/7",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kalikan silang: 7 kali 7 sama dengan 49, sedangkan 9 kali 5 sama dengan 45. Karena 49 lebih besar, P lebih besar. Perkalian silang lebih cepat daripada mengubah ke desimal."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Manakah hubungan yang tepat antara P dan Q?\n\nHarga awal Rp100.000.\nP = harga setelah diskon 20% lalu diskon 10% lagi\nQ = harga setelah diskon 30% sekaligus",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "P sama dengan 72.000 dan Q sama dengan 70.000, sehingga P lebih besar. Diskon bertingkat tidak sama dengan menjumlahkan persentasenya, karena diskon kedua dihitung dari harga yang sudah turun."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Manakah hubungan yang tepat antara P dan Q?\n\nP = 2 + 3 x 4\nQ = (2 + 3) x 4",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "P sama dengan 14 karena perkalian dikerjakan lebih dahulu, sedangkan Q sama dengan 20 karena tanda kurung mendahului. Urutan operasi inilah yang diuji."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Manakah hubungan yang tepat antara P dan Q?\n\nP = 3/7\nQ = 4/9",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kalikan silang: 3 kali 9 sama dengan 27, sedangkan 7 kali 4 sama dengan 28. Karena 27 lebih kecil, P lebih kecil."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Manakah hubungan yang tepat antara P dan Q?\n\nP = 0,5 pangkat 2\nQ = 0,5",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "P sama dengan 0,25. Memangkatkan bilangan antara nol dan satu justru memperkecil nilainya, berbeda dengan bilangan yang lebih dari satu."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Manakah hubungan yang tepat antara P dan Q?\n\nP = jumlah seluruh bilangan prima antara 1 dan 10\nQ = jumlah seluruh bilangan ganjil antara 1 dan 10",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "P sama dengan 17 dari 2, 3, 5, dan 7. Q sama dengan 25 dari 1, 3, 5, 7, dan 9. Angka 1 bukan bilangan prima dan 2 adalah satu-satunya prima genap."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Manakah hubungan yang tepat antara P dan Q?\n\nP = rata-rata dari 12, 18, dan 24\nQ = median dari 10, 15, 18, 22, dan 30",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rata-rata ketiga bilangan itu 18, dan median dari lima bilangan yang sudah urut adalah nilai tengahnya, yaitu 18 juga."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Manakah hubungan yang tepat antara P dan Q?\n\nP = 25% dari 80\nQ = seperlima dari 100",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Keduanya bernilai 20. Pecahan dan persen hanya dua cara menulis hal yang sama, sehingga sering dipakai untuk menguji ketelitian."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Manakah hubungan yang tepat antara P dan Q?\n\nP = 2 pangkat 3 dikali 5\nQ = 6 pangkat 2 ditambah 4",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "P sama dengan 40 dan Q juga 40. Kerjakan pangkat lebih dahulu, baru perkalian dan penjumlahan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Diketahui x adalah bilangan bulat selain nol. Manakah hubungan yang tepat antara P dan Q?\n\nP = x pangkat 2\nQ = x pangkat 3",
+      "options": [
+        "P lebih besar daripada Q",
+        "P lebih kecil daripada Q",
+        "P sama dengan Q",
+        "P dua kali Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Bila x sama dengan 2, maka P sama dengan 4 dan Q sama dengan 8 sehingga P lebih kecil. Bila x sama dengan negatif 2, maka P sama dengan 4 dan Q sama dengan negatif 8 sehingga P lebih besar. Karena hasilnya berubah-ubah, hubungannya tidak dapat ditentukan."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Adi lebih tinggi daripada Budi. Candra lebih pendek daripada Budi. Dani lebih tinggi daripada Adi. Eka lebih pendek daripada Candra.\n\nUrutan dari yang paling tinggi ke paling pendek adalah",
+      "options": [
+        "Dani, Adi, Budi, Candra, Eka",
+        "Adi, Dani, Budi, Candra, Eka",
+        "Dani, Adi, Budi, Eka, Candra",
+        "Eka, Candra, Budi, Adi, Dani",
+        "Dani, Budi, Adi, Candra, Eka"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Susun bertahap dari pernyataan pertama: Adi di atas Budi, Budi di atas Candra, Dani di atas Adi, dan Eka di bawah Candra. Rangkaian itu langsung memberi satu urutan utuh."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rina lebih tua daripada Sinta. Tari lebih muda daripada Sinta. Umi lebih tua daripada Rina. Vera lebih muda daripada Tari.\n\nYang paling muda adalah",
+      "options": [
+        "Vera",
+        "Tari",
+        "Sinta",
+        "Rina",
+        "Umi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rantainya adalah Umi, Rina, Sinta, Tari, lalu Vera. Pertanyaan hanya menanyakan ujung termuda, sehingga tidak perlu menuliskan seluruh urutan."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima orang duduk berjajar menghadap ke depan.\n\nK duduk di ujung paling kanan.\nM duduk tepat di sebelah kiri K.\nL duduk di ujung paling kiri.\nN duduk di antara L dan O.\n\nYang duduk tepat di tengah adalah",
+      "options": [
+        "O",
+        "N",
+        "M",
+        "L",
+        "K"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kunci dan ujung dipasang lebih dahulu: L di kiri, K di kanan, M tepat sebelum K. Tersisa dua kursi untuk N dan O, dan syarat N berada di antara L dan O menentukan N di kursi kedua serta O di tengah."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima pegawai bertugas piket pada Senin sampai Jumat, masing-masing satu hari berbeda.\n\nDedi piket hari Senin.\nBudi piket hari Rabu.\nAndi tidak piket hari Senin maupun Jumat.\nCitra piket tepat sehari setelah Andi.\n\nYang piket hari Selasa adalah",
+      "options": [
+        "Eka",
+        "Andi",
+        "Citra",
+        "Budi",
+        "Dedi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Andi hanya mungkin Selasa atau Kamis. Bila Andi Selasa, Citra harus Rabu padahal Rabu milik Budi. Jadi Andi Kamis dan Citra Jumat, sehingga Selasa jatuh kepada Eka."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima orang tiba di kantor pada waktu yang berbeda.\n\nQori tiba paling awal.\nNadia tiba sebelum Oki.\nPutra tiba setelah Oki.\nRama tiba tepat sebelum Putra.\n\nYang tiba pada urutan keempat adalah",
+      "options": [
+        "Rama",
+        "Oki",
+        "Nadia",
+        "Putra",
+        "Qori"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Karena Rama tepat sebelum Putra dan Putra berada setelah Oki, pasangan Rama dan Putra hanya muat di urutan keempat dan kelima. Sisanya terisi Nadia lalu Oki."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lima orang tinggal di gedung berlantai lima, satu orang satu lantai.\n\nSari tinggal di lantai dua.\nTono tepat di atas Sari.\nUdin di lantai paling atas.\nVina di bawah Sari.\n\nYang tinggal di lantai empat adalah",
+      "options": [
+        "Wati",
+        "Vina",
+        "Tono",
+        "Udin",
+        "Sari"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Empat lantai langsung terisi oleh keterangan yang ada: Vina satu, Sari dua, Tono tiga, Udin lima. Satu-satunya lantai tersisa adalah empat, dan satu-satunya orang tersisa adalah Wati."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima orang duduk melingkar menghadap pusat lingkaran. Urutan berikut dibaca searah jarum jam.\n\nG duduk tepat setelah F.\nI duduk tepat sebelum F.\nJ duduk tepat setelah H.\n\nYang duduk tepat sebelum I adalah",
+      "options": [
+        "J",
+        "H",
+        "G",
+        "F",
+        "I"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tetapkan satu orang sebagai titik awal, di sini F, karena pada susunan melingkar yang penting hanya urutannya. Searah jarum jam susunannya menjadi F, G, H, J, lalu I, sehingga tepat sebelum I adalah J."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Empat barang dibandingkan harganya.\n\nPena lebih mahal daripada Qertas.\nRautan lebih murah daripada Qertas.\nStapler lebih mahal daripada Pena.\n\nBarang yang paling murah adalah",
+      "options": [
+        "Rautan",
+        "Qertas",
+        "Pena",
+        "Stapler",
+        "Tidak dapat ditentukan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Urutannya dari termahal adalah Stapler, Pena, Qertas, lalu Rautan. Hanya ujung termurah yang ditanyakan, sehingga cukup menelusuri rantai sampai habis."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima siswa mengikuti ujian dengan nilai yang berbeda-beda.\n\nNilai Lia lebih tinggi daripada Mira.\nNilai Nita lebih rendah daripada Mira.\nNilai Opi lebih tinggi daripada Lia, tetapi lebih rendah daripada Pita.\n\nYang memperoleh nilai peringkat ketiga tertinggi adalah",
+      "options": [
+        "Lia",
+        "Opi",
+        "Mira",
+        "Pita",
+        "Nita"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Gabungkan dua rantai yang diberikan: Pita di atas Opi di atas Lia, dan Lia di atas Mira di atas Nita. Keduanya bertemu pada Lia, sehingga urutan lengkapnya Pita, Opi, Lia, Mira, Nita. Peringkat ketiga jatuh pada Lia."
     }
   ]
 }
