@@ -1448,6 +1448,510 @@
         0
       ],
       "explanation": "Bila lulus administrasi berakibat berhak ikut ujian, dan Rani tidak berhak ikut ujian, maka Rani tidak lulus seleksi administrasi. Alasan lain tidak disebutkan dalam pernyataan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Perhatikan deret berikut: 1, 4, 9, 16, 25, …. Bilangan berikutnya adalah …",
+      "options": [
+        "30",
+        "32",
+        "36",
+        "42",
+        "49"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Deret ini adalah kuadrat bilangan asli: 1, 2, 3, 4, 5 dikuadratkan. Suku berikutnya 6 kuadrat, yaitu 36."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dari 15 persen dari dua pertiga 900 adalah …",
+      "options": [
+        "60",
+        "90",
+        "120",
+        "135",
+        "150"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dua pertiga dari 900 adalah 600, lalu 15 persen dari 600 adalah 90. Mengalikan langsung 15 persen dengan 900 akan memberi hasil yang keliru."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah kendaraan menempuh 120 kilometer dalam 1,5 jam. Kecepatan rata-ratanya dalam kilometer per jam adalah …",
+      "options": [
+        "60",
+        "75",
+        "80",
+        "90",
+        "100"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kecepatan rata-rata adalah jarak dibagi waktu, yaitu 120 : 1,5 = 80 kilometer per jam."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Umur ayah tiga kali umur anaknya. Selisih umur keduanya 30 tahun. Umur anak dalam tahun adalah …",
+      "options": [
+        "10",
+        "12",
+        "15",
+        "18",
+        "20"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Bila umur anak a, umur ayah 3a, sehingga selisihnya 2a = 30 dan a = 15. Membagi 30 dengan tiga adalah kekeliruan yang sering terjadi."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai ujian seorang siswa naik dari 60 menjadi 75. Persentase kenaikannya adalah …",
+      "options": [
+        "15",
+        "20",
+        "25",
+        "30",
+        "35"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kenaikan 15 poin dibandingkan nilai awal 60, yaitu 15 : 60 = 0,25 atau 25 persen. Persentase dihitung dari nilai awal, bukan nilai akhir."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil penjumlahan dua per lima dan satu per empat, bila dinyatakan dalam perdua puluh, adalah …",
+      "options": [
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Samakan penyebutnya menjadi dua puluh: dua per lima menjadi delapan per dua puluh dan satu per empat menjadi lima per dua puluh, sehingga jumlahnya tiga belas per dua puluh."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Uang Rp2.000.000 disimpan dengan bunga tunggal 6 persen per tahun. Bunga yang diperoleh setelah 9 bulan, dalam ribuan rupiah, adalah …",
+      "options": [
+        "60",
+        "80",
+        "90",
+        "100",
+        "120"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Bunga setahun 6 persen dari 2.000.000 adalah 120.000. Untuk 9 bulan diambil sembilan per dua belas bagian, yaitu 90.000 atau 90 ribu rupiah."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Diketahui deret 7, 11, 15, 19, …. Suku ke-10 deret tersebut adalah …",
+      "options": [
+        "39",
+        "41",
+        "43",
+        "45",
+        "47"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Deret aritmetika dengan suku pertama 7 dan beda 4. Suku ke-10 adalah 7 ditambah sembilan kali beda, yaitu 7 + 36 = 43."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Empat mesin menghasilkan 240 unit barang per jam. Bila ditambah menjadi tujuh mesin dengan kecepatan sama, jumlah unit per jam menjadi …",
+      "options": [
+        "360",
+        "400",
+        "420",
+        "440",
+        "480"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Satu mesin menghasilkan 240 : 4 = 60 unit per jam, sehingga tujuh mesin menghasilkan 7 x 60 = 420 unit."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Hasil dari akar 169 ditambah akar 144 adalah …",
+      "options": [
+        "23",
+        "24",
+        "25",
+        "26",
+        "27"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Akar 169 adalah 13 dan akar 144 adalah 12, sehingga jumlahnya 25."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Sinonim kata BAKU adalah …",
+      "options": [
+        "aneh",
+        "standar",
+        "lama",
+        "kasar",
+        "tambahan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Baku berarti sesuai patokan atau standar, misalnya bahasa baku dan ukuran baku."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim kata ANDAL adalah …",
+      "options": [
+        "mahal",
+        "dapat dipercaya",
+        "cepat",
+        "terkenal",
+        "rumit"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Andal berarti dapat dipercaya dan memberikan hasil yang tetap, misalnya alat yang andal."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim kata KENDALA adalah …",
+      "options": [
+        "dukungan",
+        "hambatan",
+        "tujuan",
+        "syarat",
+        "akibat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kendala berarti halangan atau rintangan yang menghambat tercapainya sesuatu."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim kata MAJEMUK adalah …",
+      "options": [
+        "beragam",
+        "tunggal",
+        "rumit",
+        "gabungan",
+        "banyak"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Majemuk berarti terdiri atas beberapa bagian, sehingga lawannya adalah tunggal. Beragam dan gabungan justru sejalan maknanya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Antonim kata SAHIH adalah …",
+      "options": [
+        "benar",
+        "keliru",
+        "jelas",
+        "resmi",
+        "kuat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sahih berarti benar dan dapat dipertanggungjawabkan, sehingga lawannya adalah keliru. Resmi menyangkut kedudukan, bukan kebenaran isi."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Antonim kata MUFAKAT adalah …",
+      "options": [
+        "sepakat",
+        "sepaham",
+        "silang pendapat",
+        "rukun",
+        "bersama"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Mufakat berarti kesepakatan bersama, sehingga lawannya adalah keadaan berselisih atau silang pendapat. Sepakat dan sepaham justru bersinonim dengannya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "KURSI : KAYU = ROTI : …",
+      "options": [
+        "pemanggang",
+        "tepung",
+        "toko",
+        "manis",
+        "sarapan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah benda dan bahan pembuatnya. Kursi dibuat dari kayu sebagaimana roti dibuat dari tepung."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 1,
+      "body": "HAKIM : PENGADILAN = PILOT : …",
+      "options": [
+        "bandara",
+        "pesawat",
+        "penumpang",
+        "seragam",
+        "maskapai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah profesi dan tempat ia menjalankan tugas utamanya. Hakim bertugas di pengadilan, pilot bertugas di dalam pesawat."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Semua dokumen rahasia disimpan di lemari besi. Semua yang ada di lemari besi dicatat petugas. Kesimpulan yang sah adalah …",
+      "options": [
+        "Semua yang dicatat petugas adalah dokumen rahasia",
+        "Semua dokumen rahasia dicatat petugas",
+        "Sebagian dokumen rahasia tidak dicatat",
+        "Lemari besi hanya berisi dokumen rahasia",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rangkaian dua pernyataan umum menghasilkan kesimpulan umum yang searah: dokumen rahasia ada di lemari besi, dan isi lemari besi dicatat, maka dokumen rahasia dicatat. Arah sebaliknya tidak berlaku."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jika peserta datang terlambat, maka ia tidak boleh mengikuti ujian. Rudi datang terlambat. Kesimpulan yang sah adalah …",
+      "options": [
+        "Rudi boleh mengikuti ujian",
+        "Rudi tidak boleh mengikuti ujian",
+        "Rudi mengulang tahun depan",
+        "Ujian ditunda",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ini penalaran modus ponens: bila syaratnya terpenuhi, akibatnya berlaku. Karena Rudi terlambat, ia tidak boleh mengikuti ujian."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pernyataan tidak semua pegawai hadir tepat waktu bermakna sama dengan …",
+      "options": [
+        "Semua pegawai terlambat",
+        "Tidak ada pegawai yang tepat waktu",
+        "Sebagian pegawai tidak hadir tepat waktu",
+        "Semua pegawai hadir tepat waktu",
+        "Sebagian besar pegawai terlambat"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ingkaran dari semua adalah sebagian tidak. Jadi tidak semua tepat waktu berarti ada sebagian yang tidak tepat waktu, bukan berarti semuanya terlambat."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima orang duduk berjajar. B di sebelah kanan A. C di sebelah kanan B. D di paling kiri. E di antara A dan B tidak mungkin karena A dan B bersebelahan. Posisi paling kanan ditempati …",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Dari D paling kiri lalu A, B, C berurutan ke kanan, E menempati sisa tempat di antara D dan A. Urutannya D, E, A, B, C sehingga C paling kanan."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rapat diadakan setiap hari Selasa. Hari ini bukan Selasa. Kesimpulan yang sah adalah …",
+      "options": [
+        "Hari ini pasti ada rapat",
+        "Hari ini pasti tidak ada rapat terjadwal",
+        "Rapat dibatalkan",
+        "Rapat dipindah ke hari lain",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jadwal menyebut rapat rutin jatuh pada hari Selasa. Karena hari ini bukan Selasa, tidak ada rapat terjadwal, meski rapat tambahan di luar jadwal tidak dibahas pernyataan ini."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret berikut: 2, A, 4, C, 6, E, …. Dua suku berikutnya adalah …",
+      "options": [
+        "7 dan F",
+        "8 dan G",
+        "8 dan F",
+        "7 dan G",
+        "10 dan G"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Deret ini berselang-seling antara bilangan genap yang bertambah dua dan huruf yang melompat satu: A, C, E. Setelah 6 dan E menyusul 8 lalu G."
     }
   ]
 }
