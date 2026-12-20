@@ -3905,6 +3905,300 @@
         0
       ],
       "explanation": "Karena tidak ada satu pun yang terlambat memperoleh tunjangan itu, penerima tunjangan pasti tidak terlambat. Namun tidak dapat disimpulkan bahwa ia selalu datang paling awal."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 15% dari 240 adalah",
+      "options": [
+        "36",
+        "32",
+        "40",
+        "24",
+        "48"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sepuluh persen dari 240 adalah 24 dan lima persennya 12, sehingga seluruhnya 36. Memecah persen menjadi bagian yang mudah lebih cepat daripada mengalikan langsung."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah barang dibeli Rp80.000 dan dijual Rp92.000. Persentase keuntungannya adalah",
+      "options": [
+        "15%",
+        "12%",
+        "10%",
+        "20%",
+        "13%"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keuntungan 12.000 dibagi harga beli 80.000 sama dengan 0,15 atau 15 persen. Persentase untung selalu dihitung dari harga beli, bukan harga jual."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Harga sebuah barang setelah diskon 25% adalah Rp120.000. Harga sebelum diskon adalah",
+      "options": [
+        "Rp160.000",
+        "Rp150.000",
+        "Rp145.000",
+        "Rp155.000",
+        "Rp144.000"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Harga setelah diskon adalah 75 persen dari harga awal, sehingga harga awal sama dengan 120.000 dibagi 0,75 yaitu 160.000. Menambahkan 25 persen pada 120.000 akan keliru."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rata-rata dari 6, 9, 12, 15, dan 18 adalah",
+      "options": [
+        "12",
+        "10",
+        "13",
+        "11",
+        "14"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlahnya 60 dibagi 5 bilangan sama dengan 12. Pada deret dengan selisih tetap, rata-ratanya sama dengan suku tengahnya, dan di sini memang 12."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Rata-rata nilai 10 siswa adalah 75. Setelah seorang siswa keluar, rata-ratanya menjadi 74. Nilai siswa yang keluar adalah",
+      "options": [
+        "84",
+        "80",
+        "90",
+        "75",
+        "66"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlah semula 750 dan jumlah setelahnya 9 dikali 74 sama dengan 666. Selisihnya 84, yaitu nilai siswa yang keluar."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jika 3 pekerja menyelesaikan pekerjaan dalam 8 hari, maka 6 pekerja menyelesaikannya dalam",
+      "options": [
+        "4 hari",
+        "16 hari",
+        "6 hari",
+        "12 hari",
+        "2 hari"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ini perbandingan berbalik nilai: pekerja bertambah dua kali, waktunya menjadi setengah. Jumlah hari kerja orang tetap 24."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah peta berskala 1 banding 500.000. Dua kota yang berjarak 60 km akan tergambar sejauh",
+      "options": [
+        "12 cm",
+        "10 cm",
+        "15 cm",
+        "6 cm",
+        "30 cm"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Enam puluh kilometer sama dengan 6.000.000 sentimeter, lalu dibagi 500.000 menghasilkan 12 sentimeter. Ubah ke satuan yang sama lebih dahulu."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 2/3 ditambah 1/4 adalah",
+      "options": [
+        "11/12",
+        "3/7",
+        "2/7",
+        "5/12",
+        "3/12"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Samakan penyebutnya menjadi 12: 2/3 menjadi 8/12 dan 1/4 menjadi 3/12, sehingga jumlahnya 11/12. Menjumlahkan pembilang dan penyebut secara terpisah adalah kekeliruan tersering."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah kotak berisi 5 bola merah dan 3 bola putih. Peluang terambil bola merah dalam satu pengambilan adalah",
+      "options": [
+        "5/8",
+        "3/8",
+        "5/3",
+        "1/2",
+        "3/5"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Peluang adalah banyaknya kejadian yang diharapkan dibagi seluruh kemungkinan, yaitu 5 dibagi 8. Menjawab 5/3 berarti membandingkan dengan bola putih, bukan dengan keseluruhan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 144 dibagi 12 lalu dikali 5 adalah",
+      "options": [
+        "60",
+        "48",
+        "72",
+        "55",
+        "65"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pembagian dan perkalian dikerjakan berurutan dari kiri: 144 dibagi 12 sama dengan 12, lalu dikali 5 menjadi 60."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pedagang membeli 50 kg beras seharga Rp600.000 dan menjualnya Rp14.000 per kg. Keuntungannya adalah",
+      "options": [
+        "Rp100.000",
+        "Rp80.000",
+        "Rp120.000",
+        "Rp70.000",
+        "Rp140.000"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hasil penjualan 50 dikali 14.000 sama dengan 700.000, dikurangi harga beli 600.000 menghasilkan keuntungan 100.000."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dari akar kuadrat 196 adalah",
+      "options": [
+        "14",
+        "16",
+        "12",
+        "18",
+        "13"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Empat belas dikali empat belas sama dengan 196. Menghafal kuadrat 11 sampai 20 sangat mempercepat pengerjaan soal numerik."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perbandingan uang Ani dan Budi adalah 3 banding 5. Bila selisih uang mereka Rp40.000, jumlah uang keduanya adalah",
+      "options": [
+        "Rp160.000",
+        "Rp120.000",
+        "Rp200.000",
+        "Rp100.000",
+        "Rp140.000"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Selisih perbandingannya 2 bagian senilai 40.000, sehingga satu bagian 20.000. Jumlah 8 bagian sama dengan 160.000."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah pekerjaan dijadwalkan selesai 20 hari oleh 8 orang. Agar selesai dalam 16 hari, jumlah pekerja yang diperlukan adalah",
+      "options": [
+        "10 orang",
+        "6 orang",
+        "12 orang",
+        "9 orang",
+        "14 orang"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlah hari kerja orang tetap 160. Dibagi 16 hari menghasilkan 10 orang, yaitu dua orang lebih banyak daripada semula."
     }
   ]
 }

@@ -3926,6 +3926,636 @@
         0
       ],
       "explanation": "Fasilitas negara disediakan untuk kepentingan kedinasan, sehingga pemakaian untuk keperluan pribadi tetap termasuk penyalahgunaan meski terjadi di luar jam kerja."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lambang sila pertama Pancasila adalah",
+      "options": [
+        "Bintang bersudut lima",
+        "Rantai",
+        "Pohon beringin",
+        "Kepala banteng",
+        "Padi dan kapas"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bintang bersudut lima berlatar hitam melambangkan Ketuhanan Yang Maha Esa, dan diletakkan di tengah perisai Garuda."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pengamalan sila pertama Pancasila tampak pada tindakan",
+      "options": [
+        "Menghormati orang lain yang menjalankan ibadah berbeda",
+        "Mengikuti setiap musyawarah",
+        "Membantu tetangga yang kesulitan",
+        "Menggunakan produk dalam negeri",
+        "Membayar pajak tepat waktu"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sila pertama menjamin kebebasan beribadah menurut keyakinan masing-masing, sehingga menghormati ibadah orang lain adalah wujud paling langsungnya."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perisai pada lambang negara Garuda Pancasila memuat",
+      "options": [
+        "Empat ruang",
+        "Lima ruang",
+        "Enam ruang",
+        "Tiga ruang",
+        "Tujuh ruang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perisai memuat lima ruang yang masing-masing melambangkan satu sila. Garis hitam tebal melintang di tengahnya melambangkan garis khatulistiwa."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kekuasaan kehakiman di Indonesia dilakukan oleh",
+      "options": [
+        "Mahkamah Agung dan Mahkamah Konstitusi",
+        "Mahkamah Agung dan Komisi Yudisial",
+        "Mahkamah Konstitusi dan Kejaksaan Agung",
+        "Mahkamah Agung dan Kepolisian",
+        "Komisi Yudisial dan Kejaksaan Agung"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kekuasaan kehakiman dilakukan Mahkamah Agung beserta badan peradilan di bawahnya, dan oleh Mahkamah Konstitusi. Komisi Yudisial tidak mengadili perkara."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Presiden memberikan grasi dan rehabilitasi dengan memperhatikan pertimbangan",
+      "options": [
+        "Mahkamah Agung",
+        "Dewan Perwakilan Rakyat",
+        "Mahkamah Konstitusi",
+        "Komisi Yudisial",
+        "Majelis Permusyawaratan Rakyat"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Grasi dan rehabilitasi diberikan dengan pertimbangan Mahkamah Agung, sedangkan amnesti dan abolisi dengan pertimbangan DPR. Keduanya paling sering tertukar."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Presiden memberikan amnesti dan abolisi dengan memperhatikan pertimbangan",
+      "options": [
+        "Dewan Perwakilan Rakyat",
+        "Mahkamah Agung",
+        "Mahkamah Konstitusi",
+        "Komisi Yudisial",
+        "Badan Pemeriksa Keuangan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Amnesti dan abolisi diberikan dengan pertimbangan DPR karena menyangkut kebijakan politik, sedangkan grasi dan rehabilitasi dengan pertimbangan Mahkamah Agung."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Yang berwenang memberhentikan Presiden dalam masa jabatannya adalah",
+      "options": [
+        "Majelis Permusyawaratan Rakyat",
+        "Dewan Perwakilan Rakyat",
+        "Mahkamah Konstitusi",
+        "Mahkamah Agung",
+        "Badan Pemeriksa Keuangan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemberhentian Presiden dilakukan MPR atas usul DPR, setelah Mahkamah Konstitusi memutus bahwa Presiden terbukti melakukan pelanggaran sebagaimana diatur UUD."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pengusulan pemberhentian Presiden kepada MPR harus didahului putusan",
+      "options": [
+        "Mahkamah Konstitusi",
+        "Mahkamah Agung",
+        "Komisi Yudisial",
+        "Pengadilan Negeri",
+        "Badan Pemeriksa Keuangan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "DPR mengajukan permintaan kepada Mahkamah Konstitusi untuk memeriksa dan memutus pendapat DPR itu lebih dahulu, baru usul disampaikan kepada MPR."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Anggota Badan Pemeriksa Keuangan dipilih oleh",
+      "options": [
+        "Dewan Perwakilan Rakyat dengan memperhatikan pertimbangan DPD",
+        "Presiden",
+        "Majelis Permusyawaratan Rakyat",
+        "Mahkamah Agung",
+        "Komisi Yudisial"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Anggota BPK dipilih DPR dengan memperhatikan pertimbangan DPD, lalu diresmikan Presiden. Kedudukannya bebas dan mandiri."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil pemeriksaan keuangan negara oleh BPK diserahkan kepada",
+      "options": [
+        "DPR, DPD, dan DPRD sesuai kewenangannya",
+        "Presiden saja",
+        "Mahkamah Agung",
+        "Kementerian Keuangan",
+        "Majelis Permusyawaratan Rakyat"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hasil pemeriksaan diserahkan kepada DPR, DPD, dan DPRD sesuai kewenangan masing-masing, lalu ditindaklanjuti oleh lembaga atau badan yang berwenang."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Kewenangan Dewan Perwakilan Daerah dalam pembentukan undang-undang bersifat",
+      "options": [
+        "Mengajukan dan ikut membahas rancangan undang-undang tertentu yang berkaitan dengan daerah",
+        "Menyetujui seluruh rancangan undang-undang",
+        "Menolak rancangan undang-undang yang diajukan DPR",
+        "Menetapkan undang-undang bersama Presiden",
+        "Menguji undang-undang terhadap UUD"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "DPD dapat mengajukan dan ikut membahas rancangan undang-undang yang berkaitan dengan otonomi daerah dan hubungan pusat dengan daerah, tetapi tidak ikut menetapkannya."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Fungsi DPR yang berarti menyusun dan menetapkan anggaran negara disebut fungsi",
+      "options": [
+        "Anggaran",
+        "Legislasi",
+        "Pengawasan",
+        "Representasi",
+        "Konsultasi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "DPR memiliki tiga fungsi: legislasi untuk membentuk undang-undang, anggaran untuk membahas dan menyetujui APBN, dan pengawasan terhadap pelaksanaan undang-undang."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hak DPR untuk meminta keterangan kepada pemerintah mengenai kebijakan yang penting dan berdampak luas disebut hak",
+      "options": [
+        "Interpelasi",
+        "Angket",
+        "Menyatakan pendapat",
+        "Imunitas",
+        "Budget"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hak interpelasi adalah hak meminta keterangan. Hak angket adalah hak melakukan penyelidikan, dan hak menyatakan pendapat adalah hak menyampaikan sikap atas hasil keduanya."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Hak DPR untuk melakukan penyelidikan terhadap pelaksanaan undang-undang yang diduga bertentangan dengan peraturan disebut hak",
+      "options": [
+        "Angket",
+        "Interpelasi",
+        "Imunitas",
+        "Petisi",
+        "Inisiatif"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hak angket adalah hak penyelidikan, dan biasanya ditempuh setelah keterangan yang diperoleh melalui interpelasi dipandang belum memadai."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kepala daerah dan wakil kepala daerah dipilih melalui",
+      "options": [
+        "Pemilihan langsung oleh rakyat di daerah tersebut",
+        "Pengangkatan oleh Presiden",
+        "Pemilihan oleh DPRD",
+        "Penunjukan oleh gubernur",
+        "Pemilihan oleh MPR"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kepala daerah dipilih secara demokratis melalui pemilihan langsung oleh rakyat di daerahnya. Gubernur sekaligus berkedudukan sebagai wakil pemerintah pusat di wilayahnya."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Anggaran Pendapatan dan Belanja Daerah ditetapkan oleh",
+      "options": [
+        "Kepala daerah bersama DPRD",
+        "Kepala daerah sendiri",
+        "DPRD sendiri",
+        "Menteri Dalam Negeri",
+        "Presiden"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "APBD ditetapkan kepala daerah bersama DPRD melalui peraturan daerah, sejalan dengan APBN yang ditetapkan Presiden bersama DPR."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Daerah yang memperoleh kewenangan khusus berdasarkan undang-undang tersendiri disebut daerah",
+      "options": [
+        "Otonomi khusus atau istimewa",
+        "Otonomi terbatas",
+        "Administratif",
+        "Perbatasan",
+        "Tertinggal"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Beberapa daerah memperoleh kewenangan khusus atau keistimewaan yang diatur undang-undang tersendiri, dan keberadaannya diakui UUD 1945 Pasal 18B."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta pemilihan umum untuk memilih anggota DPR adalah",
+      "options": [
+        "Partai politik",
+        "Perseorangan",
+        "Organisasi kemasyarakatan",
+        "Pemerintah daerah",
+        "Gabungan tokoh masyarakat"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Peserta pemilu anggota DPR dan DPRD adalah partai politik, sedangkan peserta pemilu anggota DPD adalah perseorangan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta pemilihan umum untuk memilih anggota DPD adalah",
+      "options": [
+        "Perseorangan",
+        "Partai politik",
+        "Gabungan partai politik",
+        "Pemerintah provinsi",
+        "Organisasi profesi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Anggota DPD dipilih dari calon perseorangan di tiap provinsi, bukan melalui partai politik. Perbedaan ini mencerminkan kedudukan DPD sebagai wakil daerah."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Ketentuan bahwa negara menghormati kesatuan masyarakat hukum adat beserta hak tradisionalnya terdapat pada",
+      "options": [
+        "Pasal 18B UUD 1945",
+        "Pasal 28 UUD 1945",
+        "Pasal 29 UUD 1945",
+        "Pasal 32 UUD 1945",
+        "Pasal 33 UUD 1945"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 18B ayat (2) mengakui dan menghormati kesatuan masyarakat hukum adat beserta hak tradisionalnya sepanjang masih hidup dan sesuai perkembangan masyarakat."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Negara memajukan kebudayaan nasional di tengah peradaban dunia diatur dalam",
+      "options": [
+        "Pasal 32 UUD 1945",
+        "Pasal 31 UUD 1945",
+        "Pasal 33 UUD 1945",
+        "Pasal 30 UUD 1945",
+        "Pasal 29 UUD 1945"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 32 mengatur kebudayaan, dengan menjamin kebebasan masyarakat memelihara dan mengembangkan nilai budayanya serta menghormati bahasa daerah."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang memutus sengketa kewenangan antarlembaga negara yang kewenangannya diberikan UUD adalah",
+      "options": [
+        "Mahkamah Konstitusi",
+        "Mahkamah Agung",
+        "Majelis Permusyawaratan Rakyat",
+        "Komisi Yudisial",
+        "Dewan Perwakilan Rakyat"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Memutus sengketa kewenangan antarlembaga negara adalah salah satu dari empat wewenang Mahkamah Konstitusi, bersama menguji undang-undang, memutus pembubaran partai politik, dan memutus perselisihan hasil pemilu."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pembubaran partai politik diputus oleh",
+      "options": [
+        "Mahkamah Konstitusi",
+        "Mahkamah Agung",
+        "Komisi Pemilihan Umum",
+        "Dewan Perwakilan Rakyat",
+        "Kementerian Hukum"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pembubaran partai politik termasuk wewenang Mahkamah Konstitusi. Hal ini menegaskan bahwa keberadaan partai dilindungi dan hanya dapat dihentikan melalui putusan pengadilan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Koperasi memiliki ciri khas dalam pengambilan keputusan, yaitu",
+      "options": [
+        "Satu anggota satu suara tanpa memandang besarnya modal",
+        "Suara ditentukan besarnya simpanan",
+        "Keputusan diambil pengurus saja",
+        "Suara ditentukan lama keanggotaan",
+        "Keputusan diambil melalui pemungutan suara terbuka"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Satu anggota satu suara membedakan koperasi dari perseroan yang suaranya ditentukan besarnya modal, dan inilah yang menjadikannya sesuai asas kekeluargaan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tokoh yang dikenal sebagai Bapak Pendidikan Nasional adalah",
+      "options": [
+        "Ki Hajar Dewantara",
+        "Dr. Soetomo",
+        "Douwes Dekker",
+        "K.H. Ahmad Dahlan",
+        "Wahidin Sudirohusodo"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ki Hajar Dewantara mendirikan Taman Siswa dan hari kelahirannya diperingati sebagai Hari Pendidikan Nasional pada 2 Mei."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hari Pendidikan Nasional diperingati setiap tanggal",
+      "options": [
+        "2 Mei",
+        "20 Mei",
+        "1 Juni",
+        "28 Oktober",
+        "10 November"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tanggal 2 Mei merujuk pada kelahiran Ki Hajar Dewantara. Tanggal 20 Mei adalah Hari Kebangkitan Nasional."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semboyan tut wuri handayani yang menjadi semboyan pendidikan nasional berarti",
+      "options": [
+        "Di belakang memberi dorongan",
+        "Di depan memberi teladan",
+        "Di tengah membangun semangat",
+        "Di mana pun memberi nasihat",
+        "Di atas memberi perintah"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Semboyan lengkapnya ing ngarsa sung tuladha, ing madya mangun karsa, tut wuri handayani. Bagian terakhir berarti di belakang memberi dorongan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bahasa Indonesia berkedudukan sebagai bahasa negara sebagaimana diatur dalam",
+      "options": [
+        "Pasal 36 UUD 1945",
+        "Pasal 35 UUD 1945",
+        "Pasal 36A UUD 1945",
+        "Pasal 36B UUD 1945",
+        "Pasal 37 UUD 1945"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 35 mengatur bendera, Pasal 36 bahasa negara, Pasal 36A lambang negara, dan Pasal 36B lagu kebangsaan. Keempatnya berurutan dan sering ditanyakan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lambang negara Garuda Pancasila diatur dalam",
+      "options": [
+        "Pasal 36A UUD 1945",
+        "Pasal 35 UUD 1945",
+        "Pasal 36 UUD 1945",
+        "Pasal 36B UUD 1945",
+        "Pasal 37 UUD 1945"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 36A menyebut lambang negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika. Bendera diatur Pasal 35 dan lagu kebangsaan Pasal 36B."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sikap yang paling mencerminkan rasa bangga berbahasa Indonesia adalah",
+      "options": [
+        "Menggunakan bahasa Indonesia dengan baik pada situasi resmi dan tetap melestarikan bahasa daerah",
+        "Menolak menggunakan istilah asing sama sekali",
+        "Menggunakan bahasa Indonesia hanya di sekolah",
+        "Mencampur bahasa Indonesia dengan bahasa asing agar terdengar modern",
+        "Mengganti seluruh bahasa daerah dengan bahasa Indonesia"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kebanggaan berbahasa Indonesia tidak berarti meniadakan bahasa daerah, yang justru dilindungi UUD. Menolak seluruh istilah asing juga tidak realistis."
     }
   ]
 }
