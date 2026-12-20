@@ -272,6 +272,174 @@
         0
       ],
       "explanation": "Urutan dari terberat: D, A, B, C."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut: 4, 9, 19, 39, …. Bilangan berikutnya adalah …",
+      "options": [
+        "59",
+        "69",
+        "79",
+        "89",
+        "99"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pola setiap suku adalah dikali dua lalu ditambah satu. Dari 39 diperoleh 39 x 2 + 1 = 79."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jika semua P adalah Q, dan tidak ada Q yang R, maka …",
+      "options": [
+        "Semua P adalah R",
+        "Sebagian P adalah R",
+        "Tidak ada P yang R",
+        "Semua R adalah P",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Karena seluruh P berada di dalam Q, sedangkan Q sama sekali tidak beririsan dengan R, maka tidak mungkin ada P yang termasuk R."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lawan kata dari kata TUNAS adalah …",
+      "options": [
+        "kecambah",
+        "benih",
+        "pohon tua",
+        "akar",
+        "ranting"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tunas adalah bagian tumbuhan yang baru tumbuh. Lawan maknanya adalah yang sudah tua atau matang, yaitu pohon tua. Kecambah dan benih justru sejalan maknanya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah pekerjaan dapat diselesaikan Ani dalam 6 jam dan Budi dalam 3 jam. Bila dikerjakan bersama, waktu yang dibutuhkan adalah …",
+      "options": [
+        "1 jam",
+        "2 jam",
+        "3 jam",
+        "4 jam",
+        "4,5 jam"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dalam satu jam Ani menyelesaikan seperenam bagian dan Budi sepertiga bagian, totalnya setengah bagian. Maka seluruh pekerjaan selesai dalam 2 jam."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Manakah yang tidak sekelompok dengan yang lain?",
+      "options": [
+        "Segitiga",
+        "Persegi",
+        "Lingkaran",
+        "Trapesium",
+        "Belah ketupat"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Segitiga, persegi, trapesium, dan belah ketupat dibatasi garis lurus dan memiliki sudut. Lingkaran tidak memiliki sisi lurus maupun sudut."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam menghadapi pekerjaan yang menumpuk, kecenderungan yang paling menunjang hasil kerja adalah …",
+      "options": [
+        "Mengerjakan yang paling mudah lebih dulu agar cepat berkurang",
+        "Menyusun urutan berdasarkan tenggat dan dampaknya, lalu mengerjakannya satu per satu",
+        "Mengerjakan semuanya sekaligus agar tidak ada yang tertinggal",
+        "Menunggu arahan atasan untuk setiap pekerjaan",
+        "Memilih pekerjaan yang paling disukai lebih dulu"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Menentukan prioritas berdasarkan tenggat dan dampak membuat pekerjaan penting tidak terlambat. Mengerjakan semua sekaligus justru memecah perhatian."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jika kode MERAH ditulis NFSBI, maka kode untuk BIRU adalah …",
+      "options": [
+        "CJSV",
+        "CJTV",
+        "BJSV",
+        "CISV",
+        "CJSW"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Setiap huruf digeser satu ke depan dalam abjad. B menjadi C, I menjadi J, R menjadi S, dan U menjadi V, sehingga hasilnya CJSV."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah kubus bersisi 4 cm dipotong menjadi kubus-kubus kecil bersisi 1 cm. Banyak kubus kecil yang terbentuk adalah …",
+      "options": [
+        "16",
+        "32",
+        "48",
+        "64",
+        "96"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Banyaknya kubus kecil sama dengan 4 x 4 x 4 = 64, yaitu perbandingan volume kubus besar terhadap kubus kecil."
     }
   ]
 }

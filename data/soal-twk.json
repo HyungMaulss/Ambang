@@ -776,6 +776,531 @@
         0
       ],
       "explanation": "Awalan di- ditulis serangkai dengan kata kerja (diletakkan), kata depan di ditulis terpisah dari kata tempat (di atas). “Diletakan” salah karena kata dasarnya “letak” + -kan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bhinneka Tunggal Ika yang menjadi semboyan negara dikutip dari karya sastra …",
+      "options": [
+        "Kitab Negarakertagama karya Mpu Prapanca",
+        "Kakawin Sutasoma karya Mpu Tantular",
+        "Kitab Pararaton",
+        "Kitab Arjunawiwaha karya Mpu Kanwa",
+        "Serat Centhini"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Semboyan ini diambil dari Kakawin Sutasoma karya Mpu Tantular pada masa Majapahit abad ke-14. Negarakertagama karya Mpu Prapanca memuat gambaran wilayah Majapahit, bukan semboyan tersebut."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Lembaga yang berwenang mengubah dan menetapkan Undang-Undang Dasar menurut Pasal 3 ayat (1) UUD 1945 adalah …",
+      "options": [
+        "Dewan Perwakilan Rakyat",
+        "Majelis Permusyawaratan Rakyat",
+        "Presiden bersama DPR",
+        "Mahkamah Konstitusi",
+        "Dewan Perwakilan Daerah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 3 ayat (1) menegaskan MPR berwenang mengubah dan menetapkan UUD. DPR membentuk undang-undang, sedangkan Mahkamah Konstitusi menguji undang-undang terhadap UUD."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Padi dan kapas pada perisai Garuda Pancasila melambangkan sila …",
+      "options": [
+        "Pertama",
+        "Kedua",
+        "Ketiga",
+        "Keempat",
+        "Kelima"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Padi dan kapas melambangkan pangan dan sandang sebagai kebutuhan dasar, yang mewakili sila kelima, Keadilan sosial bagi seluruh rakyat Indonesia."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan bahwa kemerdekaan adalah hak segala bangsa dan penjajahan harus dihapuskan terdapat pada Pembukaan UUD 1945 alinea …",
+      "options": [
+        "Pertama",
+        "Kedua",
+        "Ketiga",
+        "Keempat",
+        "Penjelasan umum"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Alinea pertama memuat pernyataan universal bahwa kemerdekaan ialah hak segala bangsa. Alinea keempat memuat tujuan negara dan rumusan Pancasila."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ketentuan bahwa Negara Indonesia adalah negara hukum tercantum dalam UUD 1945 pada …",
+      "options": [
+        "Pasal 1 ayat (1)",
+        "Pasal 1 ayat (2)",
+        "Pasal 1 ayat (3)",
+        "Pasal 27 ayat (1)",
+        "Pasal 28D ayat (1)"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 1 ayat (3) menyatakan Negara Indonesia adalah negara hukum. Ayat (1) menyebut bentuk negara kesatuan berbentuk republik, ayat (2) tentang kedaulatan di tangan rakyat."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Organisasi yang berdiri pada 20 Mei 1908 dan kelahirannya diperingati sebagai Hari Kebangkitan Nasional adalah …",
+      "options": [
+        "Sarekat Islam",
+        "Indische Partij",
+        "Budi Utomo",
+        "Perhimpunan Indonesia",
+        "Partai Nasional Indonesia"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Budi Utomo berdiri 20 Mei 1908 dan dipandang sebagai organisasi modern pertama yang menandai kebangkitan kesadaran kebangsaan. Sarekat Islam berdiri kemudian, pada 1912."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lagu Indonesia Raya pertama kali diperdengarkan di hadapan umum pada peristiwa …",
+      "options": [
+        "Kongres Pemuda I tahun 1926",
+        "Kongres Pemuda II tahun 1928",
+        "Proklamasi 17 Agustus 1945",
+        "Sidang pertama BPUPKI",
+        "Kongres Perempuan Indonesia 1928"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "W.R. Supratman memperdengarkannya secara instrumental dengan biola pada penutupan Kongres Pemuda II, 28 Oktober 1928, bersamaan dengan pengikraran Sumpah Pemuda."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Tiga butir ikrar Sumpah Pemuda menyebut satu tanah air, satu bangsa, dan satu …",
+      "options": [
+        "Agama",
+        "Bahasa",
+        "Cita-cita",
+        "Pemimpin",
+        "Kebudayaan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Butir ketiga berbunyi menjunjung bahasa persatuan, bahasa Indonesia. Perhatikan bahwa butir ketiga memakai kata menjunjung, bukan mengaku seperti dua butir sebelumnya."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sikap yang paling mencerminkan nasionalisme dalam kehidupan sehari-hari seorang ASN adalah …",
+      "options": [
+        "Menolak seluruh produk dan budaya dari luar negeri",
+        "Mengutamakan kepentingan daerah asal dalam setiap keputusan",
+        "Memberi pelayanan yang sama kepada warga dari suku dan agama mana pun",
+        "Menonjolkan identitas kelompok sendiri di lingkungan kerja",
+        "Membandingkan daerahnya dengan daerah lain agar lebih dikenal"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Nasionalisme ASN terwujud dalam pelayanan yang tidak membeda-bedakan latar belakang warga. Menolak segala yang asing atau mengutamakan daerah sendiri justru menyempitkan makna kebangsaan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Naskah Proklamasi Kemerdekaan dibacakan pada 17 Agustus 1945 di …",
+      "options": [
+        "Gedung Volksraad, Jakarta",
+        "Jalan Pegangsaan Timur Nomor 56, Jakarta",
+        "Rengasdengklok, Karawang",
+        "Lapangan Ikada, Jakarta",
+        "Istana Merdeka, Jakarta"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pembacaan berlangsung di kediaman Soekarno, Jalan Pegangsaan Timur Nomor 56 Jakarta. Rengasdengklok adalah tempat Soekarno dan Hatta diamankan golongan muda sehari sebelumnya."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Seorang ASN menerima parsel bernilai besar dari rekanan yang sedang mengikuti lelang di instansinya. Tindakan yang benar adalah …",
+      "options": [
+        "Menerima karena diberikan secara terbuka",
+        "Menerima lalu membagikannya kepada rekan sekantor",
+        "Menolak, dan bila terlanjur diterima melaporkannya kepada KPK paling lambat 30 hari kerja",
+        "Menyimpannya sampai lelang selesai",
+        "Menanyakan lebih dulu kepada atasan apakah boleh diterima"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pemberian itu tergolong gratifikasi yang berhubungan dengan jabatan. Penerima wajib melaporkannya kepada KPK paling lambat 30 hari kerja sejak diterima agar tidak dianggap suap."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Benturan kepentingan paling jelas terjadi apabila seorang pejabat …",
+      "options": [
+        "Menghadiri undangan rapat di luar kota",
+        "Menjadi anggota panitia pengadaan yang salah satu pesertanya adalah perusahaan milik adiknya",
+        "Menolak pemberian dari pihak ketiga",
+        "Mengajukan cuti pada masa sibuk",
+        "Meminta pendapat ahli sebelum mengambil keputusan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Benturan kepentingan muncul ketika kepentingan pribadi atau keluarga berpotensi memengaruhi keputusan jabatan. Keikutsertaan kerabat sebagai peserta lelang wajib diungkapkan dan pejabat tersebut mundur dari panitia."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Integritas seorang ASN paling tepat ditunjukkan oleh …",
+      "options": [
+        "Bekerja giat hanya ketika diawasi pimpinan",
+        "Menyesuaikan laporan agar terlihat sesuai target",
+        "Konsisten antara ucapan dan perbuatan meskipun tidak ada yang mengawasi",
+        "Menghindari masalah dengan tidak mengambil keputusan apa pun",
+        "Mengikuti kehendak atasan tanpa menilai benar atau salah"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Integritas adalah keselarasan antara nilai, ucapan, dan perbuatan, termasuk saat tidak diawasi. Menyesuaikan laporan agar terlihat baik justru bentuk ketidakjujuran."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Anda mengetahui rekan kerja memanipulasi data kehadiran. Langkah pertama yang paling tepat adalah …",
+      "options": [
+        "Membiarkannya karena bukan urusan Anda",
+        "Menceritakannya kepada rekan lain agar ramai dibicarakan",
+        "Menegur rekan tersebut dan mengingatkan untuk memperbaikinya, lalu melaporkan melalui saluran resmi bila tidak diindahkan",
+        "Langsung mengunggahnya ke media sosial",
+        "Ikut melakukan hal yang sama agar adil"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Langkah berjenjang menjaga kesempatan perbaikan sekaligus menegakkan aturan. Menyebarkan ke publik lebih dahulu melanggar prosedur dan berisiko merugikan pihak yang belum tentu bersalah."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perilaku yang menunjukkan akuntabilitas dalam penggunaan anggaran negara adalah …",
+      "options": [
+        "Menghabiskan sisa anggaran di akhir tahun agar pagu tidak dipotong",
+        "Menyusun laporan pertanggungjawaban yang lengkap dan dapat ditelusuri bukti-buktinya",
+        "Mencatat pengeluaran seperlunya agar laporan ringkas",
+        "Menggunakan dana kegiatan untuk keperluan mendesak pribadi lalu menggantinya",
+        "Menyerahkan seluruh urusan keuangan kepada bendahara tanpa pengawasan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Akuntabilitas menuntut setiap rupiah dapat dipertanggungjawabkan dan ditelusuri buktinya. Menghabiskan anggaran semata agar pagu tidak berkurang adalah pemborosan, bukan kinerja."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ketentuan bahwa setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara terdapat dalam UUD 1945 …",
+      "options": [
+        "Pasal 27 ayat (3)",
+        "Pasal 28 ayat (1)",
+        "Pasal 29 ayat (2)",
+        "Pasal 30 ayat (2)",
+        "Pasal 31 ayat (1)"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 27 ayat (3) mengatur hak dan kewajiban bela negara. Pasal 30 ayat (1) mengatur keikutsertaan dalam usaha pertahanan dan keamanan negara, dengan rumusan yang berbeda."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sistem pertahanan dan keamanan rakyat semesta menempatkan Tentara Nasional Indonesia dan Kepolisian sebagai …",
+      "options": [
+        "Satu-satunya pelaksana pertahanan",
+        "Kekuatan utama, dengan rakyat sebagai kekuatan pendukung",
+        "Kekuatan pendukung bagi rakyat",
+        "Lembaga yang terpisah dari pertahanan negara",
+        "Pengganti peran pemerintah daerah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dalam sishankamrata, TNI dan Polri menjadi kekuatan utama sesuai bidangnya, sedangkan rakyat menjadi kekuatan pendukung. Pertahanan negara karena itu tidak diserahkan kepada militer saja."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Berikut ini yang merupakan wujud bela negara non-fisik adalah …",
+      "options": [
+        "Mengikuti wajib militer",
+        "Membayar pajak tepat waktu dan menaati peraturan",
+        "Ikut dalam latihan perang bersama TNI",
+        "Menjaga perbatasan negara secara langsung",
+        "Bergabung dengan komponen cadangan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bela negara non-fisik dijalankan lewat sumbangan nyata pada kehidupan berbangsa, seperti menaati hukum, membayar pajak, dan bekerja dengan baik. Pilihan lain merupakan bentuk fisik."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Seorang pelajar paling tepat mewujudkan bela negara dengan cara …",
+      "options": [
+        "Menunda sekolah untuk ikut pelatihan militer",
+        "Belajar bersungguh-sungguh dan menjaga nama baik bangsa",
+        "Menolak mempelajari bahasa asing",
+        "Menghindari organisasi agar fokus belajar",
+        "Mengikuti setiap unjuk rasa yang ada"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bela negara dijalankan sesuai peran masing-masing. Bagi pelajar, menuntut ilmu dengan sungguh-sungguh dan menjaga nama baik bangsa adalah bentuk yang paling nyata."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ancaman terhadap keutuhan negara yang bersifat non-militer antara lain …",
+      "options": [
+        "Agresi militer negara lain",
+        "Pelanggaran wilayah udara oleh pesawat asing",
+        "Penyebaran berita bohong yang memecah belah masyarakat",
+        "Blokade pelabuhan oleh kekuatan bersenjata",
+        "Sabotase instalasi pertahanan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ancaman non-militer menyasar ideologi, ekonomi, sosial, dan budaya, termasuk disinformasi yang memecah belah. Pilihan lain merupakan ancaman militer."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan kata baku yang seluruhnya benar terdapat pada deret …",
+      "options": [
+        "apotik, praktek, analisa",
+        "apotek, praktik, analisis",
+        "apotek, praktek, analisis",
+        "apotik, praktik, analisa",
+        "apotek, praktik, analisa"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bentuk baku adalah apotek, praktik, dan analisis. Kata praktek, apotik, serta analisa termasuk bentuk tidak baku yang masih sering dipakai."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan yang benar menurut kaidah bahasa Indonesia adalah …",
+      "options": [
+        "Ia tinggal dirumah pamannya",
+        "Ia tinggal di rumah pamannya",
+        "Buku itu di baca ayah",
+        "Surat itu ditanda tangani camat",
+        "Mereka berangkat ke-Surabaya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata depan di ditulis terpisah dari kata yang menyatakan tempat, sedangkan awalan di- ditulis serangkai dengan kata kerja. Karena itu di rumah terpisah, dibaca serangkai."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kalimat berikut yang paling efektif adalah …",
+      "options": [
+        "Para hadirin sekalian dimohon untuk berdiri",
+        "Hadirin dimohon berdiri",
+        "Kepada para hadirin sekalian dimohon agar supaya berdiri",
+        "Untuk hadirin semuanya dimohon berdiri",
+        "Bagi para hadirin dimohon untuk dapat berdiri"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kalimat efektif menghindari kata berlebih. Hadirin sudah bermakna jamak sehingga para dan sekalian mubazir, dan gabungan agar supaya merupakan pengulangan makna."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Penggunaan huruf kapital yang tepat terdapat pada kalimat …",
+      "options": [
+        "Kami berlibur ke Danau Toba bulan lalu",
+        "Kami berlibur ke danau Toba bulan lalu",
+        "Kami mendaki Gunung yang tinggi itu",
+        "Ia belajar Bahasa Inggris setiap Sabtu",
+        "Surat itu dikirim ke Kantor pos terdekat"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Huruf kapital dipakai pada unsur nama geografi yang diikuti nama dirinya, seperti Danau Toba. Kata gunung atau kantor pos tanpa nama diri tetap ditulis dengan huruf kecil."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kata serapan yang penulisannya sudah baku adalah …",
+      "options": [
+        "resiko, ijin, jadual",
+        "risiko, izin, jadwal",
+        "risiko, ijin, jadwal",
+        "resiko, izin, jadual",
+        "risiko, izin, jadual"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bentuk baku adalah risiko, izin, dan jadwal. Penulisan resiko, ijin, serta jadual tidak sesuai kaidah penyerapan yang berlaku."
     }
   ]
 }

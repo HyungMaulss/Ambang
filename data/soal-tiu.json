@@ -944,6 +944,510 @@
         0
       ],
       "explanation": "Urutan: Dina, Eko, Gita, Fani."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut: 3, 7, 15, 31, 63, …. Bilangan berikutnya adalah …",
+      "options": [
+        "95",
+        "111",
+        "127",
+        "131",
+        "255"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Setiap suku diperoleh dari suku sebelumnya dikali dua lalu ditambah satu. Dari 63 diperoleh 63 x 2 + 1 = 127."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Rata-rata lima bilangan adalah 18. Jika salah satu bilangan yang nilainya 26 dikeluarkan, rata-rata empat bilangan sisanya adalah …",
+      "options": [
+        "16",
+        "18",
+        "20",
+        "22",
+        "24"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlah kelima bilangan 18 x 5 = 90. Setelah 26 dikeluarkan sisanya 64, sehingga rata-rata empat bilangan menjadi 64 : 4 = 16."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Setelah naik 20 persen, harga sebuah barang menjadi Rp84.000. Harga sebelum kenaikan adalah …",
+      "options": [
+        "Rp60.000",
+        "Rp67.200",
+        "Rp70.000",
+        "Rp72.000",
+        "Rp75.000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Harga baru adalah 120 persen harga lama, sehingga harga lama = 84.000 : 1,2 = 70.000. Mengurangi 20 persen dari harga baru akan keliru karena persentase dihitung dari harga lama."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dua bilangan berbanding 3 : 5. Jika jumlah keduanya 64, bilangan yang terbesar adalah …",
+      "options": [
+        "24",
+        "36",
+        "40",
+        "42",
+        "45"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlah perbandingan 3 + 5 = 8 bagian, sehingga satu bagian bernilai 64 : 8 = 8. Bilangan terbesar lima bagian, yaitu 5 x 8 = 40."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah barang berharga Rp500.000 memperoleh diskon 20 persen, lalu diskon tambahan 10 persen dari harga setelah diskon pertama. Harga akhirnya adalah …",
+      "options": [
+        "Rp320.000",
+        "Rp350.000",
+        "Rp360.000",
+        "Rp375.000",
+        "Rp400.000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Diskon bertingkat dihitung berurutan: 500.000 x 0,8 = 400.000, lalu 400.000 x 0,9 = 360.000. Menjumlahkan diskon menjadi 30 persen akan memberi hasil yang keliru."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Enam pekerja menyelesaikan sebuah pekerjaan dalam 12 hari. Bila pekerjaan yang sama dikerjakan delapan pekerja dengan kecepatan sama, waktu yang dibutuhkan adalah …",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "12",
+        "16"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlah pekerja dan waktu berbanding terbalik. Total beban 6 x 12 = 72 hari-orang, sehingga 72 : 8 = 9 hari."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Jika 5x - 8 = 37, maka nilai dari 3x + 4 adalah …",
+      "options": [
+        "31",
+        "33",
+        "35",
+        "37",
+        "41"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dari 5x = 45 diperoleh x = 9. Substitusikan ke 3x + 4 sehingga hasilnya 27 + 4 = 31."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut: 2, 6, 12, 20, 30, …. Bilangan berikutnya adalah …",
+      "options": [
+        "36",
+        "38",
+        "40",
+        "42",
+        "44"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Selisih antarsuku bertambah dua: 4, 6, 8, 10, lalu 12. Maka suku berikutnya 30 + 12 = 42."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jika a = 4 dan b = -3, nilai dari 2a kuadrat - 3b adalah …",
+      "options": [
+        "41",
+        "43",
+        "45",
+        "47",
+        "49"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "2 x 4 kuadrat = 32, sedangkan -3b = -3 x (-3) = 9. Jumlahnya 32 + 9 = 41. Tanda negatif pada b mudah terlewat."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pedagang membeli barang Rp250.000 dan ingin untung 28 persen. Harga jual yang harus ditetapkan adalah …",
+      "options": [
+        "Rp278.000",
+        "Rp300.000",
+        "Rp320.000",
+        "Rp332.000",
+        "Rp350.000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Untung 28 persen berarti harga jual 128 persen dari modal, yaitu 250.000 x 1,28 = 320.000. Menambahkan 28.000 saja keliru karena persentase dihitung dari modal, bukan nilai tetap."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Sinonim kata RANCU adalah …",
+      "options": [
+        "teratur",
+        "kacau",
+        "jelas",
+        "sederhana",
+        "lengkap"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rancu berarti kacau atau tidak teratur, misalnya kalimat rancu yang susunannya membingungkan."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim kata MITIGASI adalah …",
+      "options": [
+        "peningkatan",
+        "pengurangan dampak",
+        "penundaan",
+        "pengawasan",
+        "penggantian"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mitigasi berarti tindakan mengurangi dampak atau risiko suatu peristiwa, umum dipakai dalam penanggulangan bencana."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim kata NISBI adalah …",
+      "options": [
+        "mutlak",
+        "relatif",
+        "tetap",
+        "ganda",
+        "semu"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nisbi bermakna relatif, yaitu bergantung pada pembanding. Lawannya adalah mutlak atau absolut."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Antonim kata LATEN adalah …",
+      "options": [
+        "tersembunyi",
+        "manifes",
+        "berbahaya",
+        "lamban",
+        "sementara"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Laten berarti tersembunyi atau belum tampak, sedangkan manifes berarti nyata dan terlihat. Karena itu keduanya berlawanan."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Antonim kata GIGIH adalah …",
+      "options": [
+        "tekun",
+        "ulet",
+        "mudah menyerah",
+        "berani",
+        "teliti"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Gigih berarti teguh dan tidak mudah menyerah. Tekun dan ulet justru bersinonim dengannya, bukan lawannya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "SPORADIS berlawanan makna dengan …",
+      "options": [
+        "sesekali",
+        "terus-menerus",
+        "tersebar",
+        "acak",
+        "jarang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sporadis berarti terjadi sesekali dan tidak merata, sehingga lawannya adalah terus-menerus atau teratur."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "TERMOMETER : SUHU = BAROMETER : …",
+      "options": [
+        "cuaca",
+        "tekanan udara",
+        "ketinggian",
+        "kelembapan",
+        "kecepatan angin"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Termometer adalah alat ukur suhu, maka pasangannya adalah alat ukur beserta besaran yang diukurnya. Barometer mengukur tekanan udara, bukan cuaca secara umum."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 1,
+      "body": "PENGACARA : KLIEN = DOKTER : …",
+      "options": [
+        "rumah sakit",
+        "pasien",
+        "obat",
+        "perawat",
+        "diagnosis"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah penyedia jasa dan pihak yang dilayani. Pengacara melayani klien sebagaimana dokter melayani pasien."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua pegawai wajib mengikuti apel pagi. Sebagian pegawai bertugas di lapangan. Kesimpulan yang pasti benar adalah …",
+      "options": [
+        "Semua yang bertugas di lapangan tidak ikut apel",
+        "Sebagian yang wajib ikut apel bertugas di lapangan",
+        "Semua peserta apel bertugas di lapangan",
+        "Tidak ada pegawai lapangan yang ikut apel",
+        "Pegawai lapangan dibebaskan dari apel"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Karena semua pegawai wajib apel dan sebagian pegawai bertugas di lapangan, maka sebagian yang wajib apel memang bertugas di lapangan. Pilihan lain menambahkan pengecualian yang tidak disebutkan."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jika hujan turun, maka lapangan basah. Ternyata lapangan tidak basah. Kesimpulan yang sah adalah …",
+      "options": [
+        "Hujan turun",
+        "Hujan tidak turun",
+        "Lapangan sedang diperbaiki",
+        "Hujan turun di tempat lain",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ini penalaran modus tollens: bila sebab mengakibatkan akibat, dan akibatnya tidak terjadi, maka sebabnya tidak terjadi. Jadi hujan tidak turun."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua mawar adalah bunga. Sebagian bunga berwarna putih. Kesimpulan yang tepat adalah …",
+      "options": [
+        "Semua mawar berwarna putih",
+        "Sebagian mawar berwarna putih",
+        "Tidak ada mawar berwarna putih",
+        "Semua bunga putih adalah mawar",
+        "Tidak dapat ditarik kesimpulan pasti tentang warna mawar"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Pernyataan kedua hanya menyebut sebagian bunga, tanpa memastikan apakah mawar termasuk di dalamnya. Karena itu warna mawar tidak dapat disimpulkan secara pasti."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ani lebih tinggi daripada Budi. Budi lebih tinggi daripada Citra. Dedi lebih pendek daripada Citra. Urutan dari yang tertinggi adalah …",
+      "options": [
+        "Ani, Budi, Citra, Dedi",
+        "Budi, Ani, Citra, Dedi",
+        "Ani, Citra, Budi, Dedi",
+        "Dedi, Citra, Budi, Ani",
+        "Ani, Budi, Dedi, Citra"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dari Ani lebih tinggi dari Budi dan Budi lebih tinggi dari Citra diperoleh Ani, Budi, Citra. Dedi lebih pendek dari Citra sehingga menempati urutan terakhir."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret huruf berikut: A, C, F, J, O, …. Huruf berikutnya adalah …",
+      "options": [
+        "R",
+        "S",
+        "T",
+        "U",
+        "V"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Loncatan antarhuruf bertambah satu: 2, 3, 4, 5, lalu 6. Dari O dengan loncatan 6 diperoleh huruf ke-21, yaitu U."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Semua peserta yang lulus seleksi administrasi berhak ikut ujian. Rani tidak berhak ikut ujian. Kesimpulan yang sah adalah …",
+      "options": [
+        "Rani lulus seleksi administrasi",
+        "Rani tidak lulus seleksi administrasi",
+        "Rani terlambat mendaftar",
+        "Rani mengundurkan diri",
+        "Seleksi administrasi dibatalkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bila lulus administrasi berakibat berhak ikut ujian, dan Rani tidak berhak ikut ujian, maka Rani tidak lulus seleksi administrasi. Alasan lain tidak disebutkan dalam pernyataan."
     }
   ]
 }
