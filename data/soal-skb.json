@@ -2687,6 +2687,678 @@
         0
       ],
       "explanation": "Pemberkasan memeriksa keaslian dokumen yang sebelumnya hanya diunggah, dan menambahkan keterangan kesehatan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tolok ukur yang memuat persyaratan, prosedur, jangka waktu, dan biaya layanan disebut",
+      "options": [
+        "Maklumat pelayanan",
+        "Standar pelayanan",
+        "Perjanjian kinerja",
+        "Prosedur operasional baku",
+        "Piagam layanan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Maklumat adalah pernyataan kesanggupan memenuhi standar itu, bukan standarnya sendiri."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penyusunan standar pelayanan wajib dilakukan dengan",
+      "options": [
+        "Keputusan pimpinan sendiri",
+        "Melibatkan masyarakat",
+        "Persetujuan DPRD",
+        "Rekomendasi Ombudsman",
+        "Audit BPK"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keterlibatan masyarakat memastikan standar yang disusun sesuai kebutuhan penggunanya."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Meminta imbalan di luar ketentuan dalam pelayanan publik termasuk",
+      "options": [
+        "Maladministrasi",
+        "Kelalaian administratif",
+        "Kesalahan teknis",
+        "Pelanggaran etika ringan",
+        "Hal yang dapat ditoleransi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Meminta imbalan termasuk bentuk maladministrasi, dan dapat pula menjadi tindak pidana bila memenuhi unsurnya."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tiga sasaran reformasi birokrasi adalah birokrasi yang",
+      "options": [
+        "Besar, kuat, dan menyeluruh",
+        "Bersih dan akuntabel, efektif dan efisien, serta berkualitas dalam pelayanan publik",
+        "Terpusat, seragam, dan tertib",
+        "Murah, cepat, dan sederhana",
+        "Modern, digital, dan global"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ketiganya dipakai sebagai kerangka penilaian pelaksanaan reformasi birokrasi tiap instansi."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Predikat zona integritas tahap lanjutan yang juga menuntut mutu pelayanan disebut",
+      "options": [
+        "WBK",
+        "WBBM",
+        "SAKIP",
+        "SPIP",
+        "SKM"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "WBK menekankan tata kelola bersih, sedangkan WBBM menambahkan tuntutan mutu pelayanan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Survei kepuasan masyarakat mengukur unsur berikut, kecuali",
+      "options": [
+        "Persyaratan layanan",
+        "Waktu penyelesaian",
+        "Perilaku pelaksana",
+        "Jumlah pegawai yang cuti",
+        "Penanganan pengaduan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Unsur survei berkaitan dengan pengalaman pengguna layanan, bukan urusan kepegawaian internal."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Urutan siklus anggaran negara yang benar adalah",
+      "options": [
+        "Perencanaan, penetapan, pelaksanaan, pertanggungjawaban",
+        "Penetapan, perencanaan, pelaksanaan, pertanggungjawaban",
+        "Perencanaan, pelaksanaan, penetapan, pertanggungjawaban",
+        "Pelaksanaan, perencanaan, penetapan, pertanggungjawaban",
+        "Perencanaan, penetapan, pertanggungjawaban, pelaksanaan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Anggaran direncanakan, ditetapkan bersama DPR, dilaksanakan, lalu dipertanggungjawabkan dan diperiksa BPK."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pejabat yang menguji tagihan dan menerbitkan perintah membayar adalah",
+      "options": [
+        "Pejabat Pembuat Komitmen",
+        "Pejabat Penandatangan Surat Perintah Membayar",
+        "Bendahara Pengeluaran",
+        "Pengguna Anggaran",
+        "Inspektur"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemisahan antara yang berkomitmen, yang menguji, dan yang membayar adalah inti pengendalian anggaran."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pembelian alat tulis kantor yang habis dipakai dalam satu tahun dicatat sebagai",
+      "options": [
+        "Belanja modal",
+        "Belanja barang",
+        "Belanja pegawai",
+        "Belanja hibah",
+        "Belanja bantuan sosial"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Belanja modal dipakai untuk aset yang manfaatnya lebih dari satu tahun dan menambah nilai aset."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Prinsip pengadaan barang dan jasa pemerintah antara lain",
+      "options": [
+        "Cepat, murah, dan mudah",
+        "Efisien, efektif, transparan, terbuka, bersaing, adil, dan akuntabel",
+        "Terpusat, seragam, dan tertutup",
+        "Fleksibel dan tidak mengikat",
+        "Sederhana dan tanpa dokumen"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Prinsip ini dipakai sebagai dasar menilai apakah sebuah proses pengadaan sudah benar."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Metode pemilihan penyedia yang memakai katalog elektronik disebut",
+      "options": [
+        "Tender",
+        "Tender cepat",
+        "E-purchasing",
+        "Penunjukan langsung",
+        "Pengadaan langsung"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "E-purchasing memakai katalog elektronik yang harganya sudah ditetapkan sebelumnya."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penunjukan langsung dalam pengadaan hanya dapat dipakai dalam keadaan",
+      "options": [
+        "Anggaran terbatas",
+        "Keadaan tertentu seperti darurat atau penyedia tunggal",
+        "Waktu pelaksanaan mepet",
+        "Penyedia sudah dikenal",
+        "Nilai kontrak kecil"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Waktu yang mepet karena perencanaan yang terlambat bukan dasar penunjukan langsung."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Opini pemeriksaan BPK yang menyatakan laporan keuangan disajikan secara wajar dalam semua hal yang material adalah",
+      "options": [
+        "Wajar dengan pengecualian",
+        "Wajar tanpa pengecualian",
+        "Tidak wajar",
+        "Tidak menyatakan pendapat",
+        "Disclaimer terbatas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Wajar tanpa pengecualian adalah opini tertinggi dalam urutan empat opini BPK."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pengawasan dari dalam instansi terhadap penyelenggaraan pemerintahan dilakukan oleh",
+      "options": [
+        "BPK",
+        "Inspektorat sebagai aparat pengawas internal",
+        "DPR",
+        "Ombudsman",
+        "Kejaksaan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "BPK memeriksa dari luar dan melapor kepada lembaga perwakilan, sedangkan inspektorat mengawasi dari dalam."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Asas pelayanan publik yang dilanggar ketika petugas mendahulukan warga yang sedaerah dengannya adalah",
+      "options": [
+        "Kesamaan hak",
+        "Ketepatan waktu",
+        "Keterbukaan",
+        "Akuntabilitas",
+        "Keprofesionalan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kesamaan hak menuntut pelayanan tanpa membedakan suku, agama, golongan, dan status."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rekomendasi yang diterbitkan Ombudsman terhadap penyelenggara pelayanan publik bersifat",
+      "options": [
+        "Saran yang boleh diabaikan",
+        "Wajib dilaksanakan",
+        "Berlaku bila disetujui pimpinan",
+        "Hanya untuk instansi pusat",
+        "Hanya untuk badan swasta"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rekomendasi Ombudsman wajib dilaksanakan, dan pelaksanaannya dilaporkan kembali."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Memecah paket pengadaan agar nilainya turun sehingga dapat ditunjuk langsung merupakan",
+      "options": [
+        "Praktik yang dibolehkan",
+        "Pelanggaran prinsip pengadaan",
+        "Bentuk efisiensi",
+        "Keputusan teknis biasa",
+        "Kewenangan Pengguna Anggaran"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemecahan paket menutup persaingan dan menghilangkan penghematan yang seharusnya diperoleh."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pejabat pemegang kewenangan penggunaan anggaran pada kementerian adalah",
+      "options": [
+        "Sekretaris Jenderal",
+        "Menteri sebagai Pengguna Anggaran",
+        "Bendahara Umum Negara",
+        "Inspektur Jenderal",
+        "Kepala Biro Keuangan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Menteri atau pimpinan lembaga adalah Pengguna Anggaran, yang dapat melimpahkan kuasa kepada pejabat lain."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penundaan berlarut dalam menyelesaikan permohonan warga tanpa alasan jelas termasuk",
+      "options": [
+        "Kelalaian teknis",
+        "Maladministrasi",
+        "Pelanggaran pidana",
+        "Kesalahan sistem",
+        "Hal yang wajar"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penundaan berlarut adalah salah satu bentuk maladministrasi yang paling sering diadukan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Temuan pemeriksaan yang tidak ditindaklanjuti instansi akan",
+      "options": [
+        "Hapus dengan sendirinya setelah satu tahun",
+        "Tetap tercatat dan diperiksa kembali pada pemeriksaan berikutnya",
+        "Dialihkan ke instansi lain",
+        "Dihapus bila opini membaik",
+        "Menjadi kewenangan DPR"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tindak lanjut temuan dipantau terus, sehingga menunda penyelesaian hanya menumpuk beban."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Upaya memperoleh data dengan menyamar sebagai pimpinan lewat surel disebut",
+      "options": [
+        "Perangkat pemeras",
+        "Pengelabuan",
+        "Penolakan layanan",
+        "Penyuntikan SQL",
+        "Penyadapan jaringan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengelabuan menyerang manusia, bukan sistem, sehingga pencegahannya dimulai dari kewaspadaan pengguna."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pengendalian yang membuat kata sandi bocor tidak cukup untuk masuk ke sistem adalah",
+      "options": [
+        "Mengganti kata sandi tiap bulan",
+        "Autentikasi dua faktor",
+        "Membatasi jumlah pengguna",
+        "Menyembunyikan halaman masuk",
+        "Mengganti nama pengguna"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Faktor kedua berupa kode sekali pakai atau kunci fisik tidak ikut bocor bersama kata sandinya."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Langkah teknis pertama ketika diketahui terjadi kebocoran data adalah",
+      "options": [
+        "Menghapus catatan aktivitas",
+        "Memutus akses yang disalahgunakan dan menyimpan jejak aktivitas",
+        "Mematikan seluruh layanan permanen",
+        "Mengganti seluruh perangkat keras",
+        "Mengumumkan ke media"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Catatan aktivitas justru diperlukan untuk menelusuri kejadian, sehingga tidak boleh dihapus."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dasar pemrosesan data pribadi yang dipakai instansi untuk melaksanakan tugas pelayanan publik adalah",
+      "options": [
+        "Persetujuan subjek data",
+        "Pelaksanaan kewenangan dan tugas pelayanan publik",
+        "Kepentingan komersial",
+        "Perjanjian dengan pihak ketiga",
+        "Kebiasaan instansi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tidak semua pemrosesan memerlukan persetujuan. Pelaksanaan tugas pelayanan publik adalah dasar tersendiri."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hak subjek data untuk meminta datanya dihapus dikenal sebagai",
+      "options": [
+        "Hak akses",
+        "Hak penghapusan",
+        "Hak koreksi",
+        "Hak portabilitas",
+        "Hak keberatan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hak penghapusan dilaksanakan sepanjang tidak bertentangan dengan kewajiban hukum penyimpanan data."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Prinsip yang menuntut data hanya dipakai untuk tujuan yang telah disampaikan disebut",
+      "options": [
+        "Minimalisasi data",
+        "Pembatasan tujuan",
+        "Pembatasan penyimpanan",
+        "Akuntabilitas",
+        "Keterbukaan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Memakai data untuk tujuan baru memerlukan dasar baru, bukan sekadar karena datanya sudah dimiliki."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pembatasan hak akses pada sistem sebaiknya didasarkan pada",
+      "options": [
+        "Jabatan pegawai",
+        "Kebutuhan tugas",
+        "Lama masa kerja",
+        "Golongan ruang",
+        "Permintaan pegawai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hak akses menurut jabatan sering memberi lebih dari yang diperlukan, sehingga memperbesar risiko."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Serangan yang mengunci berkas dan meminta tebusan disebut",
+      "options": [
+        "Pengelabuan",
+        "Perangkat pemeras",
+        "Penolakan layanan",
+        "Rekayasa sosial",
+        "Penyadapan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemulihan yang pasti hanya berasal dari cadangan terpisah yang sudah diuji dapat dipulihkan."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pencatatan jejak aktivitas pada sistem berguna terutama untuk",
+      "options": [
+        "Mempercepat layanan",
+        "Menelusuri setiap tindakan sampai ke orangnya",
+        "Menghemat ruang penyimpanan",
+        "Mengurangi beban jaringan",
+        "Menambah keamanan kata sandi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tanpa jejak aktivitas, penyimpangan sulit dibuktikan dan akun bersama menjadi tidak terlacak."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Telepon dari seseorang yang mengaku petugas teknis dan meminta kode sekali pakai merupakan bentuk",
+      "options": [
+        "Rekayasa sosial",
+        "Penyuntikan SQL",
+        "Perangkat pemeras",
+        "Penolakan layanan",
+        "Pelanggaran lisensi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rekayasa sosial memanfaatkan kepercayaan manusia. Kode sekali pakai tidak boleh diberikan kepada siapa pun."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pihak yang memproses data pribadi atas nama pihak lain disebut",
+      "options": [
+        "Pengendali data pribadi",
+        "Prosesor data pribadi",
+        "Subjek data pribadi",
+        "Lembaga pengawas",
+        "Penyelenggara negara"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Prosesor bekerja berdasarkan perintah pengendali, dan tanggung jawab tujuannya tetap pada pengendali."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah instansi mengumpulkan nomor telepon warga untuk pemberitahuan layanan, lalu memakainya untuk mengirim ajakan kegiatan lain. Prinsip yang dilanggar adalah",
+      "options": [
+        "Minimalisasi data",
+        "Pembatasan tujuan",
+        "Akuntabilitas",
+        "Pembatasan penyimpanan",
+        "Keamanan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Data yang dikumpulkan untuk satu tujuan tidak dapat dipakai untuk tujuan lain tanpa dasar baru."
     }
   ]
 }

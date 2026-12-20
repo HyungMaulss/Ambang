@@ -5,6 +5,7 @@ import { TWK_IDEOLOGI, TWK_OTONOMI } from "./tambahan-5.ts";
 import { TWK_ASN, TWK_LUARNEGERI, TWK_TANDABACA } from "./tambahan-8.ts";
 import { TWK_EKONOMI, TWK_HIERARKI } from "./tambahan-10.ts";
 import { TWK_KALIMAT, TWK_WARGANEGARA } from "./tambahan-12.ts";
+import { TWK_ANTIKORUPSI, TWK_PERTAHANAN, TWK_SIMBOL } from "./tambahan-14.ts";
 import type { Modul } from "./types.ts";
 
 export const TWK: Modul = {
@@ -97,6 +98,9 @@ export const TWK: Modul = {
     TWK_NUSANTARA,
     TWK_HAM,
     TWK_WARGANEGARA,
+    TWK_PERTAHANAN,
+    TWK_ANTIKORUPSI,
+    TWK_SIMBOL,
     {
       id: "TWK-NAS",
       slug: "nasionalisme",

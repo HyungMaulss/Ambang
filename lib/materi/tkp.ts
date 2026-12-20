@@ -4,6 +4,7 @@ import { TKP_INISIATIF, TKP_WAKTU } from "./tambahan-9.ts";
 import { TKP_KEPUTUSAN, TKP_KOMUNIKASI } from "./tambahan-11.ts";
 import { TKP_PIMPIN } from "./tambahan-5.ts";
 import { TKP_DIGITAL, TKP_PROVOKASI, TKP_RENTAN, TKP_TOLERANSI } from "./tambahan-13.ts";
+import { TKP_KELUHAN } from "./tambahan-14.ts";
 import type { Bagian, Modul } from "./types.ts";
 
 // Bagian pembuka yang sama untuk setiap sub-materi TKP: cara penilaian berbobot.
@@ -249,6 +250,7 @@ export const TKP: Modul = {
     TKP_NETRALITAS,
     TKP_KARAKTER,
     TKP_RENTAN,
+    TKP_KELUHAN,
     TKP_TOLERANSI,
     TKP_DIGITAL,
     TKP_PROVOKASI,

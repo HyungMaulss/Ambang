@@ -5732,6 +5732,258 @@
         0
       ],
       "explanation": "Kurangi kedua ruas dengan 2x menjadi 3x dikurangi 3 sama dengan 12, sehingga 3x sama dengan 15."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret gambar berikut.\n\n□   ◇   □   ◇   …\n\nGambar yang tepat melanjutkannya adalah",
+      "options": [
+        "□",
+        "◇",
+        "○",
+        "△",
+        "☆"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pola berselang-seling antara persegi dan belah ketupat, sehingga langkah kelima kembali ke persegi."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret gambar berikut.\n\n○   ○○   ○○○   …\n\nGambar yang tepat melanjutkannya adalah",
+      "options": [
+        "○",
+        "○○",
+        "○○○",
+        "○○○○",
+        "○○○○○"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Jumlah lingkaran bertambah satu tiap langkah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan lima gambar berikut.\n\n1) △   2) □   3) ○   4) ◇   5) ☆\n\nGambar yang tidak sekelompok adalah",
+      "options": [
+        "Gambar 1",
+        "Gambar 2",
+        "Gambar 3",
+        "Gambar 4",
+        "Gambar 5"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Empat gambar lain memiliki sudut dan sisi lurus, sedangkan lingkaran tidak memiliki sudut."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan lima gambar berikut.\n\n1) △△   2) □□   3) ○○   4) ◇◇   5) ☆☆☆\n\nGambar yang tidak sekelompok adalah",
+      "options": [
+        "Gambar 1",
+        "Gambar 2",
+        "Gambar 3",
+        "Gambar 4",
+        "Gambar 5"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Empat gambar memuat dua bangun, sedangkan gambar kelima memuat tiga. Bentuknya berbeda pada semua gambar, sehingga bentuk bukan aturan yang diuji."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret gambar berikut.\n\n●○○   ○●○   ○○●   …\n\nGambar yang tepat melanjutkannya adalah",
+      "options": [
+        "●○○",
+        "○●○",
+        "○○●",
+        "●●○",
+        "○○○"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Lingkaran hitam bergeser satu tempat ke kanan tiap langkah, lalu kembali ke tempat pertama."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret gambar berikut.\n\n↑→   →↓   ↓←   …\n\nGambar yang tepat melanjutkannya adalah",
+      "options": [
+        "←↑",
+        "↑→",
+        "→↓",
+        "↓←",
+        "←←"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kedua anak panah berputar sembilan puluh derajat searah jarum jam. Setelah bawah dan kiri, berikutnya kiri dan atas."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret gambar berikut.\n\n△   △△   △△△   △△△△   …\n\nBanyak segitiga pada gambar berikutnya adalah",
+      "options": [
+        "Tiga",
+        "Empat",
+        "Lima",
+        "Enam",
+        "Tujuh"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlahnya bertambah satu tiap langkah, sehingga setelah empat datang lima."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut.\n\n○ ● ○\n● ○ ●\n○ ● ?\n\nGambar yang tepat mengisi tanda tanya adalah",
+      "options": [
+        "○",
+        "●",
+        "◇",
+        "□",
+        "△"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Warna berselang-seling pada tiap baris dan tiap lajur, sehingga setelah hitam pada baris ketiga datang putih."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret gambar berikut.\n\n□○   □□○   □□□○   …\n\nGambar yang tepat melanjutkannya adalah",
+      "options": [
+        "□○",
+        "□□○",
+        "□□□○",
+        "□□□□○",
+        "○□□□"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Jumlah persegi bertambah satu tiap langkah, sedangkan lingkaran tetap satu dan selalu di kanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan lima gambar berikut.\n\n1) ↑   2) ↓   3) ←   4) →   5) ○\n\nGambar yang tidak sekelompok adalah",
+      "options": [
+        "Gambar 1",
+        "Gambar 2",
+        "Gambar 3",
+        "Gambar 4",
+        "Gambar 5"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Empat gambar berupa anak panah yang menunjukkan arah, sedangkan lingkaran tidak menunjukkan arah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret gambar berikut.\n\n△   ▽   △   ▽   △   …\n\nGambar yang tepat melanjutkannya adalah",
+      "options": [
+        "△",
+        "▽",
+        "□",
+        "○",
+        "◇"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Segitiga berganti arah tiap langkah. Setelah menghadap atas, berikutnya menghadap bawah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret gambar berikut.\n\n●○○○○   ●●○○○   ●●●○○   …\n\nBanyak lingkaran hitam pada gambar kelima adalah",
+      "options": [
+        "Tiga",
+        "Empat",
+        "Lima",
+        "Enam",
+        "Tujuh"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Lingkaran hitam bertambah satu tiap langkah: satu, dua, tiga, empat, lalu lima pada gambar kelima."
     }
   ]
 }

@@ -6026,6 +6026,909 @@
         0
       ],
       "explanation": "Kalimat utama berdiri sendiri, sedangkan kalimat penjelas selalu bergantung padanya. Ide pokoknya adalah isi kalimat utama itu."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jumlah bulu pada ekor Garuda Pancasila adalah",
+      "options": [
+        "Lima",
+        "Delapan",
+        "Tujuh belas",
+        "Sembilan belas",
+        "Empat puluh lima"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Delapan bulu ekor menandai bulan kedelapan, yaitu Agustus."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bulu Garuda Pancasila yang berjumlah empat puluh lima helai terletak pada",
+      "options": [
+        "Sayap",
+        "Ekor",
+        "Leher",
+        "Pangkal ekor",
+        "Perisai"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Empat puluh lima bulu leher menandai tahun 1945, sedangkan sayap tujuh belas dan ekor delapan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Garis tebal mendatar pada perisai Garuda Pancasila melambangkan",
+      "options": [
+        "Jalur perdagangan",
+        "Garis khatulistiwa",
+        "Batas wilayah laut",
+        "Jalur pelayaran",
+        "Garis pantai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Garis itu menandai letak Indonesia yang dilalui garis khatulistiwa."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bendera pusaka adalah bendera yang",
+      "options": [
+        "Dijahit pada 1928",
+        "Dikibarkan pada 17 Agustus 1945",
+        "Dipakai pada Konferensi Asia Afrika",
+        "Dibuat setelah pengakuan kedaulatan",
+        "Dikibarkan di markas PBB"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bendera pusaka kini disimpan dan hanya dikeluarkan untuk upacara kenegaraan, sedangkan yang dikibarkan adalah duplikatnya."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perbuatan berikut yang dilarang terhadap bendera negara adalah",
+      "options": [
+        "Mengibarkannya setiap hari di sekolah",
+        "Memakainya sebagai pembungkus barang",
+        "Mengibarkannya setengah tiang saat berkabung",
+        "Memasangnya di kantor pemerintahan",
+        "Menyimpannya dengan baik"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Memakai bendera sebagai pembungkus, reklame, atau alas termasuk perbuatan yang dilarang."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ketika Lagu Kebangsaan Indonesia Raya diperdengarkan pada upacara, semua yang hadir",
+      "options": [
+        "Duduk dengan tenang",
+        "Berdiri tegak tanpa topi",
+        "Memberi hormat sambil duduk",
+        "Menundukkan kepala",
+        "Bertepuk tangan setelahnya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Berdiri tegak tanpa topi, kecuali bagi yang mengenakan seragam tertentu yang mengatur lain."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lagu Kebangsaan Indonesia Raya pertama kali diperdengarkan pada",
+      "options": [
+        "Proklamasi 1945",
+        "Kongres Pemuda Kedua 1928",
+        "Kongres Budi Utomo 1908",
+        "Sidang BPUPKI 1945",
+        "Konferensi Meja Bundar 1949"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Lagu itu diperdengarkan Wage Rudolf Supratman dengan biola pada Kongres Pemuda Kedua, 28 Oktober 1928."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bahasa Indonesia wajib dipakai dalam",
+      "options": [
+        "Percakapan sehari-hari di rumah",
+        "Peraturan perundang-undangan dan dokumen resmi negara",
+        "Siaran berbahasa daerah",
+        "Buku terjemahan asing",
+        "Papan nama usaha asing"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kewajiban itu berlaku bagi peraturan, dokumen resmi, pidato resmi, serta nama bangunan dan lembaga."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Semboyan Bhinneka Tunggal Ika pada lambang negara tertulis pada",
+      "options": [
+        "Perisai",
+        "Pita yang dicengkeram kedua kaki Garuda",
+        "Sayap kanan",
+        "Mahkota",
+        "Ekor"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pita putih itu dicengkeram kedua kaki Garuda dan memuat semboyan negara."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hari Sumpah Pemuda diperingati setiap tanggal",
+      "options": [
+        "20 Mei",
+        "1 Juni",
+        "17 Agustus",
+        "28 Oktober",
+        "10 November"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Sumpah Pemuda lahir dari Kongres Pemuda Kedua pada 28 Oktober 1928."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Organisasi yang berdirinya menjadi dasar peringatan Hari Kebangkitan Nasional adalah",
+      "options": [
+        "Sarekat Islam",
+        "Budi Utomo",
+        "Indische Partij",
+        "Perhimpunan Indonesia",
+        "Taman Siswa"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Budi Utomo berdiri pada 20 Mei 1908 dan menjadi organisasi pergerakan modern pertama."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hari Pahlawan diperingati untuk mengenang peristiwa di kota",
+      "options": [
+        "Jakarta",
+        "Bandung",
+        "Surabaya",
+        "Semarang",
+        "Yogyakarta"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pertempuran Surabaya pada 10 November 1945 menjadi dasar peringatan Hari Pahlawan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Zona ekonomi eksklusif Indonesia diukur sejauh berapa mil laut dari garis pangkal",
+      "options": [
+        "Dua belas",
+        "Dua puluh empat",
+        "Seratus",
+        "Dua ratus",
+        "Tiga ratus"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Laut teritorial dua belas mil, zona tambahan dua puluh empat mil, dan zona ekonomi eksklusif dua ratus mil laut."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Indonesia menjadi salah satu negara pendiri ASEAN bersama",
+      "options": [
+        "Malaysia, Filipina, Singapura, Thailand",
+        "Malaysia, Brunei, Vietnam, Thailand",
+        "Filipina, Myanmar, Laos, Kamboja",
+        "Singapura, Vietnam, Brunei, Laos",
+        "Thailand, Kamboja, Myanmar, Brunei"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Lima negara pendiri menandatangani Deklarasi Bangkok pada 1967."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Gerakan Non-Blok lahir dengan semangat yang berakar pada",
+      "options": [
+        "Konferensi Meja Bundar",
+        "Konferensi Asia Afrika di Bandung",
+        "Perjanjian Linggarjati",
+        "Deklarasi Bangkok",
+        "Deklarasi Djuanda"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dasasila Bandung yang dihasilkan pada 1955 menjadi landasan bagi lahirnya Gerakan Non-Blok."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pemberian yang berhubungan dengan jabatan tetapi tanpa kesepakatan sebelumnya disebut",
+      "options": [
+        "Suap",
+        "Gratifikasi",
+        "Pemerasan",
+        "Hibah",
+        "Honorarium"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Gratifikasi dapat berubah menjadi suap bila tidak dilaporkan dalam tenggat yang ditentukan."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perbedaan pokok antara suap dan pemerasan terletak pada",
+      "options": [
+        "Besarnya nilai",
+        "Siapa yang memulai dan ada tidaknya paksaan",
+        "Bentuk pemberiannya",
+        "Waktu pemberiannya",
+        "Jabatan penerimanya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Suap didasari kesepakatan, sedangkan pemerasan dimulai pegawai yang memaksa dengan menyalahgunakan kewenangan."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Yang termasuk bentuk tindak pidana korupsi menurut undang-undang adalah",
+      "options": [
+        "Keterlambatan masuk kerja",
+        "Benturan kepentingan dalam pengadaan",
+        "Kesalahan pengetikan laporan",
+        "Perbedaan pendapat dengan atasan",
+        "Penolakan penugasan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tujuh bentuknya meliputi kerugian keuangan negara, suap, penggelapan dalam jabatan, pemerasan, perbuatan curang, benturan kepentingan dalam pengadaan, dan gratifikasi."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Langkah yang tepat bagi pegawai yang menerima gratifikasi berhubungan dengan jabatannya adalah",
+      "options": [
+        "Menyimpannya",
+        "Melaporkannya kepada unit yang berwenang dalam tenggat yang ditentukan",
+        "Mengembalikannya diam-diam",
+        "Membagikannya kepada rekan",
+        "Menyumbangkannya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pelaporan menghapus unsur pidananya. Mengembalikan diam-diam tidak meninggalkan catatan apa pun."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pegawai yang menilai penawaran dari perusahaan milik keluarganya sebaiknya",
+      "options": [
+        "Melanjutkan penilaian dengan hati-hati",
+        "Menyatakan hubungannya secara terbuka dan mundur dari penilaian",
+        "Meminta rekan mengawasi penilaiannya",
+        "Menilai lebih ketat dari biasanya",
+        "Menyerahkan penilaian kepada atasan tanpa penjelasan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Benturan kepentingan diselesaikan dengan keterbukaan dan pengunduran diri dari keputusan, bukan dengan berhati-hati."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang berwenang menangani dugaan tindak pidana korupsi adalah",
+      "options": [
+        "Ombudsman",
+        "Komisi Pemberantasan Korupsi, kepolisian, dan kejaksaan",
+        "Badan Kepegawaian Negara",
+        "Komisi Aparatur Sipil Negara",
+        "Inspektorat saja"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ombudsman menangani maladministrasi, sedangkan dugaan pidana ditangani penegak hukum."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Salah satu dari sembilan nilai antikorupsi adalah",
+      "options": [
+        "Ambisius",
+        "Sederhana",
+        "Kompetitif",
+        "Fleksibel",
+        "Pragmatis"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sembilan nilainya: jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, dan adil."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perlindungan bagi pelapor dugaan korupsi disediakan melalui",
+      "options": [
+        "Kesepakatan dengan atasan",
+        "Undang-undang perlindungan saksi dan korban serta saluran pelaporan resmi",
+        "Kerahasiaan di media sosial",
+        "Perjanjian kerja",
+        "Surat pernyataan pribadi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jalur resmi memberi perlindungan yang tidak tersedia bila dugaan disebarkan lewat media sosial."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pegawai diminta mempercepat izin seseorang dengan imbalan sejumlah uang, dan ia menyetujuinya. Perbuatan itu termasuk",
+      "options": [
+        "Gratifikasi",
+        "Suap",
+        "Pemerasan",
+        "Maladministrasi",
+        "Benturan kepentingan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ada kesepakatan dan maksud memengaruhi keputusan, sehingga pemberi dan penerima sama-sama bersalah."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pemberian yang umumnya tidak wajib dilaporkan sebagai gratifikasi adalah",
+      "options": [
+        "Parsel dari rekanan",
+        "Hadiah dalam hubungan keluarga yang tidak berhubungan dengan jabatan",
+        "Potongan harga khusus dari penyedia",
+        "Tiket perjalanan dari mitra kerja",
+        "Uang terima kasih dari warga"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengecualian berlaku sepanjang pemberian itu tidak berhubungan dengan jabatan dan tidak bertentangan dengan tugas."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sistem pengendalian intern pemerintah bertujuan",
+      "options": [
+        "Menghukum pegawai yang salah",
+        "Mencegah penyimpangan sejak awal, bukan hanya menemukannya",
+        "Mengganti pemeriksaan BPK",
+        "Menambah tahapan birokrasi",
+        "Mengurangi jumlah pegawai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengendalian intern dibangun agar penyimpangan tidak terjadi, sedangkan pemeriksaan menemukan yang sudah terjadi."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Laporan dugaan penyimpangan yang baik sekurang-kurangnya memuat",
+      "options": [
+        "Nama pelapor saja",
+        "Apa, siapa, kapan, di mana, dan bukti pendukung",
+        "Pendapat pribadi pelapor",
+        "Daftar pegawai yang terlibat saja",
+        "Kutipan berita"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keterangan yang jelas memungkinkan laporan ditindaklanjuti. Laporan tanpa rincian sulit diproses."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Merangkap jabatan pada pihak yang diawasi unit kerjanya termasuk",
+      "options": [
+        "Pelanggaran ringan",
+        "Benturan kepentingan",
+        "Gratifikasi",
+        "Maladministrasi",
+        "Hal yang diperbolehkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kepentingan pribadi berpotensi memengaruhi pengawasan yang seharusnya tidak berpihak."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pegawai mengetahui atasannya memerintahkan pembuatan bukti perjalanan dinas fiktif. Langkah yang paling tepat adalah",
+      "options": [
+        "Menolak dan melaporkan melalui saluran pengaduan resmi",
+        "Membuatnya karena perintah atasan",
+        "Membuatnya lalu menyimpan buktinya",
+        "Meminta rekan membuatnya",
+        "Mendiamkannya"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bukti fiktif merugikan keuangan negara. Perintah atasan tidak menghapus tanggung jawab pembuatnya."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sistem pertahanan yang dianut Indonesia adalah",
+      "options": [
+        "Pertahanan terpusat",
+        "Pertahanan rakyat semesta",
+        "Pertahanan kewilayahan murni",
+        "Pertahanan kolektif",
+        "Pertahanan bersenjata"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sistem pertahanan rakyat semesta melibatkan seluruh warga, wilayah, dan sumber daya nasional."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Komponen utama dalam sistem pertahanan negara adalah",
+      "options": [
+        "Polri",
+        "Tentara Nasional Indonesia",
+        "Komponen cadangan",
+        "Satuan pengamanan",
+        "Aparat sipil negara"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "TNI adalah komponen utama yang siap digunakan melaksanakan tugas pertahanan."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sumber daya nasional yang dapat meningkatkan kekuatan komponen utama tanpa melalui pelatihan khusus disebut",
+      "options": [
+        "Komponen utama",
+        "Komponen cadangan",
+        "Komponen pendukung",
+        "Komponen wilayah",
+        "Komponen khusus"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Komponen cadangan menjalani seleksi dan pelatihan dasar kemiliteran, sedangkan komponen pendukung tidak."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Agresi dan pelanggaran wilayah oleh negara lain termasuk ancaman",
+      "options": [
+        "Nonmiliter",
+        "Militer",
+        "Hibrida",
+        "Ideologi",
+        "Ekonomi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ancaman militer memakai kekuatan bersenjata yang membahayakan kedaulatan dan keutuhan wilayah."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ketergantungan berlebihan pada produk impor sehingga melemahkan industri dalam negeri termasuk ancaman",
+      "options": [
+        "Militer",
+        "Nonmiliter bidang ekonomi",
+        "Nonmiliter bidang ideologi",
+        "Hibrida",
+        "Pelanggaran wilayah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ancaman nonmiliter mencakup bidang ideologi, politik, ekonomi, sosial budaya, teknologi informasi, dan keselamatan umum."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Serangan siber yang disertai penyebaran kabar bohong untuk memecah masyarakat digolongkan sebagai ancaman",
+      "options": [
+        "Militer murni",
+        "Hibrida",
+        "Nonmiliter murni",
+        "Pelanggaran wilayah",
+        "Spionase"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ancaman hibrida memadukan unsur militer dan nonmiliter dalam satu rangkaian."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Unsur utama dalam menghadapi ancaman nonmiliter adalah",
+      "options": [
+        "TNI",
+        "Kementerian atau lembaga sesuai bidangnya",
+        "Polri",
+        "Komponen cadangan",
+        "Badan intelijen"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "TNI menjadi unsur utama untuk ancaman militer, sedangkan ancaman nonmiliter ditangani sesuai bidangnya."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Keikutsertaan warga negara dalam komponen cadangan bersifat",
+      "options": [
+        "Wajib bagi seluruh warga",
+        "Sukarela melalui seleksi dan pelatihan",
+        "Hanya bagi pegawai negeri",
+        "Hanya bagi lulusan tertentu",
+        "Ditunjuk pemerintah daerah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Calon komponen cadangan mendaftar secara sukarela, lalu menjalani seleksi dan pelatihan dasar kemiliteran."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ciri kesemestaan dalam sistem pertahanan berarti",
+      "options": [
+        "Seluruh rakyat ikut serta",
+        "Seluruh sumber daya nasional dapat didayagunakan",
+        "Kekuatan disusun menyebar di seluruh wilayah",
+        "Pertahanan dipimpin satu komando",
+        "Pertahanan bersifat menyerang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kerakyatan menyangkut siapa yang terlibat, kesemestaan menyangkut apa yang didayagunakan, dan kewilayahan menyangkut penyusunannya."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bagi seorang ASN, perwujudan bela negara yang paling sesuai dengan tugasnya adalah",
+      "options": [
+        "Mengikuti latihan menembak",
+        "Menjaga data negara dan melayani tanpa membedakan",
+        "Bergabung dengan satuan tempur",
+        "Mengikuti pawai kebangsaan",
+        "Memasang bendera di rumah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bela negara bagi ASN hampir selalu berwujud pekerjaan sehari-hari yang dijalankan dengan benar."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sabotase terhadap objek vital nasional termasuk ancaman",
+      "options": [
+        "Nonmiliter",
+        "Militer",
+        "Ekonomi",
+        "Sosial budaya",
+        "Teknologi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sabotase, spionase, dan aksi teror bersenjata termasuk kelompok ancaman militer."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dasar hukum kewajiban warga negara ikut serta dalam usaha pembelaan negara terdapat dalam UUD 1945",
+      "options": [
+        "Pasal 27 ayat 3",
+        "Pasal 28 ayat 1",
+        "Pasal 29 ayat 2",
+        "Pasal 31 ayat 1",
+        "Pasal 33 ayat 1"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 27 ayat 3 menyatakan setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pasal UUD 1945 yang mengatur pertahanan dan keamanan negara sebagai sistem pertahanan rakyat semesta adalah",
+      "options": [
+        "Pasal 27",
+        "Pasal 28",
+        "Pasal 29",
+        "Pasal 30",
+        "Pasal 31"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pasal 30 mengatur hak dan kewajiban warga dalam usaha pertahanan dan keamanan, serta menyebut sistem pertahanan rakyat semesta."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Nilai dasar bela negara yang paling tercermin ketika seorang pegawai menolak menerima suap demi menjaga kepercayaan publik adalah",
+      "options": [
+        "Cinta tanah air",
+        "Sadar berbangsa dan bernegara",
+        "Setia pada Pancasila sebagai ideologi negara",
+        "Rela berkorban untuk bangsa dan negara",
+        "Kemampuan awal bela negara"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Menolak keuntungan pribadi demi kepentingan negara adalah bentuk rela berkorban yang paling dekat dengan pekerjaan sehari-hari."
     }
   ]
 }

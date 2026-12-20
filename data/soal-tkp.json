@@ -5879,6 +5879,258 @@
         4
       ],
       "explanation": "Data terbatas hanya dapat dibagikan dengan dasar dan permohonan resmi. Hubungan baik bukan dasar yang sah."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang warga datang lima menit sebelum loket tutup dengan berkas lengkap. Sikap Anda",
+      "options": [
+        "Memintanya datang besok",
+        "Melayaninya sampai selesai",
+        "Melayaninya sebagian lalu menyuruh kembali",
+        "Menerima berkasnya tanpa diperiksa",
+        "Menanyakan apakah ia bersedia menunggu antrean terakhir"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Berkasnya lengkap dan waktunya masih tersedia. Menolak hanya karena mendekati jam tutup tidak punya dasar."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Warga menanyakan hal yang bukan kewenangan unit Anda. Yang Anda lakukan",
+      "options": [
+        "Mengatakan bahwa itu bukan urusan Anda",
+        "Menunjukkan unit yang tepat beserta tempat dan syaratnya",
+        "Menyuruhnya bertanya ke bagian informasi",
+        "Menjawab seadanya",
+        "Mengantarkannya ke unit tersebut bila dekat"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Warga tidak dapat diharapkan memahami pembagian kewenangan. Menunjukkan arah yang jelas adalah bagian dari pelayanan."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Antrean panjang dan sistem layanan tiba-tiba mati. Yang Anda lakukan",
+      "options": [
+        "Menunggu sampai sistem pulih tanpa berkata apa-apa",
+        "Mengumumkan keadaannya, memperkirakan waktu, dan menawarkan pilihan bagi yang tidak dapat menunggu",
+        "Menyuruh semua warga pulang",
+        "Melayani secara manual tanpa pencatatan",
+        "Meminta petugas lain menjelaskan kepada warga"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Ketidakpastian lebih menyakitkan daripada menunggu. Mengabarkan keadaan dan pilihan yang ada menurunkan ketegangan."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Warga meminta nomor telepon pribadi Anda agar lebih mudah menanyakan perkembangan berkasnya. Sikap Anda",
+      "options": [
+        "Memberikannya agar ia tenang",
+        "Memberikan saluran resmi pengaduan dan nomor layanan kantor",
+        "Menolak tanpa penjelasan",
+        "Memberikannya lalu tidak membalas",
+        "Menawarkan menghubunginya lewat nomor kantor"
+      ],
+      "scores": [
+        3,
+        5,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Saluran resmi dapat ditelusuri dan tidak bergantung pada satu petugas. Nomor pribadi membuat layanan menjadi urusan perorangan."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda melihat rekan melayani warga dengan ketus. Sikap Anda",
+      "options": [
+        "Menegurnya di depan warga",
+        "Mengambil alih layanan saat itu lalu membicarakannya dengan rekan setelahnya",
+        "Melaporkannya ke atasan",
+        "Mendiamkannya",
+        "Memberi isyarat agar ia menurunkan nada"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Warga terlayani lebih dahulu, baru rekan dibicarakan tanpa dipermalukan di depan umum."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang warga memaksa dilayani lebih dahulu karena mengaku kenal pejabat di kantor Anda. Sikap Anda",
+      "options": [
+        "Melayaninya lebih dahulu",
+        "Menjelaskan dengan sopan bahwa urutannya berlaku sama bagi semua",
+        "Menanyakan kebenarannya kepada pejabat tersebut",
+        "Melayaninya setelah antrean selesai tanpa penjelasan",
+        "Meminta petugas lain yang menanganinya"
+      ],
+      "scores": [
+        1,
+        5,
+        4,
+        2,
+        3
+      ],
+      "explanation": "Kesamaan hak adalah asas pelayanan publik. Kedekatan dengan pejabat bukan dasar mendahulukan siapa pun."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Prosedur layanan di unit Anda memerlukan tiga dokumen yang sebenarnya dapat dicek dari sistem. Yang Anda lakukan",
+      "options": [
+        "Tetap meminta ketiganya karena itu prosedurnya",
+        "Mengusulkan penyederhanaan kepada atasan disertai alasannya, sambil tetap menjalankan prosedur yang berlaku",
+        "Berhenti meminta dokumen itu sendiri",
+        "Meminta dua saja",
+        "Meminta warga mengurusnya sendiri di sistem"
+      ],
+      "scores": [
+        4,
+        5,
+        2,
+        1,
+        3
+      ],
+      "explanation": "Prosedur diubah lewat usulan, bukan lewat keputusan sepihak di meja layanan."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang warga tidak dapat membaca formulir karena penglihatannya kabur dan tidak membawa kacamata. Sikap Anda",
+      "options": [
+        "Memintanya kembali membawa kacamata",
+        "Membacakan isinya dan membantu mengisikan sesuai keterangannya",
+        "Memberinya formulir cetakan besar bila tersedia",
+        "Memintanya meminta bantuan warga lain",
+        "Mengisikan formulirnya tanpa bertanya"
+      ],
+      "scores": [
+        1,
+        5,
+        4,
+        2,
+        3
+      ],
+      "explanation": "Persoalannya dapat diselesaikan di tempat. Mengisi tanpa bertanya berisiko memalsukan keterangan."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Layanan daring kantor Anda sering dikeluhkan sulit dipakai warga desa. Sikap Anda",
+      "options": [
+        "Menganggapnya masalah warga",
+        "Mencatat kendalanya dan mengusulkan pendampingan atau jalur luring bagi yang kesulitan",
+        "Menyarankan warga meminta bantuan anaknya",
+        "Mengerjakan permohonan mereka diam-diam di akun Anda",
+        "Meneruskan keluhan itu kepada pengelola sistem"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Layanan yang tidak dapat diakses sebagian warga belum memenuhi asas kesamaan hak."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Waktu penyelesaian berkas warga ternyata akan melewati janji yang tertulis di standar pelayanan. Yang Anda lakukan",
+      "options": [
+        "Menunggu warga menanyakannya",
+        "Mengabari warga sebelum tenggatnya lewat, menjelaskan sebabnya dan waktu barunya",
+        "Mempercepat dengan melewati satu tahap pemeriksaan",
+        "Melaporkan keterlambatan kepada atasan saja",
+        "Mencatat keterlambatan untuk laporan bulanan"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "explanation": "Mengabari sebelum tenggat lewat menjaga kepercayaan. Memangkas tahap pemeriksaan menukar satu masalah dengan masalah yang lebih besar."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang warga datang dengan berkas yang syaratnya berubah sejak terakhir ia mengurus. Sikap Anda",
+      "options": [
+        "Menolak berkasnya karena tidak sesuai",
+        "Menjelaskan perubahannya, menunjukkan dasar aturannya, dan merinci apa yang perlu dilengkapi",
+        "Menyuruhnya membaca pengumuman",
+        "Menerima berkasnya lalu menyusulkan kekurangan",
+        "Meminta ia menghubungi kantor lewat telepon"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "explanation": "Perubahan syarat adalah hal yang tidak diketahui warga. Menjelaskan dasar dan rinciannya mencegah ia bolak-balik."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Atasan meminta Anda mendahulukan berkas seorang kenalannya yang baru datang. Sikap Anda",
+      "options": [
+        "Mendahulukannya karena perintah atasan",
+        "Menyampaikan bahwa urutannya berlaku sama dan menawarkan menyelesaikannya segera setelah antrean",
+        "Mendahulukannya tanpa memberi tahu warga lain",
+        "Menolak tanpa penjelasan",
+        "Meminta atasan menyampaikannya secara tertulis"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Perintah atasan tidak menghapus asas kesamaan hak. Menawarkan penyelesaian cepat setelah antrean menjaga keduanya."
     }
   ]
 }
