@@ -1,5 +1,7 @@
 import { PSI_ANALOGI, PSI_DERET, PSI_TELITI } from "./tambahan-3.ts";
 import { PSI_KEPRIBADIAN } from "./tambahan-5.ts";
+import { PSI_GAMBAR, PSI_KRAEPELIN } from "./tambahan-9.ts";
+import { PSI_ARMYALPHA, PSI_WAWANCARA } from "./tambahan-11.ts";
 import type { Modul } from "./types.ts";
 
 export const PSI: Modul = {
@@ -50,6 +52,10 @@ export const PSI: Modul = {
       rujukan: ["Pengumuman seleksi kompetensi bidang instansi yang memakai psikotes"],
     },
     PSI_KEPRIBADIAN,
+    PSI_KRAEPELIN,
+    PSI_ARMYALPHA,
+    PSI_WAWANCARA,
+    PSI_GAMBAR,
     PSI_DERET,
     PSI_ANALOGI,
     PSI_TELITI,

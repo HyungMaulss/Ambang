@@ -2,6 +2,8 @@ import { TWK_LEMBAGA, TWK_SEJARAH } from "./tambahan.ts";
 import { TWK_HAM } from "./tambahan-2.ts";
 import { TWK_DEMOKRASI, TWK_NUSANTARA } from "./tambahan-4.ts";
 import { TWK_IDEOLOGI, TWK_OTONOMI } from "./tambahan-5.ts";
+import { TWK_ASN, TWK_LUARNEGERI, TWK_TANDABACA } from "./tambahan-8.ts";
+import { TWK_EKONOMI, TWK_HIERARKI } from "./tambahan-10.ts";
 import type { Modul } from "./types.ts";
 
 export const TWK: Modul = {
@@ -83,6 +85,11 @@ export const TWK: Modul = {
     },
     TWK_LEMBAGA,
     TWK_IDEOLOGI,
+    TWK_HIERARKI,
+    TWK_EKONOMI,
+    TWK_ASN,
+    TWK_LUARNEGERI,
+    TWK_TANDABACA,
     TWK_OTONOMI,
     TWK_DEMOKRASI,
     TWK_NUSANTARA,

@@ -2771,6 +2771,1140 @@
         0
       ],
       "explanation": "Gabungkan dua rantai yang diberikan: Pita di atas Opi di atas Lia, dan Lia di atas Mira di atas Nita. Keduanya bertemu pada Lia, sehingga urutan lengkapnya Pita, Opi, Lia, Mira, Nita. Peringkat ketiga jatuh pada Lia."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jumlah dua bilangan adalah 48 dan selisihnya 12. Bilangan yang lebih besar adalah",
+      "options": [
+        "30",
+        "36",
+        "24",
+        "28",
+        "32"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bilangan terbesar sama dengan jumlah ditambah selisih lalu dibagi dua, yaitu 60 dibagi 2 sama dengan 30. Bilangan kecilnya 18, dan keduanya memang berjumlah 48."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai x yang memenuhi persamaan 5x - 7 = 3x + 9 adalah",
+      "options": [
+        "8",
+        "6",
+        "4",
+        "10",
+        "2"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kumpulkan x di satu ruas dan angka di ruas lain: 5x dikurangi 3x sama dengan 9 ditambah 7, sehingga 2x sama dengan 16 dan x sama dengan 8."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Nilai x yang memenuhi 3(x + 2) = 2x + 11 adalah",
+      "options": [
+        "5",
+        "3",
+        "7",
+        "4",
+        "9"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Buka tanda kurung lebih dahulu menjadi 3x ditambah 6 sama dengan 2x ditambah 11, sehingga x sama dengan 5. Lupa mengalikan 3 dengan kedua suku di dalam kurung adalah kesalahan tersering."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Umur Ayah empat kali umur anaknya. Lima tahun lagi umur Ayah tiga kali umur anaknya. Umur anak sekarang adalah",
+      "options": [
+        "10 tahun",
+        "8 tahun",
+        "12 tahun",
+        "15 tahun",
+        "6 tahun"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Misalkan umur anak a, maka umur Ayah 4a. Lima tahun lagi berlaku 4a ditambah 5 sama dengan 3 dikali a ditambah 5, sehingga a sama dengan 10. Periksa: Ayah 40, lima tahun lagi 45 berbanding 15, tepat tiga kali."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Sebuah kendaraan menempuh jarak 180 km dengan kecepatan tetap 60 km/jam. Waktu yang diperlukan adalah",
+      "options": [
+        "3 jam",
+        "2 jam",
+        "4 jam",
+        "2,5 jam",
+        "3,5 jam"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Waktu sama dengan jarak dibagi kecepatan, yaitu 180 dibagi 60 sama dengan 3 jam. Pastikan satuan jarak dan kecepatan sudah sepadan sebelum membagi."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Dua kota berjarak 300 km. Dari kedua kota berangkat kendaraan pada saat yang sama dan saling mendekat dengan kecepatan 60 km/jam dan 40 km/jam. Keduanya berpapasan setelah",
+      "options": [
+        "3 jam",
+        "2 jam",
+        "4 jam",
+        "5 jam",
+        "6 jam"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Karena bergerak saling mendekat, kecepatan keduanya dijumlahkan menjadi 100 km/jam. Jarak 300 km dibagi 100 km/jam sama dengan 3 jam."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Andi berangkat pukul 07.00 dengan kecepatan 40 km/jam. Budi menyusul dari tempat yang sama pukul 08.00 dengan kecepatan 60 km/jam. Budi menyusul Andi setelah menempuh waktu",
+      "options": [
+        "2 jam",
+        "1 jam",
+        "3 jam",
+        "1,5 jam",
+        "4 jam"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Saat Budi berangkat, Andi sudah 40 km di depan. Karena searah, kecepatannya dikurangkan menjadi 20 km/jam, sehingga 40 dibagi 20 sama dengan 2 jam."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Andi menyelesaikan suatu pekerjaan dalam 12 hari dan Budi dalam 6 hari. Bila dikerjakan bersama, pekerjaan selesai dalam",
+      "options": [
+        "4 hari",
+        "9 hari",
+        "6 hari",
+        "3 hari",
+        "18 hari"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Laju Andi seperdua belas per hari dan laju Budi seperenam per hari, sehingga laju bersamanya seperempat per hari dan selesai dalam 4 hari. Hasilnya wajar karena harus lebih cepat daripada Budi sendirian."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah kolam dapat diisi penuh oleh keran A dalam 30 menit dan oleh keran B dalam 20 menit. Bila keduanya dibuka bersamaan, kolam penuh dalam",
+      "options": [
+        "12 menit",
+        "25 menit",
+        "10 menit",
+        "15 menit",
+        "50 menit"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dalam satu menit keran A mengisi sepertiga puluh bagian dan keran B seperdua puluh bagian, seluruhnya seperdua belas bagian. Jadi kolam penuh dalam 12 menit."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah mobil menempuh perjalanan pergi dengan kecepatan 80 km/jam dan pulang melalui jalan yang sama dengan kecepatan 20 km/jam. Kecepatan rata-rata seluruh perjalanan adalah",
+      "options": [
+        "32 km/jam",
+        "50 km/jam",
+        "40 km/jam",
+        "45 km/jam",
+        "60 km/jam"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kecepatan rata-rata adalah total jarak dibagi total waktu, bukan rata-rata angka kecepatannya. Hasilnya 32 km/jam, jauh dari 50 karena perjalanan yang lambat memakan waktu jauh lebih lama."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kecepatan 72 km/jam setara dengan",
+      "options": [
+        "20 m/detik",
+        "25 m/detik",
+        "18 m/detik",
+        "30 m/detik",
+        "15 m/detik"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Untuk mengubah kilometer per jam menjadi meter per detik, bagi dengan 3,6. Jadi 72 dibagi 3,6 sama dengan 20 meter per detik."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah bak berisi 600 liter air dikosongkan melalui keran yang mengalirkan 20 liter per menit. Bak kosong setelah",
+      "options": [
+        "30 menit",
+        "20 menit",
+        "40 menit",
+        "25 menit",
+        "60 menit"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Waktu sama dengan jumlah air dibagi debitnya, yaitu 600 dibagi 20 sama dengan 30 menit. Pastikan satuan waktu pada debit sama dengan satuan jawaban yang diminta."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "FPB dari 24 dan 60 adalah",
+      "options": [
+        "12",
+        "6",
+        "4",
+        "20",
+        "8"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Uraian primanya 24 sama dengan 2 pangkat 3 dikali 3, dan 60 sama dengan 2 pangkat 2 dikali 3 dikali 5. Faktor sama dengan pangkat terkecil adalah 2 pangkat 2 dikali 3, yaitu 12."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "KPK dari 8 dan 12 adalah",
+      "options": [
+        "24",
+        "48",
+        "4",
+        "96",
+        "20"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Uraian primanya 8 sama dengan 2 pangkat 3 dan 12 sama dengan 2 pangkat 2 dikali 3. Ambil pangkat terbesar tiap faktor: 2 pangkat 3 dikali 3 sama dengan 24."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "KPK dari 15, 20, dan 30 adalah",
+      "options": [
+        "60",
+        "120",
+        "90",
+        "180",
+        "300"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Uraian primanya 15 sama dengan 3 dikali 5, 20 sama dengan 2 pangkat 2 dikali 5, dan 30 sama dengan 2 dikali 3 dikali 5. Pangkat terbesar tiap faktor memberi 2 pangkat 2 dikali 3 dikali 5 sama dengan 60."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pedagang memiliki 48 pena dan 72 buku yang akan dibagi rata ke dalam bingkisan dengan isi sama. Banyak bingkisan terbanyak yang dapat dibuat adalah",
+      "options": [
+        "24",
+        "12",
+        "36",
+        "16",
+        "8"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata sebanyak-banyaknya dengan isi sama menandakan FPB. FPB dari 48 dan 72 adalah 24, sehingga tiap bingkisan berisi 2 pena dan 3 buku."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tiga bus berangkat bersamaan. Bus pertama berangkat tiap 10 menit, kedua tiap 15 menit, dan ketiga tiap 20 menit. Ketiganya berangkat bersamaan lagi setelah",
+      "options": [
+        "60 menit",
+        "45 menit",
+        "30 menit",
+        "120 menit",
+        "90 menit"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata bersamaan lagi menandakan KPK. KPK dari 10, 15, dan 20 adalah 60, sehingga ketiganya berangkat bersamaan lagi setelah satu jam."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "FPB dari dua bilangan adalah 6 dan KPK-nya 72. Bila salah satu bilangan 24, bilangan yang lain adalah",
+      "options": [
+        "18",
+        "12",
+        "36",
+        "48",
+        "9"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Untuk dua bilangan berlaku FPB dikali KPK sama dengan hasil kali kedua bilangan. Jadi 6 dikali 72 sama dengan 432, lalu dibagi 24 menghasilkan 18."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bilangan berikut yang habis dibagi 9 adalah",
+      "options": [
+        "4.653",
+        "4.652",
+        "4.651",
+        "4.654",
+        "4.655"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sebuah bilangan habis dibagi 9 bila jumlah angkanya habis dibagi 9. Pada 4.653 jumlahnya 4 ditambah 6 ditambah 5 ditambah 3 sama dengan 18, dan 18 habis dibagi 9."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Berikut ini yang merupakan bilangan prima adalah",
+      "options": [
+        "91",
+        "87",
+        "89",
+        "93",
+        "95"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Angka 89 tidak habis dibagi bilangan prima mana pun sampai akar kuadratnya. Sedangkan 91 sama dengan 7 dikali 13, 87 sama dengan 3 dikali 29, 93 sama dengan 3 dikali 31, dan 95 sama dengan 5 dikali 19."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan tabel penjualan berikut.\n\nBulan      Toko A   Toko B\nJanuari      120      300\nFebruari     150      330\n\nPernyataan yang benar mengenai kenaikan penjualan dari Januari ke Februari adalah",
+      "options": [
+        "Toko A naik lebih besar dalam jumlah maupun persentase",
+        "Toko A naik lebih besar dalam persentase, Toko B lebih besar dalam jumlah",
+        "Toko B naik lebih besar dalam jumlah maupun persentase",
+        "Keduanya naik dengan persentase yang sama",
+        "Keduanya naik dengan jumlah yang sama"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Toko A naik 30 unit atau 25 persen, sedangkan Toko B naik 30 unit juga tetapi hanya 10 persen. Jumlah kenaikannya sama, sehingga pernyataan yang menyebut salah satu lebih besar dalam jumlah tidak tepat kecuali dibaca bersama persentasenya."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah tabel diberi keterangan dalam jutaan rupiah dan menunjukkan angka 15 pada satu sel. Nilai sebenarnya adalah",
+      "options": [
+        "Rp15.000.000",
+        "Rp15.000",
+        "Rp1.500.000",
+        "Rp150.000",
+        "Rp15"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keterangan dalam jutaan berarti tiap angka dikalikan satu juta. Keterangan satuan seperti ini tertulis kecil di sudut tabel dan paling sering terlewat."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pada diagram lingkaran yang menunjukkan pembagian anggaran, besarnya satu bagian hanya dapat dihitung bila diketahui",
+      "options": [
+        "Jumlah seluruh bagian lainnya",
+        "Nilai keseluruhan anggarannya",
+        "Banyaknya bagian pada diagram",
+        "Warna tiap bagian",
+        "Urutan bagian dari yang terbesar"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Diagram lingkaran menunjukkan perbandingan terhadap keseluruhan, bukan nilai mutlak. Tanpa mengetahui nilai keseluruhan, persentase tidak dapat diubah menjadi rupiah."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pada grafik garis, sumbu tegak yang tidak dimulai dari angka nol dapat menyesatkan karena",
+      "options": [
+        "Garisnya menjadi putus-putus",
+        "Perbedaan kecil tampak jauh lebih besar",
+        "Satuannya ikut berubah",
+        "Jumlah datanya berkurang",
+        "Urutan waktunya terbalik"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Memotong sumbu tegak memperbesar tampilan selisih antartitik. Selalu periksa dari angka berapa sumbu tegak dimulai sebelum menyimpulkan ada lonjakan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rata-rata nilai 4 siswa adalah 80. Bila ditambah seorang siswa bernilai 90, rata-rata barunya menjadi",
+      "options": [
+        "82",
+        "85",
+        "81",
+        "84",
+        "83"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlah nilai semula 4 dikali 80 sama dengan 320. Ditambah 90 menjadi 410, lalu dibagi 5 siswa menghasilkan 82."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Harga sebuah barang Rp250.000 dan dikenai pajak 11 persen. Harga yang harus dibayar adalah",
+      "options": [
+        "Rp277.500",
+        "Rp275.000",
+        "Rp261.000",
+        "Rp280.000",
+        "Rp272.500"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pajak 11 persen dari 250.000 adalah 27.500, sehingga totalnya 277.500. Menjawab 275.000 berarti memakai 10 persen."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim kata MITRA adalah",
+      "options": [
+        "Rekan",
+        "Lawan",
+        "Saingan",
+        "Bawahan",
+        "Atasan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mitra berarti rekan atau pasangan kerja. Kata lawan dan saingan justru berlawanan maknanya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim kata KREDIBEL adalah",
+      "options": [
+        "Dapat dipercaya",
+        "Mahal",
+        "Terkenal",
+        "Cepat",
+        "Rumit"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kredibel berarti dapat dipercaya atau dapat dipertanggungjawabkan. Kata ini sering tertukar dengan kredit yang berhubungan dengan pinjaman."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim kata MANDIRI adalah",
+      "options": [
+        "Bergantung",
+        "Bebas",
+        "Sendiri",
+        "Kuat",
+        "Berdaya"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mandiri berarti berdiri sendiri tanpa bergantung pada pihak lain, sehingga lawannya adalah bergantung. Kata bebas dan berdaya justru bermakna searah."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sinonim kata EKSODUS adalah",
+      "options": [
+        "Perpindahan besar-besaran",
+        "Perayaan",
+        "Perselisihan",
+        "Penutupan",
+        "Pertemuan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Eksodus berarti perpindahan penduduk secara besar-besaran dari suatu tempat. Kata ini sering muncul dalam berita tentang pengungsian."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim kata SPORADIS adalah",
+      "options": [
+        "Terus-menerus",
+        "Jarang",
+        "Tersebar",
+        "Sesekali",
+        "Acak"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sporadis berarti terjadi sesekali dan tidak tentu, sehingga lawannya adalah terus-menerus. Kata jarang dan sesekali justru searah maknanya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sinonim kata NISBI adalah",
+      "options": [
+        "Relatif",
+        "Mutlak",
+        "Pasti",
+        "Tetap",
+        "Jelas"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nisbi berarti relatif atau bergantung pada pembandingnya. Lawannya adalah mutlak, dan keduanya sering disajikan berdampingan sebagai jebakan."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim kata RANCU adalah",
+      "options": [
+        "Kacau",
+        "Rapi",
+        "Teratur",
+        "Sederhana",
+        "Lengkap"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rancu berarti kacau atau tidak teratur, terutama untuk penyusunan kalimat yang bercampur aduk."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim kata GERSANG adalah",
+      "options": [
+        "Subur",
+        "Kering",
+        "Tandus",
+        "Panas",
+        "Keras"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Gersang berarti tandus dan tidak subur, sehingga lawannya subur. Kata kering dan tandus justru bermakna searah."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sinonim kata INTERVENSI adalah",
+      "options": [
+        "Campur tangan",
+        "Penolakan",
+        "Pengawasan",
+        "Penundaan",
+        "Persetujuan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Intervensi berarti campur tangan terhadap urusan pihak lain. Kata ini sering muncul dalam pembahasan hubungan antarnegara."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "DOKTER : STETOSKOP = PETANI : …",
+      "options": [
+        "Cangkul",
+        "Sawah",
+        "Padi",
+        "Pupuk",
+        "Panen"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah orang dengan alat kerjanya. Sawah adalah tempat, padi adalah hasil, sedangkan cangkul adalah alat."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "GEMPA : SEISMOGRAF = SUHU : …",
+      "options": [
+        "Termometer",
+        "Barometer",
+        "Higrometer",
+        "Anemometer",
+        "Altimeter"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah besaran dengan alat pengukurnya. Barometer mengukur tekanan udara, higrometer kelembapan, anemometer kecepatan angin, dan altimeter ketinggian."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "AIR : HAUS = MAKANAN : …",
+      "options": [
+        "Lapar",
+        "Kenyang",
+        "Enak",
+        "Masak",
+        "Piring"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah sesuatu dengan keadaan yang diatasinya. Air mengatasi haus, maka makanan mengatasi lapar. Kenyang adalah hasilnya, bukan keadaan yang diatasi."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "BUKU : BAB = LAGU : …",
+      "options": [
+        "Bait",
+        "Penyanyi",
+        "Nada",
+        "Judul",
+        "Album"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah keseluruhan dengan bagian penyusunnya. Buku terdiri atas bab, maka lagu terdiri atas bait. Album justru lebih besar daripada lagu."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "TEPUNG : ROTI = KAIN : …",
+      "options": [
+        "Baju",
+        "Jahit",
+        "Benang",
+        "Penjahit",
+        "Toko"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah bahan dengan barang jadinya. Benang justru bahan bagi kain, sehingga arah hubungannya terbalik."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Kata yang penulisannya baku adalah",
+      "options": [
+        "Nasihat",
+        "Nasehat",
+        "Nasihad",
+        "Nasehad",
+        "Nasyihat"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bentuk bakunya nasihat, meski dalam percakapan sering diucapkan nasehat. Bentuk kata kerjanya menasihati, bukan menasehati."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim kata TANGGUH adalah",
+      "options": [
+        "Kuat",
+        "Lemah",
+        "Ragu",
+        "Lambat",
+        "Lunak"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tangguh berarti kuat dan tidak mudah menyerah menghadapi kesulitan. Kata ini sering dipasangkan dengan ketahanan."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Semua pegawai yang disiplin datang tepat waktu. Sebagian pegawai di kantor itu tidak datang tepat waktu.\n\nKesimpulan yang benar adalah",
+      "options": [
+        "Sebagian pegawai di kantor itu tidak disiplin",
+        "Semua pegawai di kantor itu tidak disiplin",
+        "Semua pegawai yang datang tepat waktu adalah disiplin",
+        "Sebagian pegawai yang disiplin datang terlambat",
+        "Tidak ada pegawai yang disiplin"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Karena semua yang disiplin pasti tepat waktu, maka yang tidak tepat waktu pasti tidak disiplin. Pernyataan ketiga keliru karena membalik arah tanpa dasar."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jika hujan turun, maka jalan menjadi basah. Jalan tidak basah.\n\nKesimpulan yang benar adalah",
+      "options": [
+        "Hujan tidak turun",
+        "Hujan turun",
+        "Jalan akan basah nanti",
+        "Hujan mungkin turun",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ini penarikan kesimpulan dengan menyangkal akibat. Bila akibatnya tidak terjadi, sebabnya pasti tidak terjadi. Menyimpulkan sebaliknya dari akibat yang terjadi justru keliru."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jika Andi rajin belajar, maka ia lulus ujian. Andi lulus ujian.\n\nKesimpulan yang benar adalah",
+      "options": [
+        "Tidak dapat disimpulkan apakah Andi rajin belajar",
+        "Andi rajin belajar",
+        "Andi tidak rajin belajar",
+        "Andi pasti mendapat nilai tertinggi",
+        "Andi tidak mengikuti ujian"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Akibat yang terjadi tidak membuktikan sebabnya, karena kelulusan bisa disebabkan hal lain. Kekeliruan ini disebut menerima akibat dan merupakan jebakan paling sering di soal logika."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ingkaran dari pernyataan semua siswa mengikuti upacara adalah",
+      "options": [
+        "Ada siswa yang tidak mengikuti upacara",
+        "Semua siswa tidak mengikuti upacara",
+        "Tidak ada siswa yang mengikuti upacara",
+        "Sebagian siswa mengikuti upacara",
+        "Semua siswa mengikuti upacara di tempat lain"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ingkaran dari semua adalah ada yang tidak, bukan semua tidak. Membalik semua menjadi semua tidak adalah kekeliruan yang paling sering terjadi."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ingkaran dari pernyataan beberapa pegawai terlambat adalah",
+      "options": [
+        "Tidak ada pegawai yang terlambat",
+        "Semua pegawai terlambat",
+        "Beberapa pegawai tidak terlambat",
+        "Ada pegawai yang tidak terlambat",
+        "Sebagian besar pegawai terlambat"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ingkaran dari beberapa atau ada adalah tidak ada satu pun. Menjawab beberapa tidak terlambat keliru karena kedua pernyataan itu bisa benar bersamaan."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua burung berbulu. Sebagian hewan berbulu dapat terbang.\n\nKesimpulan yang pasti benar adalah",
+      "options": [
+        "Tidak dapat disimpulkan bahwa sebagian burung dapat terbang",
+        "Semua burung dapat terbang",
+        "Sebagian burung dapat terbang",
+        "Semua hewan berbulu adalah burung",
+        "Tidak ada burung yang dapat terbang"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hewan berbulu yang dapat terbang belum tentu burung, sehingga tidak ada kesimpulan pasti tentang burung. Soal semacam ini menguji keberanian menyatakan bahwa kesimpulan tidak dapat ditarik."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jika nilai ujian di atas 70, maka peserta dinyatakan lulus. Budi tidak lulus.\n\nKesimpulan yang benar adalah",
+      "options": [
+        "Nilai ujian Budi tidak di atas 70",
+        "Nilai ujian Budi di atas 70",
+        "Budi tidak mengikuti ujian",
+        "Nilai Budi tepat 70",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Menyangkal akibat berarti menyangkal sebabnya. Karena Budi tidak lulus, nilainya pasti tidak di atas 70, meski nilai pastinya tidak diketahui."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua dokter adalah sarjana. Sebagian sarjana adalah pengusaha.\n\nKesimpulan yang benar adalah",
+      "options": [
+        "Tidak dapat disimpulkan hubungan dokter dengan pengusaha",
+        "Sebagian dokter adalah pengusaha",
+        "Semua pengusaha adalah sarjana",
+        "Tidak ada dokter yang pengusaha",
+        "Semua sarjana adalah dokter"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dua premis yang keduanya menghubungkan lewat kelompok tengah dengan kata sebagian tidak menghasilkan kesimpulan pasti. Irisan sarjana dan pengusaha belum tentu memuat dokter."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jika A lebih besar dari B dan B lebih besar dari C, maka",
+      "options": [
+        "A lebih besar dari C",
+        "C lebih besar dari A",
+        "A sama dengan C",
+        "Tidak dapat ditentukan",
+        "B lebih besar dari A"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungan lebih besar bersifat berantai, sehingga dapat disambung langsung. Sifat inilah yang dipakai menyusun urutan pada soal penalaran analitis."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua yang hadir menandatangani daftar. Tono menandatangani daftar.\n\nKesimpulan yang benar adalah",
+      "options": [
+        "Tidak dapat dipastikan Tono hadir",
+        "Tono hadir",
+        "Tono tidak hadir",
+        "Tono datang terlambat",
+        "Tono mewakili orang lain"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Premis hanya menyatakan yang hadir pasti menandatangani, bukan sebaliknya. Orang yang menandatangani belum tentu hadir, misalnya bila tanda tangannya dititipkan."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ingkaran dari pernyataan jika hari hujan maka upacara dibatalkan adalah",
+      "options": [
+        "Hari hujan dan upacara tidak dibatalkan",
+        "Jika hari tidak hujan maka upacara tidak dibatalkan",
+        "Hari tidak hujan dan upacara dibatalkan",
+        "Jika upacara dibatalkan maka hari hujan",
+        "Hari tidak hujan atau upacara dibatalkan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ingkaran dari pernyataan jika maka adalah sebabnya terjadi tetapi akibatnya tidak. Jadi hari hujan tetapi upacara tetap berlangsung."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tidak seorang pun pegawai yang terlambat mendapat tunjangan hadir. Sinta mendapat tunjangan hadir.\n\nKesimpulan yang benar adalah",
+      "options": [
+        "Sinta tidak terlambat",
+        "Sinta terlambat",
+        "Sinta bukan pegawai",
+        "Tidak dapat disimpulkan",
+        "Sinta selalu datang paling awal"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Karena tidak ada satu pun yang terlambat memperoleh tunjangan itu, penerima tunjangan pasti tidak terlambat. Namun tidak dapat disimpulkan bahwa ia selalu datang paling awal."
     }
   ]
 }

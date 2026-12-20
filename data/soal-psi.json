@@ -692,6 +692,1266 @@
         0
       ],
       "explanation": "Pengulangan memang dipakai untuk menguji konsistensi. Menjawab jujur membuat jawaban konsisten tanpa perlu diingat, sedangkan memilih yang terdengar ideal justru mudah terbaca tidak konsisten."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Pada tes Kraepelin, dua angka berdampingan 9 dan 6. Angka yang dituliskan adalah",
+      "options": [
+        "5",
+        "15",
+        "1",
+        "96",
+        "3"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlahnya 15, tetapi yang ditulis hanya satuannya, yaitu 5. Menuliskan 15 secara utuh adalah kesalahan yang paling sering muncul di lajur pertama."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perbedaan utama tes Pauli dengan tes Kraepelin terletak pada",
+      "options": [
+        "Jenis operasi hitungnya",
+        "Arah pengerjaan lajurnya",
+        "Jumlah pilihan jawabannya",
+        "Alat tulis yang dipakai",
+        "Cara penilaian benar dan salahnya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kraepelin dikerjakan dari bawah ke atas, sedangkan Pauli dari atas ke bawah dengan lembar yang jauh lebih panjang. Cara menghitungnya sendiri sama persis."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam tes hitung cepat berlajur, aba-aba dari penguji menandakan bahwa peserta harus",
+      "options": [
+        "Berhenti sejenak lalu melanjutkan lajur yang sama",
+        "Segera pindah ke lajur berikutnya meski lajur ini belum selesai",
+        "Memeriksa ulang jawaban pada lajur tersebut",
+        "Mengganti alat tulis",
+        "Mengulang lajur dari awal"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perpindahan lajur harus mengikuti aba-aba, karena jumlah pekerjaan tiap lajur itulah yang dipakai menyusun grafik. Melanjutkan lajur lama membuat seluruh perhitungan grafik melesat."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta yang memaksakan kecepatan tertinggi pada lajur-lajur awal tes Pauli umumnya menghasilkan grafik yang",
+      "options": [
+        "Datar dan stabil",
+        "Tinggi di awal lalu menurun tajam",
+        "Menanjak terus sampai akhir",
+        "Rendah merata",
+        "Naik turun secara teratur"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kecepatan yang dipaksakan tidak dapat dipertahankan, sehingga lajur berikutnya anjlok. Yang dinilai baik justru kecepatan sedang yang sanggup dijaga sampai lembar terakhir."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Pada tes menggambar pohon, pohon yang paling sesuai dengan perintah adalah",
+      "options": [
+        "Pohon pisang",
+        "Pohon bambu",
+        "Pohon mangga",
+        "Pohon kelapa",
+        "Pohon pinus"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Yang diminta pohon berkayu dan bercabang. Mangga memenuhi keduanya, sedangkan pisang dan bambu tidak berkayu, sementara kelapa tidak bercabang."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada tes gambar orang, yang diminta digambar adalah",
+      "options": [
+        "Wajah dari depan saja",
+        "Satu orang utuh dari kepala sampai kaki",
+        "Dua orang yang sedang berbicara",
+        "Tokoh kartun kesukaan peserta",
+        "Bayangan tubuh seseorang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perintahnya menggambar satu orang utuh, biasanya disertai keterangan usia, jenis kelamin, dan kegiatannya. Menggambar wajah saja atau tokoh kartun dinilai tidak mengikuti perintah."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bagian pohon yang sering terlewat digambar peserta padahal diminta adalah",
+      "options": [
+        "Daun",
+        "Batang",
+        "Akar atau pangkal batang",
+        "Ranting",
+        "Tanah"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Akar atau pangkal batang sering terlupa karena peserta langsung menggambar batang dari tepi kertas. Kelengkapan bagian inilah yang dinilai, bukan keindahan gambarnya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pada tes Wartegg, rangsang berupa garis lurus dan bersudut umumnya paling cocok dilanjutkan menjadi",
+      "options": [
+        "Makhluk hidup",
+        "Benda mati",
+        "Pemandangan alam",
+        "Coretan bebas",
+        "Huruf atau angka"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rangsang bergaris lurus dan bersudut lebih sesuai menjadi benda, sedangkan rangsang melengkung lebih sesuai menjadi makhluk hidup. Kesesuaian itu dibaca sebagai kepekaan terhadap bentuk."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam tes menggambar, kemampuan yang sebenarnya tidak dinilai adalah",
+      "options": [
+        "Kelengkapan bagian gambar",
+        "Kesesuaian dengan perintah",
+        "Keindahan dan kehalusan arsiran",
+        "Kejelasan bentuk",
+        "Keterangan yang diminta"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tes ini bukan ujian seni rupa, sehingga keindahan arsiran tidak dinilai. Yang dilihat adalah kelengkapan, kejelasan, dan kesesuaian dengan perintah."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan saya tidak pernah merasa lelah meskipun bekerja sepanjang hari sebaiknya ditanggapi dengan",
+      "options": [
+        "Sangat setuju agar terlihat kuat",
+        "Jawaban yang sesuai keadaan sebenarnya",
+        "Sangat tidak setuju agar terlihat jujur",
+        "Jawaban tengah pada setiap pernyataan serupa",
+        "Dikosongkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata tidak pernah membuat pernyataan menjadi mutlak, dan menyetujuinya sepenuhnya terbaca tidak wajar. Jawaban jujur juga lebih mudah konsisten dengan pernyataan serupa di nomor lain."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Peserta yang memilih jawaban tengah pada hampir seluruh pernyataan tes kepribadian umumnya terbaca sebagai",
+      "options": [
+        "Orang yang sangat seimbang",
+        "Orang yang menghindar mengambil sikap",
+        "Orang yang teliti",
+        "Orang yang jujur",
+        "Orang yang percaya diri"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pola tengah yang merata dibaca sebagai keengganan mengambil sikap, bukan sebagai keseimbangan. Jawaban yang mengikuti keadaan sebenarnya akan menyebar dengan sendirinya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 3, 6, 12, 24, 48, … adalah",
+      "options": [
+        "96",
+        "72",
+        "60",
+        "84",
+        "144"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tiap suku dikalikan dua dari suku sebelumnya, sehingga setelah 48 adalah 96. Deret kelipatan tetap akan memberi 72, dan itu jebakan yang paling sering dipasang."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 1, 8, 27, 64, … adalah",
+      "options": [
+        "125",
+        "100",
+        "81",
+        "128",
+        "96"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Deret ini adalah pangkat tiga bilangan asli: satu, dua, tiga, lalu empat pangkat tiga. Setelah 64 menyusul lima pangkat tiga, yaitu 125."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 3, 8, 4, 9, 5, 10, … adalah",
+      "options": [
+        "6",
+        "11",
+        "7",
+        "12",
+        "15"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Deret ini sebenarnya dua deret yang diselang-seling. Suku ganjil berjalan 3, 4, 5, lalu 6, sedangkan suku genap berjalan 8, 9, 10. Giliran berikutnya jatuh pada deret ganjil, yaitu 6."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret huruf Z, X, V, T, … adalah",
+      "options": [
+        "R",
+        "S",
+        "Q",
+        "U",
+        "P"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hurufnya mundur dua tempat setiap langkah: Z, X, V, T, lalu R. Deret huruf mundur lebih sering salah dijawab daripada deret maju, sehingga perlu dihitung pelan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 100, 50, 52, 26, 28, … adalah",
+      "options": [
+        "14",
+        "30",
+        "13",
+        "24",
+        "56"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Polanya berselang-seling: dibagi dua lalu ditambah dua. Setelah 28 giliran dibagi dua, sehingga hasilnya 14."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 5, 11, 23, 47, … adalah",
+      "options": [
+        "95",
+        "94",
+        "71",
+        "93",
+        "96"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tiap suku dikalikan dua lalu ditambah satu: 5 menjadi 11, 11 menjadi 23, 23 menjadi 47, dan 47 menjadi 95. Pola gabungan seperti ini sering dikira pola selisih."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Manakah kelompok huruf yang berbeda dari yang lain?",
+      "options": [
+        "BCD",
+        "FGH",
+        "KLM",
+        "PQS",
+        "TUV"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Empat kelompok lainnya terdiri atas tiga huruf berurutan. Pada PQS terdapat loncatan karena huruf R dilewati."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Manakah bilangan yang tidak sekelompok dengan yang lain?",
+      "options": [
+        "121",
+        "144",
+        "169",
+        "180",
+        "196"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Semua bilangan lain adalah kuadrat sempurna: sebelas, dua belas, tiga belas, dan empat belas kuadrat. Angka 180 bukan hasil kuadrat bilangan bulat mana pun."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan dua barisan berikut.\n\n4817293605\n4817283605\n\nPerbedaannya terletak pada angka urutan ke-",
+      "options": [
+        "Tujuh",
+        "Enam",
+        "Delapan",
+        "Lima",
+        "Sembilan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bacalah berpasangan dari kiri: 48, 17, 29 berbanding 48, 17, 28. Perbedaannya pada pasangan ketiga di angka kedua, yaitu urutan ketujuh, 9 melawan 8."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam soal ketelitian berisi deretan panjang, cara yang paling menolong adalah",
+      "options": [
+        "Membaca seluruh deret sekaligus",
+        "Membandingkan sedikit demi sedikit secara berkelompok",
+        "Menghafal deret pertama lalu melihat yang kedua",
+        "Membaca dari kanan ke kiri",
+        "Membaca sambil menghitung jumlah angkanya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mata hanya mampu membandingkan beberapa lambang sekaligus dengan tepat. Memecah deret menjadi kelompok kecil jauh lebih cepat dan lebih sedikit salahnya daripada menghafal."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah kubus dicat seluruh permukaannya lalu dipotong menjadi 27 kubus kecil sama besar. Banyak kubus kecil yang sama sekali tidak terkena cat adalah",
+      "options": [
+        "1",
+        "6",
+        "8",
+        "12",
+        "0"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Potongan 3 kali 3 kali 3 menyisakan tepat satu kubus di bagian paling dalam yang tidak menyentuh permukaan mana pun. Kubus di sudut terkena tiga sisi, di rusuk dua sisi, dan di tengah tiap muka satu sisi."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pada sebuah kubus, sisi bertanda A berhadapan dengan sisi bertanda D. Hubungan kedua sisi itu adalah",
+      "options": [
+        "Bertemu pada satu rusuk",
+        "Tidak pernah saling bersentuhan",
+        "Bertemu pada satu titik sudut",
+        "Berada pada bidang yang sama",
+        "Saling menutupi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dua sisi yang berhadapan pada kubus terpisah oleh empat sisi lain, sehingga tidak pernah berbagi rusuk maupun titik sudut. Sisi yang bertemu pada rusuk justru sisi yang bersebelahan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam mengerjakan soal psikotes berwaktu ketat, tindakan yang paling menolong ketika menemui soal yang sulit adalah",
+      "options": [
+        "Mengerjakannya sampai tuntas betapapun lamanya",
+        "Menandainya dan melanjutkan ke soal berikutnya",
+        "Menebak tanpa membaca pilihannya",
+        "Mengosongkannya tanpa ditandai",
+        "Mengulang membaca soal itu berkali-kali"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Satu soal sulit bernilai sama dengan satu soal mudah, sehingga waktu lebih berguna dipakai mengerjakan sisanya. Soal yang ditandai sering langsung terbaca ketika dikunjungi kembali."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada tes Army Alpha, perintah dibacakan penguji sebanyak",
+      "options": [
+        "Satu kali tanpa diulang",
+        "Dua kali",
+        "Tiga kali",
+        "Sebanyak yang diminta peserta",
+        "Sampai seluruh peserta selesai"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perintah hanya dibacakan sekali, dan di situlah letak kesulitannya. Karena itu menyimak sampai perintah selesai jauh lebih penting daripada cepat menggerakkan pensil."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam tes Army Alpha, bagian perintah yang paling penting ditangkap lebih dahulu adalah",
+      "options": [
+        "Nomor soalnya",
+        "Kata kerjanya, seperti silang, lingkari, atau garis bawahi",
+        "Jumlah pilihan yang tersedia",
+        "Nama penguji",
+        "Waktu yang disediakan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata kerja menentukan seluruh tindakan yang harus dilakukan. Menangkap angkanya tetapi salah kata kerjanya membuat jawaban tetap salah."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Kata dalam perintah tes Army Alpha yang paling perlu diwaspadai karena membalik maksud adalah",
+      "options": [
+        "Dan",
+        "Lalu",
+        "Kecuali",
+        "Kemudian",
+        "Serta"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kata kecuali, selain, dan yang bukan membalik arah perintah. Peserta yang menyimak sekilas sering melewatkannya dan mengerjakan kebalikan dari yang diminta."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kerugian terbesar bagi peserta tes Army Alpha yang berhenti untuk mengingat perintah yang terlewat adalah",
+      "options": [
+        "Nilainya dikurangi dua kali lipat",
+        "Beberapa perintah berikutnya ikut hilang",
+        "Waktunya ditambah",
+        "Lembar jawabnya dianggap batal",
+        "Perintah diulang dari awal"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perintah terus dibacakan tanpa menunggu. Berhenti mengingat-ingat membuat satu kesalahan berkembang menjadi serangkaian kesalahan pada nomor sesudahnya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jawaban wawancara yang paling meyakinkan ketika ditanya tentang ketelitian Anda adalah",
+      "options": [
+        "Menyatakan bahwa Anda orang yang sangat teliti",
+        "Menceritakan satu peristiwa nyata beserta tugas, tindakan, dan hasilnya",
+        "Menyebutkan nilai ujian Anda yang tinggi",
+        "Mengatakan bahwa rekan-rekan menilai Anda teliti",
+        "Menyebutkan bahwa Anda tidak pernah melakukan kesalahan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sifat yang disebutkan sendiri tidak membuktikan apa pun. Peristiwa nyata dengan tugas, tindakan, dan hasilnya memberi pewawancara dasar untuk menilai."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ketika ditanya alasan memilih suatu instansi, jawaban yang paling tepat menghubungkan",
+      "options": [
+        "Besarnya penghasilan yang ditawarkan",
+        "Tugas dan tujuan instansi dengan kemampuan serta minat Anda",
+        "Jarak kantor dari rumah Anda",
+        "Peluang kenaikan pangkat yang cepat",
+        "Jaminan pekerjaan yang tetap"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pewawancara mencari kesesuaian antara pelamar dan pekerjaannya. Alasan penghasilan dan rasa aman berlaku bagi semua instansi sehingga tidak menjelaskan pilihan Anda."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Dalam diskusi kelompok tanpa pemimpin, perilaku yang dinilai paling rendah adalah",
+      "options": [
+        "Berbicara satu kali dengan isi yang jelas",
+        "Merangkum pendapat yang berserakan",
+        "Menyerang pendapat dengan merendahkan orang yang menyampaikannya",
+        "Mengajak peserta yang belum bicara",
+        "Menjaga diskusi tetap pada pokok persoalan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Merendahkan orang lain adalah kesalahan paling berat karena menyangkut cara Anda memperlakukan orang, bukan sekadar isi pendapat. Pendapat boleh dibantah, orangnya tidak boleh direndahkan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bila dalam wawancara Anda tidak mengetahui jawaban sebuah pertanyaan, sikap terbaik adalah",
+      "options": [
+        "Menebak dengan percaya diri",
+        "Mengatakan belum mengetahuinya dan menyampaikan cara Anda akan mencarinya",
+        "Mengalihkan pembicaraan ke hal lain",
+        "Diam sampai pertanyaan berikutnya",
+        "Mengatakan pertanyaan itu di luar bidang Anda"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mengaku belum tahu disertai cara mencarinya menunjukkan kejujuran sekaligus cara berpikir. Menebak dengan percaya diri berisiko terbongkar dan merusak seluruh jawaban sebelumnya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta diskusi kelompok yang diam sepanjang jalannya diskusi umumnya dinilai",
+      "options": [
+        "Baik karena tidak mengganggu",
+        "Rendah karena tidak memberi sumbangan apa pun",
+        "Netral karena tidak membuat kesalahan",
+        "Baik karena pendengar yang baik",
+        "Tinggi karena menghormati peserta lain"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Yang dinilai adalah sumbangan terhadap jalannya diskusi. Diam sepanjang waktu memang tidak mengganggu, tetapi juga tidak memberi apa pun untuk dinilai."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada tes Kraepelin, dua angka berdampingan 8 dan 4. Angka yang dituliskan adalah",
+      "options": [
+        "2",
+        "12",
+        "1",
+        "84",
+        "4"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlahnya 12 dan yang dituliskan hanya satuannya, yaitu 2. Pasangan yang hasilnya melewati sepuluh adalah tempat kesalahan paling sering terjadi."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Peserta yang melompati soal yang terasa sulit pada tes Pauli merugikan dirinya karena",
+      "options": [
+        "Jawaban yang dilompati dihitung salah dua kali",
+        "Jumlah pekerjaan tiap lajur menjadi tidak dapat dibandingkan",
+        "Waktunya otomatis berkurang",
+        "Lembar jawabnya dianggap tidak sah",
+        "Penguji akan mengulang lajur itu"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Grafik disusun dari jumlah pekerjaan tiap lajur. Melompat membuat perbandingan antarlajur kehilangan maknanya, sehingga gambaran ketahanan Anda menjadi keliru."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sasaran kecepatan yang paling tepat dalam mengerjakan tes Pauli adalah",
+      "options": [
+        "Secepat mungkin sejak lajur pertama",
+        "Kecepatan sedang yang sanggup dipertahankan sampai lembar terakhir",
+        "Lambat di awal lalu dipercepat di akhir",
+        "Berubah-ubah agar tidak jenuh",
+        "Mengikuti kecepatan peserta di sebelah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Yang dibaca dari hasil tes ini adalah kestabilan dan ketahanan, bukan puncak kecepatan sesaat. Kecepatan yang sanggup dijaga menghasilkan grafik datar yang dinilai paling baik."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada tes gambar orang, hal yang sebaiknya dihindari adalah",
+      "options": [
+        "Menggambar orang sedang melakukan kegiatan",
+        "Menggambar dengan ukuran sedang di tengah kertas",
+        "Menghapus berulang kali sampai kertas menjadi kotor",
+        "Melengkapi seluruh bagian tubuh",
+        "Menuliskan keterangan usia dan jenis kelamin"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Menghapus berulang kali memberi kesan ragu dan membuat gambar sulit dinilai. Lebih baik menggambar sekali jalan dengan garis yang mantap."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pada tes Wartegg, peserta yang mengerjakan kotak tidak berurutan sebaiknya",
+      "options": [
+        "Tidak melakukannya sama sekali",
+        "Menuliskan urutan pengerjaannya bila diminta",
+        "Mengulang dari kotak pertama",
+        "Meminta izin penguji lebih dahulu",
+        "Mengosongkan kotak yang dilewati"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mengerjakan tidak berurutan diperbolehkan, tetapi urutannya perlu dituliskan bila diminta karena ikut dibaca. Mengosongkan kotak justru merugikan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada tes menggambar pohon, menuliskan nama pohon yang digambar",
+      "options": [
+        "Tidak diperlukan sama sekali",
+        "Diperlukan bila diminta, dan sering terlewat peserta",
+        "Hanya untuk pohon yang jarang dikenal",
+        "Menggantikan kewajiban menggambar buah",
+        "Dilakukan setelah tes selesai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perintah biasanya menyertakan penulisan nama pohon, dan bagian ini paling sering terlupa karena peserta berfokus pada gambarnya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 2, 4, 8, 16, 32, … adalah",
+      "options": [
+        "64",
+        "48",
+        "40",
+        "56",
+        "128"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tiap suku dikalikan dua, sehingga setelah 32 adalah 64. Mengira polanya penambahan tetap akan memberi 48, dan pilihan itu memang disediakan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 2, 5, 11, 23, 47, … adalah",
+      "options": [
+        "95",
+        "94",
+        "71",
+        "93",
+        "96"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tiap suku dikalikan dua lalu ditambah satu. Setelah 47 diperoleh 47 dikali 2 ditambah 1 sama dengan 95."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 1, 2, 6, 24, 120, … adalah",
+      "options": [
+        "720",
+        "600",
+        "240",
+        "480",
+        "840"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tiap suku dikalikan bilangan yang bertambah satu: dikali 2, dikali 3, dikali 4, lalu dikali 5. Setelah 120 dikalikan 6 menjadi 720."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 7, 10, 16, 25, 37, … adalah",
+      "options": [
+        "52",
+        "49",
+        "50",
+        "54",
+        "48"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Selisihnya bertambah tiga setiap langkah: 3, 6, 9, 12, lalu 15. Jadi setelah 37 ditambah 15 menjadi 52."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret huruf A, D, I, P, … adalah",
+      "options": [
+        "Y",
+        "W",
+        "X",
+        "Z",
+        "V"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hurufnya menempati urutan kuadrat: 1, 4, 9, 16, lalu 25. Huruf ke-25 adalah Y."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 6, 12, 10, 20, 18, … adalah",
+      "options": [
+        "36",
+        "16",
+        "30",
+        "24",
+        "9"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Polanya berselang-seling: dikali dua lalu dikurangi dua. Setelah 18 giliran dikali dua, sehingga hasilnya 36."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "DOKTER berhubungan dengan RUMAH SAKIT sebagaimana GURU berhubungan dengan",
+      "options": [
+        "Murid",
+        "Sekolah",
+        "Buku",
+        "Pelajaran",
+        "Kepala sekolah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah orang dengan tempat ia bekerja. Murid dan pelajaran memang berkaitan dengan guru, tetapi bukan dalam hubungan tempat bekerja."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "HAUS berhubungan dengan MINUM sebagaimana LELAH berhubungan dengan",
+      "options": [
+        "Tidur",
+        "Bekerja",
+        "Lemah",
+        "Sakit",
+        "Lapar"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah keadaan dengan tindakan yang mengatasinya. Haus diatasi dengan minum, maka lelah diatasi dengan tidur atau beristirahat."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "KAMUS berhubungan dengan KATA sebagaimana ATLAS berhubungan dengan",
+      "options": [
+        "Negara",
+        "Peta",
+        "Buku",
+        "Gambar",
+        "Dunia"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kamus adalah kumpulan kata, maka atlas adalah kumpulan peta. Negara dan dunia memang muncul di atlas, tetapi bukan isi yang dikumpulkannya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Manakah yang tidak sekelompok di antara alat musik berikut?",
+      "options": [
+        "Gitar",
+        "Biola",
+        "Harpa",
+        "Seruling",
+        "Kecapi"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Empat lainnya dibunyikan dengan memetik atau menggesek dawai. Seruling dibunyikan dengan ditiup, sehingga berbeda cara memainkannya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Manakah yang tidak sekelompok di antara satuan berikut?",
+      "options": [
+        "Meter",
+        "Kilometer",
+        "Sentimeter",
+        "Liter",
+        "Milimeter"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Empat lainnya adalah satuan panjang. Liter adalah satuan volume, sehingga tidak sekelompok."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "PADI berhubungan dengan BERAS sebagaimana TEBU berhubungan dengan",
+      "options": [
+        "Manis",
+        "Gula",
+        "Ladang",
+        "Batang",
+        "Air"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah bahan mentah dengan hasil olahannya. Padi diolah menjadi beras, maka tebu diolah menjadi gula."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan dua barisan berikut.\n\nPQRSTUVWXY\nPQRSTVUWXY\n\nPerbedaannya terletak pada huruf urutan ke-",
+      "options": [
+        "Enam dan tujuh",
+        "Lima dan enam",
+        "Tujuh dan delapan",
+        "Empat dan lima",
+        "Delapan dan sembilan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sampai huruf kelima keduanya sama, yaitu PQRST. Pada urutan keenam dan ketujuh, barisan pertama memuat UV sedangkan barisan kedua memuat VU."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan dua barisan berikut.\n\n3141592653\n3141592653\n\nKedua barisan tersebut",
+      "options": [
+        "Berbeda pada angka ketiga",
+        "Sama persis",
+        "Berbeda pada angka terakhir",
+        "Berbeda pada dua angka",
+        "Berbeda pada angka kelima"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dibandingkan berkelompok, 31, 41, 59, 26, 53 sama persis pada kedua barisan. Soal ketelitian juga menguji keberanian menyatakan bahwa tidak ada perbedaan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam soal ketelitian berwaktu ketat, kesalahan yang paling sering terjadi adalah",
+      "options": [
+        "Terlalu lambat membaca",
+        "Mengira ada perbedaan padahal tidak ada",
+        "Salah memegang pensil",
+        "Lupa nomor soal",
+        "Membaca terlalu keras"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Karena menduga pasti ada perbedaan, peserta sering memaksakan menemukannya. Sebagian soal memang sengaja dibuat sama persis."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah kubus dicat seluruh permukaannya lalu dipotong menjadi 64 kubus kecil sama besar. Banyak kubus kecil yang terkena cat pada tepat tiga sisinya adalah",
+      "options": [
+        "8",
+        "24",
+        "12",
+        "4",
+        "6"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kubus yang terkena cat pada tiga sisi selalu berada di titik sudut, dan sebuah kubus memiliki delapan titik sudut. Jumlahnya tetap delapan berapa pun banyaknya potongan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Banyak rusuk pada sebuah kubus adalah",
+      "options": [
+        "12",
+        "8",
+        "6",
+        "16",
+        "10"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kubus memiliki 6 sisi, 8 titik sudut, dan 12 rusuk. Ketiganya sering tertukar, sehingga sebaiknya dihafal bersama."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah jaring-jaring kubus memiliki enam persegi. Banyak jaring-jaring kubus yang berbeda seluruhnya ada",
+      "options": [
+        "11",
+        "6",
+        "8",
+        "12",
+        "24"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Terdapat sebelas susunan jaring-jaring kubus yang berbeda. Angka enam sering dikira jawabannya karena tertukar dengan banyaknya sisi."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada tes kepribadian berbentuk pilihan paksa, peserta diminta memilih pernyataan yang",
+      "options": [
+        "Paling benar menurut umum",
+        "Paling dan paling tidak menggambarkan dirinya",
+        "Paling mudah dikerjakan",
+        "Paling sering ia dengar",
+        "Paling disukai pewawancara"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pilihan paksa menyajikan beberapa pernyataan yang sama-sama baik, lalu meminta peserta memilih yang paling dan paling tidak menggambarkan dirinya. Bentuk ini menyulitkan peserta yang hendak memoles jawaban."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Peserta yang berusaha menjawab tes kepribadian seolah-olah dirinya sempurna biasanya ketahuan karena",
+      "options": [
+        "Waktunya habis lebih cepat",
+        "Jawabannya tidak konsisten pada pernyataan yang serupa",
+        "Tulisannya tidak rapi",
+        "Jumlah jawabannya kurang",
+        "Memilih terlalu banyak jawaban tengah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pernyataan serupa sengaja diulang dengan kalimat berbeda. Jawaban jujur konsisten dengan sendirinya, sedangkan jawaban yang dipoles harus diingat dan akhirnya goyah."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 64, 32, 16, 8, … adalah",
+      "options": [
+        "4",
+        "2",
+        "6",
+        "12",
+        "1"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tiap suku dibagi dua, sehingga setelah 8 adalah 4. Deret menurun berupa pembagian sering dikira pengurangan tetap, dan pilihan hasil pengurangan memang disediakan."
     }
   ]
 }

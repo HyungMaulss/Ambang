@@ -1889,6 +1889,2043 @@
         0
       ],
       "explanation": "Tanggung jawab dan kerja sama ditulis terpisah karena keduanya gabungan kata biasa. Penulisan serangkai hanya berlaku bila mendapat awalan dan akhiran sekaligus, seperti pertanggungjawaban dan kerjasamakan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Lambang sila kedua Pancasila adalah",
+      "options": [
+        "Bintang",
+        "Rantai",
+        "Pohon beringin",
+        "Kepala banteng",
+        "Padi dan kapas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rantai yang mata gelangnya berselang persegi dan bulat melambangkan Kemanusiaan yang Adil dan Beradab. Bintang untuk sila pertama, beringin sila ketiga, banteng sila keempat, serta padi dan kapas sila kelima."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jumlah bulu pada leher Garuda Pancasila adalah",
+      "options": [
+        "17 helai",
+        "8 helai",
+        "19 helai",
+        "45 helai",
+        "64 helai"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Bulu leher berjumlah 45, pangkal ekor 19, sayap 17, dan ekor 8, sehingga seluruhnya menandai 17 Agustus 1945."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Setelah amandemen, Majelis Permusyawaratan Rakyat terdiri atas",
+      "options": [
+        "Anggota DPR dan utusan golongan",
+        "Anggota DPR dan anggota DPD",
+        "Anggota DPR, DPD, dan utusan daerah",
+        "Anggota DPR dan utusan daerah",
+        "Anggota DPR saja"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "MPR kini beranggotakan anggota DPR dan anggota DPD yang sama-sama dipilih melalui pemilihan umum. Utusan golongan dan utusan daerah dihapus melalui amandemen."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Masa jabatan Presiden Republik Indonesia adalah",
+      "options": [
+        "4 tahun dan dapat dipilih kembali tanpa batas",
+        "5 tahun dan dapat dipilih kembali satu kali",
+        "5 tahun dan tidak dapat dipilih kembali",
+        "6 tahun dan dapat dipilih kembali satu kali",
+        "5 tahun dan dapat dipilih kembali dua kali"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Presiden menjabat lima tahun dan hanya dapat dipilih kembali untuk satu kali masa jabatan. Pembatasan ini termasuk hasil amandemen yang paling sering ditanyakan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jumlah hakim konstitusi pada Mahkamah Konstitusi adalah",
+      "options": [
+        "5 orang",
+        "7 orang",
+        "9 orang",
+        "11 orang",
+        "13 orang"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Mahkamah Konstitusi beranggotakan sembilan hakim konstitusi, masing-masing tiga orang diajukan oleh Mahkamah Agung, DPR, dan Presiden."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang berwenang memeriksa pengelolaan dan tanggung jawab keuangan negara adalah",
+      "options": [
+        "Badan Pemeriksa Keuangan",
+        "Komisi Yudisial",
+        "Mahkamah Agung",
+        "Dewan Perwakilan Daerah",
+        "Mahkamah Konstitusi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemeriksaan keuangan negara adalah wewenang BPK, dan hasilnya diserahkan kepada DPR, DPD, serta DPRD. Komisi Yudisial mengurus pencalonan hakim agung dan kehormatan hakim."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk negara Indonesia menurut UUD 1945 adalah",
+      "options": [
+        "Serikat dengan pemerintahan republik",
+        "Kesatuan dengan pemerintahan republik",
+        "Kesatuan dengan pemerintahan monarki",
+        "Serikat dengan pemerintahan parlementer",
+        "Kesatuan dengan pemerintahan parlementer"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 1 ayat (1) menyebut Indonesia adalah negara kesatuan yang berbentuk republik. Bentuk negara menunjuk pada kesatuan, sedangkan bentuk pemerintahan menunjuk pada republik."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Dekrit Presiden 5 Juli 1959 memuat ketentuan",
+      "options": [
+        "Pembentukan negara serikat",
+        "Berlakunya kembali UUD 1945",
+        "Pengesahan UUDS 1950",
+        "Pembubaran Konstituante dan pembentukan MPR tetap",
+        "Perubahan bentuk pemerintahan menjadi parlementer"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Isi pokok Dekrit adalah pembubaran Konstituante, berlakunya kembali UUD 1945, serta pembentukan MPRS dan DPAS. Yang paling sering ditanyakan adalah kembalinya UUD 1945."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Konstitusi yang berlaku di Indonesia pada periode 1949 sampai 1950 adalah",
+      "options": [
+        "UUD 1945",
+        "Konstitusi Republik Indonesia Serikat",
+        "UUDS 1950",
+        "Piagam Jakarta",
+        "UUD hasil amandemen"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pada masa Republik Indonesia Serikat berlaku Konstitusi RIS. Setelah RIS bubar, berlaku UUDS 1950 sampai Dekrit Presiden mengembalikan UUD 1945."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Deklarasi Djuanda yang menyatukan laut antarpulau sebagai wilayah Indonesia dikeluarkan pada tahun",
+      "options": [
+        "1945",
+        "1950",
+        "1957",
+        "1960",
+        "1982"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Deklarasi Djuanda dikeluarkan pada 13 Desember 1957. Sebelumnya laut antarpulau berstatus laut bebas, sehingga wilayah Indonesia terpotong-potong."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pemilihan umum pertama di Indonesia diselenggarakan pada tahun",
+      "options": [
+        "1945",
+        "1949",
+        "1955",
+        "1959",
+        "1971"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pemilu pertama berlangsung pada 1955 untuk memilih anggota DPR dan anggota Konstituante. Pemilihan presiden secara langsung baru dimulai pada 2004."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pemilihan presiden dan wakil presiden secara langsung oleh rakyat pertama kali dilaksanakan pada tahun",
+      "options": [
+        "1999",
+        "2004",
+        "2009",
+        "1998",
+        "2014"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemilihan presiden secara langsung pertama kali digelar pada 2004 sebagai akibat amandemen UUD 1945. Sebelumnya presiden dipilih oleh MPR."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jumlah anggota DPD dari setiap provinsi adalah",
+      "options": [
+        "2 orang",
+        "3 orang",
+        "4 orang",
+        "5 orang",
+        "Sesuai jumlah penduduk provinsi"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Setiap provinsi diwakili empat anggota DPD dengan jumlah yang sama, tanpa memandang jumlah penduduknya. Seluruh anggota DPD tidak boleh melebihi sepertiga jumlah anggota DPR."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hari Lahir Pancasila diperingati setiap tanggal",
+      "options": [
+        "1 Juni",
+        "18 Agustus",
+        "22 Juni",
+        "17 Agustus",
+        "1 Oktober"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tanggal 1 Juni merujuk pada pidato Soekarno di sidang BPUPKI tahun 1945 yang pertama kali menyebut nama Pancasila. Tanggal 1 Oktober diperingati sebagai Hari Kesaktian Pancasila."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sistem pemerintahan yang dianut Indonesia menurut UUD 1945 adalah",
+      "options": [
+        "Parlementer",
+        "Presidensial",
+        "Semipresidensial",
+        "Monarki konstitusional",
+        "Referendum"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Presiden berkedudukan sebagai kepala negara sekaligus kepala pemerintahan dan tidak dapat dijatuhkan DPR karena alasan politik. Ciri itulah yang menandai sistem presidensial."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pengamalan sila keempat Pancasila paling tampak pada tindakan",
+      "options": [
+        "Beribadah sesuai keyakinan masing-masing",
+        "Menolong tetangga yang tertimpa musibah",
+        "Mengutamakan musyawarah dalam mengambil keputusan bersama",
+        "Menggunakan produk dalam negeri",
+        "Membayar pajak tepat waktu"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sila keempat memuat kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan perwakilan, sehingga musyawarah adalah wujud paling langsungnya."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang berwenang mengusulkan pengangkatan hakim agung adalah",
+      "options": [
+        "Mahkamah Konstitusi",
+        "Komisi Yudisial",
+        "Badan Pemeriksa Keuangan",
+        "Dewan Perwakilan Daerah",
+        "Kejaksaan Agung"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Komisi Yudisial mengusulkan calon hakim agung kepada DPR dan menjaga kehormatan serta perilaku hakim. Komisi ini sendiri tidak mengadili perkara."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar. Ketentuan tersebut merupakan hasil amandemen terhadap",
+      "options": [
+        "Pasal 1 ayat (2)",
+        "Pasal 2 ayat (1)",
+        "Pasal 3 ayat (1)",
+        "Pasal 4 ayat (1)",
+        "Pasal 5 ayat (1)"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sebelum amandemen, kedaulatan rakyat dilakukan sepenuhnya oleh MPR. Perubahan Pasal 1 ayat (2) inilah yang membuka jalan bagi pemilihan presiden secara langsung."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Gagasan politik luar negeri bebas aktif pertama kali disampaikan melalui pidato",
+      "options": [
+        "Lahirnya Pancasila",
+        "Mendayung Antara Dua Karang",
+        "Indonesia Menggugat",
+        "Jalannya Revolusi Kita",
+        "Nawaksara"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pidato Mohammad Hatta pada 1948 itu menegaskan Indonesia tidak memihak blok Barat maupun blok Timur. Indonesia Menggugat adalah pembelaan Soekarno di pengadilan kolonial pada 1930."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Gerakan Non-Blok yang Indonesia menjadi salah satu pemrakarsanya berdiri pada tahun",
+      "options": [
+        "1955",
+        "1957",
+        "1961",
+        "1965",
+        "1967"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Gerakan Non-Blok berdiri pada 1961 di Beograd. Tahun 1955 adalah Konferensi Asia Afrika di Bandung, dan 1967 berdirinya ASEAN."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 1,
+      "body": "ASEAN didirikan melalui kesepakatan yang dikenal sebagai",
+      "options": [
+        "Deklarasi Bangkok",
+        "Deklarasi Djuanda",
+        "Dasasila Bandung",
+        "Piagam Jakarta",
+        "Deklarasi Bogor"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "ASEAN berdiri pada 8 Agustus 1967 melalui Deklarasi Bangkok. Penandatangannya lima negara: Indonesia, Malaysia, Filipina, Singapura, dan Thailand."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Negara berikut yang bukan termasuk pendiri ASEAN adalah",
+      "options": [
+        "Indonesia",
+        "Malaysia",
+        "Thailand",
+        "Brunei Darussalam",
+        "Singapura"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Brunei Darussalam baru bergabung pada 1984. Lima pendirinya adalah Indonesia, Malaysia, Filipina, Singapura, dan Thailand."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Wujud nyata sisi aktif politik luar negeri Indonesia dalam menjaga perdamaian dunia adalah",
+      "options": [
+        "Menolak bergabung dengan blok mana pun",
+        "Mengirim pasukan perdamaian Kontingen Garuda",
+        "Membatasi hubungan dagang dengan negara tertentu",
+        "Menutup diri dari pengaruh asing",
+        "Mengurangi jumlah perwakilan di luar negeri"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengiriman Kontingen Garuda sejak 1957 adalah bentuk keikutsertaan nyata menjaga perdamaian. Menolak bergabung dengan blok justru menggambarkan sisi bebas, bukan sisi aktif."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Landasan konstitusional politik luar negeri Indonesia terdapat pada",
+      "options": [
+        "Pembukaan UUD 1945 alinea keempat",
+        "Pembukaan UUD 1945 alinea pertama",
+        "Pasal 33 UUD 1945",
+        "Ketetapan MPR tentang GBHN",
+        "Deklarasi Djuanda"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Alinea keempat memuat kalimat ikut melaksanakan ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial. Kalimat itulah dasar politik luar negeri Indonesia."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil utama Konferensi Asia Afrika 1955 adalah",
+      "options": [
+        "Deklarasi Bangkok",
+        "Dasasila Bandung",
+        "Piagam PBB",
+        "Deklarasi Djuanda",
+        "Konsensus Beograd"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "KAA menghasilkan Dasasila Bandung, sepuluh prinsip hubungan antarbangsa yang kemudian menjadi dasar berdirinya Gerakan Non-Blok."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Isi Sumpah Pemuda yang ketiga menegaskan",
+      "options": [
+        "Bertumpah darah satu, tanah air Indonesia",
+        "Berbangsa satu, bangsa Indonesia",
+        "Menjunjung bahasa persatuan, bahasa Indonesia",
+        "Bernegara satu, negara Indonesia",
+        "Berideologi satu, Pancasila"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Butir ketiga berbunyi menjunjung bahasa persatuan, bahasa Indonesia, dan rumusannya memang berbeda dari dua butir sebelumnya yang memakai kata mengaku."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sikap yang mencerminkan politik luar negeri bebas aktif ketika terjadi persengketaan antara dua negara sahabat adalah",
+      "options": [
+        "Mendukung negara yang lebih kuat",
+        "Menilai persoalannya sendiri dan mendorong penyelesaian secara damai",
+        "Menolak terlibat karena bukan urusan Indonesia",
+        "Mengikuti sikap mayoritas anggota PBB",
+        "Memutuskan hubungan dengan keduanya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bebas berarti menilai sendiri menurut isi persoalannya, dan aktif berarti ikut mendorong penyelesaian. Menolak terlibat sama sekali bukan sikap bebas aktif, melainkan sikap pasif."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Organisasi yang anggotanya terdiri atas negara-negara yang tidak memihak blok Barat maupun blok Timur adalah",
+      "options": [
+        "ASEAN",
+        "Gerakan Non-Blok",
+        "PBB",
+        "OKI",
+        "APEC"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Gerakan Non-Blok lahir dari semangat tidak memihak blok kekuatan dunia pada masa Perang Dingin. ASEAN berdasar kawasan, sedangkan PBB terbuka bagi seluruh negara."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Indonesia pernah keluar dari keanggotaan PBB dan kemudian kembali bergabung pada tahun",
+      "options": [
+        "1950",
+        "1955",
+        "1960",
+        "1966",
+        "1972"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Indonesia keluar pada 1965 dan kembali menjadi anggota pada 1966. Tahun 1950 adalah saat Indonesia pertama kali diterima sebagai anggota."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan yang benar adalah",
+      "options": [
+        "ke 2, tahun 1990an, se Indonesia",
+        "ke-2, tahun 1990-an, se-Indonesia",
+        "ke-2, tahun 1990an, se Indonesia",
+        "ke 2, tahun 1990-an, se-Indonesia",
+        "ke-2, tahun 1990 an, se-Indonesia"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tanda hubung dipakai antara awalan ke- dengan angka, antara angka dengan akhiran -an, dan antara se- dengan nama diri berhuruf kapital."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Penggunaan titik dua yang tepat terdapat pada kalimat",
+      "options": [
+        "Ia membeli: buku, pena, dan penggaris.",
+        "Ia membeli tiga barang: buku, pena, dan penggaris.",
+        "Ia membeli tiga barang, buku: pena dan penggaris.",
+        "Ia membeli tiga barang; buku, pena, dan penggaris.",
+        "Ia: membeli tiga barang, buku, pena, dan penggaris."
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Titik dua dipakai sesudah pernyataan lengkap yang diikuti perincian. Pada pilihan pertama kalimatnya belum lengkap, sehingga titik dua tidak boleh dipakai."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan bilangan yang benar dalam kalimat biasa adalah",
+      "options": [
+        "Ia mengundang 20 orang tamu.",
+        "Ia mengundang dua puluh orang tamu.",
+        "Ia mengundang 20 (dua puluh) orang tamu.",
+        "Ia mengundang duapuluh orang tamu.",
+        "20 orang tamu diundang olehnya."
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bilangan yang dapat dinyatakan dalam satu atau dua kata ditulis dengan huruf. Angka dipakai bila menyatakan ukuran, satuan, nilai uang, atau nomor."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kalimat yang penulisan huruf kapitalnya benar adalah",
+      "options": [
+        "Kami berkunjung ke Danau Toba pada hari Senin.",
+        "Kami berkunjung ke danau Toba pada hari senin.",
+        "Kami berkunjung ke Danau toba pada Hari Senin.",
+        "Kami berkunjung ke danau toba pada hari Senin.",
+        "Kami Berkunjung ke Danau Toba pada hari Senin."
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nama geografi yang diikuti nama diri ditulis dengan huruf kapital pada kedua unsurnya, dan nama hari selalu berhuruf kapital."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tanda titik koma pada kalimat berikut dipakai untuk\n\nPeserta berasal dari Bandung, Jawa Barat; Semarang, Jawa Tengah; dan Malang, Jawa Timur.",
+      "options": [
+        "Memisahkan anak kalimat dari induk kalimat",
+        "Memisahkan bagian perincian yang di dalamnya sudah mengandung koma",
+        "Menggantikan kata penghubung dan",
+        "Menandai perincian yang belum selesai",
+        "Memisahkan dua kalimat yang bertentangan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tanpa titik koma, pembaca sulit menentukan batas antarbagian karena tiap bagian sudah memuat koma sendiri. Di sinilah titik koma paling berguna."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan unsur serapan yang seluruhnya benar adalah",
+      "options": [
+        "apotik, atlit, obyek",
+        "apotek, atlet, objek",
+        "apotek, atlit, obyek",
+        "apotik, atlet, objek",
+        "apotek, atlet, obyek"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bentuk bakunya apotek, atlet, dan objek. Ketiganya sering ditulis keliru karena mengikuti cara pengucapan sehari-hari."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kalimat yang menggunakan tanda koma secara tepat adalah",
+      "options": [
+        "Ia rajin belajar tetapi, nilainya belum memuaskan.",
+        "Ia rajin belajar, tetapi nilainya belum memuaskan.",
+        "Ia rajin belajar tetapi nilainya, belum memuaskan.",
+        "Ia, rajin belajar tetapi nilainya belum memuaskan.",
+        "Ia rajin belajar tetapi nilainya belum memuaskan."
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Koma dipakai sebelum kata tetapi pada kalimat setara yang mempertentangkan, bukan sesudahnya."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Penulisan di sebagai kata depan yang benar terdapat pada",
+      "options": [
+        "Buku itu diletakkan dimeja.",
+        "Buku itu di letakkan di meja.",
+        "Buku itu diletakkan di meja.",
+        "Buku itu di letakkan dimeja.",
+        "Buku itu diletakkan dimeja ruang tamu."
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Awalan di- ditulis serangkai dengan kata kerja, seperti diletakkan. Kata depan di ditulis terpisah karena diikuti kata tempat, seperti di meja."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kata bercetak miring pada kalimat Para peserta diminta mengumpulkan berkas paling lambat hari Jumat merupakan",
+      "options": [
+        "Kata baku",
+        "Kata tidak baku",
+        "Kata serapan yang salah",
+        "Kata ulang",
+        "Kata depan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumat adalah bentuk baku, sedangkan Jum'at dan Jumaat tidak baku. Nama hari juga selalu ditulis dengan huruf kapital."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Kalimat berikut yang paling efektif adalah",
+      "options": [
+        "Dalam rapat itu membahas tentang anggaran tahun depan.",
+        "Rapat itu membahas anggaran tahun depan.",
+        "Dalam rapat itu membahas anggaran tahun depan.",
+        "Rapat itu membahas tentang anggaran tahun depan.",
+        "Rapat itu adalah membahas anggaran tahun depan."
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata dalam di awal membuat kalimat kehilangan subjek, dan kata tentang sesudah membahas berlebihan karena membahas sudah bermakna membicarakan sesuatu."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pegawai Aparatur Sipil Negara terdiri atas",
+      "options": [
+        "PNS saja",
+        "PNS dan PPPK",
+        "PNS dan pegawai honorer",
+        "PNS, PPPK, dan pegawai honorer",
+        "PPPK saja"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pegawai ASN terdiri atas Pegawai Negeri Sipil dan Pegawai Pemerintah dengan Perjanjian Kerja. Pegawai honorer bukan bagian dari pegawai ASN."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Berikut ini yang bukan termasuk fungsi ASN adalah",
+      "options": [
+        "Pelaksana kebijakan publik",
+        "Pelayan publik",
+        "Perekat dan pemersatu bangsa",
+        "Pengawas jalannya pemerintahan",
+        "Semuanya merupakan fungsi ASN"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Fungsi ASN ada tiga: pelaksana kebijakan publik, pelayan publik, serta perekat dan pemersatu bangsa. Pengawasan jalannya pemerintahan adalah fungsi lembaga perwakilan."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hukuman disiplin tingkat ringan bagi PNS meliputi",
+      "options": [
+        "Teguran lisan, teguran tertulis, dan pernyataan tidak puas secara tertulis",
+        "Teguran lisan, pemotongan tunjangan, dan penurunan jabatan",
+        "Teguran tertulis, pembebasan jabatan, dan pemberhentian",
+        "Pemotongan tunjangan kinerja selama enam bulan",
+        "Penundaan kenaikan pangkat dan gaji berkala"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ketiga bentuk itulah hukuman disiplin tingkat ringan. Pemotongan tunjangan kinerja termasuk tingkat sedang, sedangkan pembebasan jabatan dan pemberhentian termasuk tingkat berat."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang ASN mengunggah dukungan terbuka kepada salah satu calon kepala daerah di media sosialnya. Perbuatan itu",
+      "options": [
+        "Dibenarkan karena merupakan hak pilih pribadi",
+        "Melanggar kewajiban netralitas ASN",
+        "Dibenarkan selama dilakukan di luar jam kerja",
+        "Dibenarkan bila akunnya bukan akun kantor",
+        "Dibenarkan bila tidak menyebut nama instansinya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "ASN wajib netral karena berfungsi sebagai perekat dan pemersatu bangsa. Hak memilih tetap dijamin di bilik suara, tetapi menyatakan dukungan secara terbuka dilarang, termasuk di akun pribadi dan di luar jam kerja."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Berikut ini yang termasuk larangan bagi PNS adalah",
+      "options": [
+        "Mengambil cuti tahunan",
+        "Menerima pemberian yang berhubungan dengan jabatannya",
+        "Mengikuti pendidikan dan pelatihan",
+        "Mengajukan pindah tugas",
+        "Menyampaikan pendapat dalam rapat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Menerima pemberian yang berhubungan dengan jabatan termasuk larangan tegas karena berpotensi memengaruhi keputusan jabatan. Pilihan lain adalah hak atau kegiatan yang wajar."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Fungsi ASN sebagai perekat dan pemersatu bangsa menjadi dasar bagi kewajiban ASN untuk",
+      "options": [
+        "Meningkatkan kemampuan teknis",
+        "Bersikap netral dan tidak memihak golongan mana pun",
+        "Menyusun laporan keuangan secara tertib",
+        "Mengikuti setiap kegiatan kedinasan",
+        "Menyelesaikan pendidikan setinggi mungkin"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ketiga fungsi ASN saling berkaitan, dan fungsi perekat dan pemersatu bangsalah yang menuntut sikap netral terhadap seluruh golongan masyarakat."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pegawai menerima bingkisan hari raya dari penyedia barang yang sedang mengikuti lelang di kantornya. Tindakan yang tepat adalah",
+      "options": [
+        "Menerimanya karena bingkisan hari raya adalah kebiasaan",
+        "Menolaknya, dan bila terlanjur diterima segera melaporkannya sesuai ketentuan gratifikasi",
+        "Menerimanya lalu membagikannya kepada rekan sekantor",
+        "Menerimanya karena nilainya kecil",
+        "Menerimanya setelah lelang selesai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemberian dari pihak yang sedang berkepentingan dengan jabatan termasuk gratifikasi, tanpa memandang nilainya maupun suasana hari raya. Bila terlanjur diterima, pelaporan dalam tenggat yang ditentukan membebaskan penerimanya dari ancaman pidana."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perbedaan pokok antara PNS dan PPPK terletak pada",
+      "options": [
+        "Jenis pekerjaan yang boleh dilakukan",
+        "Hubungan kerja dan jaminan pensiunnya",
+        "Instansi tempat bekerja",
+        "Kewajiban menaati kode etik",
+        "Hak memperoleh pelatihan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "PNS diangkat sebagai pegawai tetap dan memperoleh jaminan pensiun, sedangkan PPPK bekerja berdasarkan perjanjian kerja untuk jangka waktu tertentu. Keduanya sama-sama ASN dan sama-sama terikat kode etik."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lambang sila ketiga Pancasila adalah",
+      "options": [
+        "Pohon beringin",
+        "Bintang",
+        "Rantai",
+        "Kepala banteng",
+        "Padi dan kapas"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pohon beringin melambangkan Persatuan Indonesia, karena akar tunggangnya menghunjam dalam dan sulurnya menaungi banyak orang."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pengamalan sila kelima Pancasila paling tampak pada tindakan",
+      "options": [
+        "Beribadah dengan tertib",
+        "Mengikuti musyawarah",
+        "Memperlakukan semua warga secara adil dalam pelayanan",
+        "Menghormati bendera negara",
+        "Mempelajari sejarah bangsa"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sila kelima memuat keadilan sosial bagi seluruh rakyat Indonesia, sehingga wujudnya adalah perlakuan yang adil tanpa membedakan latar belakang."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lembaga negara yang anggotanya dipilih melalui pemilihan umum adalah",
+      "options": [
+        "Mahkamah Agung dan Mahkamah Konstitusi",
+        "DPR dan DPD",
+        "BPK dan Komisi Yudisial",
+        "MPR dan Mahkamah Agung",
+        "Komisi Yudisial dan DPD"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "DPR dan DPD dipilih langsung oleh rakyat melalui pemilihan umum, dan keduanya membentuk keanggotaan MPR. Hakim agung, hakim konstitusi, serta anggota BPK dan KY diangkat melalui proses lain."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pemegang kekuasaan membentuk undang-undang menurut UUD 1945 adalah",
+      "options": [
+        "Presiden",
+        "Dewan Perwakilan Rakyat",
+        "Majelis Permusyawaratan Rakyat",
+        "Mahkamah Agung",
+        "Dewan Perwakilan Daerah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Setelah amandemen, kekuasaan membentuk undang-undang berada pada DPR, sedangkan pembahasannya dilakukan bersama Presiden. Sebelum amandemen kekuasaan itu berada pada Presiden."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Usul perubahan pasal UUD 1945 dapat diagendakan dalam sidang MPR apabila diajukan oleh",
+      "options": [
+        "Sekurang-kurangnya sepertiga dari jumlah anggota MPR",
+        "Seluruh anggota MPR",
+        "Presiden bersama DPR",
+        "Sekurang-kurangnya separuh anggota DPR",
+        "Mahkamah Konstitusi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Usul perubahan diagendakan bila diajukan sekurang-kurangnya sepertiga anggota MPR, dan untuk mengubahnya diperlukan persetujuan lebih dari separuh seluruh anggota."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk negara kesatuan Republik Indonesia menurut UUD 1945 bersifat",
+      "options": [
+        "Dapat diubah melalui amandemen",
+        "Tidak dapat diubah",
+        "Dapat diubah melalui referendum",
+        "Dapat diubah atas usul Presiden",
+        "Dapat diubah bila disetujui seluruh provinsi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "UUD 1945 menegaskan bahwa bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan. Ketentuan ini menjadi batas bagi kewenangan MPR mengubah undang-undang dasar."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Asas pemilihan umum yang berarti pemilih menentukan pilihannya tanpa paksaan dari pihak mana pun adalah",
+      "options": [
+        "Langsung",
+        "Umum",
+        "Bebas",
+        "Rahasia",
+        "Adil"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Asas bebas berarti pemilih menentukan pilihan tanpa tekanan. Asas rahasia berarti pilihannya tidak diketahui orang lain, dan keduanya paling sering tertukar."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang menyelenggarakan pemilihan umum di Indonesia adalah",
+      "options": [
+        "Komisi Pemilihan Umum",
+        "Badan Pengawas Pemilu",
+        "Dewan Kehormatan Penyelenggara Pemilu",
+        "Mahkamah Konstitusi",
+        "Kementerian Dalam Negeri"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "KPU menyelenggarakan tahapan pemilu, Bawaslu mengawasinya, dan DKPP menangani pelanggaran kode etik penyelenggaranya. Perselisihan hasil diputus Mahkamah Konstitusi."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perselisihan tentang hasil pemilihan umum diputus oleh",
+      "options": [
+        "Mahkamah Konstitusi",
+        "Mahkamah Agung",
+        "Badan Pengawas Pemilu",
+        "Komisi Pemilihan Umum",
+        "Dewan Kehormatan Penyelenggara Pemilu"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Memutus perselisihan hasil pemilihan umum adalah salah satu wewenang Mahkamah Konstitusi, bersama menguji undang-undang dan memutus sengketa kewenangan lembaga negara."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peraturan Pemerintah ditetapkan untuk",
+      "options": [
+        "Menggantikan undang-undang dalam keadaan mendesak",
+        "Menjalankan undang-undang sebagaimana mestinya",
+        "Mengubah undang-undang dasar",
+        "Mengatur urusan daerah",
+        "Menguji undang-undang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Peraturan Pemerintah ditetapkan Presiden untuk menjalankan undang-undang. Yang menggantikan undang-undang dalam keadaan mendesak adalah Perppu, dan keduanya sering tertukar."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bila sebuah Peraturan Daerah bertentangan dengan undang-undang, maka yang berlaku adalah",
+      "options": [
+        "Peraturan Daerah karena lebih khusus",
+        "Undang-undang karena kedudukannya lebih tinggi",
+        "Keduanya berlaku bersamaan",
+        "Yang lebih baru ditetapkan",
+        "Diputuskan melalui musyawarah daerah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Asas yang didahulukan adalah peraturan yang lebih tinggi mengalahkan yang lebih rendah. Asas khusus mengalahkan umum baru dipakai bila tingkatannya sama."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang berwenang menguji peraturan di bawah undang-undang terhadap undang-undang adalah",
+      "options": [
+        "Mahkamah Agung",
+        "Mahkamah Konstitusi",
+        "Komisi Yudisial",
+        "Dewan Perwakilan Rakyat",
+        "Badan Pemeriksa Keuangan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mahkamah Agung menguji peraturan di bawah undang-undang, sedangkan Mahkamah Konstitusi menguji undang-undang terhadap UUD. Pembagian ini termasuk jebakan paling sering di TWK."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ketentuan bahwa fakir miskin dan anak terlantar dipelihara oleh negara terdapat pada",
+      "options": [
+        "Pasal 31 UUD 1945",
+        "Pasal 32 UUD 1945",
+        "Pasal 33 UUD 1945",
+        "Pasal 34 UUD 1945",
+        "Pasal 28 UUD 1945"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Ketentuan itu terdapat pada Pasal 34 ayat (1), yang juga menjadi dasar pengembangan sistem jaminan sosial. Pasal 33 mengatur perekonomian."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Maksud frasa dikuasai oleh negara pada Pasal 33 UUD 1945 adalah",
+      "options": [
+        "Seluruhnya harus dimiliki dan dikerjakan sendiri oleh negara",
+        "Negara berwenang mengatur, mengurus, dan mengawasi untuk sebesar-besarnya kemakmuran rakyat",
+        "Negara memperoleh seluruh keuntungannya",
+        "Swasta dilarang ikut serta sama sekali",
+        "Pengelolaannya diserahkan kepada daerah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dikuasai negara bukan berarti dimiliki seluruhnya, melainkan negara memegang kewenangan mengatur, mengurus, dan mengawasi. Ukurannya tetap sebesar-besarnya kemakmuran rakyat."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pendidikan dasar yang wajib diikuti setiap warga negara dan wajib dibiayai pemerintah diatur dalam",
+      "options": [
+        "Pasal 29 UUD 1945",
+        "Pasal 30 UUD 1945",
+        "Pasal 31 UUD 1945",
+        "Pasal 33 UUD 1945",
+        "Pasal 27 UUD 1945"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 31 mengatur hak atas pendidikan, kewajiban mengikuti pendidikan dasar, dan kewajiban negara membiayainya, serta anggaran pendidikan sekurang-kurangnya dua puluh persen."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Anggaran pendidikan yang wajib dialokasikan dari APBN dan APBD sekurang-kurangnya adalah",
+      "options": [
+        "10 persen",
+        "15 persen",
+        "20 persen",
+        "25 persen",
+        "30 persen"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "UUD 1945 mewajibkan sekurang-kurangnya dua puluh persen anggaran negara dan anggaran daerah dialokasikan untuk pendidikan."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Komponen cadangan dalam sistem pertahanan negara terdiri atas",
+      "options": [
+        "Tentara Nasional Indonesia",
+        "Warga negara serta sumber daya yang telah disiapkan untuk memperbesar kekuatan komponen utama",
+        "Kepolisian Negara",
+        "Seluruh pegawai negeri sipil",
+        "Satuan pengamanan swasta"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Komponen cadangan adalah sumber daya nasional yang telah disiapkan untuk memperbesar kekuatan komponen utama. TNI berkedudukan sebagai komponen utama."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ancaman yang menggunakan kekuatan bersenjata dan terorganisasi disebut ancaman",
+      "options": [
+        "Militer",
+        "Nonmiliter",
+        "Hibrida",
+        "Ideologis",
+        "Ekonomi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ancaman militer berwujud kekuatan bersenjata yang terorganisasi, seperti agresi, pelanggaran wilayah, dan pemberontakan bersenjata."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Ancaman yang menggabungkan unsur militer dan nonmiliter secara bersamaan disebut ancaman",
+      "options": [
+        "Hibrida",
+        "Terbuka",
+        "Tertutup",
+        "Internal",
+        "Eksternal"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ancaman hibrida memadukan kekuatan bersenjata dengan serangan di bidang ideologi, ekonomi, atau informasi, sehingga lebih sulit dikenali dan ditangkal."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Wujud bela negara dalam bidang ekonomi dapat dilakukan dengan",
+      "options": [
+        "Mengikuti wajib militer",
+        "Membeli dan menggunakan produk dalam negeri",
+        "Menjaga perbatasan negara",
+        "Mengikuti pelatihan kemiliteran",
+        "Menolak seluruh barang impor"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Menggunakan produk dalam negeri memperkuat perekonomian nasional dan merupakan bela negara di bidang ekonomi. Menolak seluruh barang impor justru tidak realistis dan bukan yang dimaksud."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai bela negara yang berupa kesediaan mendahulukan kepentingan bangsa di atas kepentingan pribadi adalah",
+      "options": [
+        "Cinta tanah air",
+        "Sadar berbangsa dan bernegara",
+        "Setia pada Pancasila",
+        "Rela berkorban bagi bangsa dan negara",
+        "Kemampuan awal bela negara"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Kerelaan berkorban berarti bersedia mendahulukan kepentingan bangsa, termasuk mengorbankan waktu, tenaga, dan kesenangan pribadi."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kemampuan awal bela negara paling tepat diwujudkan melalui",
+      "options": [
+        "Penguasaan senjata api",
+        "Kesehatan jasmani dan rohani serta disiplin dalam kehidupan sehari-hari",
+        "Keikutsertaan dalam latihan perang",
+        "Hafalan undang-undang pertahanan",
+        "Keanggotaan dalam organisasi kemasyarakatan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kemampuan awal bela negara menunjuk pada kesiapan jasmani, rohani, dan kedisiplinan pribadi, bukan penguasaan persenjataan."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Peredaran narkotika yang meluas di kalangan generasi muda termasuk ancaman terhadap",
+      "options": [
+        "Ketahanan nasional di bidang sosial budaya",
+        "Kedaulatan wilayah",
+        "Pertahanan militer",
+        "Hubungan diplomatik",
+        "Keutuhan konstitusi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Peredaran narkotika merusak kualitas generasi muda, sehingga melemahkan ketahanan nasional dari dalam pada bidang sosial budaya. Ancaman ini bersifat nonmiliter."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penyelenggaraan pertahanan negara dilakukan oleh",
+      "options": [
+        "TNI sendiri",
+        "Seluruh warga negara dengan TNI sebagai komponen utama",
+        "Pemerintah pusat saja",
+        "Kepolisian dan TNI",
+        "Lembaga pertahanan sipil"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sistem pertahanan bersifat semesta, sehingga melibatkan seluruh warga negara dan sumber daya nasional, dengan TNI sebagai komponen utama."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penyebaran berita bohong yang memecah belah masyarakat termasuk ancaman di bidang",
+      "options": [
+        "Militer",
+        "Ideologi dan informasi",
+        "Kedaulatan wilayah",
+        "Pertahanan udara",
+        "Keamanan laut"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Berita bohong menyerang cara berpikir dan kepercayaan antarwarga, sehingga termasuk ancaman nonmiliter di bidang ideologi dan informasi."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Upaya bela negara bagi seorang ASN paling tepat diwujudkan dengan",
+      "options": [
+        "Mengikuti latihan militer rutin",
+        "Melaksanakan tugas pelayanan dengan jujur dan tidak membeda-bedakan warga",
+        "Menghafal seluruh peraturan pertahanan",
+        "Menolak bertugas di daerah terpencil",
+        "Mengikuti setiap kegiatan upacara"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bela negara diwujudkan sesuai peran masing-masing. Bagi ASN, pelayanan yang jujur dan tidak membeda-bedakan adalah wujud paling langsung."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Aspek alamiah dalam ketahanan nasional atau trigatra meliputi",
+      "options": [
+        "Ideologi, politik, dan ekonomi",
+        "Letak geografis, kekayaan alam, dan kependudukan",
+        "Sosial budaya dan pertahanan keamanan",
+        "Ideologi dan kependudukan",
+        "Ekonomi, politik, dan pertahanan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Trigatra adalah aspek alamiah yang terdiri atas letak geografis, kekayaan alam, dan keadaan penduduk. Pancagatra adalah aspek sosial yang dibentuk manusia."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Aspek sosial dalam ketahanan nasional atau pancagatra meliputi",
+      "options": [
+        "Letak geografis dan kekayaan alam",
+        "Ideologi, politik, ekonomi, sosial budaya, serta pertahanan dan keamanan",
+        "Kependudukan dan kekayaan alam",
+        "Pertahanan dan keamanan saja",
+        "Politik dan ekonomi saja"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pancagatra terdiri atas lima aspek yang dibentuk manusia. Kelimanya saling memengaruhi, sehingga kelemahan pada satu aspek melemahkan ketahanan secara keseluruhan."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sifat ketahanan nasional yang berarti terus berkembang mengikuti keadaan disebut",
+      "options": [
+        "Mandiri",
+        "Dinamis",
+        "Wibawa",
+        "Konsultatif",
+        "Manunggal"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ketahanan nasional bersifat dinamis karena dapat meningkat atau menurun mengikuti keadaan, sehingga perlu dibina terus-menerus."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Batas Zona Ekonomi Eksklusif Indonesia diukur sejauh",
+      "options": [
+        "12 mil laut",
+        "24 mil laut",
+        "100 mil laut",
+        "200 mil laut",
+        "350 mil laut"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "ZEE membentang 200 mil laut dari garis pangkal, dan di dalamnya Indonesia berhak atas pemanfaatan sumber daya alam. Laut teritorial sendiri sejauh 12 mil laut."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan tanda hubung yang benar untuk menyambung unsur bahasa Indonesia dengan unsur asing adalah",
+      "options": [
+        "diupload",
+        "di-upload",
+        "di upload",
+        "diUpload",
+        "di_upload"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tanda hubung dipakai untuk merangkaikan unsur bahasa Indonesia dengan unsur bahasa asing, sehingga ditulis di-upload."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Kalimat yang mengandung pemborosan kata adalah",
+      "options": [
+        "Para siswa mengikuti upacara di lapangan.",
+        "Para siswa-siswa mengikuti upacara di lapangan.",
+        "Siswa mengikuti upacara di lapangan.",
+        "Seluruh siswa mengikuti upacara di lapangan.",
+        "Siswa-siswa mengikuti upacara di lapangan."
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata para sudah bermakna jamak, sehingga tidak perlu diikuti bentuk ulang siswa-siswa. Menggabungkan keduanya menjadikan kalimat berlebihan."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan nama gelar yang benar adalah",
+      "options": [
+        "Dr. Ahmad, S.H.",
+        "dr. Ahmad SH",
+        "Dr Ahmad S.H",
+        "DR. Ahmad, SH.",
+        "Dr.Ahmad,S.H"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Gelar doktor ditulis Dr. dengan huruf kapital pada huruf pertama, dan gelar sarjana hukum ditulis S.H. dengan titik pada tiap singkatan serta didahului koma."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Penulisan kata depan yang benar terdapat pada kalimat",
+      "options": [
+        "Ia pergi kesekolah bersama adiknya.",
+        "Ia pergi ke sekolah bersama adiknya.",
+        "Ia pergi ke-sekolah bersama adiknya.",
+        "Ia pergi kesekolah bersama adik nya.",
+        "Ia pergi ke sekolah bersama adik-nya."
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata depan ke ditulis terpisah dari kata yang mengikutinya, kecuali pada kata yang sudah lazim serangkai seperti kepada dan keluar dalam arti tertentu."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kata serapan yang penulisannya benar adalah",
+      "options": [
+        "hakekat, azas, nasehat",
+        "hakikat, asas, nasihat",
+        "hakikat, azas, nasehat",
+        "hakekat, asas, nasihat",
+        "hakikat, asas, nasehat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bentuk bakunya hakikat, asas, dan nasihat. Ketiganya termasuk serapan dari bahasa Arab yang paling sering ditulis keliru."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bacalah paragraf berikut.\n\nKemacetan di kota besar bukan semata-mata disebabkan banyaknya kendaraan. Jalan yang sempit, persimpangan tanpa pengatur, dan kebiasaan berhenti sembarangan ikut memperparah keadaan. Menambah lebar jalan tanpa membenahi ketiganya hanya memindahkan kemacetan ke titik lain.\n\nSimpulan paragraf tersebut adalah",
+      "options": [
+        "Jumlah kendaraan adalah penyebab utama kemacetan",
+        "Kemacetan perlu diatasi dengan membenahi beberapa sebab sekaligus",
+        "Jalan di kota besar perlu diperlebar",
+        "Persimpangan harus diberi pengatur lalu lintas",
+        "Kebiasaan berhenti sembarangan sulit dihilangkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kalimat terakhir menegaskan bahwa membenahi satu hal saja tidak menyelesaikan masalah. Pilihan lain hanya mengulang salah satu rincian, bukan simpulan keseluruhan."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kalimat yang menggunakan kata berimbuhan dengan tepat adalah",
+      "options": [
+        "Dia mengkritik kebijakan itu dengan santun.",
+        "Dia mengeritik kebijakan itu dengan santun.",
+        "Dia mengritik kebijakan itu dengan santun.",
+        "Dia menkritik kebijakan itu dengan santun.",
+        "Dia mengekritik kebijakan itu dengan santun."
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata dasar kritik berawalan meng- menjadi mengkritik, karena kata serapan dengan gugus konsonan di awal tidak mengalami peluluhan."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan singkatan dan akronim yang benar adalah",
+      "options": [
+        "a.n., s.d., Bappenas",
+        "A.N., S.D., BAPPENAS",
+        "an., sd., Bappenas",
+        "a.n, s.d, bappenas",
+        "A.n., S.d., Bappenas"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Singkatan atas nama ditulis a.n. dan sampai dengan ditulis s.d. dengan huruf kecil bertitik. Akronim nama diri ditulis dengan huruf kapital hanya pada huruf pertama."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Semboyan Bhinneka Tunggal Ika mengandung makna",
+      "options": [
+        "Berbeda-beda tetapi tetap satu",
+        "Bersatu kita teguh",
+        "Satu bangsa satu bahasa",
+        "Keadilan bagi semua",
+        "Gotong royong membangun negeri"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu. Semboyan ini tertulis pada pita yang dicengkeram Garuda Pancasila."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sikap yang bertentangan dengan semangat persatuan adalah",
+      "options": [
+        "Menghargai adat daerah lain",
+        "Menganggap budaya daerah sendiri paling unggul",
+        "Mempelajari bahasa daerah lain",
+        "Mengikuti kegiatan lintas budaya",
+        "Menggunakan bahasa Indonesia dalam forum resmi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Menganggap budaya sendiri paling unggul disebut sikap kedaerahan berlebihan, dan itu melemahkan persatuan meski terasa seperti kebanggaan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Organisasi pergerakan yang pertama kali secara tegas menuntut kemerdekaan Indonesia adalah",
+      "options": [
+        "Budi Utomo",
+        "Sarekat Islam",
+        "Indische Partij",
+        "Taman Siswa",
+        "Muhammadiyah"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Indische Partij yang didirikan pada 1912 oleh Tiga Serangkai secara terbuka menuntut kemerdekaan. Budi Utomo pada awalnya bergerak di bidang pendidikan dan kebudayaan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Proklamasi kemerdekaan Indonesia dibacakan di",
+      "options": [
+        "Gedung Volksraad",
+        "Jalan Pegangsaan Timur Nomor 56",
+        "Lapangan Ikada",
+        "Istana Merdeka",
+        "Rengasdengklok"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Proklamasi dibacakan di kediaman Soekarno, Jalan Pegangsaan Timur Nomor 56 Jakarta, pada pagi 17 Agustus 1945. Rengasdengklok adalah tempat Soekarno dan Hatta sempat diamankan sebelumnya."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil sidang PPKI pada 18 Agustus 1945 antara lain",
+      "options": [
+        "Menetapkan dasar negara untuk pertama kali",
+        "Mengesahkan UUD 1945 dan memilih Presiden serta Wakil Presiden",
+        "Membentuk Konstituante",
+        "Mengeluarkan Dekrit Presiden",
+        "Menyusun Piagam Jakarta"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sidang PPKI 18 Agustus 1945 mengesahkan UUD 1945, memilih Soekarno dan Hatta, serta membentuk KNIP. Piagam Jakarta sendiri disusun lebih dahulu pada 22 Juni 1945."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sikap nasionalisme yang tepat dalam menghadapi masuknya budaya asing adalah",
+      "options": [
+        "Menolak seluruh budaya asing",
+        "Menerima seluruhnya tanpa memilah",
+        "Memilah dengan ukuran nilai Pancasila dan tetap melestarikan budaya sendiri",
+        "Mengikuti budaya yang paling banyak dianut",
+        "Membiarkannya karena tidak dapat dicegah"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Nasionalisme tidak berarti menutup diri. Yang dituntut adalah kemampuan memilah dengan ukuran nilai sendiri sambil tetap melestarikan budaya bangsa."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dasar ASN yang berarti bertanggung jawab atas kepercayaan yang diberikan adalah",
+      "options": [
+        "Berorientasi pelayanan",
+        "Akuntabel",
+        "Kompeten",
+        "Harmonis",
+        "Loyal"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Akuntabel berarti melaksanakan tugas dengan jujur, bertanggung jawab, cermat, serta disiplin dan berintegritas tinggi atas kepercayaan yang diberikan."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dasar ASN yang berarti terus belajar dan mengembangkan kapabilitas adalah",
+      "options": [
+        "Kompeten",
+        "Adaptif",
+        "Kolaboratif",
+        "Harmonis",
+        "Akuntabel"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kompeten berarti terus belajar dan mengembangkan kemampuan agar dapat menjalankan tugas dengan kualitas terbaik."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pegawai mengetahui atasannya memerintahkan sesuatu yang melanggar aturan. Tindakan yang paling sesuai nilai integritas adalah",
+      "options": [
+        "Melaksanakannya karena perintah atasan",
+        "Menyampaikan keberatan disertai dasar aturannya melalui saluran yang tersedia",
+        "Menolak tanpa penjelasan apa pun",
+        "Menceritakannya kepada rekan kerja",
+        "Melaksanakannya sambil menyimpan bukti"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Integritas menuntut keberanian menyampaikan keberatan disertai dasar aturan, bukan sekadar menolak atau mengikuti. Melaksanakan sambil menyimpan bukti tetap menjadikan pegawai itu pelaku pelanggarannya."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perbuatan memperkaya diri sendiri atau orang lain yang merugikan keuangan negara termasuk",
+      "options": [
+        "Pelanggaran disiplin ringan",
+        "Tindak pidana korupsi",
+        "Pelanggaran kode etik",
+        "Pelanggaran administratif",
+        "Kelalaian biasa"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Memperkaya diri atau orang lain yang merugikan keuangan negara adalah salah satu bentuk pokok tindak pidana korupsi yang diatur undang-undang."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tujuan utama pelaporan gratifikasi kepada KPK adalah",
+      "options": [
+        "Menambah penghasilan negara",
+        "Memutus hubungan antara pemberian dan keputusan jabatan penerimanya",
+        "Memberi penghargaan kepada pelapor",
+        "Mencatat kekayaan pegawai",
+        "Mengganti kewajiban menyampaikan LHKPN"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pelaporan memutus kaitan antara pemberian dengan keputusan jabatan, sehingga penerimanya terbebas dari ancaman pidana sekaligus terjaga kemandiriannya."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pegawai menggunakan kendaraan dinas untuk keperluan keluarga pada hari libur. Perbuatan itu termasuk",
+      "options": [
+        "Hal yang wajar karena di luar jam kerja",
+        "Penyalahgunaan fasilitas negara",
+        "Hak pegawai yang memegang kendaraan dinas",
+        "Pelanggaran yang tidak perlu dilaporkan",
+        "Kelalaian administratif biasa"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Fasilitas negara disediakan untuk kepentingan kedinasan, sehingga pemakaian untuk keperluan pribadi tetap termasuk penyalahgunaan meski terjadi di luar jam kerja."
     }
   ]
 }

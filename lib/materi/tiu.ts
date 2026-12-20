@@ -3,6 +3,8 @@ import { TIU_PERSEN, TIU_SILOGISME } from "./tambahan-3.ts";
 import { TIU_GEOMETRI, TIU_HIMPUNAN } from "./tambahan-5.ts";
 import { TIU_FIGURAL } from "./tambahan-6.ts";
 import { TIU_ANALITIS, TIU_KUANTITATIF } from "./tambahan-7.ts";
+import { TIU_ALJABAR, TIU_KECEPATAN } from "./tambahan-8.ts";
+import { TIU_FPBKPK, TIU_TABEL } from "./tambahan-10.ts";
 import type { Modul } from "./types.ts";
 
 export const TIU: Modul = {
@@ -119,6 +121,10 @@ export const TIU: Modul = {
     },
     TIU_HITUNG,
     TIU_PERSEN,
+    TIU_FPBKPK,
+    TIU_ALJABAR,
+    TIU_TABEL,
+    TIU_KECEPATAN,
     TIU_KUANTITATIF,
     TIU_GEOMETRI,
     TIU_HIMPUNAN,

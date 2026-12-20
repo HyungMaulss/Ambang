@@ -1,5 +1,7 @@
 import { TKP_KARAKTER } from "./tambahan-2.ts";
 import { TKP_NETRALITAS, TKP_TEKANAN } from "./tambahan-4.ts";
+import { TKP_INISIATIF, TKP_WAKTU } from "./tambahan-9.ts";
+import { TKP_KEPUTUSAN, TKP_KOMUNIKASI } from "./tambahan-11.ts";
 import { TKP_PIMPIN } from "./tambahan-5.ts";
 import type { Bagian, Modul } from "./types.ts";
 
@@ -237,6 +239,10 @@ export const TKP: Modul = {
       ],
       rujukan: ["Kisi-kisi SKD CPNS: karakteristik pribadi (anti radikalisme)", "UUD NRI Tahun 1945"],
     },
+    TKP_KOMUNIKASI,
+    TKP_KEPUTUSAN,
+    TKP_WAKTU,
+    TKP_INISIATIF,
     TKP_PIMPIN,
     TKP_TEKANAN,
     TKP_NETRALITAS,
