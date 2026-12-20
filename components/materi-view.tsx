@@ -268,7 +268,7 @@ function ContohSoal({ c, n }: { c: Contoh; n: number }) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 md:p-5">
       <p className="text-[13px] font-medium text-muted">Contoh {n}</p>
-      <p className="text-[17px] leading-[1.55] font-medium [text-wrap:pretty]">{c.soal}</p>
+      <p className="text-[17px] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line">{c.soal}</p>
       <div className="flex flex-col gap-1.5" role="group" aria-label={`Pilihan contoh ${n}`}>
         {c.opsi.map((o, i) => {
           const isKey = c.bobot ? c.bobot[i] === max : c.kunci === i;

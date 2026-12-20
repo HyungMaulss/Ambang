@@ -1301,6 +1301,594 @@
         0
       ],
       "explanation": "Bentuk baku adalah risiko, izin, dan jadwal. Penulisan resiko, ijin, serta jadual tidak sesuai kaidah penyerapan yang berlaku."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Sidang pertama BPUPKI pada 29 Mei sampai 1 Juni 1945 membahas",
+      "options": [
+        "Rancangan undang-undang dasar",
+        "Dasar negara Indonesia merdeka",
+        "Pembentukan kabinet pertama",
+        "Pembagian wilayah provinsi",
+        "Pengangkatan presiden dan wakil presiden"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sidang pertama BPUPKI khusus membahas dasar negara, dan di sanalah Soekarno menyampaikan gagasan Pancasila pada 1 Juni 1945. Rancangan undang-undang dasar baru dibahas pada sidang kedua, 10 sampai 17 Juli 1945."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rumusan sila pertama dalam Piagam Jakarta diubah menjadi Ketuhanan Yang Maha Esa pada",
+      "options": [
+        "22 Juni 1945",
+        "1 Juni 1945",
+        "17 Agustus 1945",
+        "18 Agustus 1945",
+        "7 Agustus 1945"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Perubahan itu disepakati dalam sidang PPKI 18 Agustus 1945, sehari setelah proklamasi, demi menjaga persatuan wilayah timur Indonesia. Piagam Jakarta sendiri disahkan 22 Juni 1945."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Undang-Undang Dasar 1945 telah mengalami amandemen sebanyak",
+      "options": [
+        "Dua kali",
+        "Tiga kali",
+        "Empat kali",
+        "Lima kali",
+        "Enam kali"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Amandemen berlangsung empat kali berturut-turut pada 1999, 2000, 2001, dan 2002. Perubahan itu antara lain melahirkan DPD, Mahkamah Konstitusi, dan pemilihan presiden secara langsung."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Semboyan Bhinneka Tunggal Ika berasal dari kitab",
+      "options": [
+        "Negarakertagama",
+        "Sutasoma",
+        "Pararaton",
+        "Arjunawiwaha",
+        "Bharatayudha"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Semboyan itu terdapat dalam Kakawin Sutasoma karya Mpu Tantular dari masa Majapahit. Negarakertagama, karya Mpu Prapanca, memuat uraian wilayah Majapahit, bukan semboyan ini."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang berwenang menguji undang-undang terhadap Undang-Undang Dasar adalah",
+      "options": [
+        "Mahkamah Agung",
+        "Mahkamah Konstitusi",
+        "Komisi Yudisial",
+        "Badan Pemeriksa Keuangan",
+        "Dewan Perwakilan Rakyat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengujian undang-undang terhadap UUD adalah wewenang Mahkamah Konstitusi. Mahkamah Agung menguji peraturan di bawah undang-undang terhadap undang-undang, dan keduanya sering tertukar di soal."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tujuan negara Indonesia sebagaimana tercantum dalam Pembukaan UUD 1945 terdapat pada",
+      "options": [
+        "Alinea pertama",
+        "Alinea kedua",
+        "Alinea ketiga",
+        "Alinea keempat",
+        "Pasal 1 ayat 1"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Alinea keempat memuat tujuan negara sekaligus dasar negara. Alinea pertama berisi pernyataan bahwa kemerdekaan adalah hak segala bangsa, dan alinea ketiga memuat pernyataan kemerdekaan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Kongres Pemuda II pada 28 Oktober 1928 menghasilkan",
+      "options": [
+        "Sumpah Pemuda",
+        "Proklamasi kemerdekaan",
+        "Piagam Jakarta",
+        "Dekrit Presiden",
+        "Petisi Sutardjo"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kongres Pemuda II melahirkan Sumpah Pemuda dengan ikrar satu tanah air, satu bangsa, dan satu bahasa. Pada kesempatan itu pula lagu Indonesia Raya pertama kali diperdengarkan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Hari Kebangkitan Nasional diperingati setiap tanggal",
+      "options": [
+        "20 Mei",
+        "28 Oktober",
+        "10 November",
+        "1 Juni",
+        "17 Agustus"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tanggal itu merujuk pada berdirinya Budi Utomo pada 20 Mei 1908, organisasi pertama yang bercorak nasional modern. Tanggal 28 Oktober adalah Hari Sumpah Pemuda dan 10 November Hari Pahlawan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Pencipta lagu kebangsaan Indonesia Raya adalah",
+      "options": [
+        "Wage Rudolf Supratman",
+        "Ismail Marzuki",
+        "Kusbini",
+        "Cornel Simanjuntak",
+        "Ibu Sud"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Wage Rudolf Supratman menciptakan Indonesia Raya dan memperdengarkannya pertama kali pada Kongres Pemuda II tahun 1928. Komponis lain pada daftar ini menciptakan lagu perjuangan, tetapi bukan lagu kebangsaan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hari Pahlawan 10 November memperingati peristiwa",
+      "options": [
+        "Pertempuran Surabaya",
+        "Serangan Umum 1 Maret",
+        "Bandung Lautan Api",
+        "Peristiwa Rengasdengklok",
+        "Pertempuran Ambarawa"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tanggal itu memperingati pertempuran besar di Surabaya pada 1945 melawan pasukan Sekutu. Serangan Umum 1 Maret terjadi di Yogyakarta pada 1949 dan diperingati terpisah."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Organisasi yang dipandang sebagai pelopor pergerakan nasional modern di Indonesia adalah",
+      "options": [
+        "Sarekat Islam",
+        "Budi Utomo",
+        "Indische Partij",
+        "Perhimpunan Indonesia",
+        "Taman Siswa"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Budi Utomo berdiri pada 1908 dan menjadi organisasi pertama dengan susunan pengurus serta tujuan yang tertata secara modern. Organisasi lain pada daftar ini berdiri sesudahnya."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sikap yang paling mencerminkan nasionalisme dalam kehidupan sehari-hari adalah",
+      "options": [
+        "Menolak seluruh produk dari luar negeri",
+        "Memakai produk dalam negeri dan menghargai budaya daerah lain",
+        "Membanggakan daerah sendiri di atas daerah lain",
+        "Mengikuti setiap unjuk rasa yang ada",
+        "Menghafal seluruh lagu nasional"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nasionalisme yang sehat menumbuhkan kebanggaan tanpa merendahkan pihak lain. Menolak seluruh produk luar negeri dan membanggakan daerah sendiri di atas daerah lain justru mengarah pada sikap tertutup dan kedaerahan."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penerimaan gratifikasi oleh penyelenggara negara wajib dilaporkan kepada KPK paling lambat",
+      "options": [
+        "7 hari kerja",
+        "14 hari kerja",
+        "30 hari kerja",
+        "60 hari kerja",
+        "90 hari kerja"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Batas waktunya 30 hari kerja sejak gratifikasi diterima. Laporan yang disampaikan dalam tenggat itu membebaskan penerimanya dari ancaman pidana penerimaan gratifikasi."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Benturan kepentingan terjadi ketika",
+      "options": [
+        "Pegawai memiliki pekerjaan sampingan di luar jam kerja",
+        "Kepentingan pribadi pegawai berpotensi memengaruhi keputusan jabatannya",
+        "Pegawai berbeda pendapat dengan atasannya",
+        "Pegawai menerima gaji dari lebih dari satu sumber",
+        "Pegawai berasal dari daerah yang sama dengan rekan kerjanya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Inti benturan kepentingan adalah adanya kepentingan pribadi yang dapat memengaruhi keputusan jabatan, meski keputusannya belum tentu salah. Perbedaan pendapat dan kesamaan asal daerah bukan benturan kepentingan."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 1,
+      "body": "LHKPN yang wajib disampaikan penyelenggara negara adalah laporan mengenai",
+      "options": [
+        "Kinerja tahunan",
+        "Harta kekayaan",
+        "Kehadiran kerja",
+        "Penggunaan anggaran",
+        "Kegiatan perjalanan dinas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "LHKPN adalah Laporan Harta Kekayaan Penyelenggara Negara, yang memuat harta dan utang penyelenggara negara beserta keluarganya. Laporan itu dipakai untuk memantau kewajaran pertambahan harta selama menjabat."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Anda menjadi panitia pengadaan dan salah satu peserta lelang adalah perusahaan milik saudara kandung Anda. Tindakan yang tepat adalah",
+      "options": [
+        "Melanjutkan tugas karena merasa mampu bersikap adil",
+        "Menyatakan adanya benturan kepentingan dan mengundurkan diri dari kepanitiaan",
+        "Meminta saudara Anda menarik penawarannya",
+        "Menilai penawaran itu lebih ketat dari yang lain",
+        "Menyerahkan penilaian penawaran itu kepada rekan tanpa memberi tahu siapa pun"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Benturan kepentingan diukur dari adanya potensi pengaruh, bukan dari keyakinan diri bahwa kita mampu adil. Menyatakannya secara terbuka dan mundur dari kepanitiaan menjaga keabsahan hasil lelang."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perbuatan berikut yang termasuk tindak pidana korupsi menurut undang-undang adalah",
+      "options": [
+        "Terlambat menyerahkan laporan kegiatan",
+        "Menerima suap untuk memengaruhi keputusan jabatan",
+        "Menolak perintah atasan yang melanggar aturan",
+        "Mengambil cuti melebihi jatah tahunan",
+        "Bekerja tidak sesuai uraian tugas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Suap termasuk salah satu bentuk tindak pidana korupsi yang diatur tegas dalam undang-undang. Keterlambatan laporan dan kelebihan cuti adalah pelanggaran disiplin, bukan korupsi."
+    },
+    {
+      "category": "TWK-INT",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pegawai yang melaporkan dugaan kecurangan di lingkungan kerjanya berhak memperoleh",
+      "options": [
+        "Kenaikan pangkat istimewa",
+        "Perlindungan atas keselamatan dan kerahasiaan identitasnya",
+        "Bagian dari kerugian negara yang diselamatkan",
+        "Pembebasan dari tugas rutin",
+        "Jaminan bahwa laporannya pasti terbukti"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pelapor berhak atas perlindungan keselamatan dan kerahasiaan identitas agar berani melapor. Laporan tetap harus dibuktikan melalui pemeriksaan, sehingga jaminan bahwa laporan pasti terbukti tidak pernah diberikan."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Hak dan kewajiban setiap warga negara untuk ikut serta dalam upaya pembelaan negara diatur dalam",
+      "options": [
+        "Pasal 27 ayat (3) UUD 1945",
+        "Pasal 28 UUD 1945",
+        "Pasal 29 ayat (1) UUD 1945",
+        "Pasal 31 ayat (1) UUD 1945",
+        "Pasal 33 ayat (1) UUD 1945"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 27 ayat (3) menegaskan bahwa pembelaan negara adalah hak sekaligus kewajiban setiap warga negara. Pasal 30 melengkapinya dengan pengaturan pertahanan dan keamanan negara."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sishankamrata merupakan singkatan dari",
+      "options": [
+        "Sistem Pertahanan dan Keamanan Rakyat Semesta",
+        "Sistem Pertahanan Keamanan Rakyat Terpadu",
+        "Sistem Pengamanan Rakyat Semesta",
+        "Sistem Hankam Rakyat Nasional",
+        "Sistem Keamanan Rakyat Terpadu"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sishankamrata adalah Sistem Pertahanan dan Keamanan Rakyat Semesta, yang menempatkan seluruh rakyat sebagai kekuatan pendukung. TNI berkedudukan sebagai komponen utama."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Berikut ini yang bukan termasuk nilai dasar bela negara adalah",
+      "options": [
+        "Cinta tanah air",
+        "Sadar berbangsa dan bernegara",
+        "Setia pada Pancasila sebagai ideologi negara",
+        "Rela berkorban bagi bangsa dan negara",
+        "Menguasai persenjataan militer"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Nilai dasar bela negara meliputi cinta tanah air, kesadaran berbangsa dan bernegara, kesetiaan pada Pancasila, kerelaan berkorban, dan kemampuan awal bela negara. Kemampuan awal itu tidak berarti penguasaan persenjataan militer."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Berikut ini yang termasuk ancaman nonmiliter terhadap negara adalah",
+      "options": [
+        "Agresi bersenjata negara lain",
+        "Pelanggaran wilayah oleh kapal perang asing",
+        "Peredaran narkotika dan berita bohong",
+        "Pemberontakan bersenjata",
+        "Sabotase instalasi militer"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ancaman nonmiliter berwujud pada bidang ideologi, ekonomi, sosial budaya, dan teknologi informasi, termasuk peredaran narkotika serta berita bohong. Pilihan lain seluruhnya berbentuk kekuatan bersenjata."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam sistem pertahanan negara, kedudukan Tentara Nasional Indonesia adalah sebagai",
+      "options": [
+        "Komponen utama",
+        "Komponen cadangan",
+        "Komponen pendukung",
+        "Unsur pelengkap",
+        "Kekuatan bantuan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "TNI berkedudukan sebagai komponen utama pertahanan negara. Warga negara yang telah dilatih menjadi komponen cadangan, sedangkan sumber daya nasional lainnya menjadi komponen pendukung."
+    },
+    {
+      "category": "TWK-BELA",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Wujud bela negara yang paling sesuai bagi seorang pelajar adalah",
+      "options": [
+        "Mengikuti latihan kemiliteran",
+        "Belajar sungguh-sungguh dan menaati peraturan sekolah",
+        "Menjaga perbatasan negara",
+        "Mengikuti seluruh organisasi kemasyarakatan",
+        "Menghafal undang-undang pertahanan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bela negara tidak selalu berbentuk kegiatan militer. Bagi pelajar, bela negara diwujudkan melalui kesungguhan belajar dan ketaatan pada aturan, sesuai perannya saat ini."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan kata baku yang benar terdapat pada deret",
+      "options": [
+        "ijin, jadual, resiko",
+        "izin, jadwal, risiko",
+        "izin, jadual, resiko",
+        "ijin, jadwal, risiko",
+        "izin, jadwal, resiko"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bentuk bakunya adalah izin, jadwal, dan risiko. Ejaan ijin, jadual, dan resiko sering dipakai sehari-hari tetapi tidak baku."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kalimat berikut yang merupakan kalimat efektif adalah",
+      "options": [
+        "Para hadirin sekalian dipersilakan naik ke atas panggung",
+        "Hadirin dipersilakan naik ke panggung",
+        "Para hadirin dipersilakan naik ke atas panggung",
+        "Hadirin sekalian dipersilakan naik ke atas panggung",
+        "Para hadirin sekalian dipersilakan naik panggung"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kata hadirin sudah bermakna jamak, sehingga para dan sekalian menjadi berlebihan. Begitu pula naik sudah bermakna ke atas, sehingga ke atas tidak perlu ditulis lagi."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bacalah paragraf berikut.\n\nPenggunaan pupuk kimia secara berlebihan membuat tanah kehilangan unsur hara alaminya. Akibatnya petani harus menambah takaran pupuk setiap musim agar hasil panen tetap sama. Biaya produksi pun naik, sementara kesuburan tanah terus menurun.\n\nIde pokok paragraf tersebut adalah",
+      "options": [
+        "Cara menambah takaran pupuk setiap musim",
+        "Dampak pemakaian pupuk kimia berlebihan terhadap tanah",
+        "Besarnya biaya produksi pertanian",
+        "Jumlah hasil panen petani",
+        "Jenis unsur hara dalam tanah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kalimat pertama memuat gagasan utamanya, dan kalimat berikutnya menjelaskan akibat yang ditimbulkan. Biaya produksi dan takaran pupuk adalah rincian pendukung, bukan ide pokok."
+    },
+    {
+      "category": "TWK-BHS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulisan gabungan kata yang benar terdapat pada",
+      "options": [
+        "Tanggungjawab dan kerjasama",
+        "Tanggung jawab dan kerja sama",
+        "Tanggungjawab dan kerja sama",
+        "Tanggung jawab dan kerjasama",
+        "Tanggung-jawab dan kerja-sama"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tanggung jawab dan kerja sama ditulis terpisah karena keduanya gabungan kata biasa. Penulisan serangkai hanya berlaku bila mendapat awalan dan akhiran sekaligus, seperti pertanggungjawaban dan kerjasamakan."
     }
   ]
 }

@@ -1952,6 +1952,384 @@
         0
       ],
       "explanation": "Deret ini berselang-seling antara bilangan genap yang bertambah dua dan huruf yang melompat satu: A, C, E. Setelah 6 dan E menyusul 8 lalu G."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Perhatikan deret gambar berikut.\n\n○○○○   ●○○○   ●●○○   …\n\nGambar yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "●●●○",
+        "●●○○",
+        "●○○○",
+        "●●●●",
+        "○○○●"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Banyaknya lingkaran hitam bertambah satu pada tiap langkah: nol, satu, dua, lalu tiga. Jumlah seluruh lingkaran tetap empat."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n↑   →   ↓   …\n\nGambar berikutnya adalah",
+      "options": [
+        "←",
+        "↑",
+        "→",
+        "↓",
+        "↕"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tiap langkah anak panah berputar 90 derajat searah jarum jam. Setelah menunjuk ke bawah, berikutnya menunjuk ke kiri."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Perhatikan deret berikut.\n\n△   △△   △△△   …\n\nGambar berikutnya adalah",
+      "options": [
+        "△△△△",
+        "△△",
+        "△",
+        "△△△△△",
+        "▲△△"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlah segitiga bertambah satu pada tiap langkah, sehingga setelah tiga menjadi empat. Bentuk dan warnanya tidak berubah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n●○   ○●   ●○   …\n\nGambar berikutnya adalah",
+      "options": [
+        "○●",
+        "●○",
+        "●●",
+        "○○",
+        "○●○"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Posisi lingkaran hitam berpindah bergantian antara kiri dan kanan. Setelah berada di kiri, berikutnya kembali ke kanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "○●  :  ●○   =   □■  :  …",
+      "options": [
+        "■□",
+        "□■",
+        "■■",
+        "□□",
+        "□■□"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah menukar posisi kedua bentuk. Karena □■ ditukar, hasilnya ■□."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "△  :  △△   =   ○  :  …",
+      "options": [
+        "○○",
+        "○",
+        "○○○",
+        "●●",
+        "○●"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya menggandakan bentuk menjadi dua. Satu segitiga menjadi dua segitiga, maka satu lingkaran menjadi dua lingkaran."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "■□□  :  □□■   =   ●○○  :  …",
+      "options": [
+        "○○●",
+        "●○○",
+        "○●○",
+        "●●○",
+        "○○○"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Urutannya dibalik dari belakang ke depan. Bentuk yang semula di kiri berpindah ke kanan tanpa mengubah jumlahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat ketiga bentuk tepat satu kali.\n\n○  ●  ◆\n●  ◆  ○\n◆  ○  ?\n\nBentuk yang tepat menggantikan tanda tanya adalah",
+      "options": [
+        "●",
+        "○",
+        "◆",
+        "□",
+        "△"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Baris ketiga sudah memuat ◆ dan ○, sehingga yang kurang adalah ●. Kolom ketiga pun sudah memuat ◆ dan ○, dan keduanya menunjuk jawaban yang sama."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan matriks berikut.\n\n○    ○○   ○○○\n●    ●●   ●●●\n△    △△   ?\n\nGambar yang tepat menggantikan tanda tanya adalah",
+      "options": [
+        "△△△",
+        "△",
+        "△△",
+        "△△△△",
+        "○○○"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pada tiap baris, jumlah bentuk bertambah satu dari kiri ke kanan. Baris ketiga memakai segitiga, sehingga kolom ketiga berisi tiga segitiga."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Manakah yang tidak sekelompok dengan yang lain?\n\n●●○○   ○○●●   ●○●○   ○●○●   ●●●○",
+      "options": [
+        "●●○○",
+        "○○●●",
+        "●○●○",
+        "○●○●",
+        "●●●○"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Empat gambar pertama memuat dua lingkaran hitam dan dua lingkaran putih. Gambar terakhir memuat tiga hitam dan satu putih."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut.\n\n↑   →\n↓   ?\n\nAnak panah yang tepat menggantikan tanda tanya adalah",
+      "options": [
+        "←",
+        "→",
+        "↑",
+        "↓",
+        "↕"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pada kolom pertama, anak panah bawah adalah pemutaran 180 derajat dari anak panah atas. Pola yang sama berlaku di kolom kedua, sehingga → menjadi ←."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret berikut.\n\n○   ●   ○○   ●●   ○○○   …\n\nGambar berikutnya adalah",
+      "options": [
+        "●●●",
+        "○○○○",
+        "●●",
+        "○○○",
+        "●"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Warna berselang-seling putih lalu hitam, sedangkan jumlahnya bertambah satu setiap dua langkah. Setelah tiga lingkaran putih menyusul tiga lingkaran hitam."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "■■■■  :  ■■   =   ●●●●●●  :  …",
+      "options": [
+        "●●●",
+        "●●",
+        "●●●●",
+        "●",
+        "●●●●●"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlah bentuk pada ruas kanan adalah setengah dari ruas kiri. Setengah dari enam lingkaran adalah tiga lingkaran."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n●○○○   ○●○○   ○○●○   …\n\nGambar berikutnya adalah",
+      "options": [
+        "○○○●",
+        "●○○○",
+        "○●○○",
+        "○○●○",
+        "●●○○"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Lingkaran hitam bergeser satu tempat ke kanan pada tiap langkah. Setelah berada di posisi ketiga, berikutnya di posisi keempat."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Perhatikan matriks berikut. Jumlah lingkaran hitam bertambah satu pada tiap baris.\n\n●○○\n●●○\n?\n\nGambar yang tepat menggantikan tanda tanya adalah",
+      "options": [
+        "●●●",
+        "●○○",
+        "●●○",
+        "○○○",
+        "●●●●"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Baris pertama memuat satu lingkaran hitam dan baris kedua dua, sehingga baris ketiga memuat tiga. Jumlah seluruh lingkaran tetap tiga."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "△  :  △○   =   □  :  …",
+      "options": [
+        "□○",
+        "○□",
+        "□□",
+        "□△",
+        "○○"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya adalah menambahkan satu lingkaran putih di sebelah kanan bentuk semula. Bentuk awalnya tetap berada di depan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n→   ↓   ←   …\n\nAnak panah berikutnya adalah",
+      "options": [
+        "↑",
+        "→",
+        "↓",
+        "←",
+        "↕"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Arah berputar 90 derajat searah jarum jam pada tiap langkah: kanan, bawah, kiri, lalu atas."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Manakah yang tidak sekelompok dengan yang lain?\n\n△△   ○○   □□   ●●   △○",
+      "options": [
+        "△△",
+        "○○",
+        "□□",
+        "●●",
+        "△○"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Empat kelompok pertama terdiri atas dua bentuk yang sama persis. Kelompok terakhir memuat dua bentuk yang berbeda."
     }
   ]
 }

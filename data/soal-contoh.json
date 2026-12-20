@@ -86,6 +86,12 @@
       "tooltip_text": "Silogisme dan penalaran analitis."
     },
     {
+      "id": "TIU-FIG",
+      "parent_id": "TIU",
+      "name": "Figural",
+      "tooltip_text": "Pola gambar: deret, analogi, dan matriks."
+    },
+    {
       "id": "TKP",
       "parent_id": null,
       "name": "Tes Karakteristik Pribadi",

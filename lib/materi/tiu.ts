@@ -1,6 +1,7 @@
 import { TIU_HITUNG } from "./tambahan.ts";
 import { TIU_PERSEN, TIU_SILOGISME } from "./tambahan-3.ts";
 import { TIU_GEOMETRI, TIU_HIMPUNAN } from "./tambahan-5.ts";
+import { TIU_FIGURAL } from "./tambahan-6.ts";
 import type { Modul } from "./types.ts";
 
 export const TIU: Modul = {
@@ -119,6 +120,7 @@ export const TIU: Modul = {
     TIU_PERSEN,
     TIU_GEOMETRI,
     TIU_HIMPUNAN,
+    TIU_FIGURAL,
     TIU_SILOGISME,
     {
       id: "TIU-LOG",
