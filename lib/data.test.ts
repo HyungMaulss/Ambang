@@ -7,7 +7,7 @@ import { normalizeFormula } from "./excel-formula.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
 const seed = read("soal-contoh.json");
-const questions = ["soal-twk.json", "soal-tiu.json", "soal-tkp.json", "soal-psi.json"].flatMap((f) => read(f).questions);
+const questions = ["soal-twk.json", "soal-tiu.json", "soal-tkp.json", "soal-psi.json", "soal-skb.json"].flatMap((f) => read(f).questions);
 const parent = Object.fromEntries(seed.categories.map((c: { id: string; parent_id: string | null }) => [c.id, c.parent_id ?? c.id]));
 
 test("bank soal: setiap soal valid dan cukup untuk satu tryout penuh", () => {

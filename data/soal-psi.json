@@ -1952,6 +1952,951 @@
         0
       ],
       "explanation": "Tiap suku dibagi dua, sehingga setelah 8 adalah 4. Deret menurun berupa pembagian sering dikira pengurangan tetap, dan pilihan hasil pengurangan memang disediakan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 7, 14, 28, 56, … adalah",
+      "options": [
+        "96",
+        "102",
+        "112",
+        "118",
+        "124"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Setiap suku dikali dua."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 100, 91, 83, 76, … adalah",
+      "options": [
+        "68",
+        "69",
+        "70",
+        "71",
+        "72"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Selisihnya mengecil satu demi satu: 9, 8, 7, lalu 6."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 2, 5, 11, 23, … adalah",
+      "options": [
+        "35",
+        "41",
+        "45",
+        "47",
+        "51"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Setiap suku dikali dua lalu ditambah satu."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 4, 9, 16, 25, … adalah",
+      "options": [
+        "30",
+        "34",
+        "36",
+        "42",
+        "49"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Deret kuadrat berurutan: dua, tiga, empat, lima, lalu enam."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 1, 3, 7, 15, 31, … adalah",
+      "options": [
+        "47",
+        "55",
+        "61",
+        "63",
+        "65"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Setiap suku dikali dua lalu ditambah satu, atau selisihnya berlipat dua: 2, 4, 8, 16, 32."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 3, 8, 15, 24, 35, … adalah",
+      "options": [
+        "42",
+        "44",
+        "46",
+        "48",
+        "50"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Selisihnya bertambah dua: 5, 7, 9, 11, lalu 13."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 120, 60, 20, 5, … adalah",
+      "options": [
+        "0.5",
+        "1",
+        "1.5",
+        "2",
+        "2.5"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pembaginya bertambah satu: dibagi 2, dibagi 3, dibagi 4, lalu dibagi 5."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 5, 7, 12, 19, 31, … adalah",
+      "options": [
+        "44",
+        "46",
+        "50",
+        "52",
+        "56"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Setiap suku adalah jumlah dua suku sebelumnya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 11, 22, 33, 44, … adalah",
+      "options": [
+        "50",
+        "52",
+        "54",
+        "55",
+        "56"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Setiap suku bertambah sebelas."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 9, 18, 16, 32, 30, … adalah",
+      "options": [
+        "58",
+        "60",
+        "62",
+        "64",
+        "66"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Polanya selang-seling: dikali dua, lalu dikurangi dua."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret 81, 64, 49, 36, … adalah",
+      "options": [
+        "20",
+        "23",
+        "25",
+        "27",
+        "29"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Deret kuadrat menurun: sembilan, delapan, tujuh, enam, lalu lima."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret 3, 9, 27, 81, … adalah",
+      "options": [
+        "162",
+        "216",
+        "243",
+        "256",
+        "324"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Setiap suku dikali tiga."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret huruf B, D, G, K, … adalah",
+      "options": [
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Lompatannya bertambah satu: dua, tiga, empat, lalu lima. Dari K bergeser lima huruf ke P."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lanjutan deret huruf A, C, E, G, … adalah",
+      "options": [
+        "H",
+        "I",
+        "J",
+        "K",
+        "L"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Setiap huruf melompat dua."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret huruf A, B, D, G, K, … adalah",
+      "options": [
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Lompatannya satu, dua, tiga, empat, lalu lima. Dari K bergeser lima huruf ke P."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lanjutan deret huruf Z, W, T, Q, … adalah",
+      "options": [
+        "M",
+        "N",
+        "O",
+        "P",
+        "L"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Setiap huruf mundur tiga: Z, W, T, Q, lalu N."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pada deret A1, C3, E5, G7, … pasangan berikutnya adalah",
+      "options": [
+        "H8",
+        "I9",
+        "J10",
+        "I8",
+        "H9"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Huruf melompat dua dan angka melompat dua, sehingga setelah G7 datang I9."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dokter berbanding pasien seperti guru berbanding",
+      "options": [
+        "Sekolah",
+        "Murid",
+        "Buku",
+        "Pelajaran",
+        "Kepala sekolah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya pemberi layanan dan penerima layanan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pensil berbanding kertas seperti kuas berbanding",
+      "options": [
+        "Cat",
+        "Kanvas",
+        "Pelukis",
+        "Warna",
+        "Gambar"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya alat tulis dan bidang yang ditulisi, bukan alat dan bahannya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Haus berbanding minum seperti lelah berbanding",
+      "options": [
+        "Bekerja",
+        "Istirahat",
+        "Sakit",
+        "Tidur siang",
+        "Lemas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya keadaan dan tindakan yang mengatasinya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kapal berbanding pelabuhan seperti pesawat berbanding",
+      "options": [
+        "Udara",
+        "Bandara",
+        "Pilot",
+        "Sayap",
+        "Penumpang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya kendaraan dan tempat berlabuhnya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Air berbanding es seperti uap berbanding",
+      "options": [
+        "Awan",
+        "Air",
+        "Panas",
+        "Embun",
+        "Hujan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya wujud gas dan wujud cair dari zat yang sama, sejalan dengan cair ke padat."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Panjang berbanding meter seperti berat berbanding",
+      "options": [
+        "Timbangan",
+        "Kilogram",
+        "Beban",
+        "Massa",
+        "Berat jenis"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya besaran dan satuannya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Gempa berbanding seismograf seperti suhu berbanding",
+      "options": [
+        "Panas",
+        "Termometer",
+        "Derajat",
+        "Celsius",
+        "Cuaca"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya gejala dan alat pengukurnya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Satu kata berikut tidak sekelompok dengan yang lain, yaitu",
+      "options": [
+        "Mawar",
+        "Melati",
+        "Anggrek",
+        "Cemara",
+        "Tulip"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Empat lainnya adalah bunga, sedangkan cemara adalah pohon."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dari lima bahan berikut, yang tidak sekelompok adalah",
+      "options": [
+        "Nikel",
+        "Tembaga",
+        "Timah",
+        "Karet",
+        "Besi"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Empat lainnya logam, sedangkan karet bukan."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dari lima bangun berikut, yang tidak sekelompok adalah",
+      "options": [
+        "Segitiga",
+        "Lingkaran",
+        "Persegi",
+        "Trapesium",
+        "Belah ketupat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Empat lainnya bangun bersisi lurus, sedangkan lingkaran tidak memiliki sisi."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Dari lima benda langit berikut, yang tidak sekelompok adalah",
+      "options": [
+        "Mars",
+        "Venus",
+        "Bulan",
+        "Merkurius",
+        "Saturnus"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Empat lainnya planet, sedangkan Bulan adalah satelit."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dari lima alat musik berikut, yang tidak sekelompok adalah",
+      "options": [
+        "Gitar",
+        "Biola",
+        "Harpa",
+        "Seruling",
+        "Kecapi"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Empat lainnya dimainkan dengan dawai, sedangkan seruling ditiup."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pasangan berikut yang isinya sama persis adalah",
+      "options": [
+        "4820371 — 4820317",
+        "9103846 — 9103846",
+        "5728194 — 5728149",
+        "6341927 — 6341972",
+        "7265038 — 7265083"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hanya pasangan kedua yang tiap angkanya sama pada urutan yang sama."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pasangan berikut yang isinya berbeda adalah",
+      "options": [
+        "AKB-2749 — AKB-2749",
+        "DPR-3018 — DPR-3018",
+        "BKN-5826 — BKN-5862",
+        "LAN-4703 — LAN-4703",
+        "MPR-1935 — MPR-1935"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Dua angka terakhir pada pasangan ketiga tertukar."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Dalam deretan 3 7 3 9 3 4 3 7 3 2 3 7, banyaknya angka 3 adalah",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Angka 3 muncul pada urutan ganjil sebanyak enam kali."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pegawai memeriksa 12 berkas dalam 18 menit. Dengan kecepatan sama, 30 berkas selesai dalam",
+      "options": [
+        "40 menit",
+        "42 menit",
+        "45 menit",
+        "48 menit",
+        "50 menit"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Satu berkas memakan 1,5 menit. Tiga puluh berkas memerlukan 45 menit."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima orang berdiri berjajar. Ari di sebelah kanan Beni. Citra di ujung kiri. Dani tepat di antara Beni dan Eka. Urutan dari kiri yang mungkin adalah",
+      "options": [
+        "Citra, Beni, Ari, Dani, Eka",
+        "Citra, Beni, Dani, Eka, Ari",
+        "Citra, Ari, Beni, Dani, Eka",
+        "Citra, Dani, Beni, Ari, Eka",
+        "Citra, Eka, Dani, Beni, Ari"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pada pilihan kedua Citra di ujung kiri, Dani tepat di antara Beni dan Eka, dan Ari berada di sebelah kanan Beni."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jika semua A adalah B dan tidak ada B yang C, maka",
+      "options": [
+        "Semua A adalah C",
+        "Tidak ada A yang C",
+        "Sebagian A adalah C",
+        "Semua C adalah A",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Karena seluruh A berada di dalam B dan B tidak beririsan dengan C, maka A pun tidak beririsan dengan C."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah kotak berisi 5 bola merah dan 3 bola putih. Peluang terambil bola putih dalam persen adalah",
+      "options": [
+        "25",
+        "30",
+        "37.5",
+        "40",
+        "45"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tiga dari delapan bola berwarna putih, sehingga peluangnya 37,5 persen."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada tes Kraepelin, hasil yang dianggap paling baik adalah grafik yang",
+      "options": [
+        "Menanjak tajam",
+        "Menurun tajam",
+        "Mendatar dan ajek",
+        "Naik turun tajam",
+        "Kosong di awal"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Grafik mendatar menunjukkan ketahanan dan ketetapan kerja. Naik turun tajam dibaca sebagai tidak stabil."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perbedaan pokok tes Pauli dan tes Kraepelin terletak pada",
+      "options": [
+        "Jenis angka yang dipakai",
+        "Arah pengerjaannya",
+        "Lama pengerjaan",
+        "Jumlah lembar",
+        "Alat tulis yang dipakai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kraepelin dikerjakan dari bawah ke atas per lajur, sedangkan Pauli dari atas ke bawah secara menerus."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada tes menggambar pohon, perintah umumnya adalah menggambar pohon yang",
+      "options": [
+        "Berbuah",
+        "Berkayu dan bercabang",
+        "Rindang",
+        "Tinggi",
+        "Berbunga"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pohon berkayu dan bercabang diminta agar strukturnya terbaca. Pohon seperti kelapa dan pisang tidak memenuhi perintah."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada tes Wartegg, peserta diminta",
+      "options": [
+        "Menyalin gambar yang diberikan",
+        "Melanjutkan delapan rangsang gambar menjadi gambar utuh",
+        "Menggambar orang",
+        "Mewarnai pola",
+        "Mengurutkan gambar"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Delapan kotak berisi rangsang kecil dilanjutkan menjadi gambar utuh, lalu peserta menyebutkan urutan pengerjaannya."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ciri khas tes Army Alpha adalah",
+      "options": [
+        "Soal dibacakan sekali dan tidak diulang",
+        "Waktu pengerjaan bebas",
+        "Jawaban boleh dikoreksi",
+        "Soal berupa hitungan panjang",
+        "Peserta boleh bertanya"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Instruksi dibacakan satu kali. Nomor yang terlewat harus direlakan agar nomor berikutnya tidak ikut hilang."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tes menggambar orang umumnya diminta disertai keterangan",
+      "options": [
+        "Nama dan alamat penggambar",
+        "Jenis kelamin, usia, dan pekerjaan orang yang digambar",
+        "Tanggal lahir penggambar",
+        "Nama tokoh terkenal",
+        "Lokasi gambar"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keterangan itu dipakai penguji untuk membaca kaitan antara gambar dan gambaran diri peserta."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam tes kepribadian berbentuk pernyataan, cara menjawab yang tepat adalah",
+      "options": [
+        "Memilih jawaban yang terlihat paling baik",
+        "Menjawab jujur dan ajek",
+        "Menjawab berbeda-beda agar tidak terbaca",
+        "Mengosongkan yang ragu",
+        "Memilih jawaban tengah pada semua nomor"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Alat ukur kepribadian memuat butir pembanding untuk menangkap jawaban yang dibuat-buat, sehingga kejujuran justru lebih aman."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam diskusi kelompok tanpa pemimpin, perilaku yang paling dinilai baik adalah",
+      "options": [
+        "Berbicara paling banyak",
+        "Mengajak peserta yang diam ikut berpendapat dan merangkum",
+        "Mempertahankan pendapat sampai akhir",
+        "Diam dan mendengarkan saja",
+        "Menyanggah setiap pendapat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penilaian diarahkan pada peran dalam kelompok, bukan pada jumlah bicara."
+    },
+    {
+      "category": "PSI-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jumlah soal yang tidak selesai dalam tes ketelitian berwaktu sebaiknya disikapi dengan",
+      "options": [
+        "Mengerjakan sisa soal setelah waktu habis",
+        "Menjaga ketepatan pada soal yang dikerjakan",
+        "Menebak seluruh sisa soal secepatnya",
+        "Melewati soal yang mudah",
+        "Mengulang dari awal"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nilai tes ketelitian dihitung dari ketepatan. Menebak asal menurunkan nilai lebih jauh daripada tidak menjawab."
     }
   ]
 }

@@ -21,4 +21,4 @@ export type SubMateri = {
   rujukan: string[];
 };
 
-export type Modul = { id: "TWK" | "TIU" | "TKP" | "PSI"; slug: string; judul: string; ringkas: string; subs: SubMateri[] };
+export type Modul = { id: "TWK" | "TIU" | "TKP" | "PSI" | "SKB"; slug: string; judul: string; ringkas: string; subs: SubMateri[] };

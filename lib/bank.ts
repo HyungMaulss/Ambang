@@ -40,6 +40,7 @@ const demoQuestions = () =>
     import("@/data/soal-tiu.json"),
     import("@/data/soal-tkp.json"),
     import("@/data/soal-psi.json"),
+    import("@/data/soal-skb.json"),
   ]).then((files) => files.flatMap((f) => f.default.questions as SeedQuestion[]).map(toQuestion)));
 
 const toQuestion = (q: SeedQuestion, i: number): Question => ({

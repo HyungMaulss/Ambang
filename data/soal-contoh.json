@@ -144,6 +144,30 @@
       "parent_id": "PSI",
       "name": "Psikotes Umum",
       "tooltip_text": "Klasifikasi, deret, penalaran cepat."
+    },
+    {
+      "id": "SKB",
+      "parent_id": null,
+      "name": "SKB",
+      "tooltip_text": "Seleksi Kompetensi Bidang: tahap setelah SKD."
+    },
+    {
+      "id": "SKB-UMUM",
+      "parent_id": "SKB",
+      "name": "Umum",
+      "tooltip_text": "Alur seleksi, bobot nilai, wawancara, dan tes lanjutan."
+    },
+    {
+      "id": "SKB-ASN",
+      "parent_id": "SKB",
+      "name": "Manajemen ASN",
+      "tooltip_text": "Jenis pegawai, jabatan, hak, disiplin, dan nilai dasar ASN."
+    },
+    {
+      "id": "SKB-TIK",
+      "parent_id": "SKB",
+      "name": "Substansi TIK",
+      "tooltip_text": "SPBE, jaringan, basis data, keamanan, dan hukum digital."
     }
   ]
 }

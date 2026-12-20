@@ -1,4 +1,5 @@
 import { PSI } from "./psi.ts";
+import { SKB } from "./skb.ts";
 import { CONTOH_EXTRA } from "./tambahan-2.ts";
 import { TIU } from "./tiu.ts";
 import { TKP } from "./tkp.ts";
@@ -8,7 +9,7 @@ import type { Modul, SubMateri } from "./types.ts";
 export type { Bagian, Contoh, Modul, SubMateri } from "./types.ts";
 
 // contoh soal tambahan digabung ke sub-materinya
-export const MODULES: Modul[] = [TWK, TIU, TKP, PSI].map((m) => ({
+export const MODULES: Modul[] = [TWK, TIU, TKP, PSI, SKB].map((m) => ({
   ...m,
   subs: m.subs.map((s) => ({ ...s, contoh: [...s.contoh, ...(CONTOH_EXTRA[s.id] ?? [])] })),
 }));

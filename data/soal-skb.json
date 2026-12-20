@@ -1,0 +1,2692 @@
+{
+  "questions": [
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Peserta yang berhak mengikuti SKB adalah yang memenuhi nilai ambang batas SKD dan masuk peringkat terbaik sebanyak",
+      "options": [
+        "Satu kali jumlah kebutuhan",
+        "Dua kali jumlah kebutuhan",
+        "Tiga kali jumlah kebutuhan",
+        "Lima kali jumlah kebutuhan",
+        "Seluruh peserta yang lulus ambang batas"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ketentuan yang dipakai berulang pada beberapa periode terakhir adalah paling banyak tiga kali jumlah kebutuhan jabatan."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Bobot nilai SKD dan SKB dalam penentuan nilai akhir seleksi CPNS adalah",
+      "options": [
+        "SKD 50 persen dan SKB 50 persen",
+        "SKD 40 persen dan SKB 60 persen",
+        "SKD 60 persen dan SKB 40 persen",
+        "SKD 30 persen dan SKB 70 persen",
+        "SKD 70 persen dan SKB 30 persen"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "SKB diberi bobot lebih besar karena menguji kemampuan yang langsung dipakai pada jabatan yang dilamar."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Nilai maksimal yang dapat diperoleh peserta pada SKB berbasis CAT adalah",
+      "options": [
+        "300",
+        "400",
+        "500",
+        "550",
+        "600"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "SKB CAT bernilai maksimal 500, sedangkan SKD bernilai maksimal 550. Keduanya diubah menjadi persen sebelum digabung."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta memperoleh nilai SKD 385 dan nilai SKB CAT 450. Nilai akhirnya adalah",
+      "options": [
+        "82",
+        "84",
+        "85",
+        "86",
+        "88"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Persentase SKD 385 dibagi 550 sama dengan 70, persentase SKB 450 dibagi 500 sama dengan 90. Nilai akhir 0,4 kali 70 ditambah 0,6 kali 90 sama dengan 28 ditambah 54, yaitu 82."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bila SKB terdiri atas beberapa jenis tes, bobot SKB berbasis CAT paling sedikit",
+      "options": [
+        "Seperempat dari nilai SKB",
+        "Sepertiga dari nilai SKB",
+        "Setengah dari nilai SKB",
+        "Dua pertiga dari nilai SKB",
+        "Seluruh nilai SKB"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "SKB CAT wajib diberi bobot paling sedikit lima puluh persen dari keseluruhan nilai SKB agar penilaian tetap terukur."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dua pelamar memperoleh nilai akhir yang sama. Urutan pembanding setelah nilai kumulatif SKD adalah",
+      "options": [
+        "TWK, TIU, TKP",
+        "TIU, TWK, TKP",
+        "TKP, TIU, TWK",
+        "TKP, TWK, TIU",
+        "TIU, TKP, TWK"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Urutannya TKP lebih dahulu, lalu TIU, lalu TWK. Indeks prestasi baru dipakai bila ketiganya masih sama."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Seleksi administrasi memeriksa",
+      "options": [
+        "Kemampuan dasar pelamar",
+        "Kesesuaian dokumen dengan syarat jabatan",
+        "Kesehatan jasmani pelamar",
+        "Kemampuan bidang pelamar",
+        "Riwayat pekerjaan pelamar"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tahap administrasi hanya memeriksa dokumen terhadap syarat yang diumumkan. Kemampuan baru diuji pada SKD dan SKB."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sanggahan atas hasil seleksi administrasi diajukan melalui",
+      "options": [
+        "Surel panitia instansi",
+        "Akun SSCASN pelamar",
+        "Kantor BKN terdekat",
+        "Media sosial resmi instansi",
+        "Surat tertulis bermeterai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Seluruh sanggahan diajukan lewat SSCASN dalam masa sanggah. Jalur lain tidak diproses."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pelamar salah mengunggah ijazah sehingga dinyatakan tidak memenuhi syarat. Sanggahan atas hal ini",
+      "options": [
+        "Diterima bila diajukan tepat waktu",
+        "Diterima bila disertai ijazah asli",
+        "Tidak diterima karena kesalahan ada pada pelamar",
+        "Diterima bila panitia menyetujui",
+        "Diterima setelah verifikasi ulang"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Masa sanggah hanya untuk kesalahan panitia. Kekeliruan pelamar sendiri tidak dapat diperbaiki setelah pendaftaran ditutup."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Dalam satu periode pengadaan, satu nomor induk kependudukan dapat dipakai mendaftar pada",
+      "options": [
+        "Satu instansi dan satu jabatan",
+        "Satu instansi dan dua jabatan",
+        "Dua instansi dan satu jabatan",
+        "Tiga instansi",
+        "Instansi mana pun"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Satu NIK terikat pada satu pilihan. Pilihan yang sudah dikirim tidak dapat diubah."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Gaji yang diterima CPNS sebelum diangkat menjadi PNS adalah",
+      "options": [
+        "Enam puluh persen gaji pokok",
+        "Tujuh puluh persen gaji pokok",
+        "Delapan puluh persen gaji pokok",
+        "Sembilan puluh persen gaji pokok",
+        "Seratus persen gaji pokok"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "CPNS menerima delapan puluh persen gaji pokok selama masa percobaan satu tahun."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pengangkatan CPNS menjadi PNS dilakukan setelah",
+      "options": [
+        "Masa percobaan berakhir dengan sendirinya",
+        "Lulus pelatihan dasar dan dinyatakan sehat jasmani dan rohani",
+        "Menerima surat keputusan penempatan",
+        "Menyelesaikan pemberkasan",
+        "Nomor induk pegawai terbit"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kelulusan pelatihan dasar dan keterangan sehat jasmani serta rohani menjadi syarat pengangkatan. NIP terbit lebih dahulu, pada awal masa CPNS."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Golongan ruang awal bagi CPNS lulusan sarjana strata satu adalah",
+      "options": [
+        "II/a",
+        "II/c",
+        "III/a",
+        "III/b",
+        "IV/a"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Lulusan diploma tiga mulai dari II/c, sarjana strata satu dan diploma empat mulai dari III/a, dan magister mulai dari III/b."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Dokumen yang menyatakan kesediaan ditempatkan di seluruh wilayah Indonesia ditandatangani pada tahap",
+      "options": [
+        "Pendaftaran",
+        "Setelah lulus SKD",
+        "Saat wawancara SKB",
+        "Saat pemberkasan",
+        "Setelah penetapan NIP"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Surat pernyataan itu termasuk berkas pendaftaran. Menariknya kembali saat wawancara menunjukkan ketidaksesuaian."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk SKB yang pelaksanaannya difasilitasi BKN dan paling umum dipakai instansi adalah",
+      "options": [
+        "Wawancara",
+        "SKB berbasis CAT",
+        "Praktik kerja",
+        "Tes kesehatan",
+        "Tes kesamaptaan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "SKB CAT memakai sarana yang sama dengan SKD sehingga paling mudah diselenggarakan secara serentak."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sumber materi yang paling tepat untuk menyiapkan SKB CAT adalah",
+      "options": [
+        "Kumpulan soal SKD tahun sebelumnya",
+        "Uraian tugas jabatan pada peraturan jabatan fungsional yang dilamar",
+        "Berita tentang instansi",
+        "Buku pengetahuan umum",
+        "Materi psikotes"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Soal SKB disusun dari tugas jabatan. Uraian tugas pada peraturan jabatan fungsional adalah peta materinya."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Aspek yang dinilai panel pada wawancara SKB antara lain",
+      "options": [
+        "Penampilan fisik",
+        "Integritas dan motivasi menjadi ASN",
+        "Jumlah pengalaman kerja",
+        "Nilai SKD",
+        "Asal daerah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Panel memakai lembar penilaian dengan aspek tetap, antara lain integritas, motivasi, pemahaman tugas, dan kemampuan berkomunikasi."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Menjawab pertanyaan wawancara dengan urutan keadaan, tugas, tindakan, dan hasil bertujuan agar jawaban",
+      "options": [
+        "Terdengar lebih panjang",
+        "Berisi bukti peristiwa, bukan pernyataan sifat",
+        "Sesuai dengan nilai instansi",
+        "Lebih cepat selesai",
+        "Terdengar rendah hati"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Panel menilai bukti. Urutan itu memastikan jawaban memuat peristiwa nyata dan akibatnya."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ditanya apa yang dilakukan bila atasan meminta melakukan hal yang menyalahi aturan, jawaban yang paling tepat adalah",
+      "options": [
+        "Mengikuti perintah demi menjaga hubungan kerja",
+        "Menolak dan menjelaskan dasar aturannya, lalu menawarkan jalan yang sah",
+        "Melaporkan langsung ke media",
+        "Mengikuti perintah lalu melaporkannya",
+        "Mengabaikan perintah tanpa menjelaskan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Integritas diukur dari kesediaan menolak yang salah sekaligus kemampuan menawarkan jalan keluar yang sah. Melapor ke media bukan langkah pertama."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Alasan melamar yang paling lemah dalam wawancara SKB adalah",
+      "options": [
+        "Ingin memakai keahlian pada tugas jabatan",
+        "Ingin memperbaiki layanan di bidang tertentu",
+        "Ingin pekerjaan yang tetap dan aman",
+        "Tertarik pada tugas instansi",
+        "Pernah magang di bidang yang sama"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Alasan rasa aman tidak berhubungan dengan tugas jabatan, sehingga tidak menambah nilai pada aspek motivasi."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tes kesamaptaan A pada umumnya mengukur",
+      "options": [
+        "Kekuatan otot lengan",
+        "Daya tahan lewat jarak tempuh lari dua belas menit",
+        "Kelenturan tubuh",
+        "Kecepatan lari seratus meter",
+        "Keseimbangan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Samapta A mengukur daya tahan. Gerakan kekuatan seperti angkat tubuh dan baring duduk termasuk samapta B."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Gerakan yang termasuk tes kesamaptaan B adalah",
+      "options": [
+        "Lari dua belas menit",
+        "Baring duduk dan angkat tubuh",
+        "Renang lima puluh meter",
+        "Jalan cepat",
+        "Lompat jauh"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Samapta B berisi rangkaian gerakan berkekuatan, antara lain angkat tubuh, baring duduk, angkat badan, dan lari membentuk angka delapan."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Dalam tes praktik pengolahan data, hal yang umumnya paling menentukan nilai adalah",
+      "options": [
+        "Kecepatan mengetik",
+        "Kebenaran dan ketelitian hasil",
+        "Jumlah rumus yang dipakai",
+        "Tampilan dokumen",
+        "Penggunaan pintasan papan ketik"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hasil yang salah tidak menjadi benar karena dikerjakan cepat. Ketelitian dinilai lebih tinggi."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil pemeriksaan kesehatan yang secara langsung menggugurkan pelamar adalah",
+      "options": [
+        "Tekanan darah sedikit di atas normal",
+        "Hasil pemeriksaan narkotika positif",
+        "Berat badan berlebih",
+        "Minus penglihatan ringan",
+        "Riwayat patah tulang yang sudah sembuh"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hasil narkotika positif menggugurkan. Keadaan lain dinilai menurut syarat khusus jabatan yang dilamar."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pelamar pada formasi khusus penyandang disabilitas dinilai berdasarkan",
+      "options": [
+        "Jenis disabilitasnya",
+        "Kemampuan menjalankan tugas jabatan",
+        "Tingkat keparahan disabilitas",
+        "Surat keterangan dokter saja",
+        "Rekomendasi organisasi disabilitas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penilaian diarahkan pada kemampuan menjalankan tugas jabatan, bukan pada jenis atau tingkat disabilitas."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pelamar yang dinyatakan lulus akhir lalu mengundurkan diri umumnya dikenai",
+      "options": [
+        "Denda administratif",
+        "Sanksi tidak boleh melamar pada periode berikutnya",
+        "Pencabutan ijazah",
+        "Teguran tertulis",
+        "Tidak ada sanksi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sanksi berupa larangan melamar pada periode berikutnya diatur dalam pengumuman instansi untuk menjaga kepastian pengisian formasi."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Pemeriksaan berkas asli dan pengisian data usul penetapan NIP dilakukan pada tahap",
+      "options": [
+        "Pendaftaran",
+        "Seleksi administrasi",
+        "Setelah pengumuman kelulusan akhir",
+        "Sebelum SKB",
+        "Setelah pelatihan dasar"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pemberkasan dilakukan setelah kelulusan akhir diumumkan, lalu usul penetapan NIP disampaikan ke BKN."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hal berikut yang paling sering menggugurkan pelamar pada seleksi administrasi adalah",
+      "options": [
+        "Nilai indeks prestasi tepat di batas minimal",
+        "Nama jurusan pada ijazah berbeda dengan yang tercantum di pengumuman",
+        "Usia mendekati batas maksimal",
+        "Pengalaman kerja yang singkat",
+        "Alamat berbeda dengan domisili"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kesesuaian nama program studi diperiksa secara harfiah. Perbedaan satu kata saja sudah cukup untuk dinyatakan tidak memenuhi syarat."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pengumuman yang mengikat pelamar mengenai syarat dan bentuk SKB adalah",
+      "options": [
+        "Pengumuman periode sebelumnya",
+        "Pengumuman resmi instansi pada periode berjalan",
+        "Keterangan di media sosial",
+        "Panduan dari lembaga bimbingan belajar",
+        "Keterangan lisan panitia"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hanya pengumuman resmi periode berjalan yang mengikat. Ketentuan dapat berubah tiap tahun."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta memperoleh nilai SKD 495 dan SKB CAT 350. Nilai akhirnya adalah",
+      "options": [
+        "78",
+        "80",
+        "82",
+        "84",
+        "86"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Persentase SKD 495 dibagi 550 sama dengan 90, persentase SKB 350 dibagi 500 sama dengan 70. Nilai akhir 0,4 kali 90 ditambah 0,6 kali 70 sama dengan 36 ditambah 42, yaitu 78."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Peserta A memperoleh SKD 440 dan SKB 300, peserta B memperoleh SKD 330 dan SKB 450. Kesimpulan yang benar adalah",
+      "options": [
+        "Peserta A unggul karena SKD lebih tinggi",
+        "Peserta B unggul karena bobot SKB lebih besar",
+        "Keduanya memperoleh nilai akhir sama",
+        "Peserta A unggul karena selisih SKD lebih besar",
+        "Tidak dapat dihitung"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nilai akhir A sama dengan 0,4 kali 80 ditambah 0,6 kali 60, yaitu 68. Nilai akhir B sama dengan 0,4 kali 60 ditambah 0,6 kali 90, yaitu 78. B unggul meski SKD-nya jauh lebih rendah."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pelatihan dasar bagi CPNS bertujuan",
+      "options": [
+        "Menguji ulang kemampuan dasar",
+        "Membentuk sikap dan kompetensi dasar sebagai ASN",
+        "Menentukan penempatan unit kerja",
+        "Menentukan golongan ruang",
+        "Menggantikan masa percobaan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pelatihan dasar membentuk sikap perilaku dan kompetensi dasar. Kelulusannya menjadi syarat pengangkatan menjadi PNS."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Tes yang dipakai untuk mengukur kesesuaian kepribadian dengan tuntutan jabatan pada sebagian instansi adalah",
+      "options": [
+        "Tes kesamaptaan",
+        "Tes psikologi lanjutan",
+        "Tes kesehatan",
+        "Praktik kerja",
+        "Uji bahasa asing"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tes psikologi lanjutan dipakai untuk jabatan yang menuntut ketahanan tekanan atau pengambilan keputusan cepat."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta yang tidak hadir pada jadwal SKB yang telah ditetapkan",
+      "options": [
+        "Dapat mengikuti jadwal susulan atas permintaan sendiri",
+        "Dinyatakan gugur",
+        "Dinilai berdasarkan SKD saja",
+        "Digantikan peserta peringkat berikutnya tanpa diumumkan",
+        "Dapat mengikuti SKB di instansi lain"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ketidakhadiran pada jadwal yang ditetapkan menggugurkan, kecuali jadwal susulan memang disediakan panitia untuk alasan tertentu."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam wawancara, menjelekkan tempat kerja sebelumnya menurunkan nilai pada aspek",
+      "options": [
+        "Kemampuan berkomunikasi",
+        "Integritas dan kematangan sikap",
+        "Pemahaman tugas",
+        "Motivasi",
+        "Kesesuaian pendidikan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Panel membaca hal itu sebagai kurangnya kematangan dan risiko mengulang pola yang sama di tempat baru."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Pertanyaan tentang rencana lima tahun ke depan dalam wawancara SKB sebaiknya dijawab dengan",
+      "options": [
+        "Rencana melanjutkan pendidikan di luar negeri",
+        "Rencana pindah ke instansi lain",
+        "Rencana memperbaiki satu hal konkret pada tugas jabatan",
+        "Rencana pribadi di luar pekerjaan",
+        "Jawaban bahwa belum memikirkannya"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jawaban yang menghubungkan kemampuan sendiri dengan perbaikan tugas jabatan paling sesuai dengan aspek motivasi."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Latihan menghadapi tes kesamaptaan sebaiknya dimulai",
+      "options": [
+        "Satu hari sebelum tes",
+        "Satu pekan sebelum tes",
+        "Berminggu-minggu sebelum tes",
+        "Pada hari tes",
+        "Setelah pengumuman kelulusan SKD akhir"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Daya tahan tidak dapat dibentuk mendadak, dan latihan tiba-tiba justru menaikkan risiko cedera saat tes."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jabatan yang pada SKB-nya sering memakai uji kompetensi bahasa asing adalah jabatan yang",
+      "options": [
+        "Mengolah data internal",
+        "Berhubungan dengan pihak luar negeri",
+        "Menangani kearsipan",
+        "Mengelola keuangan",
+        "Mengawasi lapangan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Uji bahasa asing dipakai bila tugas jabatan menuntut komunikasi dengan pihak luar negeri, misalnya pada hubungan luar negeri dan keimigrasian."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Yang dimaksud formasi khusus dalam pengadaan CPNS adalah formasi yang",
+      "options": [
+        "Hanya ada di instansi pusat",
+        "Disediakan bagi kelompok tertentu seperti lulusan terbaik dan penyandang disabilitas",
+        "Tidak memerlukan SKB",
+        "Memiliki nilai ambang batas lebih rendah untuk semua",
+        "Diisi tanpa seleksi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Formasi khusus disediakan antara lain bagi lulusan terbaik berpredikat pujian, penyandang disabilitas, putra putri daerah tertentu, dan diaspora."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta yang lulus ambang batas SKD tetapi tidak masuk peringkat tiga kali kebutuhan",
+      "options": [
+        "Tetap dipanggil SKB",
+        "Tidak dipanggil SKB",
+        "Diberi kesempatan mengulang SKD",
+        "Dipindahkan ke formasi lain",
+        "Dinilai dari SKD saja"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Lulus ambang batas saja tidak cukup. Peringkat menentukan siapa yang dipanggil mengikuti SKB."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan yang benar tentang nilai ambang batas pada SKB berbasis CAT adalah",
+      "options": [
+        "Sama dengan ambang batas SKD",
+        "Umumnya tidak ada, karena yang dipakai adalah hasil integrasi",
+        "Ditetapkan sebesar tiga ratus",
+        "Ditetapkan tiap instansi sebesar setengah nilai maksimal",
+        "Sama untuk seluruh jabatan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "SKB umumnya tidak memakai ambang batas. Kelulusan ditentukan peringkat nilai akhir hasil integrasi SKD dan SKB."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Berkas pendaftaran yang paling sering ditolak karena mutu pindaiannya adalah",
+      "options": [
+        "Pasfoto",
+        "Ijazah dan transkrip yang buram atau terpotong",
+        "Kartu tanda penduduk",
+        "Surat lamaran",
+        "Kartu keluarga"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ijazah dan transkrip diperiksa isinya secara rinci, sehingga pindaian yang buram atau terpotong langsung dinyatakan tidak memenuhi syarat."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Surat lamaran dalam pendaftaran CPNS sebaiknya",
+      "options": [
+        "Ditulis bebas sesuai keinginan pelamar",
+        "Mengikuti format yang dilampirkan instansi, ditandatangani, dan bermeterai",
+        "Dikirim lewat pos ke instansi",
+        "Dibuat dalam bahasa Inggris",
+        "Tidak perlu ditandatangani bila diunggah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Format surat lamaran dan surat pernyataan biasanya dilampirkan instansi. Penyimpangan format termasuk sebab penggugur yang sering terjadi."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Batas usia pelamar dihitung pada saat",
+      "options": [
+        "Pengumuman kelulusan",
+        "Pendaftaran",
+        "Pelaksanaan SKD",
+        "Penetapan NIP",
+        "Pelaksanaan SKB"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Usia dihitung pada saat mendaftar, bukan saat pengumuman. Pelamar yang usianya terlampaui saat mendaftar langsung gugur."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Peserta memperoleh SKD 352 dan SKB CAT 425. Nilai akhirnya adalah",
+      "options": [
+        "76,6",
+        "77",
+        "76",
+        "77,5",
+        "78"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Persentase SKD 352 dibagi 550 sama dengan 64, persentase SKB 425 dibagi 500 sama dengan 85. Nilai akhir 0,4 kali 64 ditambah 0,6 kali 85 sama dengan 25,6 ditambah 51, yaitu 76,6."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Jenis pegawai yang termasuk Aparatur Sipil Negara menurut undang-undang adalah",
+      "options": [
+        "PNS dan tenaga honorer",
+        "PNS dan PPPK",
+        "PNS dan pegawai kontrak",
+        "PPPK dan tenaga harian lepas",
+        "PNS, PPPK, dan tenaga honorer"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hanya ada dua jenis pegawai ASN: PNS dan PPPK. Tenaga honorer bukan kategori pegawai ASN."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Menurut undang-undang ASN yang berlaku, jabatan ASN dikelompokkan menjadi",
+      "options": [
+        "Jabatan struktural dan fungsional",
+        "Jabatan manajerial dan nonmanajerial",
+        "Jabatan pimpinan tinggi, administrasi, dan fungsional",
+        "Jabatan pusat dan daerah",
+        "Jabatan tetap dan sementara"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pembagian manajerial dan nonmanajerial menggantikan pembagian lama. Jabatan pelaksana dan fungsional termasuk nonmanajerial."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Yang termasuk jabatan manajerial adalah",
+      "options": [
+        "Jabatan pelaksana",
+        "Jabatan fungsional ahli muda",
+        "Jabatan pengawas",
+        "Jabatan fungsional terampil",
+        "Jabatan fungsional ahli utama"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jabatan manajerial meliputi jabatan pimpinan tinggi utama, madya, dan pratama, serta jabatan administrator dan jabatan pengawas."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Fungsi pegawai ASN adalah",
+      "options": [
+        "Perencana, pelaksana, dan pengawas",
+        "Pelaksana kebijakan publik, pelayan publik, serta perekat dan pemersatu bangsa",
+        "Pembuat kebijakan, pelaksana, dan penilai",
+        "Pengatur, pelayan, dan penindak",
+        "Pelayan publik, pengawas, dan penegak hukum"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perencana, pelaksana, dan pengawas adalah peran ASN. Soal sering menukar fungsi dengan peran."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Singkatan BerAKHLAK merujuk pada",
+      "options": [
+        "Tujuh nilai dasar ASN",
+        "Lima asas penyelenggaraan negara",
+        "Empat pilar kebangsaan",
+        "Enam fungsi pelayanan publik",
+        "Tiga peran ASN"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "BerAKHLAK berisi Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan Kolaboratif."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dasar ASN yang tercermin ketika pegawai mengajari rekan baru menggunakan sistem kantor adalah",
+      "options": [
+        "Harmonis",
+        "Kompeten",
+        "Loyal",
+        "Adaptif",
+        "Akuntabel"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kompeten mencakup membantu orang lain belajar, bukan hanya meningkatkan kemampuan diri sendiri."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dasar ASN yang tercermin ketika pegawai menjaga rahasia jabatan dan nama baik instansi adalah",
+      "options": [
+        "Loyal",
+        "Harmonis",
+        "Akuntabel",
+        "Kolaboratif",
+        "Berorientasi Pelayanan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Loyal mencakup menjaga nama baik sesama ASN, pimpinan, instansi, negara, serta menjaga rahasia jabatan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dasar ASN yang tercermin ketika pegawai cepat menyesuaikan cara kerja dengan sistem baru adalah",
+      "options": [
+        "Kompeten",
+        "Adaptif",
+        "Kolaboratif",
+        "Akuntabel",
+        "Loyal"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Adaptif berisi cepat menyesuaikan diri, terus berinovasi, dan bertindak proaktif."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dasar ASN yang tercermin ketika pegawai mengajak unit lain menyusun data bersama agar tidak tumpang tindih adalah",
+      "options": [
+        "Harmonis",
+        "Kolaboratif",
+        "Kompeten",
+        "Adaptif",
+        "Berorientasi Pelayanan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kolaboratif berisi memberi kesempatan berbagai pihak berkontribusi dan menggerakkan sumber daya bersama."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Semboyan yang menyertai nilai dasar ASN adalah",
+      "options": [
+        "Melayani Sepenuh Hati",
+        "Bangga Melayani Bangsa",
+        "Bersih Melayani",
+        "Satu Untuk Negeri",
+        "Abdi Negara Abdi Masyarakat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bangga Melayani Bangsa dipakai sebagai semboyan yang menyertai nilai dasar BerAKHLAK."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pelanggaran disiplin berat bagi PNS antara lain",
+      "options": [
+        "Terlambat masuk kerja satu kali",
+        "Menjadi pengurus partai politik",
+        "Tidak mengikuti rapat unit",
+        "Tidak memakai seragam",
+        "Mengajukan cuti mendadak"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Menjadi anggota atau pengurus partai politik melanggar asas netralitas dan termasuk pelanggaran berat."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hukuman disiplin berat bagi PNS mencakup",
+      "options": [
+        "Teguran lisan",
+        "Teguran tertulis",
+        "Penundaan kenaikan gaji berkala",
+        "Pembebasan dari jabatan dan pemberhentian",
+        "Pernyataan tidak puas secara tertulis"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Teguran lisan dan tertulis termasuk hukuman ringan. Penundaan kenaikan gaji berkala termasuk hukuman sedang."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 1,
+      "body": "ASN wajib bebas dari pengaruh dan intervensi",
+      "options": [
+        "Atasan langsung",
+        "Golongan dan partai politik",
+        "Masyarakat pengguna layanan",
+        "Lembaga pengawas",
+        "Sesama pegawai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Asas netralitas menuntut ASN bebas dari pengaruh golongan dan partai politik agar layanan tidak berpihak."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penilaian kinerja pegawai ASN sekarang bertumpu pada",
+      "options": [
+        "Jumlah angka kredit butir kegiatan",
+        "Sasaran kinerja pegawai yang disepakati dengan atasan",
+        "Daftar hadir",
+        "Lama masa kerja",
+        "Hasil ujian dinas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penilaian beralih dari penghitungan butir kegiatan menjadi capaian sasaran kinerja yang disepakati di awal periode."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jabatan fungsional berjenjang dari",
+      "options": [
+        "Pelaksana sampai administrator",
+        "Pemula dan terampil sampai ahli utama",
+        "Pengawas sampai pimpinan tinggi",
+        "Muda sampai madya saja",
+        "Pratama sampai utama"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jenjang keterampilan dimulai dari pemula dan terampil, sedangkan jenjang keahlian dari ahli pertama sampai ahli utama."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hal yang membedakan PNS dari PPPK dalam manajemen ASN adalah",
+      "options": [
+        "Jenis tugas yang dikerjakan",
+        "Hubungan kerjanya, yaitu pegawai tetap atau berdasarkan perjanjian kerja",
+        "Instansi tempat bekerja",
+        "Besaran gaji pokok",
+        "Kewajiban menjaga netralitas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keduanya sama-sama ASN dengan tugas yang sama. Yang berbeda adalah hubungan kerjanya."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penerimaan hadiah oleh pegawai yang berhubungan dengan jabatan dan bertentangan dengan tugasnya disebut",
+      "options": [
+        "Insentif",
+        "Gratifikasi",
+        "Honorarium",
+        "Tunjangan kinerja",
+        "Imbalan jasa"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Gratifikasi yang berhubungan dengan jabatan wajib dilaporkan dan dapat dianggap suap bila tidak dilaporkan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pegawai yang mengetahui dugaan penyimpangan di unitnya sebaiknya",
+      "options": [
+        "Mendiamkan demi menjaga hubungan",
+        "Melaporkan melalui saluran pengaduan resmi instansi",
+        "Menyebarkannya ke rekan kerja",
+        "Menunggu diperiksa pengawas",
+        "Mengunggahnya ke media sosial"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Saluran pengaduan resmi memberi perlindungan bagi pelapor dan memastikan laporan ditindaklanjuti secara sah."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Hak pegawai ASN antara lain",
+      "options": [
+        "Memilih sendiri tempat penempatan",
+        "Memperoleh penghasilan, jaminan sosial, dan pengembangan kompetensi",
+        "Menolak penugasan dari atasan",
+        "Merangkap jabatan di partai politik",
+        "Menerima gratifikasi yang dilaporkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penghargaan dan pengakuan bagi ASN mencakup penghasilan, tunjangan dan fasilitas, jaminan sosial, lingkungan kerja, serta pengembangan diri."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pengembangan kompetensi bagi PNS diselenggarakan antara lain melalui",
+      "options": [
+        "Kenaikan pangkat otomatis",
+        "Pelatihan, seminar, dan pertukaran pegawai",
+        "Penambahan jam kerja",
+        "Rotasi tanpa pelatihan",
+        "Pemberian tunjangan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengembangan kompetensi dapat berbentuk pendidikan dan pelatihan, seminar, kursus, penataran, serta pertukaran pegawai."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Asas penyelenggaraan kebijakan dan manajemen ASN yang menuntut keputusan tidak memihak golongan tertentu adalah",
+      "options": [
+        "Efektivitas",
+        "Netralitas",
+        "Efisiensi",
+        "Keterpaduan",
+        "Keterbukaan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Netralitas menjamin ASN tidak berpihak pada kepentingan golongan atau politik dalam menjalankan tugas."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pejabat yang berwenang menetapkan pengangkatan, pemindahan, dan pemberhentian PNS di instansi adalah",
+      "options": [
+        "Pejabat Pembina Kepegawaian",
+        "Kepala unit kerja",
+        "Ketua tim seleksi",
+        "Pejabat fungsional senior",
+        "Inspektur instansi"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pejabat Pembina Kepegawaian memegang kewenangan penetapan di instansi masing-masing."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang menyelenggarakan manajemen kepegawaian secara nasional dan menetapkan NIP adalah",
+      "options": [
+        "Kementerian PANRB",
+        "Badan Kepegawaian Negara",
+        "Lembaga Administrasi Negara",
+        "Komisi Aparatur Sipil Negara",
+        "Sekretariat Negara"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "BKN menyelenggarakan manajemen kepegawaian dan menetapkan nomor induk pegawai. Kementerian PANRB menyusun kebijakan."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang menyelenggarakan pelatihan dasar dan pengembangan kompetensi ASN adalah",
+      "options": [
+        "Badan Kepegawaian Negara",
+        "Lembaga Administrasi Negara",
+        "Komisi Aparatur Sipil Negara",
+        "Kementerian Dalam Negeri",
+        "Badan Pengawas Keuangan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Lembaga Administrasi Negara membina penyelenggaraan pelatihan, termasuk pelatihan dasar CPNS."
+    },
+    {
+      "category": "SKB-ASN",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pegawai diminta pimpinan menandatangani berita acara kegiatan yang tidak pernah dilaksanakan. Sikap yang tepat adalah",
+      "options": [
+        "Menandatangani karena perintah pimpinan",
+        "Menolak dan menjelaskan akibat hukumnya",
+        "Menandatangani lalu melapor",
+        "Meminta rekan menandatangani",
+        "Menunda tanpa penjelasan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Menandatangani dokumen palsu tetap menjadi tanggung jawab penanda tangan. Loyalitas tidak mencakup perintah yang melanggar hukum."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Sistem Pemerintahan Berbasis Elektronik bertujuan",
+      "options": [
+        "Mengganti seluruh pegawai dengan sistem",
+        "Mewujudkan layanan pemerintah yang terpadu dan dapat diakses secara elektronik",
+        "Menyimpan seluruh dokumen di satu komputer",
+        "Mengurangi jumlah instansi",
+        "Menggantikan surat resmi dengan pesan singkat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tujuan SPBE adalah keterpaduan layanan, bukan sekadar memindahkan proses ke daring."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kemampuan dua sistem berbeda untuk bertukar data dan memakainya disebut",
+      "options": [
+        "Integrasi perangkat",
+        "Interoperabilitas",
+        "Virtualisasi",
+        "Replikasi",
+        "Enkapsulasi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Interoperabilitas adalah syarat utama keterpaduan layanan antarinstansi."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dokumen yang menyelaraskan proses bisnis, data, infrastruktur, aplikasi, dan keamanan dalam SPBE disebut",
+      "options": [
+        "Peta rencana SPBE",
+        "Arsitektur SPBE",
+        "Rencana induk teknologi",
+        "Standar layanan",
+        "Kerangka audit"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Arsitektur SPBE menjadi kerangka dasarnya, sedangkan peta rencana menjabarkannya menjadi program dan kegiatan."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tempat penyimpanan dan pengolahan data pemerintah yang dipakai bersama antarinstansi disebut",
+      "options": [
+        "Portal layanan publik",
+        "Pusat Data Nasional",
+        "Sistem penghubung layanan pemerintah",
+        "Gudang data instansi",
+        "Pusat pemulihan bencana"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pusat Data Nasional menampung dan mengolah, sedangkan sistem penghubung mengalirkan data antarinstansi."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Tiga sasaran keamanan informasi adalah",
+      "options": [
+        "Kecepatan, ketepatan, kemudahan",
+        "Kerahasiaan, keutuhan, ketersediaan",
+        "Keaslian, keterbukaan, keadilan",
+        "Kelengkapan, ketelitian, kecermatan",
+        "Keamanan, kenyamanan, keterjangkauan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ketiganya sering disebut sebagai segitiga keamanan informasi dan menjadi dasar pengaturan sistem elektronik."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sasaran keamanan informasi yang terganggu ketika layanan tidak dapat diakses karena serangan adalah",
+      "options": [
+        "Kerahasiaan",
+        "Keutuhan",
+        "Ketersediaan",
+        "Keaslian",
+        "Keterlacakan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Serangan yang membanjiri layanan menyerang ketersediaan, bukan isi datanya."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lapisan model OSI yang menangani pengalamatan IP dan perutean adalah",
+      "options": [
+        "Lapisan fisik",
+        "Lapisan tautan data",
+        "Lapisan jaringan",
+        "Lapisan transpor",
+        "Lapisan aplikasi"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Alamat IP dan perutean berada di lapisan jaringan. Alamat MAC berada di lapisan tautan data."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Jumlah lapisan dalam model OSI adalah",
+      "options": [
+        "Empat",
+        "Lima",
+        "Enam",
+        "Tujuh",
+        "Delapan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Model OSI memiliki tujuh lapisan, sedangkan model TCP/IP umumnya diringkas menjadi empat."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Protokol yang menerjemahkan nama domain menjadi alamat IP adalah",
+      "options": [
+        "DHCP",
+        "DNS",
+        "ARP",
+        "FTP",
+        "SMTP"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "DNS menerjemahkan nama menjadi alamat. DHCP yang membagikan alamat IP secara otomatis."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Porta baku untuk HTTPS adalah",
+      "options": [
+        "21",
+        "22",
+        "80",
+        "443",
+        "8080"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "HTTPS memakai porta 443, HTTP memakai 80, SSH memakai 22, dan FTP memakai 21."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Panjang alamat IPv6 adalah",
+      "options": [
+        "32 bit",
+        "64 bit",
+        "96 bit",
+        "128 bit",
+        "256 bit"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "IPv6 sepanjang 128 bit, empat kali panjang IPv4 yang 32 bit."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Protokol yang tidak menjamin paket sampai tetapi lebih cepat dan cocok untuk siaran langsung adalah",
+      "options": [
+        "TCP",
+        "UDP",
+        "HTTP",
+        "FTP",
+        "SMTP"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "UDP tidak melakukan pengiriman ulang, sehingga penundaan lebih kecil meski sebagian paket dapat hilang."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Alamat yang dipakai perangkat untuk mengenali kartu jaringan secara fisik adalah",
+      "options": [
+        "Alamat IP",
+        "Alamat MAC",
+        "Alamat domain",
+        "Alamat porta",
+        "Alamat subnet"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Alamat MAC melekat pada perangkat keras dan bekerja di lapisan tautan data."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk normal pertama dipenuhi bila",
+      "options": [
+        "Tidak ada ketergantungan transitif",
+        "Tiap kolom berisi satu nilai tunggal",
+        "Tiap kolom bergantung penuh pada kunci utama",
+        "Tidak ada kunci tamu",
+        "Tidak ada baris kembar"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "1NF menghapus kelompok berulang dan nilai jamak dalam satu kolom."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tabel memuat kolom nomor pegawai, nama pegawai, kode unit, dan nama unit. Nama unit bergantung pada kode unit. Pelanggaran yang terjadi adalah",
+      "options": [
+        "Bentuk normal pertama",
+        "Bentuk normal kedua",
+        "Bentuk normal ketiga",
+        "Bentuk normal Boyce-Codd",
+        "Tidak ada pelanggaran"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Nama unit bergantung pada kode unit yang bukan kunci utama. Ketergantungan transitif seperti ini dihapus pada bentuk normal ketiga."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kelompok perintah SQL yang dipakai untuk membuat dan mengubah struktur tabel adalah",
+      "options": [
+        "DML",
+        "DDL",
+        "DCL",
+        "TCL",
+        "DQL"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "DDL mencakup CREATE, ALTER, dan DROP. DML mengubah isi data, DCL mengatur hak akses."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sifat transaksi basis data yang menjamin transaksi dijalankan seluruhnya atau tidak sama sekali adalah",
+      "options": [
+        "Consistency",
+        "Atomicity",
+        "Isolation",
+        "Durability",
+        "Integrity"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Atomicity menjamin transaksi tidak berhenti setengah jalan. Durability menjamin hasilnya bertahan setelah transaksi selesai."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kolom yang menghubungkan satu tabel ke tabel lain disebut",
+      "options": [
+        "Kunci utama",
+        "Kunci tamu",
+        "Kunci calon",
+        "Indeks",
+        "Atribut turunan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kunci tamu menunjuk kunci utama pada tabel lain dan menjaga keterkaitan antartabel."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kompleksitas waktu pencarian biner pada data terurut adalah",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)",
+        "O(n kuadrat)"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Setiap langkah memangkas separuh data, sehingga jumlah langkahnya logaritmik. Syaratnya data harus sudah terurut."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Algoritma pengurutan yang rata-rata berjalan O(n log n) adalah",
+      "options": [
+        "Pengurutan gelembung",
+        "Pengurutan sisip",
+        "Pengurutan seleksi",
+        "Pengurutan gabung",
+        "Pengurutan hitung berulang"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pengurutan gabung dan pengurutan cepat rata-rata O(n log n), sedangkan gelembung, sisip, dan seleksi O(n kuadrat)."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Struktur data yang bekerja dengan urutan masuk terakhir keluar pertama adalah",
+      "options": [
+        "Antrean",
+        "Tumpukan",
+        "Senarai berantai",
+        "Pohon",
+        "Graf"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tumpukan memakai pola masuk terakhir keluar pertama. Antrean memakai masuk pertama keluar pertama."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pilar pemrograman berorientasi objek yang menyembunyikan rincian dalam objek dan hanya membuka antarmukanya adalah",
+      "options": [
+        "Pewarisan",
+        "Pembungkusan",
+        "Polimorfisme",
+        "Abstraksi",
+        "Komposisi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pembungkusan membatasi akses langsung ke data dalam objek. Abstraksi menyederhanakan tampilan konsepnya."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Model pengembangan perangkat lunak yang bekerja dalam iterasi pendek dengan umpan balik pengguna adalah",
+      "options": [
+        "Air terjun",
+        "Tangkas",
+        "Spiral kaku",
+        "Model V",
+        "Prototipe sekali pakai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Model tangkas menyerahkan hasil bertahap dan menyesuaikan kebutuhan di tiap iterasi."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pengujian yang menilai keluaran tanpa melihat kode di dalamnya disebut",
+      "options": [
+        "Pengujian kotak putih",
+        "Pengujian kotak hitam",
+        "Pengujian unit",
+        "Pengujian beban",
+        "Pengujian regresi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kotak hitam menguji dari sisi pengguna. Kotak putih menelusuri jalur di dalam kode."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tahap daur hidup pengembangan sistem yang umumnya memakan porsi biaya terbesar sepanjang umur sistem adalah",
+      "options": [
+        "Analisis kebutuhan",
+        "Perancangan",
+        "Pembuatan",
+        "Pengujian",
+        "Pemeliharaan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Sistem dipakai bertahun-tahun setelah dibuat, sehingga pemeliharaan menumpuk biaya paling besar."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Upaya memperoleh data pengguna dengan menyamar sebagai pihak tepercaya disebut",
+      "options": [
+        "Penyuntikan SQL",
+        "Pengelabuan",
+        "Penyadapan jaringan",
+        "Serangan paksa",
+        "Perangkat pemeras"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengelabuan menyerang manusia, bukan sistem, sehingga pencegahannya dimulai dari kewaspadaan pengguna."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pencegahan paling tepat terhadap perangkat pemeras adalah",
+      "options": [
+        "Mengganti kata sandi secara berkala",
+        "Menyimpan cadangan data yang terpisah dan diuji pulih",
+        "Memakai antivirus berbayar",
+        "Membatasi ukuran berkas",
+        "Menonaktifkan surel"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Setelah data terkunci, satu-satunya pemulihan yang pasti adalah cadangan yang terpisah dan sudah diuji dapat dipulihkan."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Cara paling tepat mencegah penyuntikan SQL adalah",
+      "options": [
+        "Menyaring kata kunci SQL pada masukan",
+        "Memakai kueri berparameter",
+        "Menyembunyikan pesan galat",
+        "Membatasi panjang masukan",
+        "Mengubah nama kolom"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kueri berparameter memisahkan perintah dari data, sehingga masukan tidak pernah dijalankan sebagai perintah."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Undang-undang yang mengatur keabsahan dokumen dan tanda tangan elektronik di Indonesia adalah",
+      "options": [
+        "Undang-undang pelindungan data pribadi",
+        "Undang-undang informasi dan transaksi elektronik",
+        "Undang-undang keterbukaan informasi publik",
+        "Undang-undang telekomunikasi",
+        "Undang-undang hak cipta"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Undang-undang informasi dan transaksi elektronik mengatur keabsahan informasi elektronik serta perbuatan yang dilarang."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Data kesehatan, biometrik, dan catatan kejahatan menurut undang-undang pelindungan data pribadi termasuk",
+      "options": [
+        "Data pribadi bersifat umum",
+        "Data pribadi bersifat spesifik",
+        "Data publik",
+        "Data anonim",
+        "Data terbuka"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Data bersifat spesifik memperoleh perlindungan lebih ketat karena akibat kebocorannya lebih berat."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pihak yang menentukan tujuan dan kendali pemrosesan data pribadi disebut",
+      "options": [
+        "Prosesor data pribadi",
+        "Pengendali data pribadi",
+        "Subjek data pribadi",
+        "Penyelenggara sistem elektronik",
+        "Pengawas data"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengendali menentukan tujuan dan kendali, sedangkan prosesor memproses atas nama pengendali."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hak subjek data pribadi antara lain",
+      "options": [
+        "Menentukan tarif layanan",
+        "Meminta penghentian pemrosesan dan penghapusan datanya",
+        "Mengubah kebijakan instansi",
+        "Mengakses data orang lain",
+        "Menolak audit"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Undang-undang memberi subjek data hak mengakses, memperbaiki, menarik persetujuan, serta meminta penghapusan datanya."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Sarana yang dipakai masyarakat sebagai satu pintu mengakses layanan pemerintah disebut",
+      "options": [
+        "Pusat Data Nasional",
+        "Portal layanan publik",
+        "Sistem penghubung layanan pemerintah",
+        "Arsitektur SPBE",
+        "Peta rencana SPBE"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Portal layanan publik menjadi muka bagi pengguna, sedangkan dua yang lain bekerja di belakang layar."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Domain yang dinilai dalam evaluasi SPBE instansi antara lain",
+      "options": [
+        "Kebijakan, tata kelola, manajemen, dan layanan",
+        "Perencanaan, pelaksanaan, dan pengawasan",
+        "Sumber daya, anggaran, dan sarana",
+        "Jaringan, perangkat keras, dan perangkat lunak",
+        "Pusat, daerah, dan desa"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Empat domain itu dipakai untuk mengukur tingkat kematangan SPBE tiap instansi."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Gagasan pokok keterpaduan layanan digital pemerintah adalah",
+      "options": [
+        "Tiap instansi membangun aplikasi sendiri",
+        "Pengguna cukup sekali memasukkan data lalu dipakai bersama antarinstansi",
+        "Seluruh layanan digabung dalam satu aplikasi tunggal",
+        "Data disimpan di perangkat pengguna",
+        "Layanan dialihkan ke pihak swasta"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keterpaduan dibangun lewat berbagi data dengan persetujuan, bukan lewat satu aplikasi raksasa."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sertifikat elektronik dipakai untuk",
+      "options": [
+        "Mempercepat sambungan jaringan",
+        "Menjamin keaslian dokumen dan tanda tangan elektronik",
+        "Menyimpan cadangan data",
+        "Mengurangi ukuran berkas",
+        "Membagikan alamat IP"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sertifikat elektronik diterbitkan penyelenggara tepercaya dan menjadi dasar keabsahan tanda tangan elektronik."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah layanan daring instansi tiba-tiba tidak dapat diakses karena permintaan membanjir dari banyak sumber. Serangan ini disebut",
+      "options": [
+        "Penyuntikan SQL",
+        "Pengelabuan",
+        "Penolakan layanan terdistribusi",
+        "Perangkat pemeras",
+        "Penyadapan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Serangan penolakan layanan terdistribusi menyerang ketersediaan dengan membanjiri sumber daya dari banyak titik sekaligus."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Alat yang menyaring lalu lintas jaringan berdasarkan aturan yang ditetapkan disebut",
+      "options": [
+        "Penyeimbang beban",
+        "Tembok api",
+        "Pengalih",
+        "Perute",
+        "Pengulang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tembok api menyaring lalu lintas masuk dan keluar menurut aturan. Perute menentukan jalur, bukan menyaring."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Mencadangkan data dengan pola tiga salinan, dua jenis media, dan satu salinan di luar lokasi dikenal sebagai",
+      "options": [
+        "Aturan 2-1-1",
+        "Aturan 3-2-1",
+        "Aturan 4-2-1",
+        "Aturan 3-3-1",
+        "Aturan 2-2-2"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Aturan 3-2-1 menjaga data tetap pulih meski satu lokasi atau satu jenis media rusak sekaligus."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perangkat lunak yang menerjemahkan seluruh kode sumber menjadi kode mesin sebelum dijalankan disebut",
+      "options": [
+        "Penafsir",
+        "Pengompilasi",
+        "Perakit",
+        "Penaut",
+        "Penyunting"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pengompilasi menerjemahkan seluruhnya lebih dahulu. Penafsir menerjemahkan dan menjalankan baris demi baris."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam pengembangan perangkat lunak, sistem kendali versi dipakai untuk",
+      "options": [
+        "Menguji kecepatan program",
+        "Mencatat riwayat perubahan kode dan menggabungkan pekerjaan banyak orang",
+        "Menyusun basis data",
+        "Memantau jaringan",
+        "Membuat cadangan otomatis seluruh server"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kendali versi mencatat tiap perubahan dan memungkinkan banyak orang bekerja pada berkas yang sama tanpa saling menimpa."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah tabel memiliki kunci utama gabungan nomor pegawai dan kode pelatihan. Kolom nama pegawai hanya bergantung pada nomor pegawai. Pelanggaran yang terjadi adalah",
+      "options": [
+        "Bentuk normal pertama",
+        "Bentuk normal kedua",
+        "Bentuk normal ketiga",
+        "Bentuk normal keempat",
+        "Tidak ada pelanggaran"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ketergantungan sebagian pada kunci gabungan dihapus pada bentuk normal kedua, bukan ketiga."
+    },
+    {
+      "category": "SKB-TIK",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antarmuka yang memungkinkan sistem lain memanggil layanan sebuah aplikasi disebut",
+      "options": [
+        "Basis data",
+        "Antarmuka pemrograman aplikasi",
+        "Sistem operasi",
+        "Pusat data",
+        "Berkas konfigurasi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Antarmuka pemrograman aplikasi menjadi pintu resmi bagi sistem lain, sehingga pertukaran data tidak perlu menyentuh basis data langsung."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pengumuman hasil akhir seleksi CPNS memuat peringkat berdasarkan",
+      "options": [
+        "Nilai SKD saja",
+        "Nilai SKB saja",
+        "Nilai akhir hasil integrasi SKD dan SKB",
+        "Nilai wawancara",
+        "Urutan pendaftaran"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kelulusan ditentukan peringkat nilai akhir, yaitu gabungan berbobot nilai SKD dan nilai SKB."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta yang nilainya sama persis sampai pembanding terakhir dan jumlahnya melebihi formasi diselesaikan dengan",
+      "options": [
+        "Undian",
+        "Keputusan panitia instansi sesuai ketentuan pengumuman",
+        "Penambahan formasi otomatis",
+        "Tes ulang",
+        "Pembatalan keduanya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penyelesaian akhir mengikuti ketentuan yang tercantum dalam pengumuman instansi, bukan undian sepihak."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dokumen yang wajib diunggah saat pendaftaran dan paling menentukan kesesuaian jurusan adalah",
+      "options": [
+        "Kartu keluarga",
+        "Transkrip nilai dan ijazah",
+        "Surat keterangan sehat",
+        "Pasfoto",
+        "Kartu tanda penduduk"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nama program studi pada ijazah dan transkrip dibandingkan dengan kualifikasi pendidikan pada pengumuman formasi."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pelamar formasi lulusan terbaik berpredikat pujian disyaratkan berasal dari perguruan tinggi dengan akreditasi",
+      "options": [
+        "Baik",
+        "Baik sekali",
+        "Unggul atau A pada saat kelulusan",
+        "Tanpa syarat akreditasi",
+        "Terakreditasi internasional"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Formasi ini mensyaratkan akreditasi tertinggi pada saat kelulusan, baik untuk perguruan tinggi maupun program studinya."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai ambang batas SKD berlaku untuk",
+      "options": [
+        "Seluruh peserta dengan angka yang sama tanpa kecuali",
+        "Peserta formasi umum, sedangkan sebagian formasi khusus memakai ketentuan tersendiri",
+        "Peserta formasi khusus saja",
+        "Peserta yang mendaftar di instansi pusat",
+        "Peserta yang melamar jabatan teknis"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Beberapa formasi khusus, misalnya penyandang disabilitas dan putra putri daerah tertentu, memakai ketentuan ambang batas tersendiri."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta yang terbukti memakai joki atau memalsukan dokumen dikenai",
+      "options": [
+        "Teguran tertulis",
+        "Pembatalan kelulusan dan sanksi sesuai ketentuan",
+        "Penundaan satu periode",
+        "Pengurangan nilai",
+        "Tes ulang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemalsuan dan perjokian membatalkan kelulusan pada tahap mana pun, termasuk setelah NIP terbit."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kartu peserta ujian diperoleh pelamar",
+      "options": [
+        "Dari panitia saat hari ujian",
+        "Dengan mencetaknya sendiri dari akun SSCASN",
+        "Dikirim lewat pos",
+        "Dari instansi asal pendidikan",
+        "Dari kantor BKN"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kartu peserta dicetak sendiri dari akun SSCASN dan dibawa bersama kartu tanda penduduk asli."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta SKD yang memenuhi ambang batas tetapi formasinya tidak terisi penuh karena peserta lain gugur",
+      "options": [
+        "Otomatis dinyatakan lulus",
+        "Dapat dipanggil mengikuti SKB sesuai peringkat berikutnya bila diatur dalam pengumuman",
+        "Harus mendaftar ulang",
+        "Dipindahkan ke instansi lain",
+        "Mengikuti SKD ulang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemanggilan peserta peringkat berikutnya hanya dilakukan bila ketentuan itu diatur dalam pengumuman instansi."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perbedaan pokok SKD dan SKB terletak pada",
+      "options": [
+        "Lama waktu ujian",
+        "Materi yang diujikan, yaitu kemampuan dasar dibanding kemampuan jabatan",
+        "Tempat pelaksanaan",
+        "Jumlah peserta",
+        "Sistem penilaian benar salah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "SKD menguji kemampuan dasar yang sama bagi semua, sedangkan SKB menguji kemampuan yang khas bagi jabatan yang dilamar."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dalam wawancara, pertanyaan mengapa memilih instansi ini sebaiknya dijawab dengan merujuk pada",
+      "options": [
+        "Lokasi kantor yang dekat rumah",
+        "Tugas dan program instansi yang berkaitan dengan kemampuan Anda",
+        "Besaran tunjangan",
+        "Kemudahan seleksinya",
+        "Saran dari keluarga"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jawaban yang menghubungkan tugas instansi dengan kemampuan sendiri menunjukkan persiapan dan kesesuaian."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peserta yang membawa alat komunikasi ke ruang ujian CAT",
+      "options": [
+        "Diperbolehkan asal dimatikan",
+        "Dilarang dan dapat dinyatakan gugur",
+        "Diperbolehkan untuk keadaan darurat",
+        "Dititipkan kepada pengawas di meja ujian",
+        "Diperbolehkan bila tidak dipakai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Alat komunikasi dan alat bantu lain wajib dititipkan di luar ruang ujian. Membawanya masuk dapat menggugurkan."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil SKD berbasis CAT dapat dilihat peserta",
+      "options": [
+        "Sebulan setelah ujian",
+        "Segera setelah sesi ujian berakhir melalui papan skor",
+        "Hanya lewat pengumuman resmi",
+        "Melalui surat ke alamat rumah",
+        "Tidak dapat dilihat peserta"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sistem CAT menampilkan nilai secara langsung, sehingga peserta mengetahui hasilnya pada hari yang sama."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Peserta memperoleh nilai SKD 330 dan SKB CAT 475. Nilai akhirnya adalah",
+      "options": [
+        "78",
+        "81",
+        "82",
+        "84",
+        "87"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Persentase SKD 330 dibagi 550 sama dengan 60, persentase SKB 475 dibagi 500 sama dengan 95. Nilai akhir 0,4 kali 60 ditambah 0,6 kali 95 sama dengan 24 ditambah 57, yaitu 81."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Latihan yang paling berguna menjelang SKB wawancara adalah",
+      "options": [
+        "Menghafal jawaban dari internet",
+        "Menyiapkan tiga peristiwa nyata yang dapat dipakai untuk berbagai pertanyaan",
+        "Membaca berita instansi sehari sebelumnya",
+        "Menyusun daftar kelebihan diri",
+        "Menonton rekaman wawancara orang lain"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Peristiwa nyata dapat disesuaikan dengan banyak pertanyaan dan tahan terhadap pertanyaan lanjutan, berbeda dengan jawaban hafalan."
+    },
+    {
+      "category": "SKB-UMUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Setelah dinyatakan lulus, berkas yang umumnya diminta pada pemberkasan adalah",
+      "options": [
+        "Fotokopi berkas yang sudah diunggah saja",
+        "Dokumen asli beserta surat keterangan sehat dan bebas narkotika",
+        "Surat rekomendasi atasan",
+        "Sertifikat pelatihan",
+        "Surat keterangan domisili"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pemberkasan memeriksa keaslian dokumen yang sebelumnya hanya diunggah, dan menambahkan keterangan kesehatan."
+    }
+  ]
+}

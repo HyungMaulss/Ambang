@@ -4556,6 +4556,1224 @@
         0
       ],
       "explanation": "Kebanggaan berbahasa Indonesia tidak berarti meniadakan bahasa daerah, yang justru dilindungi UUD. Menolak seluruh istilah asing juga tidak realistis."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Rumusan Pancasila yang sah dan mengikat tercantum dalam",
+      "options": [
+        "Piagam Jakarta",
+        "Pembukaan UUD 1945 alinea keempat",
+        "Pidato Soekarno 1 Juni 1945",
+        "Ketetapan MPR",
+        "Batang tubuh UUD 1945"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumusan yang sah adalah yang disahkan PPKI pada 18 Agustus 1945 dan tercantum dalam Pembukaan alinea keempat."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Panitia Sembilan dibentuk dengan tugas pokok",
+      "options": [
+        "Menyusun UUD 1945",
+        "Merumuskan dasar negara menjadi satu naskah",
+        "Memilih presiden pertama",
+        "Menetapkan wilayah negara",
+        "Menyusun kabinet pertama"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Panitia Sembilan merumuskan hasil pembahasan menjadi satu naskah yang kemudian dikenal sebagai Piagam Jakarta."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perubahan sila pertama dari rumusan Piagam Jakarta dilakukan pada tanggal",
+      "options": [
+        "1 Juni 1945",
+        "22 Juni 1945",
+        "17 Agustus 1945",
+        "18 Agustus 1945",
+        "29 Agustus 1945"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pada 18 Agustus 1945 PPKI mengesahkan UUD 1945 sekaligus mengubah tujuh kata pada sila pertama menjadi Ketuhanan Yang Maha Esa."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pancasila sebagai sumber dari segala sumber hukum negara berarti",
+      "options": [
+        "Pancasila menggantikan undang-undang",
+        "Setiap peraturan tidak boleh bertentangan dengan Pancasila",
+        "Pancasila hanya berlaku bagi penyelenggara negara",
+        "Pancasila diterapkan setelah undang-undang",
+        "Pancasila dapat diubah lewat undang-undang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kedudukan itu berarti seluruh peraturan harus bersumber pada dan tidak boleh bertentangan dengan Pancasila."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sila yang paling tercermin ketika pemerintah menetapkan subsidi bagi keluarga berpenghasilan rendah adalah",
+      "options": [
+        "Sila pertama",
+        "Sila kedua",
+        "Sila ketiga",
+        "Sila keempat",
+        "Sila kelima"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Keadilan sosial bagi seluruh rakyat Indonesia menuntut pemerataan kesejahteraan, bukan sekadar pertumbuhan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sila yang paling tercermin dalam musyawarah pemilihan ketua rukun tetangga adalah",
+      "options": [
+        "Sila pertama",
+        "Sila kedua",
+        "Sila ketiga",
+        "Sila keempat",
+        "Sila kelima"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan perwakilan menekankan musyawarah untuk mencapai mufakat."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sila yang paling tercermin ketika warga menolong korban bencana tanpa menanyakan asal sukunya adalah",
+      "options": [
+        "Sila pertama",
+        "Sila kedua",
+        "Sila ketiga",
+        "Sila keempat",
+        "Sila kelima"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kemanusiaan yang adil dan beradab menempatkan martabat manusia di atas perbedaan latar belakang."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Padi dan kapas pada perisai Garuda Pancasila melambangkan sila",
+      "options": [
+        "Pertama",
+        "Kedua",
+        "Ketiga",
+        "Keempat",
+        "Kelima"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Padi dan kapas melambangkan pangan dan sandang, yaitu kecukupan hidup yang menjadi inti keadilan sosial."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kepala banteng pada perisai Garuda Pancasila melambangkan sila",
+      "options": [
+        "Pertama",
+        "Kedua",
+        "Ketiga",
+        "Keempat",
+        "Kelima"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Banteng melambangkan hewan yang suka berkumpul, sejalan dengan semangat musyawarah pada sila keempat."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "UUD 1945 telah mengalami perubahan sebanyak",
+      "options": [
+        "Dua kali",
+        "Tiga kali",
+        "Empat kali",
+        "Lima kali",
+        "Enam kali"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Perubahan dilakukan pada 1999, 2000, 2001, dan 2002, seluruhnya empat kali."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bagian UUD 1945 yang disepakati tidak diubah dalam amandemen adalah",
+      "options": [
+        "Pembukaan",
+        "Batang tubuh",
+        "Penjelasan",
+        "Aturan peralihan",
+        "Aturan tambahan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kesepakatan dasar amandemen adalah tidak mengubah Pembukaan dan tetap mempertahankan bentuk negara kesatuan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pasal UUD 1945 yang menyatakan Indonesia adalah negara hukum adalah",
+      "options": [
+        "Pasal 1 ayat 1",
+        "Pasal 1 ayat 2",
+        "Pasal 1 ayat 3",
+        "Pasal 2 ayat 1",
+        "Pasal 3 ayat 1"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 1 ayat 1 mengatur bentuk negara, ayat 2 kedaulatan rakyat, dan ayat 3 menegaskan negara hukum."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut",
+      "options": [
+        "Ketetapan MPR",
+        "Undang-Undang Dasar",
+        "Undang-undang",
+        "Keputusan presiden",
+        "Kesepakatan partai"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 1 ayat 2 menyatakan kedaulatan di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang berwenang mengubah dan menetapkan Undang-Undang Dasar adalah",
+      "options": [
+        "DPR",
+        "MPR",
+        "Presiden",
+        "Mahkamah Konstitusi",
+        "DPD"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kewenangan mengubah dan menetapkan UUD melekat pada MPR, bersama melantik presiden dan wakil presiden."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Usul perubahan pasal UUD 1945 dapat diagendakan bila diajukan oleh anggota MPR sekurang-kurangnya",
+      "options": [
+        "Seperlima",
+        "Seperempat",
+        "Sepertiga",
+        "Setengah",
+        "Dua pertiga"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 37 mensyaratkan usul diajukan sekurang-kurangnya sepertiga anggota MPR, dengan sidang dihadiri dua pertiga anggota."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang berwenang memutus sengketa hasil pemilihan umum adalah",
+      "options": [
+        "Mahkamah Agung",
+        "Mahkamah Konstitusi",
+        "Komisi Pemilihan Umum",
+        "Badan Pengawas Pemilu",
+        "Dewan Kehormatan Penyelenggara Pemilu"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mahkamah Konstitusi memutus perselisihan hasil pemilu, menguji undang-undang, memutus sengketa kewenangan lembaga negara, dan membubarkan partai politik."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lembaga yang berwenang mengusulkan pengangkatan hakim agung kepada DPR adalah",
+      "options": [
+        "Mahkamah Agung",
+        "Komisi Yudisial",
+        "Mahkamah Konstitusi",
+        "Presiden",
+        "Kejaksaan Agung"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Komisi Yudisial mengusulkan pengangkatan hakim agung serta menjaga kehormatan dan perilaku hakim."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pemeriksaan pengelolaan dan tanggung jawab keuangan negara dilakukan oleh",
+      "options": [
+        "Badan Pemeriksa Keuangan",
+        "Kementerian Keuangan",
+        "Badan Pengawasan Keuangan dan Pembangunan",
+        "Komisi Pemberantasan Korupsi",
+        "Inspektorat Jenderal"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "BPK memeriksa pengelolaan keuangan negara dan menyerahkan hasilnya kepada DPR, DPD, dan DPRD."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Anggota DPD dipilih dari setiap provinsi sebanyak",
+      "options": [
+        "Dua orang",
+        "Tiga orang",
+        "Empat orang",
+        "Lima orang",
+        "Enam orang"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tiap provinsi diwakili empat anggota DPD, dan jumlah seluruh anggota DPD tidak lebih dari sepertiga jumlah anggota DPR."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tiga fungsi DPR adalah",
+      "options": [
+        "Legislasi, anggaran, pengawasan",
+        "Legislasi, yudikatif, pengawasan",
+        "Anggaran, pelaksanaan, pengawasan",
+        "Legislasi, anggaran, peradilan",
+        "Pengawasan, penyidikan, penuntutan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Fungsi legislasi membentuk undang-undang, fungsi anggaran membahas APBN, dan fungsi pengawasan mengawasi pelaksanaannya."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hak DPR untuk meminta keterangan kepada pemerintah mengenai kebijakan penting yang berdampak luas disebut",
+      "options": [
+        "Hak angket",
+        "Hak interpelasi",
+        "Hak menyatakan pendapat",
+        "Hak imunitas",
+        "Hak budget"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Interpelasi meminta keterangan, angket melakukan penyelidikan, dan menyatakan pendapat menyampaikan sikap resmi DPR."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Masa jabatan presiden dan wakil presiden adalah lima tahun dan sesudahnya dapat dipilih kembali",
+      "options": [
+        "Tanpa batas",
+        "Untuk satu kali masa jabatan",
+        "Untuk dua kali masa jabatan",
+        "Setelah jeda satu periode",
+        "Hanya bila disetujui MPR"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 7 membatasi pemilihan kembali hanya untuk satu kali masa jabatan yang sama."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan",
+      "options": [
+        "DPR",
+        "MPR",
+        "Mahkamah Agung",
+        "Mahkamah Konstitusi",
+        "Komisi Yudisial"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Grasi dan rehabilitasi memakai pertimbangan Mahkamah Agung, sedangkan amnesti dan abolisi memakai pertimbangan DPR."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pengampunan yang menghapuskan akibat hukum pidana bagi sekelompok orang disebut",
+      "options": [
+        "Grasi",
+        "Amnesti",
+        "Abolisi",
+        "Rehabilitasi",
+        "Remisi"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Amnesti menghapus akibat hukum pidana bagi sekelompok orang, abolisi menghentikan penuntutan, dan grasi mengurangi hukuman perorangan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Usul pemberhentian presiden dalam masa jabatannya diajukan DPR kepada MPR setelah terlebih dahulu diperiksa oleh",
+      "options": [
+        "Mahkamah Agung",
+        "Mahkamah Konstitusi",
+        "Komisi Yudisial",
+        "Badan Pemeriksa Keuangan",
+        "Kejaksaan Agung"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mahkamah Konstitusi memeriksa dan memutus pendapat DPR sebelum usul diteruskan ke MPR."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk negara Indonesia menurut Pasal 1 ayat 1 UUD 1945 adalah",
+      "options": [
+        "Negara kesatuan berbentuk republik",
+        "Negara federal berbentuk republik",
+        "Negara kesatuan berbentuk monarki",
+        "Negara serikat",
+        "Negara persemakmuran"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 1 ayat 1 menyebutkan negara kesatuan yang berbentuk republik, dan bentuk ini tidak dapat diubah."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penulis kakawin yang memuat ungkapan Bhinneka Tunggal Ika adalah",
+      "options": [
+        "Mpu Prapanca",
+        "Mpu Tantular",
+        "Mpu Sedah",
+        "Mpu Panuluh",
+        "Mpu Kanwa"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mpu Tantular menulis Kakawin Sutasoma pada masa Majapahit. Mpu Prapanca menulis Negarakertagama."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perekonomian nasional diselenggarakan berdasar atas demokrasi ekonomi dengan prinsip antara lain",
+      "options": [
+        "Persaingan bebas tanpa batas",
+        "Kebersamaan dan efisiensi berkeadilan",
+        "Pemusatan modal",
+        "Penguasaan asing",
+        "Proteksi penuh"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 33 ayat 4 menyebut kebersamaan, efisiensi berkeadilan, berkelanjutan, berwawasan lingkungan, kemandirian, serta keseimbangan kemajuan dan kesatuan ekonomi nasional."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Cabang produksi yang penting bagi negara dan menguasai hajat hidup orang banyak dikuasai oleh",
+      "options": [
+        "Badan usaha swasta",
+        "Negara",
+        "Koperasi",
+        "Pemerintah daerah",
+        "Investor asing"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 33 ayat 2 menegaskan cabang produksi seperti itu dikuasai negara untuk sebesar-besar kemakmuran rakyat."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Fakir miskin dan anak telantar dipelihara oleh negara diatur dalam",
+      "options": [
+        "Pasal 27",
+        "Pasal 31",
+        "Pasal 33",
+        "Pasal 34",
+        "Pasal 28H"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pasal 34 ayat 1 mengatur pemeliharaan fakir miskin dan anak telantar oleh negara."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Anggaran pendidikan sekurang-kurangnya dialokasikan dari APBN dan APBD sebesar",
+      "options": [
+        "Sepuluh persen",
+        "Lima belas persen",
+        "Dua puluh persen",
+        "Dua puluh lima persen",
+        "Tiga puluh persen"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasal 31 ayat 4 mewajibkan sekurang-kurangnya dua puluh persen anggaran negara dan daerah untuk pendidikan."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Peraturan daerah dibentuk oleh",
+      "options": [
+        "Kepala daerah sendiri",
+        "DPRD bersama kepala daerah",
+        "DPRD sendiri",
+        "Gubernur bersama menteri",
+        "Presiden bersama kepala daerah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Peraturan daerah dibentuk DPRD bersama kepala daerah, sejajar dengan pola pembentukan undang-undang di tingkat pusat."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah peraturan menteri bertentangan dengan undang-undang. Lembaga yang berwenang mengujinya adalah",
+      "options": [
+        "Mahkamah Konstitusi",
+        "Mahkamah Agung",
+        "DPR",
+        "Presiden",
+        "Komisi Yudisial"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Mahkamah Agung menguji peraturan di bawah undang-undang. Mahkamah Konstitusi hanya menguji undang-undang terhadap UUD."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Asas yang menyatakan peraturan yang lebih khusus mengalahkan yang lebih umum pada tingkat yang sama disebut",
+      "options": [
+        "Lex superior",
+        "Lex specialis",
+        "Lex posterior",
+        "Lex certa",
+        "Lex scripta"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Urutan pemakaiannya tingkatan lebih dahulu, lalu kekhususan, baru waktu berlakunya."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sidang BPUPKI pertama membahas",
+      "options": [
+        "Rancangan undang-undang dasar",
+        "Dasar negara",
+        "Pembentukan kabinet",
+        "Wilayah negara",
+        "Kewarganegaraan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sidang pertama pada 29 Mei sampai 1 Juni 1945 membahas dasar negara, sedangkan sidang kedua membahas rancangan undang-undang dasar."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil sidang PPKI 18 Agustus 1945 antara lain",
+      "options": [
+        "Membentuk Komite Nasional Indonesia Pusat",
+        "Mengesahkan UUD dan memilih presiden serta wakil presiden",
+        "Membentuk Badan Keamanan Rakyat",
+        "Menetapkan delapan provinsi",
+        "Membentuk Tentara Keamanan Rakyat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sidang 18 Agustus mengesahkan UUD dan memilih Soekarno dan Hatta. Pembentukan KNIP dan penetapan provinsi dibahas pada sidang berikutnya."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Dekret Presiden 5 Juli 1959 berisi antara lain",
+      "options": [
+        "Pembentukan negara serikat",
+        "Kembali ke UUD 1945 dan pembubaran Konstituante",
+        "Pemberlakuan UUDS 1950",
+        "Pembentukan kabinet parlementer",
+        "Penyerahan kedaulatan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dekret dikeluarkan setelah Konstituante gagal menyusun undang-undang dasar baru, dan menyatakan berlakunya kembali UUD 1945."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pada masa berlakunya UUDS 1950, sistem pemerintahan yang dianut adalah",
+      "options": [
+        "Presidensial",
+        "Parlementer",
+        "Semipresidensial",
+        "Monarki konstitusional",
+        "Demokrasi terpimpin"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kabinet bertanggung jawab kepada parlemen sehingga sering berganti. Keadaan inilah yang kemudian melatari dekret 1959."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Konferensi Meja Bundar menghasilkan",
+      "options": [
+        "Pengakuan kemerdekaan dan pembentukan Republik Indonesia Serikat",
+        "Pembentukan negara kesatuan",
+        "Pembubaran BPUPKI",
+        "Pengakuan Irian Barat",
+        "Perjanjian gencatan senjata"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hasil KMB pada akhir 1949 adalah penyerahan kedaulatan kepada Republik Indonesia Serikat, yang kemudian kembali menjadi negara kesatuan pada 1950."
+    },
+    {
+      "category": "TWK-PILAR",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Setiap orang berhak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil diatur dalam",
+      "options": [
+        "Pasal 27 ayat 1",
+        "Pasal 28D ayat 1",
+        "Pasal 29 ayat 2",
+        "Pasal 30 ayat 1",
+        "Pasal 31 ayat 1"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 28D ayat 1 menjamin kepastian hukum yang adil serta perlakuan yang sama di hadapan hukum."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Bahasa negara menurut UUD 1945 adalah",
+      "options": [
+        "Bahasa daerah",
+        "Bahasa Indonesia",
+        "Bahasa Melayu",
+        "Bahasa persatuan",
+        "Bahasa nasional"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasal 36 menyatakan bahasa negara ialah bahasa Indonesia, sedangkan bahasa daerah dihormati dan dipelihara negara."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bendera Negara Sang Merah Putih berbentuk empat persegi panjang dengan ukuran lebar",
+      "options": [
+        "Setengah dari panjang",
+        "Dua pertiga dari panjang",
+        "Tiga perempat dari panjang",
+        "Sama dengan panjang",
+        "Sepertiga dari panjang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ukuran bendera negara adalah dua pertiga dari panjangnya, dengan warna merah di bagian atas dan putih di bagian bawah."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lagu Kebangsaan Indonesia Raya diciptakan oleh",
+      "options": [
+        "Ismail Marzuki",
+        "Wage Rudolf Supratman",
+        "Cornel Simanjuntak",
+        "Kusbini",
+        "Husein Mutahar"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Indonesia Raya diciptakan Wage Rudolf Supratman dan pertama kali diperdengarkan pada Kongres Pemuda Kedua 1928."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil Kongres Pemuda Kedua yang dikenal sebagai Sumpah Pemuda berisi pengakuan atas",
+      "options": [
+        "Satu nusa, satu bangsa, satu bahasa",
+        "Satu negara, satu pemimpin, satu cita",
+        "Satu agama, satu adat, satu bahasa",
+        "Satu bendera, satu lagu, satu lambang",
+        "Satu nusa, satu negara, satu bahasa"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tiga butir Sumpah Pemuda menyatakan bertumpah darah satu, berbangsa satu, dan menjunjung bahasa persatuan bahasa Indonesia."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Organisasi yang kelahirannya diperingati sebagai Hari Kebangkitan Nasional adalah",
+      "options": [
+        "Sarekat Islam",
+        "Budi Utomo",
+        "Indische Partij",
+        "Perhimpunan Indonesia",
+        "Partai Nasional Indonesia"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Budi Utomo berdiri 20 Mei 1908 dan menjadi tonggak pergerakan nasional yang berbentuk organisasi modern."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Wawasan Nusantara memandang wilayah Indonesia sebagai",
+      "options": [
+        "Kumpulan pulau yang terpisah",
+        "Satu kesatuan politik, ekonomi, sosial budaya, dan pertahanan keamanan",
+        "Wilayah daratan saja",
+        "Wilayah perairan saja",
+        "Gabungan daerah otonom"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Wawasan Nusantara menempatkan darat, laut, dan udara sebagai satu kesatuan yang utuh dalam empat bidang tersebut."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Deklarasi Djuanda pada 1957 menegaskan bahwa",
+      "options": [
+        "Laut antarpulau adalah laut bebas",
+        "Laut di antara pulau-pulau Indonesia adalah bagian wilayah Indonesia",
+        "Indonesia menguasai seluruh Samudra Hindia",
+        "Batas laut Indonesia dua belas mil dari tiap pulau",
+        "Indonesia menolak hukum laut internasional"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Deklarasi Djuanda mengubah cara pandang wilayah, sehingga laut antarpulau menjadi penghubung, bukan pemisah."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lebar laut teritorial Indonesia diukur dari garis pangkal adalah",
+      "options": [
+        "Tiga mil laut",
+        "Dua belas mil laut",
+        "Dua puluh empat mil laut",
+        "Dua ratus mil laut",
+        "Tiga ratus mil laut"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Laut teritorial selebar dua belas mil laut, zona tambahan dua puluh empat mil, dan zona ekonomi eksklusif dua ratus mil laut."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Politik luar negeri Indonesia yang bebas aktif berarti",
+      "options": [
+        "Tidak berhubungan dengan negara lain",
+        "Tidak memihak blok kekuatan tetapi turut serta menjaga perdamaian",
+        "Mengikuti kebijakan negara besar",
+        "Netral tanpa keterlibatan",
+        "Mengutamakan kepentingan blok tertentu"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bebas berarti tidak terikat pada blok mana pun, aktif berarti turut serta mewujudkan perdamaian dunia."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Konferensi Asia Afrika 1955 diselenggarakan di kota",
+      "options": [
+        "Jakarta",
+        "Bandung",
+        "Surabaya",
+        "Yogyakarta",
+        "Medan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Konferensi Asia Afrika di Bandung menghasilkan Dasasila Bandung dan menjadi cikal bakal Gerakan Non-Blok."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "ASEAN didirikan melalui penandatanganan",
+      "options": [
+        "Piagam Jakarta",
+        "Deklarasi Bangkok",
+        "Deklarasi Djuanda",
+        "Dasasila Bandung",
+        "Piagam ASEAN"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Deklarasi Bangkok ditandatangani pada 8 Agustus 1967 oleh lima negara pendiri, termasuk Indonesia."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nasionalisme yang sehat ditunjukkan dengan sikap",
+      "options": [
+        "Menganggap bangsa sendiri paling unggul",
+        "Mencintai bangsa sendiri sambil menghormati bangsa lain",
+        "Menolak seluruh pengaruh luar",
+        "Mengutamakan daerah sendiri",
+        "Menutup diri dari kerja sama"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sikap menganggap bangsa sendiri paling unggul adalah sauvinisme, bukan nasionalisme."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perilaku yang paling mencerminkan nasionalisme dalam kehidupan sehari-hari adalah",
+      "options": [
+        "Memakai barang buatan luar negeri",
+        "Membayar pajak tepat waktu dan menggunakan produk dalam negeri",
+        "Mengikuti tren luar negeri",
+        "Berbicara dengan bahasa asing",
+        "Menghindari kegiatan kemasyarakatan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Nasionalisme diwujudkan lewat perbuatan yang menopang negara, bukan lewat pernyataan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Integrasi nasional paling terancam oleh",
+      "options": [
+        "Perbedaan bahasa daerah",
+        "Kesenjangan pembangunan antarwilayah",
+        "Keberagaman agama",
+        "Perbedaan adat",
+        "Jumlah pulau yang banyak"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Keberagaman adalah kenyataan yang dapat dikelola. Kesenjangan pembangunanlah yang menimbulkan rasa diperlakukan tidak adil."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Lambang negara Garuda Pancasila memiliki jumlah bulu pada ekor sebanyak",
+      "options": [
+        "Delapan",
+        "Tujuh belas",
+        "Sembilan belas",
+        "Empat puluh lima",
+        "Delapan belas"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Delapan bulu ekor menandai bulan kedelapan, tujuh belas bulu sayap menandai tanggal, dan empat puluh lima bulu leher menandai tahun."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Penggunaan bahasa Indonesia wajib dalam",
+      "options": [
+        "Percakapan sehari-hari",
+        "Peraturan perundang-undangan dan dokumen resmi negara",
+        "Siaran televisi swasta",
+        "Perjanjian dagang antarperusahaan asing",
+        "Buku terjemahan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bahasa Indonesia wajib dipakai dalam peraturan perundang-undangan, dokumen resmi negara, pidato resmi, dan nama bangunan serta lembaga."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semangat kebangsaan yang menempatkan kepentingan bangsa di atas kepentingan golongan disebut",
+      "options": [
+        "Patriotisme",
+        "Primordialisme",
+        "Sauvinisme",
+        "Nasionalisme",
+        "Sukuisme"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Patriotisme lebih menekankan kerelaan berkorban, sedangkan primordialisme dan sukuisme justru mengedepankan golongan."
+    },
+    {
+      "category": "TWK-NAS",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Indonesia menjadi anggota Perserikatan Bangsa-Bangsa pertama kali pada tahun",
+      "options": [
+        "1945",
+        "1950",
+        "1955",
+        "1960",
+        "1966"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Indonesia diterima sebagai anggota PBB pada 28 September 1950, lalu sempat keluar pada 1965 dan kembali pada 1966."
     }
   ]
 }

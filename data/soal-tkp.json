@@ -5165,6 +5165,720 @@
         1
       ],
       "explanation": "Menerima pujian dengan baik sambil terus mencari perbaikan menjaga kemajuan. Menceritakannya kepada rekan-rekan tidak menambah apa pun selain kesan menyombongkan diri."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menemukan kesalahan pada laporan yang sudah Anda kirim ke pimpinan. Sikap Anda",
+      "options": [
+        "Segera memberi tahu pimpinan dan mengirim perbaikannya",
+        "Menunggu sampai ada yang menanyakannya",
+        "Memperbaiki diam-diam pada laporan berikutnya",
+        "Menganggap kesalahannya kecil dan tidak berpengaruh",
+        "Meminta rekan menyampaikan kepada pimpinan"
+      ],
+      "scores": [
+        5,
+        2,
+        3,
+        1,
+        4
+      ],
+      "explanation": "Mengakui dan memperbaiki segera menekan akibat kesalahan. Menunggu ditanya justru memperbesar kerugian."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Pekerjaan Anda menumpuk dan seluruhnya ditandai mendesak oleh pengirimnya. Yang Anda lakukan",
+      "options": [
+        "Mengerjakan sesuai urutan masuk",
+        "Memastikan tenggat dan dampaknya, lalu menyusun urutan dan mengabarkannya",
+        "Mengerjakan yang paling mudah lebih dahulu",
+        "Meminta seluruh tenggat diundur",
+        "Mengerjakan yang pengirimnya paling berwenang"
+      ],
+      "scores": [
+        3,
+        5,
+        2,
+        1,
+        4
+      ],
+      "explanation": "Mendesak menurut pengirim belum tentu mendesak menurut dampaknya. Memeriksa dan mengabarkan urutan menjaga semua pihak tetap tahu."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diberi tugas yang belum pernah Anda kerjakan. Sikap Anda",
+      "options": [
+        "Menolak karena bukan keahlian Anda",
+        "Mempelajari acuannya dan bertanya kepada yang berpengalaman",
+        "Mengerjakan sebisanya tanpa bertanya",
+        "Meminta tugas dialihkan ke rekan lain",
+        "Menerima lalu mencari contoh pekerjaan serupa di arsip"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Tugas baru adalah kesempatan belajar. Mencari acuan dan bertanya lebih cepat daripada menebak sendiri."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Atasan memberi tenggat yang menurut Anda tidak mungkin dicapai. Yang Anda lakukan",
+      "options": [
+        "Menyanggupi lalu terlambat",
+        "Menyampaikan perkiraan waktu yang wajar beserta alasannya",
+        "Menolak tugas itu",
+        "Mengerjakan seadanya agar tepat waktu",
+        "Menyanggupi sebagian dan meminta sisanya diberi tambahan waktu"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Menyanggupi hal yang tidak mungkin merugikan semua pihak. Perkiraan jujur beserta alasannya memberi ruang menata ulang rencana."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda terbiasa dengan satu cara kerja, lalu kantor menetapkan prosedur baru yang lebih rumit. Sikap Anda",
+      "options": [
+        "Tetap memakai cara lama karena lebih cepat",
+        "Mengikuti prosedur baru dan menyampaikan usul perbaikan lewat saluran resmi",
+        "Mengikuti bila diawasi saja",
+        "Mengikuti sambil mengeluh kepada rekan",
+        "Mempelajarinya dahulu sebelum menilai"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Prosedur baru biasanya punya alasan yang tidak terlihat dari satu meja. Usul perbaikan tetap dapat diajukan tanpa melanggarnya."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta lembur pada hari ketika sudah ada janji pribadi yang penting. Yang Anda lakukan",
+      "options": [
+        "Membatalkan janji pribadi tanpa berkata apa-apa",
+        "Menyampaikan keadaannya dan menawarkan menyelesaikan lebih awal atau esok pagi",
+        "Menolak tanpa penjelasan",
+        "Menerima lalu tidak datang",
+        "Meminta rekan menggantikan tanpa memberi tahu atasan"
+      ],
+      "scores": [
+        4,
+        5,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Menyampaikan keadaan sekaligus menawarkan jalan keluar menjaga pekerjaan selesai tanpa mengorbankan kejujuran."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Hasil kerja Anda dikritik rekan di depan tim. Sikap Anda",
+      "options": [
+        "Membela diri saat itu juga",
+        "Mendengarkan, menanyakan bagian mana yang keliru, lalu memeriksanya",
+        "Diam lalu menghindari rekan itu",
+        "Membalas dengan mengkritik pekerjaannya",
+        "Menerimanya dan membahasnya setelah rapat"
+      ],
+      "scores": [
+        3,
+        5,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Isi kritik lebih penting daripada caranya disampaikan. Memeriksa lebih dahulu mencegah mempertahankan kesalahan."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda mengetahui cara menyelesaikan pekerjaan lebih cepat, tetapi belum pernah dipakai di unit Anda. Yang Anda lakukan",
+      "options": [
+        "Memakainya diam-diam",
+        "Mengujinya pada satu pekerjaan kecil, lalu mengusulkannya dengan hasilnya",
+        "Menyimpannya untuk diri sendiri",
+        "Mengusulkannya tanpa mencoba dahulu",
+        "Menunggu ada yang mengusulkan hal serupa"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "explanation": "Usul yang disertai bukti hasil lebih mudah diterima dan risikonya terukur."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Pekerjaan Anda selesai lebih awal sementara rekan sekelompok masih tertinggal. Sikap Anda",
+      "options": [
+        "Pulang karena tugas sudah selesai",
+        "Menawarkan bantuan pada bagian yang paling tertinggal",
+        "Menunggu tanpa berbuat apa-apa",
+        "Melaporkan kelambatan rekan kepada atasan",
+        "Mengerjakan pekerjaan lain milik sendiri"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Hasil dinilai sebagai hasil kelompok. Menawarkan bantuan mempercepat penyelesaian seluruhnya."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Anda diminta menandatangani daftar hadir rekan yang belum datang. Sikap Anda",
+      "options": [
+        "Menandatanganinya karena sering dilakukan",
+        "Menolak dan menjelaskan bahwa itu pemalsuan",
+        "Menandatangani lalu memberi tahu atasan",
+        "Meminta rekan lain yang menandatangani",
+        "Menolak tanpa penjelasan"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Menandatangani kehadiran orang lain adalah pemalsuan dokumen, berapa kali pun kebiasaan itu terjadi."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta menjelaskan pekerjaan Anda kepada pegawai baru, padahal tenggat Anda dekat. Yang Anda lakukan",
+      "options": [
+        "Menolak karena sedang sibuk",
+        "Memberi penjelasan singkat sekarang dan menjadwalkan penjelasan lengkap setelah tenggat",
+        "Memberi seluruh berkas tanpa penjelasan",
+        "Meminta pegawai baru bertanya kepada orang lain",
+        "Menjelaskan seluruhnya sekarang meski tenggat terlewat"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Memberi cukup bekal untuk memulai sambil menjaga tenggat memenuhi keduanya."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menemukan prosedur kerja di unit Anda sudah lama tidak sesuai aturan terbaru. Yang Anda lakukan",
+      "options": [
+        "Membiarkannya karena bukan kewenangan Anda",
+        "Menyusun catatan perbedaannya dan menyampaikannya kepada atasan",
+        "Mengubah prosedurnya sendiri",
+        "Memberi tahu rekan saja",
+        "Menunggu pemeriksaan dari pengawas"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Catatan perbedaan yang jelas memudahkan atasan mengambil keputusan dan tidak melampaui kewenangan Anda."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta mengerjakan tugas yang menurut Anda kurang penting bagi unit. Sikap Anda",
+      "options": [
+        "Mengerjakannya seadanya",
+        "Mengerjakannya dengan baik sambil menanyakan tujuannya agar hasilnya tepat",
+        "Menolak dengan alasan tidak penting",
+        "Menundanya sampai ada tugas lain",
+        "Mengerjakannya tanpa bertanya apa pun"
+      ],
+      "scores": [
+        3,
+        5,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Memahami tujuan membuat hasilnya lebih tepat sasaran, dan pertanyaan itu bukan bentuk penolakan."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda sering diminta membantu pekerjaan unit lain sehingga pekerjaan sendiri terganggu. Yang Anda lakukan",
+      "options": [
+        "Menolak seluruh permintaan berikutnya",
+        "Membicarakan beban kerja ini dengan atasan agar diatur batasnya",
+        "Tetap membantu meski pekerjaan sendiri tertinggal",
+        "Membantu hanya bila diperintah atasan",
+        "Mengeluh kepada rekan sekerja"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        4,
+        1
+      ],
+      "explanation": "Masalahnya pengaturan beban, bukan kesediaan membantu. Atasan yang berwenang menetapkan batasnya."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda melakukan kesalahan yang merugikan unit, dan belum ada yang mengetahuinya. Sikap Anda",
+      "options": [
+        "Menunggu sampai diketahui",
+        "Melaporkannya segera beserta usulan perbaikannya",
+        "Memperbaikinya sendiri tanpa memberi tahu siapa pun",
+        "Menyalahkan keadaan",
+        "Memberi tahu rekan terdekat saja"
+      ],
+      "scores": [
+        1,
+        5,
+        4,
+        2,
+        3
+      ],
+      "explanation": "Melapor lebih awal memperbesar peluang kerugian masih dapat dipulihkan."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda ditawari mengikuti pelatihan yang jadwalnya padat di luar jam kerja. Sikap Anda",
+      "options": [
+        "Menolak karena menyita waktu pribadi",
+        "Mengikutinya karena menambah kemampuan yang dipakai pada tugas",
+        "Mengikuti bila ada tambahan honor",
+        "Mengikuti sebagian saja",
+        "Menanyakan dahulu kaitannya dengan tugas, lalu memutuskan"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Pengembangan diri adalah bagian dari tugas ASN. Menanyakan kaitannya masih wajar, menuntut honor tidak."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Dua pekerjaan jatuh tempo pada jam yang sama dan keduanya tidak dapat ditunda. Yang Anda lakukan",
+      "options": [
+        "Mengerjakan keduanya sekaligus sebisanya",
+        "Menyampaikan kepada atasan untuk menentukan mana yang didahulukan",
+        "Mengerjakan yang Anda sukai lebih dahulu",
+        "Meminta rekan mengerjakan salah satunya tanpa izin",
+        "Mengerjakan yang lebih singkat lebih dahulu lalu memberi kabar"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Ketika dua kewajiban berbenturan, yang berwenang menetapkan urutan adalah atasan. Memberi kabar mencegah kejutan."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menyadari kemampuan komputer Anda tertinggal dari rekan seangkatan. Sikap Anda",
+      "options": [
+        "Menghindari pekerjaan yang memerlukannya",
+        "Meluangkan waktu belajar secara mandiri dan meminta rekan mengajari",
+        "Menunggu kantor mengadakan pelatihan",
+        "Menganggapnya bukan bagian dari tugas",
+        "Mencari tahu pelatihan yang tersedia lalu mengajukannya"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Tanggung jawab mengembangkan diri ada pada pegawai. Menunggu pelatihan kantor membuat ketertinggalan bertambah."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Pimpinan meminta pendapat Anda tentang rencana yang menurut Anda berisiko. Sikap Anda",
+      "options": [
+        "Menyatakan setuju agar tidak berselisih",
+        "Menyampaikan risikonya disertai data dan usulan penanganannya",
+        "Diam dan menyerahkan keputusan kepada pimpinan",
+        "Menyampaikan keberatan kepada rekan saja",
+        "Menyampaikan keberatan tanpa usulan jalan keluar"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Pendapat yang bernilai memuat risiko sekaligus cara menanganinya, sehingga pimpinan punya bahan memutuskan."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda sedang mengerjakan tugas penting ketika seorang rekan terus mengajak mengobrol. Yang Anda lakukan",
+      "options": [
+        "Mengabaikannya tanpa berkata apa-apa",
+        "Menyampaikan dengan baik bahwa Anda sedang mengejar tenggat dan mengajaknya bicara nanti",
+        "Meninggalkan meja kerja",
+        "Melayani obrolan sampai selesai",
+        "Memberi isyarat agar berhenti"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      "explanation": "Menyatakan batas waktu dengan jelas menjaga pekerjaan sekaligus hubungan kerja."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Anda diminta menyelesaikan pekerjaan yang hasilnya akan dinilai atas nama orang lain. Sikap Anda",
+      "options": [
+        "Menolak karena tidak adil",
+        "Mengerjakannya dengan baik karena tujuannya pekerjaan unit, lalu membicarakan pengakuan kontribusi dengan atasan",
+        "Mengerjakannya seadanya",
+        "Mengerjakannya lalu mengeluh kepada rekan",
+        "Mengerjakannya dan mencatat kontribusi Anda untuk laporan kinerja"
+      ],
+      "scores": [
+        3,
+        5,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Hasil unit tetap didahulukan, tetapi pengakuan kontribusi pantas dibicarakan lewat jalur yang tepat."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda sering menunda pekerjaan sampai mendekati tenggat. Langkah perbaikan yang paling tepat adalah",
+      "options": [
+        "Menambah jam lembur menjelang tenggat",
+        "Memecah pekerjaan menjadi bagian kecil dengan tenggat antara",
+        "Meminta tenggat yang lebih longgar",
+        "Mengerjakan hanya saat merasa siap",
+        "Membuat daftar pekerjaan harian"
+      ],
+      "scores": [
+        3,
+        5,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Tenggat antara mengubah pekerjaan besar menjadi langkah yang terukur, sehingga penundaan tidak menumpuk."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menerima perintah lisan yang berbeda dengan prosedur tertulis. Yang Anda lakukan",
+      "options": [
+        "Mengikuti perintah lisan karena berasal dari atasan",
+        "Menanyakan kembali dan meminta kejelasan tertulis",
+        "Mengikuti prosedur tertulis tanpa bertanya",
+        "Menunda pekerjaan sampai ada kejelasan",
+        "Menanyakan kepada rekan sekerja"
+      ],
+      "scores": [
+        2,
+        5,
+        4,
+        3,
+        1
+      ],
+      "explanation": "Kejelasan tertulis melindungi kedua pihak dan mencegah perbedaan tafsir di kemudian hari."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Pekerjaan Anda dinilai baik, lalu Anda diberi tanggung jawab yang lebih besar. Sikap Anda",
+      "options": [
+        "Menolak karena khawatir gagal",
+        "Menerimanya dan menanyakan dukungan yang diperlukan",
+        "Menerimanya tanpa persiapan apa pun",
+        "Menerimanya bila ada tambahan tunjangan",
+        "Menerimanya setelah mempelajari ruang lingkupnya"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Menerima sambil memastikan dukungan dan ruang lingkupnya membuat tanggung jawab baru lebih mungkin dipenuhi."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Anda melihat data pada laporan unit tidak sesuai dengan keadaan di lapangan. Sikap Anda",
+      "options": [
+        "Menyesuaikan laporan dengan keadaan lapangan tanpa memberi tahu",
+        "Menelusuri sumber perbedaannya lalu melaporkannya dengan bukti",
+        "Membiarkan karena laporan sudah disetujui",
+        "Memberi tahu rekan dan menunggu reaksinya",
+        "Menanyakan kepada petugas pendata"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Perbedaan data perlu ditelusuri sebabnya sebelum diperbaiki, agar perbaikannya tidak menimbulkan kekeliruan baru."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Unit Anda memerlukan data dari unit lain yang selama ini sulit dihubungi. Yang Anda lakukan",
+      "options": [
+        "Mengirim surat resmi lalu menunggu",
+        "Menemui penanggung jawabnya langsung untuk menyepakati cara dan jadwal pertukaran data",
+        "Melaporkan kesulitannya kepada atasan",
+        "Mencari data itu dari sumber lain",
+        "Mengirim permintaan berulang kali"
+      ],
+      "scores": [
+        4,
+        5,
+        2,
+        3,
+        1
+      ],
+      "explanation": "Kesepakatan langsung dengan penanggung jawabnya membereskan akar masalahnya, bukan hanya permintaan kali ini."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Dalam rapat lintas unit, usul Anda ditolak tanpa penjelasan. Sikap Anda",
+      "options": [
+        "Berhenti mengusulkan apa pun",
+        "Menanyakan alasan penolakannya agar usul berikutnya lebih tepat",
+        "Mengusulkannya kembali pada rapat berikutnya tanpa perubahan",
+        "Menyampaikan keberatan kepada atasan sendiri",
+        "Menerimanya dan mencari masukan dari peserta lain setelah rapat"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Alasan penolakan adalah bahan paling berguna untuk usul berikutnya."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda ditunjuk menjadi penghubung antara unit Anda dan instansi mitra. Langkah pertama yang tepat adalah",
+      "options": [
+        "Menunggu mitra menghubungi lebih dahulu",
+        "Memperkenalkan diri, menyepakati jalur komunikasi, dan mencatat penanggung jawab di kedua pihak",
+        "Mengirim seluruh dokumen unit kepada mitra",
+        "Meminta mitra menyesuaikan prosedur unit Anda",
+        "Mempelajari dahulu tugas mitra sebelum menghubungi"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Jalur komunikasi dan penanggung jawab yang jelas mencegah kesalahpahaman sejak awal."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Rekan dari unit lain meminta bantuan Anda di luar tugas pokok Anda. Sikap Anda",
+      "options": [
+        "Menolak karena bukan tugas Anda",
+        "Membantu sejauh tidak mengganggu tugas pokok dan memberi tahu atasan",
+        "Membantu seluruhnya meski tugas sendiri tertinggal",
+        "Mengalihkannya kepada rekan lain",
+        "Membantu bila ada imbalan"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        4,
+        1
+      ],
+      "explanation": "Kerja sama dijaga tanpa mengorbankan tugas pokok, dan atasan tetap mengetahui beban yang bertambah."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Dua unit berselisih mengenai siapa yang bertanggung jawab atas sebuah pekerjaan. Sebagai pihak yang terdampak, Anda",
+      "options": [
+        "Menunggu sampai keduanya sepakat",
+        "Mengusulkan pertemuan bersama untuk memetakan tugas berdasarkan aturan yang berlaku",
+        "Memihak unit yang lebih dekat dengan Anda",
+        "Mengerjakan sendiri pekerjaan itu",
+        "Melaporkan perselisihan kepada atasan tertinggi"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "explanation": "Aturan yang berlaku adalah dasar yang netral. Pertemuan bersama membuat kesepakatannya mengikat kedua pihak."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda mengikuti forum kerja sama antarinstansi. Cara paling bermanfaat memanfaatkannya adalah",
+      "options": [
+        "Hadir dan mencatat seluruh pembicaraan",
+        "Mengenali siapa menangani apa dan menindaklanjuti dengan mereka setelah forum",
+        "Hanya hadir untuk memenuhi undangan",
+        "Menyampaikan keluhan unit Anda",
+        "Bertukar nomor dengan sebanyak mungkin peserta"
+      ],
+      "scores": [
+        3,
+        5,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Jejaring bernilai ketika ditindaklanjuti. Mengenali siapa menangani apa jauh lebih berguna daripada jumlah kontak."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Mitra kerja menyampaikan keluhan atas keterlambatan unit Anda. Sikap Anda",
+      "options": [
+        "Menjelaskan bahwa unit Anda kekurangan orang",
+        "Meminta maaf, menjelaskan penyebabnya, dan menyampaikan perkiraan waktu penyelesaian",
+        "Menyalahkan unit lain yang terlambat memberi data",
+        "Meneruskan keluhan kepada atasan",
+        "Menyampaikan bahwa keterlambatan itu wajar"
+      ],
+      "scores": [
+        3,
+        5,
+        1,
+        4,
+        2
+      ],
+      "explanation": "Pengakuan disertai perkiraan waktu memulihkan kepercayaan, sedangkan alasan tanpa kepastian tidak."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda perlu bekerja sama dengan rekan yang pernah berselisih dengan Anda. Sikap Anda",
+      "options": [
+        "Meminta diganti dengan rekan lain",
+        "Memusatkan pembicaraan pada tujuan pekerjaan dan menyepakati pembagian tugas",
+        "Bekerja sendiri sebisanya",
+        "Berkomunikasi hanya lewat pesan tertulis",
+        "Membicarakan perselisihan lama lebih dahulu sampai tuntas"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Tujuan pekerjaan adalah pijakan yang netral. Perselisihan lama dapat dibicarakan, tetapi tidak boleh menghentikan pekerjaan."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Instansi mitra meminta data yang bersifat terbatas untuk keperluan kerja sama. Yang Anda lakukan",
+      "options": [
+        "Memberikannya demi menjaga hubungan baik",
+        "Memeriksa dasar hukumnya dan meminta permohonan resmi sebelum diproses",
+        "Menolak tanpa penjelasan",
+        "Memberikan sebagian saja",
+        "Meneruskan permintaan kepada atasan untuk diputuskan"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Data terbatas hanya dapat dibagikan dengan dasar dan permohonan resmi. Hubungan baik bukan dasar yang sah."
     }
   ]
 }
