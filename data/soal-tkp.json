@@ -9407,6 +9407,1497 @@
         4
       ],
       "explanation": "Keberatan yang disampaikan sekali dengan dasar lebih berpengaruh daripada perdebatan berulang atau diam."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Loket Anda sepi sementara loket sebelah mengantre panjang. Sikap Anda",
+      "options": [
+        "Menunggu warga datang ke loket Anda",
+        "Menawarkan diri melayani sebagian antrean loket sebelah",
+        "Memberi tahu atasan",
+        "Mengerjakan pekerjaan lain",
+        "Mengarahkan warga agar pindah ke loket Anda"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Beban yang tidak merata adalah hal yang dapat Anda bereskan sendiri saat itu juga."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang warga meminta dibuatkan salinan berkas yang sebenarnya dapat ia unduh sendiri. Sikap Anda",
+      "options": [
+        "Menolak karena dapat diunduh sendiri",
+        "Membantu mencetakkannya sekaligus mengajarkan cara mengunduhnya",
+        "Menyuruhnya ke warung internet",
+        "Mencetakkannya tanpa penjelasan",
+        "Menunjukkan tautannya saja"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Membantu sekaligus mengajarkan menyelesaikan hari ini dan mengurangi permintaan serupa berikutnya."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Papan antrean rusak dan warga mulai berebut giliran. Yang Anda lakukan",
+      "options": [
+        "Menunggu teknisi datang",
+        "Mencatat urutan secara manual dan mengumumkannya dengan jelas",
+        "Melayani siapa pun yang maju",
+        "Meminta warga mengatur sendiri",
+        "Melaporkan kerusakan ke bagian sarana"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Pencatatan manual mengembalikan kepastian urutan, dan laporan kerusakan menyelesaikan sebabnya."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang warga memaksa masuk ke ruang kerja untuk menemui pimpinan tanpa janji. Sikap Anda",
+      "options": [
+        "Mengizinkannya masuk",
+        "Menanyakan keperluannya, mencatatnya, dan menawarkan jadwal atau pejabat yang berwenang",
+        "Menolak tanpa penjelasan",
+        "Memanggil petugas keamanan",
+        "Memintanya mengirim surat"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Menanyakan keperluan sering menemukan bahwa persoalannya dapat diselesaikan tanpa menemui pimpinan."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda melihat calo menawarkan jasa pengurusan berkas di halaman kantor. Sikap Anda",
+      "options": [
+        "Membiarkan karena di luar gedung",
+        "Melaporkan kepada atasan dan mengumumkan bahwa layanan tidak memerlukan perantara",
+        "Menegur calo itu sendiri",
+        "Memberi tahu rekan saja",
+        "Memberi tahu warga yang terlihat didekati"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Pengumuman terbuka menghilangkan pasarnya, sedangkan teguran perorangan hanya memindahkannya."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Warga menanyakan perkembangan berkas yang sedang di unit lain. Yang Anda lakukan",
+      "options": [
+        "Menyuruhnya menanyakan sendiri ke unit itu",
+        "Menanyakan ke unit tersebut dan menyampaikan hasilnya kepada warga",
+        "Mengatakan tidak tahu",
+        "Memintanya kembali besok",
+        "Memberikan nomor unit tersebut"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Warga tidak perlu memahami pembagian kerja di dalam kantor untuk memperoleh jawaban."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Sebuah berkas warga hilang di unit Anda. Sikap Anda",
+      "options": [
+        "Meminta warga mengajukan ulang tanpa penjelasan",
+        "Mengakui, mencari sampai tuntas, dan menawarkan jalan tercepat bila tidak ditemukan",
+        "Menyalahkan unit lain",
+        "Melaporkan kepada atasan saja",
+        "Meminta warga menunggu tanpa kepastian"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "explanation": "Pengakuan disertai jalan keluar memulihkan kepercayaan, sedangkan mencari penyebab di unit lain tidak menolong warga."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Jam layanan sudah berakhir dan seorang warga baru datang dari luar kota. Sikap Anda",
+      "options": [
+        "Menolak karena sudah lewat jam",
+        "Memeriksa apakah berkasnya dapat diterima hari itu, dan bila tidak, menjelaskan jalur tercepat esok",
+        "Melayani tanpa memeriksa kelengkapan",
+        "Menyuruhnya kembali besok tanpa penjelasan",
+        "Menanyakan keperluannya lebih dahulu"
+      ],
+      "scores": [
+        3,
+        5,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Memeriksa dahulu baru memutuskan lebih baik daripada menolak otomatis maupun melanggar ketentuan."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang warga meminta Anda mengubah data pada dokumen agar sesuai dengan syarat. Sikap Anda",
+      "options": [
+        "Mengubahnya karena hanya hal kecil",
+        "Menolak dan menjelaskan cara memperbaiki data lewat jalur yang sah",
+        "Menolak tanpa penjelasan",
+        "Menyarankannya menemui pejabat lain",
+        "Mencatat permintaannya dan melaporkannya"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Mengubah data atas permintaan warga adalah pemalsuan, meski tampak membantu."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menerima pengaduan tertulis yang penyelesaiannya bukan kewenangan unit Anda. Sikap Anda",
+      "options": [
+        "Mengembalikannya kepada pengadu",
+        "Meneruskannya ke unit yang berwenang dan memberi tahu pengadu ke mana diteruskan",
+        "Menyimpannya",
+        "Meneruskannya tanpa memberi tahu pengadu",
+        "Menyarankan pengadu mengadu ulang"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "explanation": "Pengadu perlu tahu ke mana pengaduannya berjalan agar dapat menanyakan perkembangannya."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Antrean warga lansia selalu panjang di pagi hari. Usul yang paling tepat adalah",
+      "options": [
+        "Menambah jam layanan",
+        "Menyediakan jalur prioritas dan kursi tunggu khusus bagi lansia",
+        "Meminta mereka datang siang",
+        "Menambah petugas",
+        "Membiarkan karena sudah biasa"
+      ],
+      "scores": [
+        3,
+        5,
+        1,
+        4,
+        2
+      ],
+      "explanation": "Penyesuaian cara melayani adalah asas pelayanan publik, dan biayanya kecil dibanding manfaatnya."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Sebuah kesalahan prosedur di unit Anda sudah berlangsung lama dan diketahui banyak pegawai. Sikap Anda",
+      "options": [
+        "Mengikuti kebiasaan yang ada",
+        "Menyusun catatan perbedaannya dengan aturan dan menyampaikannya kepada atasan",
+        "Mengubah prosedurnya sendiri",
+        "Menanyakan kepada rekan saja",
+        "Menunggu pemeriksaan pengawas"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "explanation": "Catatan yang jelas memudahkan atasan memutuskan dan tidak melampaui kewenangan Anda."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Warga meminta nomor antrean tambahan untuk kerabatnya yang belum datang. Sikap Anda",
+      "options": [
+        "Memberikannya",
+        "Menjelaskan bahwa nomor diberikan kepada yang hadir",
+        "Memberikannya diam-diam",
+        "Menanyakan kepada atasan",
+        "Memberikan setelah kerabatnya datang"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Memberi nomor kepada yang belum hadir merugikan warga lain yang sudah menunggu."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang warga datang dengan berkas yang sebagian basah terkena hujan. Sikap Anda",
+      "options": [
+        "Menolak berkasnya",
+        "Memeriksa apakah isinya masih terbaca dan membantu mengeringkan atau menyalinnya",
+        "Meminta ia mengurus ulang seluruhnya",
+        "Menerimanya tanpa memeriksa",
+        "Menanyakan apakah ada salinannya"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Yang menentukan adalah keterbacaan isinya, bukan keadaan fisik kertasnya."
+    },
+    {
+      "category": "TKP-PEL",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Pimpinan meminta laporan keluhan warga bulan ini. Yang Anda sampaikan",
+      "options": [
+        "Hanya jumlah keluhannya",
+        "Jumlah, pengelompokan sebabnya, dan usulan perbaikan",
+        "Keluhan yang paling ramai saja",
+        "Daftar nama pengadu",
+        "Jumlah beserta pengelompokan sebabnya"
+      ],
+      "scores": [
+        3,
+        5,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Laporan berguna bila menghasilkan langkah berikutnya, bukan sekadar angka."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda baru bergabung di tim lintas unit dan belum mengenal siapa pun. Langkah pertama Anda",
+      "options": [
+        "Menunggu diperkenalkan",
+        "Memperkenalkan diri dan menanyakan peran masing-masing anggota",
+        "Bekerja sendiri sampai dikenal",
+        "Membaca dokumen tim lebih dahulu",
+        "Meminta atasan memperkenalkan"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "explanation": "Mengetahui siapa menangani apa adalah modal pertama kerja sama, dan itu paling cepat diperoleh dengan bertanya."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Mitra kerja menyampaikan usul yang menurut Anda sudah pernah gagal dicoba. Sikap Anda",
+      "options": [
+        "Menolaknya karena pernah gagal",
+        "Menyampaikan pengalaman sebelumnya beserta sebab kegagalannya, lalu membahas penyesuaiannya",
+        "Menerimanya tanpa berkata apa-apa",
+        "Mendiamkannya",
+        "Menanyakan apa yang berbeda dari percobaan sebelumnya"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      "explanation": "Pengalaman gagal berguna bila sebabnya dibagikan, bukan bila dipakai menutup pembicaraan."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Rekan dari unit lain selalu meminta bantuan mendadak di akhir hari. Sikap Anda",
+      "options": [
+        "Menolak seluruhnya",
+        "Membicarakan pola ini dengannya dan menyepakati pemberitahuan lebih awal",
+        "Terus membantu meski pekerjaan sendiri tertinggal",
+        "Melaporkan kepada atasan",
+        "Membantu hanya bila sempat"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Yang perlu diperbaiki adalah polanya, bukan permintaan hari ini saja."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda memerlukan persetujuan dari pejabat yang sulit ditemui. Yang Anda lakukan",
+      "options": [
+        "Menunggu sampai beliau sempat",
+        "Menyiapkan ringkasan satu halaman dan menitipkannya lewat ajudan atau sekretaris",
+        "Membatalkan rencana",
+        "Meminta atasan Anda yang menemui",
+        "Mengirim surel berulang"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "explanation": "Ringkasan pendek memudahkan pejabat memutuskan dalam waktu singkat ketika kesempatan muncul."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Dalam rapat, peserta dari unit lain menyalahkan unit Anda tanpa dasar. Sikap Anda",
+      "options": [
+        "Membalas dengan menyalahkan unitnya",
+        "Meminta rinciannya dan menawarkan menelusuri bersama berdasarkan catatan",
+        "Diam dan membahasnya setelah rapat",
+        "Membela diri dengan nada tinggi",
+        "Menyampaikan keberatan kepada pimpinan rapat"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Meminta rincian mengubah tuduhan menjadi pemeriksaan yang dapat diperiksa kedua pihak."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Hasil kerja sama akan dipaparkan dan Anda diminta mewakili seluruh tim. Sikap Anda",
+      "options": [
+        "Memaparkan dari sudut pandang unit Anda",
+        "Mengumpulkan masukan seluruh anggota lebih dahulu dan menyebutkan kontribusi masing-masing",
+        "Menolak mewakili",
+        "Memaparkan apa adanya tanpa persiapan",
+        "Meminta tiap unit memaparkan bagiannya"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Mewakili berarti membawa suara seluruh tim, bukan hanya suara unit sendiri."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda dan rekan dari unit lain memiliki tafsir berbeda atas satu aturan. Sikap Anda",
+      "options": [
+        "Memakai tafsir Anda",
+        "Menanyakan tafsir resmi kepada unit yang berwenang menafsirkan",
+        "Memakai tafsir rekan",
+        "Menunda pekerjaan",
+        "Membahasnya berdua sampai sepakat"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      "explanation": "Tafsir resmi mengikat keduanya dan mencegah persoalan yang sama muncul lagi di kemudian hari."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta memberi data kepada peneliti dari luar instansi. Sikap Anda",
+      "options": [
+        "Memberikannya karena untuk penelitian",
+        "Meminta permohonan resmi dan memastikan datanya tidak memuat identitas pribadi",
+        "Menolak tanpa penjelasan",
+        "Memberikan sebagian",
+        "Meneruskan permintaan kepada atasan"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Penelitian adalah tujuan yang sah, tetapi tetap memerlukan dasar dan data yang tidak mengidentifikasi orang."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Tim lintas unit Anda tidak pernah mencatat hasil rapat. Sikap Anda",
+      "options": [
+        "Mengikuti kebiasaan itu",
+        "Menawarkan diri membuat catatan keputusan dan membagikannya setelah rapat",
+        "Mencatat untuk diri sendiri",
+        "Mengeluhkan kepada peserta lain",
+        "Mengusulkan agar ada notulis tetap"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Menawarkan diri lebih cepat mengubah keadaan daripada mengusulkan tanpa pelaksana."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang mitra meminta agar namanya dicantumkan pada hasil kerja yang tidak ia kerjakan. Sikap Anda",
+      "options": [
+        "Mencantumkannya demi hubungan baik",
+        "Menolak dengan baik dan menjelaskan dasar pencantuman kontribusi",
+        "Mencantumkannya diam-diam",
+        "Menanyakan kepada atasan",
+        "Menolak tanpa penjelasan"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "explanation": "Pencantuman kontribusi yang tidak benar merugikan yang benar-benar mengerjakan."
+    },
+    {
+      "category": "TKP-JEJ",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Dua instansi bekerja sama dan jadwal keduanya berbenturan. Sikap Anda",
+      "options": [
+        "Mengikuti jadwal instansi yang lebih besar",
+        "Mengusulkan pertemuan untuk menyusun jadwal bersama berdasarkan tenggat masing-masing",
+        "Mengikuti jadwal instansi Anda",
+        "Menunda kerja sama",
+        "Menyerahkan kepada atasan kedua pihak"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Jadwal bersama yang disusun dari tenggat kedua pihak lebih mungkin dipenuhi daripada jadwal yang dipaksakan."
+    },
+    {
+      "category": "TKP-SOS",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Rekan Anda berpuasa sementara tim merencanakan makan siang bersama. Sikap Anda",
+      "options": [
+        "Tetap melaksanakan seperti rencana",
+        "Mengusulkan menggesernya ke waktu yang dapat diikuti semua",
+        "Membatalkan kegiatannya",
+        "Mengundangnya tetapi tanpa makan",
+        "Menanyakan pendapatnya lebih dahulu"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Menanyakan dan menyesuaikan waktu menjaga kebersamaan tanpa membuat siapa pun merasa dikecualikan."
+    },
+    {
+      "category": "TKP-SOS",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang pegawai baru berasal dari daerah yang budayanya sangat berbeda dan sering salah paham. Sikap Anda",
+      "options": [
+        "Membiarkannya belajar sendiri",
+        "Menjelaskan kebiasaan kantor dengan sabar dan menanyakan kebiasaannya",
+        "Menegurnya tiap kali salah",
+        "Melaporkannya kepada atasan",
+        "Memintanya mengikuti kebiasaan kantor saja"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Pertukaran dua arah membuat penyesuaian lebih cepat daripada menuntut satu pihak menyesuaikan diri."
+    },
+    {
+      "category": "TKP-SOS",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Warga di daerah tugas Anda lebih percaya kepada tokoh setempat daripada kepada petugas. Sikap Anda",
+      "options": [
+        "Menjelaskan bahwa petugas lebih berwenang",
+        "Melibatkan tokoh setempat dalam penyampaian program",
+        "Bekerja tanpa melibatkan siapa pun",
+        "Melaporkan keadaan itu kepada atasan",
+        "Mendekati tokoh itu secara pribadi lebih dahulu"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Kepercayaan yang sudah ada lebih baik dipakai daripada dilawan."
+    },
+    {
+      "category": "TKP-SOS",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Kegiatan kantor memakai bahasa daerah yang tidak dipahami sebagian pegawai. Sikap Anda",
+      "options": [
+        "Membiarkan karena mayoritas memahami",
+        "Mengusulkan pemakaian bahasa Indonesia pada bagian yang penting",
+        "Meminta mereka belajar bahasa daerah",
+        "Menerjemahkan sendiri bagi yang tidak paham",
+        "Menanyakan pendapat yang terdampak"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "explanation": "Bahasa Indonesia adalah bahasa yang menyatukan dalam urusan kedinasan, tanpa menghapus bahasa daerah."
+    },
+    {
+      "category": "TKP-SOS",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta menyusun kegiatan yang melibatkan warga dari berbagai agama. Sikap Anda",
+      "options": [
+        "Menyusun berdasarkan kebiasaan mayoritas",
+        "Menanyakan kepada perwakilan tiap kelompok tentang hal yang perlu diperhatikan",
+        "Menghindari hal yang berkaitan dengan agama",
+        "Menyerahkan kepada panitia",
+        "Menyusun sendiri lalu meminta masukan"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Bertanya lebih dahulu mencegah penyesuaian mendadak yang justru terlihat setengah hati."
+    },
+    {
+      "category": "TKP-SOS",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang warga memberikan penjelasan panjang yang tidak berhubungan dengan urusannya. Sikap Anda",
+      "options": [
+        "Memotongnya segera",
+        "Mendengarkan sebentar lalu mengarahkan kembali ke pokok urusannya dengan sopan",
+        "Mendengarkan seluruhnya",
+        "Melayani warga lain sambil mendengarkan",
+        "Memintanya menulis keterangannya"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      "explanation": "Mendengarkan sebentar menunjukkan penghargaan, dan mengarahkan kembali menjaga antrean tetap berjalan."
+    },
+    {
+      "category": "TKP-SOS",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Kantor Anda menerima pegawai magang dari sekolah luar biasa. Sikap Anda",
+      "options": [
+        "Memberinya tugas paling ringan",
+        "Menanyakan kemampuannya dan menyesuaikan tugas serta pendampingannya",
+        "Memperlakukannya persis seperti pegawai lain",
+        "Menyerahkan pengaturannya kepada bagian kepegawaian",
+        "Menghindari memberinya tugas"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        4,
+        1
+      ],
+      "explanation": "Menanyakan kemampuannya menempatkan dia sebagai orang yang tahu kebutuhannya sendiri."
+    },
+    {
+      "category": "TKP-SOS",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Rekan Anda merayakan keberhasilan dengan cara yang menurut Anda berlebihan. Sikap Anda",
+      "options": [
+        "Menegurnya di depan umum",
+        "Membiarkannya sepanjang tidak mengganggu pekerjaan dan tidak menyinggung orang lain",
+        "Ikut merayakan meski tidak setuju",
+        "Menyampaikan keberatan kepada atasan",
+        "Menyampaikan pendapat Anda secara pribadi"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Perbedaan selera bukan persoalan, sepanjang tidak mengganggu pekerjaan atau menyinggung siapa pun."
+    },
+    {
+      "category": "TKP-SOS",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Program yang Anda jalankan ditolak warga karena dianggap bertentangan dengan adat. Sikap Anda",
+      "options": [
+        "Menjalankan tetap sesuai rencana",
+        "Membicarakannya dengan tokoh adat untuk mencari bentuk yang memenuhi aturan dan dapat diterima",
+        "Membatalkan program",
+        "Melaporkan penolakan kepada atasan",
+        "Menjelaskan dasar hukum program kepada warga"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Mencari bentuk yang diterima biasanya memungkinkan, dan itu hanya terlihat lewat pembicaraan."
+    },
+    {
+      "category": "TKP-SOS",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda mendengar rekan menyebut nama suku tertentu sebagai lelucon di ruang kerja. Sikap Anda",
+      "options": [
+        "Ikut tertawa",
+        "Menyatakan bahwa candaan itu tidak pantas dan mengalihkan pembicaraan",
+        "Diam saja",
+        "Melaporkannya kepada atasan",
+        "Menegurnya kemudian secara pribadi"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Menyatakan keberatan saat itu menghentikan kebiasaannya, dan diam dibaca sebagai persetujuan."
+    },
+    {
+      "category": "TKP-TIK",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menemukan berkas kerja tersimpan di layanan awan pribadi seorang rekan. Sikap Anda",
+      "options": [
+        "Membiarkannya karena praktis",
+        "Mengingatkan dan membantu memindahkannya ke penyimpanan kantor",
+        "Melaporkannya langsung",
+        "Ikut memakainya",
+        "Menanyakan izinnya kepada pengelola sistem"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Berkas kerja di penyimpanan pribadi berada di luar kendali instansi dan ikut hilang bila akunnya bermasalah."
+    },
+    {
+      "category": "TKP-TIK",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Sistem baru memerlukan data lama yang tersimpan dalam berkas yang berantakan. Sikap Anda",
+      "options": [
+        "Memasukkan apa adanya",
+        "Merapikan dan memeriksa data lebih dahulu sebelum dipindahkan",
+        "Memasukkan sebagian saja",
+        "Meminta pengembang yang merapikan",
+        "Menanyakan standar data yang diminta"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Data yang berantakan tetap berantakan di sistem baru, dan memperbaikinya setelah pindah jauh lebih mahal."
+    },
+    {
+      "category": "TKP-TIK",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta memberikan presentasi berisi data warga kepada peserta dari luar instansi. Sikap Anda",
+      "options": [
+        "Menampilkan apa adanya",
+        "Menyamarkan identitas dan hanya menampilkan ringkasannya",
+        "Membatalkan presentasi",
+        "Menampilkan sebagian",
+        "Meminta izin kepada atasan"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Ringkasan tanpa identitas biasanya sudah cukup untuk keperluan presentasi."
+    },
+    {
+      "category": "TKP-TIK",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Perangkat lunak di komputer kantor Anda sudah lama tidak diperbarui. Sikap Anda",
+      "options": [
+        "Membiarkan karena masih berjalan",
+        "Melaporkannya kepada pengelola sistem dan meminta pembaruan",
+        "Memperbaruinya sendiri dari sumber mana pun",
+        "Memakai komputer lain",
+        "Menanyakan kepada rekan"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Perangkat lunak yang tidak diperbarui adalah jalan masuk yang paling sering dipakai penyerang."
+    },
+    {
+      "category": "TKP-TIK",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menemukan kata sandi rekan tertulis pada kertas tempel di mejanya. Sikap Anda",
+      "options": [
+        "Membiarkannya",
+        "Memberitahukannya secara pribadi dan menyarankan cara menyimpan yang lebih aman",
+        "Mengambil kertasnya",
+        "Melaporkannya kepada atasan",
+        "Memberitahukannya di depan rekan lain"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        4,
+        2
+      ],
+      "explanation": "Pemberitahuan pribadi memperbaiki kebiasaannya tanpa mempermalukan, dan itu yang membuatnya bertahan."
+    },
+    {
+      "category": "TKP-TIK",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Rekan meminta tolong mengerjakan tugasnya di sistem memakai akun Anda. Sikap Anda",
+      "options": [
+        "Mengerjakannya karena membantu rekan",
+        "Menolak dan menyarankan ia mengurus akses untuk tugas itu",
+        "Mengerjakannya lalu mencatat",
+        "Memberikan kata sandi Anda",
+        "Menanyakan kepada pengelola sistem"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      "explanation": "Tindakan di sistem tercatat atas nama pemilik akun, sehingga tanggung jawabnya jatuh kepada Anda."
+    },
+    {
+      "category": "TKP-TIK",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menerima tangkapan layar berisi data warga di grup kerja. Sikap Anda",
+      "options": [
+        "Membiarkannya",
+        "Mengingatkan pengirimnya agar menghapusnya dan memakai saluran resmi",
+        "Menyimpannya untuk arsip",
+        "Keluar dari grup",
+        "Melaporkannya kepada atasan"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Pesan yang sudah terkirim tetap tersimpan di perangkat banyak orang, sehingga pengingatan perlu segera."
+    },
+    {
+      "category": "TKP-TIK",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Laporan yang Anda susun memakai data dari sistem yang sedang bermasalah. Sikap Anda",
+      "options": [
+        "Memakai datanya apa adanya",
+        "Mencantumkan catatan bahwa data berasal dari sistem yang sedang bermasalah",
+        "Menunda laporan",
+        "Memakai data bulan lalu tanpa catatan",
+        "Menanyakan kepada pengelola sistem lebih dahulu"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Catatan keterbatasan menjaga pembaca laporan tidak mengambil keputusan dari angka yang belum pasti."
+    },
+    {
+      "category": "TKP-TIK",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta memilih antara dua cara kerja: yang lebih cepat tetapi mencatat sedikit, atau yang lebih lambat tetapi tercatat lengkap. Sikap Anda",
+      "options": [
+        "Memilih yang lebih cepat",
+        "Menyampaikan kedua pilihan beserta akibatnya kepada atasan",
+        "Memilih yang lebih lambat",
+        "Memakai keduanya bergantian",
+        "Mencoba keduanya pada pekerjaan kecil lebih dahulu"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      "explanation": "Pertukaran antara kecepatan dan ketertelusuran adalah keputusan atasan, dan ia memerlukan akibat kedua pilihan."
+    },
+    {
+      "category": "TKP-TIK",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Instansi akan membuka layanan daring baru dan Anda diminta memikirkan risikonya. Yang pertama Anda perhatikan adalah",
+      "options": [
+        "Tampilan antarmuka",
+        "Data apa yang dikumpulkan dan dasar hukum pemrosesannya",
+        "Kecepatan layanan",
+        "Jumlah pengguna",
+        "Biaya pengembangan"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      "explanation": "Data yang tidak perlu dikumpulkan tidak dapat bocor, sehingga pertanyaan itu mendahului yang lain."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta membuat laporan dengan tenggat besok, sementara data baru akan lengkap lusa. Sikap Anda",
+      "options": [
+        "Mengarang data yang belum ada",
+        "Menyampaikan keadaannya dan mengusulkan laporan sementara yang dilengkapi kemudian",
+        "Mengirim laporan tanpa data itu tanpa penjelasan",
+        "Meminta penundaan tanpa alasan rinci",
+        "Mengirim laporan lusa"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "explanation": "Laporan sementara dengan catatan memenuhi kebutuhan atasan tanpa mengorbankan kebenaran data."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Rekan Anda sering memuji hasil kerja Anda di depan atasan tetapi tidak membantu mengerjakannya. Sikap Anda",
+      "options": [
+        "Menolak pujian itu di depan atasan",
+        "Menerimanya biasa saja dan tetap bekerja seperti semula",
+        "Menyampaikan pembagian kerja yang sebenarnya bila ditanya",
+        "Mengeluh kepada rekan lain",
+        "Menjauhinya"
+      ],
+      "scores": [
+        3,
+        4,
+        5,
+        1,
+        2
+      ],
+      "explanation": "Menjelaskan pembagian kerja ketika ditanya menjaga kebenaran tanpa terlihat mencari muka."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta mengerjakan hal yang menurut Anda melanggar prosedur, tetapi atasan menyatakan hal itu biasa dilakukan. Sikap Anda",
+      "options": [
+        "Mengerjakannya karena biasa dilakukan",
+        "Meminta dasar tertulisnya sebelum mengerjakan",
+        "Menolak tanpa penjelasan",
+        "Mengerjakan sebagian",
+        "Menanyakan kepada rekan"
+      ],
+      "scores": [
+        1,
+        5,
+        4,
+        2,
+        3
+      ],
+      "explanation": "Kebiasaan bukan dasar. Permintaan dasar tertulis melindungi kedua pihak."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Pekerjaan Anda dinilai kurang oleh atasan tanpa penjelasan rinci. Sikap Anda",
+      "options": [
+        "Menerimanya tanpa bertanya",
+        "Meminta waktu menanyakan bagian mana yang kurang dan apa yang diharapkan",
+        "Membela diri saat itu juga",
+        "Mengeluh kepada rekan",
+        "Memperbaiki menurut dugaan Anda"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      "explanation": "Tanpa mengetahui bagian yang kurang, perbaikan hanya akan menjadi tebakan."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menemukan cara yang lebih cepat tetapi belum pernah dipakai dan belum ada aturannya. Sikap Anda",
+      "options": [
+        "Memakainya diam-diam",
+        "Mengujinya pada pekerjaan kecil lalu mengusulkannya dengan hasilnya",
+        "Mengusulkannya tanpa mencoba",
+        "Mengurungkannya",
+        "Menanyakan kepada rekan lebih dahulu"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      "explanation": "Usul yang disertai bukti hasil lebih mudah diterima dan risikonya terukur."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Tugas Anda selesai tetapi hasilnya belum Anda periksa dan tenggatnya tinggal satu jam. Sikap Anda",
+      "options": [
+        "Mengirimnya tanpa memeriksa",
+        "Memeriksa bagian yang paling berisiko salah lebih dahulu",
+        "Meminta penundaan",
+        "Meminta rekan memeriksanya",
+        "Memeriksa seluruhnya meski terlambat"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "explanation": "Memeriksa bagian yang paling berisiko memberi manfaat terbesar dengan waktu yang tersedia."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda sering lupa tenggat pekerjaan kecil yang diminta secara lisan. Perbaikan yang paling tepat adalah",
+      "options": [
+        "Meminta semua permintaan dikirim tertulis",
+        "Mencatat tiap permintaan beserta tenggatnya saat itu juga",
+        "Mengandalkan ingatan",
+        "Mengerjakan segera setiap permintaan",
+        "Meminta rekan mengingatkan"
+      ],
+      "scores": [
+        4,
+        5,
+        1,
+        3,
+        2
+      ],
+      "explanation": "Mencatat saat permintaan datang lebih dapat Anda kendalikan daripada mengubah kebiasaan orang lain."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta menilai sendiri capaian kinerja Anda. Sikap Anda",
+      "options": [
+        "Menilai setinggi mungkin",
+        "Menilai berdasarkan bukti capaian dan menyebutkan yang belum tercapai",
+        "Menilai serendah mungkin agar terlihat rendah hati",
+        "Menyalin penilaian tahun lalu",
+        "Menilai sedang saja"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Penilaian berdasarkan bukti dapat dipertanggungjawabkan dan menjadi dasar perbaikan berikutnya."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Rekan satu tim Anda sering mengerjakan pekerjaan dengan mutu di bawah standar. Sikap Anda",
+      "options": [
+        "Memperbaiki sendiri tanpa memberi tahu",
+        "Menunjukkan bagian yang kurang beserta contoh yang benar",
+        "Melaporkannya kepada atasan",
+        "Membiarkannya",
+        "Meminta tugasnya dialihkan"
+      ],
+      "scores": [
+        2,
+        5,
+        4,
+        1,
+        3
+      ],
+      "explanation": "Menunjukkan contoh yang benar membuat perbaikannya bertahan, sedangkan memperbaiki diam-diam membuatnya berulang."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda ditawari mengikuti kegiatan yang menarik tetapi berbenturan dengan tenggat pekerjaan. Sikap Anda",
+      "options": [
+        "Mengikuti kegiatan dan menunda pekerjaan",
+        "Menyampaikan benturannya kepada atasan dan meminta keputusan",
+        "Menolak kegiatan tanpa menyampaikan",
+        "Mengikuti sebagian kegiatan",
+        "Meminta rekan mengerjakan pekerjaan Anda"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        4,
+        2
+      ],
+      "explanation": "Atasan yang berwenang menimbang mana yang didahulukan, dan ia memerlukan keterangan itu untuk memutuskan."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menyadari sebuah pekerjaan yang Anda terima sebenarnya sudah dikerjakan unit lain. Sikap Anda",
+      "options": [
+        "Mengerjakannya tetap",
+        "Memberi tahu pemberi tugas dan mengusulkan menghindari pekerjaan ganda",
+        "Menyalin pekerjaan unit itu",
+        "Melaporkan kepada atasan saja",
+        "Menanyakan kepada unit tersebut lebih dahulu"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Pekerjaan ganda memboroskan waktu dua unit sekaligus, dan baru berhenti bila ada yang memberi tahu."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta menyelesaikan pekerjaan yang biasanya dikerjakan dua orang, sendirian. Sikap Anda",
+      "options": [
+        "Mengerjakannya sendiri meski hasilnya menurun",
+        "Menyampaikan perkiraan waktu dan mutu yang dapat dicapai sendiri",
+        "Menolak",
+        "Meminta rekan membantu tanpa izin",
+        "Meminta tambahan orang kepada atasan"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Menyampaikan perkiraan yang jujur memberi atasan pilihan: menambah orang, menggeser tenggat, atau menurunkan cakupan."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda melihat pekerjaan Anda dipakai orang lain tanpa menyebut sumbernya. Sikap Anda",
+      "options": [
+        "Mendiamkannya",
+        "Menyampaikan keberatan kepada yang bersangkutan secara pribadi",
+        "Menyampaikannya di forum terbuka",
+        "Melaporkannya kepada atasan",
+        "Berhenti berbagi hasil kerja"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        4,
+        1
+      ],
+      "explanation": "Pembicaraan pribadi menyelesaikan sebagian besar kejadian seperti ini tanpa merusak hubungan kerja."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Anda diminta menandatangani laporan yang sebagian datanya tidak dapat Anda verifikasi. Sikap Anda",
+      "options": [
+        "Menandatanganinya",
+        "Menandatangani setelah mencantumkan catatan tentang bagian yang tidak dapat diverifikasi",
+        "Menolak menandatangani",
+        "Meminta orang lain menandatangani",
+        "Menandatangani lalu melapor kemudian"
+      ],
+      "scores": [
+        1,
+        5,
+        4,
+        2,
+        3
+      ],
+      "explanation": "Catatan keterbatasan menjaga tanggung jawab Anda tetap sepadan dengan yang benar-benar Anda periksa."
+    },
+    {
+      "category": "TKP-PRO",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda terlambat menyadari bahwa pekerjaan Anda memakai acuan yang sudah dicabut. Sikap Anda",
+      "options": [
+        "Melanjutkan karena hampir selesai",
+        "Menghentikan, memeriksa akibatnya, lalu mengerjakan ulang bagian yang terdampak",
+        "Menyelesaikan lalu memperbaiki nanti",
+        "Melaporkan kepada atasan tanpa memperbaiki",
+        "Menanyakan kepada rekan"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Pekerjaan yang memakai acuan yang dicabut tidak dapat dipakai, sehingga melanjutkannya menambah pemborosan."
+    },
+    {
+      "category": "TKP-RAD",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menemukan buku di perpustakaan kantor yang isinya menolak dasar negara. Sikap Anda",
+      "options": [
+        "Membuangnya",
+        "Melaporkannya kepada pengelola perpustakaan beserta judul dan isinya",
+        "Membiarkannya",
+        "Membacanya sampai selesai",
+        "Memberi tahu rekan"
+      ],
+      "scores": [
+        2,
+        5,
+        1,
+        3,
+        4
+      ],
+      "explanation": "Pengelola yang berwenang menilai dan menarik bahan bacaan, dan laporan yang rinci memudahkan penilaian itu."
+    },
+    {
+      "category": "TKP-RAD",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang rekan mengajak Anda tidak mengikuti kegiatan kantor karena dianggap tidak sesuai keyakinannya. Sikap Anda",
+      "options": [
+        "Ikut tidak hadir",
+        "Tetap hadir dan menanyakan keberatannya untuk disampaikan lewat jalur resmi",
+        "Tidak hadir tanpa alasan",
+        "Melaporkannya kepada atasan",
+        "Menanyakan keberatannya saja"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Keberatan yang disampaikan lewat jalur resmi berpeluang mengubah kegiatan, sedangkan tidak hadir tidak."
+    },
+    {
+      "category": "TKP-RAD",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda melihat atribut kelompok tertentu dipasang di ruang kerja bersama. Sikap Anda",
+      "options": [
+        "Mencabutnya sendiri",
+        "Menanyakan kepada pemasangnya dan mengingatkan bahwa ruang bersama bersifat netral",
+        "Membiarkannya",
+        "Memasang atribut tandingan",
+        "Melaporkannya kepada atasan"
+      ],
+      "scores": [
+        3,
+        5,
+        1,
+        2,
+        4
+      ],
+      "explanation": "Mengingatkan lebih dahulu memberi kesempatan memperbaiki tanpa menimbulkan perselisihan baru."
+    },
+    {
+      "category": "TKP-RAD",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Seorang warga menolak dilayani petugas perempuan. Sikap Anda",
+      "options": [
+        "Menggantinya dengan petugas laki-laki",
+        "Menjelaskan bahwa layanan diberikan oleh petugas yang bertugas, tanpa membedakan",
+        "Menolak melayaninya",
+        "Membiarkan ia menunggu",
+        "Menanyakan alasannya lebih dahulu"
+      ],
+      "scores": [
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      "explanation": "Mengganti petugas atas dasar jenis kelamin membenarkan pembedaan yang justru hendak dihindari."
+    },
+    {
+      "category": "TKP-RAD",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda menerima ajakan bergabung dengan kelompok yang mengaku memperjuangkan keadilan tetapi menolak hukum negara. Sikap Anda",
+      "options": [
+        "Bergabung untuk mengetahui isinya",
+        "Menolak dan melaporkannya bila ada ajakan lanjutan",
+        "Menolak tanpa menjelaskan",
+        "Mempertimbangkannya",
+        "Menanyakan lebih banyak tentang kelompok itu"
+      ],
+      "scores": [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      "explanation": "Menolak hukum negara sudah melewati batas perbedaan pendapat, sehingga kewaspadaan diperlukan sejak awal."
+    },
+    {
+      "category": "TKP-RAD",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Rekan Anda membagikan tulisan yang membandingkan satu agama sebagai lebih unggul di grup kantor. Sikap Anda",
+      "options": [
+        "Membalas dengan tulisan tandingan",
+        "Mengingatkan bahwa grup kantor untuk urusan kedinasan dan tidak meneruskan tulisan itu",
+        "Membiarkannya",
+        "Keluar dari grup",
+        "Melaporkannya kepada atasan"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ],
+      "explanation": "Mengembalikan grup pada fungsinya menyelesaikan persoalan tanpa memperpanjang perdebatan."
+    },
+    {
+      "category": "TKP-RAD",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Dalam kegiatan kantor, seorang pembicara menyampaikan pandangan yang memecah belah. Sikap Anda",
+      "options": [
+        "Meninggalkan ruangan",
+        "Menyampaikan keberatan kepada panitia agar diluruskan",
+        "Membantah di tempat",
+        "Mendiamkannya",
+        "Menanyakan maksudnya kepada pembicara setelah acara"
+      ],
+      "scores": [
+        3,
+        5,
+        2,
+        1,
+        4
+      ],
+      "explanation": "Panitia yang mengundang berwenang meluruskan, dan keberatan yang disampaikan memberi mereka dasar."
+    },
+    {
+      "category": "TKP-RAD",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anak buah Anda terlihat mulai jarang bergaul dan sering menyendiri sejak mengikuti suatu kelompok. Sikap Anda",
+      "options": [
+        "Melaporkannya segera",
+        "Mengajaknya bicara, menanyakan kabarnya, dan tetap melibatkannya dalam kegiatan tim",
+        "Membiarkannya",
+        "Memindahkan tugasnya",
+        "Menanyakan kepada rekan lain tentang dirinya"
+      ],
+      "scores": [
+        4,
+        5,
+        2,
+        1,
+        3
+      ],
+      "explanation": "Menjaga hubungan adalah pencegahan yang paling berpengaruh, jauh sebelum pelaporan diperlukan."
+    },
+    {
+      "category": "TKP-RAD",
+      "type": "weighted",
+      "difficulty": 2,
+      "body": "Anda diminta menjadi panitia kegiatan yang mengundang pembicara tanpa latar belakang yang jelas. Sikap Anda",
+      "options": [
+        "Menerimanya tanpa memeriksa",
+        "Mengusulkan agar latar belakang pembicara diperiksa lebih dahulu",
+        "Menolak menjadi panitia",
+        "Menerimanya dan memeriksa sendiri",
+        "Menanyakan kepada panitia lain"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "explanation": "Pemeriksaan latar belakang pembicara adalah kehati-hatian biasa, bukan tuduhan kepada siapa pun."
+    },
+    {
+      "category": "TKP-RAD",
+      "type": "weighted",
+      "difficulty": 3,
+      "body": "Seorang rekan menyampaikan bahwa pemilu tidak perlu diikuti karena dianggap sia-sia. Sikap Anda",
+      "options": [
+        "Menyetujuinya",
+        "Menyampaikan bahwa memilih adalah hak warga dan ASN tetap wajib menjaga netralitas",
+        "Mendiamkannya",
+        "Melaporkannya kepada atasan",
+        "Mendebatnya panjang lebar"
+      ],
+      "scores": [
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "explanation": "Menyampaikan sekali dengan dasar lebih berpengaruh daripada perdebatan, dan netralitas tetap perlu ditegaskan."
     }
   ]
 }

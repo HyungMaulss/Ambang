@@ -8882,6 +8882,636 @@
         0
       ],
       "explanation": "Rantai perbandingannya menghasilkan satu urutan: D mengalahkan A, A mengalahkan B, B mengalahkan C."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ingkaran dari pernyataan dia teliti dan cepat adalah",
+      "options": [
+        "Dia tidak teliti dan tidak cepat",
+        "Dia tidak teliti atau tidak cepat",
+        "Dia teliti tetapi tidak cepat",
+        "Dia cepat tetapi tidak teliti",
+        "Dia lambat dan ceroboh"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ingkaran dari p dan q adalah bukan p atau bukan q."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ingkaran dari pernyataan ia hadir atau mengirim wakil adalah",
+      "options": [
+        "Ia hadir dan mengirim wakil",
+        "Ia tidak hadir dan tidak mengirim wakil",
+        "Ia tidak hadir atau tidak mengirim wakil",
+        "Ia hadir tetapi tidak mengirim wakil",
+        "Ia mengirim wakil saja"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ingkaran dari p atau q adalah bukan p dan bukan q."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Semua berkas yang lengkap diproses. Berkas Z tidak diproses. Simpulannya adalah",
+      "options": [
+        "Berkas Z lengkap",
+        "Berkas Z tidak lengkap",
+        "Berkas Z hilang",
+        "Berkas Z ditolak",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Penyangkalan akibat menghasilkan penyangkalan sebab, sesuai pola modus tollens."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Tidak ada pegawai honorer yang berstatus PNS. Pak Tono berstatus PNS. Simpulannya adalah",
+      "options": [
+        "Pak Tono pegawai honorer",
+        "Pak Tono bukan pegawai honorer",
+        "Pak Tono pejabat",
+        "Pak Tono baru diangkat",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Karena tidak ada irisan antara keduanya, anggota salah satu kelompok pasti bukan anggota kelompok lain."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebagian peserta pelatihan adalah pegawai baru. Semua pegawai baru mengikuti orientasi. Simpulan yang sah adalah",
+      "options": [
+        "Semua peserta pelatihan mengikuti orientasi",
+        "Sebagian peserta pelatihan mengikuti orientasi",
+        "Tidak ada peserta pelatihan yang mengikuti orientasi",
+        "Semua yang mengikuti orientasi adalah peserta pelatihan",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dari sebagian A adalah B dan semua B adalah C, sah disimpulkan sebagian A adalah C."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua anggota tim hadir. Sebagian yang hadir membawa laporan. Pernyataan yang pasti benar adalah",
+      "options": [
+        "Semua anggota tim membawa laporan",
+        "Sebagian anggota tim membawa laporan",
+        "Semua anggota tim hadir",
+        "Tidak ada anggota tim yang membawa laporan",
+        "Semua pembawa laporan adalah anggota tim"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Hanya premis pertama yang pasti benar. Yang membawa laporan belum tentu berasal dari anggota tim."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan yang setara dengan jika terlambat maka tidak diizinkan masuk adalah",
+      "options": [
+        "Jika tidak diizinkan masuk maka terlambat",
+        "Jika diizinkan masuk maka tidak terlambat",
+        "Jika tidak terlambat maka diizinkan masuk",
+        "Terlambat dan diizinkan masuk",
+        "Tidak terlambat atau tidak diizinkan masuk"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kontraposisi menukar sekaligus menyangkal kedua bagiannya, dan hanya kontraposisi yang setara."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Empat berkas disusun bertumpuk. Berkas M di atas N. Berkas O di bawah N. Berkas P paling atas. Berkas yang berada pada urutan ketiga dari atas adalah",
+      "options": [
+        "M",
+        "N",
+        "O",
+        "P",
+        "Tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Urutannya dari atas P, M, N, O, sehingga urutan ketiga adalah N."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima orang mengantre. Ali di depan Budi. Citra tepat di belakang Budi. Dedi paling depan. Eka paling belakang. Yang berada pada urutan ketiga adalah",
+      "options": [
+        "Ali",
+        "Budi",
+        "Citra",
+        "Dedi",
+        "Eka"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dedi pertama dan Eka kelima. Ali di depan Budi dan Citra tepat di belakang Budi, sehingga urutannya Dedi, Ali, Budi, Citra, Eka."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Nilai Andi lebih tinggi dari Bayu. Nilai Candra lebih rendah dari Bayu. Nilai Dewi lebih tinggi dari Andi. Yang nilainya kedua tertinggi adalah",
+      "options": [
+        "Andi",
+        "Bayu",
+        "Candra",
+        "Dewi",
+        "Tidak dapat ditentukan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Urutan dari tertinggi: Dewi, Andi, Bayu, Candra."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jika anggaran cukup maka kegiatan terlaksana. Anggaran tidak cukup. Simpulan yang sah adalah",
+      "options": [
+        "Kegiatan tidak terlaksana",
+        "Kegiatan terlaksana",
+        "Kegiatan ditunda",
+        "Anggaran ditambah",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Menyangkal sebab tidak sah. Kegiatan masih mungkin terlaksana karena sebab lain."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Semua peraturan daerah tunduk pada undang-undang. Peraturan X adalah peraturan daerah. Simpulannya adalah",
+      "options": [
+        "Peraturan X tunduk pada undang-undang",
+        "Peraturan X lebih tinggi dari undang-undang",
+        "Peraturan X batal",
+        "Peraturan X perlu disetujui DPR",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Silogisme kategoris sederhana: anggota kelompok mewarisi sifat kelompoknya."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jika sistem diperbarui maka layanan terhenti sementara. Layanan tidak terhenti. Simpulannya adalah",
+      "options": [
+        "Sistem diperbarui",
+        "Sistem tidak diperbarui",
+        "Layanan dipercepat",
+        "Sistem rusak",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Akibat tidak terjadi, sehingga sebabnya pun tidak terjadi."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua dokumen rahasia disimpan terkunci. Sebagian dokumen terkunci berupa arsip lama. Simpulan yang sah adalah",
+      "options": [
+        "Semua arsip lama rahasia",
+        "Sebagian dokumen rahasia berupa arsip lama",
+        "Semua dokumen rahasia berupa arsip lama",
+        "Tidak ada arsip lama yang rahasia",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Premis kedua memakai sebagian, sehingga irisannya belum tentu memuat dokumen rahasia."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ingkaran dari pernyataan jika hadir maka mendapat sertifikat adalah",
+      "options": [
+        "Jika tidak hadir maka tidak mendapat sertifikat",
+        "Hadir tetapi tidak mendapat sertifikat",
+        "Tidak hadir atau mendapat sertifikat",
+        "Jika mendapat sertifikat maka hadir",
+        "Tidak hadir dan tidak mendapat sertifikat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ingkaran implikasi adalah sebab terjadi tetapi akibat tidak terjadi."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret gambar berikut.\n\n◆   ◆◆   ◆◆◆   ◆◆◆◆   ◆◆◆◆◆   …\n\nBanyak belah ketupat pada gambar berikutnya adalah",
+      "options": [
+        "Empat",
+        "Lima",
+        "Enam",
+        "Tujuh",
+        "Delapan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlahnya bertambah satu tiap langkah, sehingga setelah lima datang enam."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut.\n\n● ○ ●\n○ ● ○\n● ○ ?\n\nGambar yang tepat mengisi tanda tanya adalah",
+      "options": [
+        "●",
+        "○",
+        "◆",
+        "△",
+        "□"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Warna berselang-seling pada tiap baris dan lajur, dan baris ketiga dimulai dari hitam, sehingga kotak terakhir hitam."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan lima gambar berikut.\n\n1) ●●●   2) ○○○   3) ●●●   4) ●○●   5) ○○○\n\nGambar yang tidak sekelompok adalah",
+      "options": [
+        "Gambar 1",
+        "Gambar 2",
+        "Gambar 3",
+        "Gambar 4",
+        "Gambar 5"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Empat gambar berisi tiga lingkaran berwarna sama, sedangkan gambar keempat bercampur."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret gambar berikut.\n\n□△   △□   □△   △□   …\n\nGambar yang tepat melanjutkannya adalah",
+      "options": [
+        "□△",
+        "△□",
+        "□□",
+        "△△",
+        "□"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kedua bangun bertukar tempat tiap langkah, sehingga langkah kelima kembali seperti langkah pertama."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret gambar berikut.\n\n↑   ↗   →   ↘   …\n\nGambar yang tepat melanjutkannya adalah",
+      "options": [
+        "↑",
+        "↗",
+        "→",
+        "↓",
+        "←"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Anak panah berputar empat puluh lima derajat searah jarum jam tiap langkah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret gambar berikut.\n\n○○○○○○   ○○○○○   ○○○○   …\n\nBanyak lingkaran pada gambar berikutnya adalah",
+      "options": [
+        "Satu",
+        "Dua",
+        "Tiga",
+        "Empat",
+        "Lima"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlahnya berkurang satu tiap langkah, sehingga setelah empat datang tiga."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan lima gambar berikut.\n\n1) △○   2) △□   3) △◇   4) △☆   5) ○□\n\nGambar yang tidak sekelompok adalah",
+      "options": [
+        "Gambar 1",
+        "Gambar 2",
+        "Gambar 3",
+        "Gambar 4",
+        "Gambar 5"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Empat gambar diawali segitiga, sedangkan gambar kelima diawali lingkaran."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pada jaring-jaring kubus, sisi yang bersebelahan langsung dengan sebuah sisi lain setelah dilipat akan",
+      "options": [
+        "Berhadapan",
+        "Bersentuhan",
+        "Saling menutupi",
+        "Hilang",
+        "Berpindah tempat"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sisi yang bersebelahan langsung pasti bersentuhan, sehingga tidak mungkin berhadapan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah bangun diputar seratus delapan puluh derajat. Yang terjadi pada sisi atasnya adalah",
+      "options": [
+        "Tetap di atas",
+        "Berpindah ke bawah",
+        "Berpindah ke kanan",
+        "Berpindah ke kiri",
+        "Hilang"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Perputaran seratus delapan puluh derajat menukar atas dengan bawah sekaligus kiri dengan kanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pada pencerminan terhadap sumbu datar, yang bertukar tempat adalah",
+      "options": [
+        "Kiri dan kanan",
+        "Atas dan bawah",
+        "Keduanya",
+        "Tidak ada",
+        "Hanya ukurannya"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar menukar atas dan bawah, sedangkan sumbu tegak menukar kiri dan kanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Selembar kertas dilipat dua lalu dilubangi satu kali tepat di tengah. Setelah dibuka, banyak lubangnya adalah",
+      "options": [
+        "Satu",
+        "Dua",
+        "Tiga",
+        "Empat",
+        "Delapan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Setiap lipatan melipatduakan jumlah lubang, sehingga satu lipatan menghasilkan dua lubang."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Selembar kertas dilipat tiga kali lalu dilubangi satu kali. Setelah dibuka, banyak lubangnya adalah",
+      "options": [
+        "Dua",
+        "Tiga",
+        "Empat",
+        "Enam",
+        "Delapan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Tiga lipatan berarti dua pangkat tiga, yaitu delapan lubang."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jumlah titik sudut pada sebuah kubus adalah",
+      "options": [
+        "Enam",
+        "Delapan",
+        "Sepuluh",
+        "Dua belas",
+        "Enam belas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kubus memiliki enam sisi, dua belas rusuk, dan delapan titik sudut."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan deret gambar berikut.\n\n●○○   ●●○○   ●●●○○○   …\n\nBanyak lingkaran seluruhnya pada gambar berikutnya adalah",
+      "options": [
+        "Enam",
+        "Tujuh",
+        "Delapan",
+        "Sepuluh",
+        "Dua belas"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tiap langkah menambah satu lingkaran hitam dan satu putih, sehingga langkah keempat berisi empat hitam dan empat putih."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret gambar berikut.\n\n□   ■   □   ■   …\n\nGambar yang tepat melanjutkannya adalah",
+      "options": [
+        "□",
+        "■",
+        "○",
+        "●",
+        "△"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Warna berselang-seling, sehingga setelah persegi hitam datang persegi putih."
     }
   ]
 }
