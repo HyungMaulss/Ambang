@@ -5,11 +5,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { practiceSet, storage, type Question } from "@/lib/bank";
 import { findSub, PASS_PCT, type Contoh } from "@/lib/materi";
-import { markProgress, useProgress, useProgressReady } from "@/lib/progress";
-import { quizStatus, stats } from "@/lib/progress-core";
+import { localDay, markProgress, useActivity, useProgress, useProgressReady } from "@/lib/progress";
+import { cheer, quizStatus, stats, streak } from "@/lib/progress-core";
 import type { Breakdown } from "@/lib/scoring";
 import { useTextScale } from "@/lib/text-scale";
 import { LoadingOverlay } from "./loading";
+import { Mascot } from "./mascot";
 import { MateriArt } from "./materi-art";
 import { ProgressBar, StatusIcon, statusText } from "./materi-ui";
 import { PracticeSession } from "./practice";
@@ -17,6 +18,18 @@ import { Skeleton } from "./skeleton";
 import { Icon, TextSize } from "./ui";
 
 const QUIZ_SIZE = 5;
+
+/** Kartu penyemangat di kaki panel kiri. Kalimatnya dari cheer(), yang sama dengan
+    gelembung ucapan Ambi di daftar materi, tapi dihitung atas modul ini saja. */
+function Semangat({ done, going, total, complete }: { done: number; going: number; total: number; complete: boolean }) {
+  const hari = useActivity();
+  return (
+    <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
+      <Mascot size={52} mood={complete ? "bangga" : "senang"} className="shrink-0" />
+      <p className="text-[13px] leading-[1.5] text-muted">{cheer({ done, going, total, streak: streak(hari, localDay()) })}</p>
+    </div>
+  );
+}
 
 /** Bagian mana yang sedang dibaca, untuk menyorotnya di outline kanan. */
 function useBagianAktif(jumlah: number, kunci: string) {
@@ -168,6 +181,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
               Sertifikat {modul.id} <Icon.Arrow />
             </Link>
           )}
+          {ready && <Semangat done={s.done} going={s.going} total={s.total} complete={s.complete} />}
         </div>
       </aside>
 
