@@ -52,6 +52,15 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
   // posisi panel kiri diingat antarhalaman; dibaca setelah hidrasi agar server dan klien tidak berbeda
   const [lipat, setLipat] = useState(false);
   useEffect(() => setLipat(storage.get("ambang:materi-lipat", false)), []);
+  // panel kiri hanya dapat dilipat mulai lebar lg; di bawah itu ia pindah ke bawah dan tetap terpakai
+  const [lebar, setLebar] = useState(false);
+  useEffect(() => {
+    const mq = matchMedia("(min-width: 1024px)");
+    const on = () => setLebar(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
   const aturLipat = (v: boolean) => {
     setLipat(v);
     storage.set("ambang:materi-lipat", v);
@@ -106,14 +115,13 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
 
   return (
     <div
-      className={`mx-auto grid max-w-[1440px] gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:gap-8 xl:px-12 2xl:px-20 ${
-        lipat ? "xl:grid-cols-[minmax(0,1fr)_230px]" : "lg:grid-cols-[290px_minmax(0,1fr)] xl:grid-cols-[270px_minmax(0,1fr)_230px]"
-      }`}
+      className={`mx-auto grid max-w-[1440px] gap-x-0 gap-y-10 px-5 pt-6 pb-20 transition-[grid-template-columns] duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] md:px-10 md:pt-10 lg:grid-cols-[var(--kiri)_minmax(0,1fr)] xl:grid-cols-[var(--kiri)_minmax(0,1fr)_262px] xl:px-12 2xl:px-20`}
+      style={{ "--kiri": lipat ? "0px" : undefined } as React.CSSProperties}
     >
       {loading && <LoadingOverlay label="Menyiapkan latihan" hint={`Mengambil ${QUIZ_SIZE} soal ${sub.judul.split(":")[0]}.`} />}
 
       {/* Daftar sub-materi modul ini */}
-      <aside className={lipat ? "order-last lg:hidden" : "order-last lg:order-first"}>
+      <aside className="order-last min-w-0 overflow-hidden lg:order-first lg:pr-10 xl:pr-8" inert={lipat && lebar}>
         <div className="flex flex-col gap-4 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:pr-1">
           <Link href="/latihan" className="link self-start text-[14px] text-muted hover:text-fg">
             ← Semua materi
@@ -362,7 +370,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
       </article>
 
       {/* Outline bacaan: linimasa ringkas, bukan daftar penuh, agar hanya jadi penunjuk posisi */}
-      <aside className="hidden xl:block">
+      <aside className="hidden xl:block xl:pl-8">
         <nav aria-label="Outline bacaan" className="sticky top-6 flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3">
           <p className="flex items-center gap-2 px-1 text-[12px] font-semibold tracking-[0.08em] text-muted uppercase">
             <Icon.Daftar /> Isi bacaan

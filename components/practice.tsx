@@ -125,7 +125,7 @@ export function PracticeSession({
   if (!q) return null;
 
   return (
-    <div className="mx-auto flex max-w-[760px] flex-col gap-6 px-5 pb-16 md:px-0">
+    <div className="anim-fade-up mx-auto flex max-w-[760px] flex-col gap-6 px-5 pb-16 md:px-0">
       <div className="h-[3px] w-full bg-line" aria-hidden>
         <div className="h-full bg-accent transition-[width] duration-500" style={{ width: `${((idx + (res ? 1 : 0)) / questions.length) * 100}%` }} />
       </div>

@@ -203,6 +203,11 @@ body {
   }
   .tag {
     @apply inline-flex items-center rounded-sm border border-line px-3 py-1.5 text-[13px] leading-none font-medium;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+  button.tag:active,
+  a.tag:active {
+    transform: scale(0.96);
   }
   .eyebrow {
     @apply text-[12px] font-medium tracking-[0.06em] text-muted uppercase;
@@ -643,5 +648,17 @@ dialog[open] {
     border-inline: 0;
     border-radius: 0;
     padding-inline: 1.125rem;
+  }
+}
+
+/* Lebar panel kiri halaman materi; dipakai agar lipat/buka dapat dianimasikan. */
+@media (min-width: 1024px) {
+  :root {
+    --kiri: 330px; /* 290px isi + 40px jarak yang kini berada di dalam kolom */
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --kiri: 302px; /* 270px isi + 32px jarak */
   }
 }

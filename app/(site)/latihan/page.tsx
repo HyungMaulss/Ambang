@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Mascot } from "@/components/mascot";
 import { ProgressBar, ProgressRing, StatusIcon, statusText } from "@/components/materi-ui";
 import { Skeleton } from "@/components/skeleton";
@@ -12,6 +12,52 @@ import { cheer, lastWeek, stats, streak } from "@/lib/progress-core";
 import { supabase, useUser } from "@/lib/supabase";
 
 const DAY = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+
+/** Membuka dan menutup isi panel dengan tinggi yang dianimasikan.
+    Tinggi hanya diatur dari efek, tidak lewat prop style: bila React ikut menuliskannya,
+    render yang tidak berhubungan (misalnya progres selesai dimuat) akan memotong animasi
+    yang sedang berjalan. useLayoutEffect dipakai agar panel tertutup tidak sempat terlihat. */
+function Lipatan({ terbuka, id, children }: { terbuka: boolean; id: string; children: React.ReactNode }) {
+  const kotak = useRef<HTMLDivElement>(null);
+  const isi = useRef<HTMLDivElement>(null);
+  const awal = useRef(true);
+
+  useLayoutEffect(() => {
+    const luar = kotak.current;
+    const dalam = isi.current;
+    if (!luar || !dalam) return;
+    if (awal.current) {
+      awal.current = false;
+      luar.style.height = terbuka ? "auto" : "0px";
+      return;
+    }
+    const dari = luar.getBoundingClientRect().height;
+    const ke = terbuka ? dalam.scrollHeight : 0;
+    luar.style.height = `${ke}px`;
+    const anim = luar.animate([{ height: `${dari}px` }, { height: `${ke}px` }], {
+      duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    });
+    const selesai = () => {
+      if (terbuka) luar.style.height = "auto";
+    };
+    anim.onfinish = selesai;
+    // jaring pengaman: bila tab disembunyikan di tengah animasi, onfinish tidak terpanggil
+    const t = setTimeout(selesai, 420);
+    return () => {
+      clearTimeout(t);
+      anim.cancel();
+    };
+  }, [terbuka]);
+
+  return (
+    <div id={id} ref={kotak} className="overflow-hidden">
+      <div ref={isi} inert={!terbuka}>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 function greeting(h: number) {
   if (h < 11) return "Selamat pagi";
@@ -197,13 +243,13 @@ export default function MateriPage() {
                       <span className="block font-display text-[22px] leading-tight tracking-[-0.02em]">{m.judul}</span>
                       <span className="mt-1 block text-[14px] leading-[1.5] text-muted">{m.ringkas}</span>
                     </span>
-                    <span aria-hidden className={`shrink-0 text-muted transition-transform duration-300 ${aktif ? "-rotate-90" : "rotate-90"}`}>
+                    <span aria-hidden className={`shrink-0 text-muted transition-transform duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${aktif ? "-rotate-90" : "rotate-90"}`}>
                       <Icon.Arrow />
                     </span>
                   </button>
                 </h3>
-                {aktif && (
-                  <ol id={`modul-${m.id}`} className="grid gap-0.5 border-t border-line p-2 lg:grid-cols-2">
+                <Lipatan terbuka={aktif} id={`modul-${m.id}`}>
+                  <ol className="grid gap-0.5 border-t border-line p-2 lg:grid-cols-2">
                     {m.subs.map((sub, i) => {
                       const e = progress[sub.id];
                       const lanjut = next?.sub.id === sub.id;
@@ -211,7 +257,8 @@ export default function MateriPage() {
                         <li key={sub.id}>
                           <Link
                             href={`/latihan/${m.slug}/${sub.slug}`}
-                            className={`group flex h-full items-center gap-3.5 rounded-2xl px-3 py-3 transition-colors hover:bg-bg md:px-4 ${lanjut ? "bg-select" : ""}`}
+                            style={aktif ? { animationDelay: `${Math.min(i, 12) * 22}ms` } : undefined}
+                            className={`group flex h-full items-center gap-3.5 rounded-2xl px-3 py-3 transition-colors hover:bg-bg md:px-4 ${lanjut ? "bg-select" : ""} ${aktif ? "anim-fade-up" : ""}`}
                           >
                             <StatusIcon entry={e} />
                             <span className="min-w-0 flex-1">
@@ -235,7 +282,7 @@ export default function MateriPage() {
                       );
                     })}
                   </ol>
-                )}
+                </Lipatan>
               </article>
             );
           })}
