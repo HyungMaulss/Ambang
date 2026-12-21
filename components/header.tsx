@@ -156,14 +156,14 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-30 px-5 py-3 md:px-10 md:py-4 xl:px-20">
-      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 rounded-2xl border border-line bg-surface/70 px-4 py-2.5 backdrop-blur-xl md:px-5 md:py-3">
+      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 rounded-2xl border border-line bg-surface/70 px-4 py-2.5 backdrop-blur-xl md:px-5 md:py-3 [&_.icon-btn]:border-transparent">
         <Link href="/" aria-label="Ambang, ke beranda">
           <Logo />
         </Link>
 
         <nav
           aria-label="Utama"
-          className="hidden gap-0.5 rounded-xl border border-line bg-surface p-[5px] lg:flex"
+          className="hidden gap-1 lg:flex"
         >
           {links.map((n) => (
             <Link
