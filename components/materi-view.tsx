@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { practiceSet, type Question } from "@/lib/bank";
+import { practiceSet, storage, type Question } from "@/lib/bank";
 import { findSub, PASS_PCT, type Contoh } from "@/lib/materi";
 import { markProgress, useProgress, useProgressReady } from "@/lib/progress";
 import { quizStatus, stats } from "@/lib/progress-core";
 import type { Breakdown } from "@/lib/scoring";
 import { useTextScale } from "@/lib/text-scale";
 import { LoadingOverlay } from "./loading";
+import { MateriArt } from "./materi-art";
 import { ProgressBar, StatusIcon, statusText } from "./materi-ui";
 import { PracticeSession } from "./practice";
 import { Skeleton } from "./skeleton";
@@ -48,6 +49,13 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [outcome, setOutcome] = useState<{ pct: number; pass: boolean } | null>(null);
+  // posisi panel kiri diingat antarhalaman; dibaca setelah hidrasi agar server dan klien tidak berbeda
+  const [lipat, setLipat] = useState(false);
+  useEffect(() => setLipat(storage.get("ambang:materi-lipat", false)), []);
+  const aturLipat = (v: boolean) => {
+    setLipat(v);
+    storage.set("ambang:materi-lipat", v);
+  };
   const entry = progress[sub.id];
   const s = stats(
     modul.subs.map((x) => x.id),
@@ -97,11 +105,15 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
   };
 
   return (
-    <div className="mx-auto grid max-w-[1440px] gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 lg:grid-cols-[290px_minmax(0,1fr)] xl:grid-cols-[270px_minmax(0,1fr)_220px] xl:gap-8 xl:px-12 2xl:px-20">
+    <div
+      className={`mx-auto grid max-w-[1440px] gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:gap-8 xl:px-12 2xl:px-20 ${
+        lipat ? "xl:grid-cols-[minmax(0,1fr)_230px]" : "lg:grid-cols-[290px_minmax(0,1fr)] xl:grid-cols-[270px_minmax(0,1fr)_230px]"
+      }`}
+    >
       {loading && <LoadingOverlay label="Menyiapkan latihan" hint={`Mengambil ${QUIZ_SIZE} soal ${sub.judul.split(":")[0]}.`} />}
 
       {/* Daftar sub-materi modul ini */}
-      <aside className="order-last lg:order-first">
+      <aside className={lipat ? "order-last lg:hidden" : "order-last lg:order-first"}>
         <div className="flex flex-col gap-4 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:pr-1">
           <Link href="/latihan" className="link self-start text-[14px] text-muted hover:text-fg">
             ← Semua materi
@@ -151,16 +163,49 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
         </div>
       </aside>
 
-      <article className="flex min-w-0 flex-col gap-6" style={{ "--qs": scale } as React.CSSProperties}>
-        <header className="anim-fade-up flex flex-col gap-3">
-          <div className="flex items-start justify-between gap-4">
-            <p className="text-[14px] text-muted">
-              {modul.judul} · sub-materi {modul.subs.indexOf(sub) + 1} dari {modul.subs.length} · ±{sub.menit} menit
-            </p>
-            <TextSize scale={scale} resize={resize} size={38} />
+      <article className="mx-auto flex w-full max-w-[880px] min-w-0 flex-col gap-6" style={{ "--qs": scale } as React.CSSProperties}>
+        <header className="anim-fade-up flex flex-col gap-4">
+          <div className="flex items-center justify-between gap-3">
+            <nav aria-label="Remah roti" className="flex min-w-0 items-center gap-2 text-[13px] text-muted">
+              <button
+                type="button"
+                onClick={() => aturLipat(!lipat)}
+                aria-pressed={lipat}
+                className="icon-btn hidden size-8 shrink-0 lg:inline-flex"
+                title={lipat ? "Tampilkan daftar sub-materi" : "Sembunyikan daftar sub-materi"}
+              >
+                <Icon.Panel />
+                <span className="sr-only">{lipat ? "Tampilkan daftar sub-materi" : "Sembunyikan daftar sub-materi"}</span>
+              </button>
+              <Link href="/latihan" className="shrink-0 rounded-md p-1 transition-colors hover:text-fg" aria-label="Semua materi">
+                <Icon.Home />
+              </Link>
+              <span aria-hidden className="text-line">/</span>
+              <Link href="/latihan" className="truncate transition-colors hover:text-fg">
+                {modul.judul}
+              </Link>
+              <span aria-hidden className="hidden text-line sm:inline">/</span>
+              <span className="hidden shrink-0 sm:inline">
+                Sub-materi {modul.subs.indexOf(sub) + 1} dari {modul.subs.length} · ±{sub.menit} menit
+              </span>
+            </nav>
+            <TextSize scale={scale} resize={resize} size={34} />
           </div>
-          <h1 className="font-display text-[30px] leading-[1.12] tracking-[-0.03em] md:text-[40px]">{sub.judul}</h1>
-          <p className="max-w-[62ch] text-[calc(1.0625rem*var(--qs,1))] leading-[1.65] text-muted">{sub.ringkas}</p>
+
+          {/* Kepala sub-materi: satu bidang bernada aksen supaya tiap halaman punya pembuka, bukan langsung teks */}
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-select px-5 py-6 md:px-9 md:py-8">
+            <MateriArt
+              slug={sub.slug}
+              modul={modul.id}
+              className="pointer-events-none absolute right-2 bottom-0 w-[150px] text-fg opacity-20 select-none sm:right-5 sm:bottom-3 sm:w-[128px] sm:opacity-100 md:w-[150px] lg:w-[168px]"
+            />
+            <div className="relative flex flex-col gap-2.5 sm:pr-[140px] md:pr-[168px] lg:pr-[190px]">
+              <span className="tag w-fit border-accent/60 text-[12px] font-semibold text-accent-ink">{modul.id}</span>
+              <h1 className="font-display text-[27px] leading-[1.12] tracking-[-0.03em] md:text-[38px]">{sub.judul}</h1>
+              <p className="max-w-[58ch] text-[calc(1rem*var(--qs,1))] leading-[1.6] text-muted">{sub.ringkas}</p>
+            </div>
+          </div>
+
           {ready ? (
             <p className={`flex items-center gap-2 text-[14px] font-medium ${entry?.status === "selesai" ? "text-ok" : "text-accent-ink"}`}>
               <StatusIcon size="sm" entry={entry} /> {statusText(entry)}
@@ -169,7 +214,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
             <Skeleton className="h-4 w-36" />
           )}
           {sub.bagian.length > 2 && (
-            <nav aria-label="Isi halaman" className="mt-1 flex flex-wrap gap-2 xl:hidden">
+            <nav aria-label="Isi halaman" className="flex flex-wrap gap-2 xl:hidden">
               {sub.bagian.map((b, i) => (
                 <a key={b.judul} href={`#bagian-${i}`} className="tag text-[13px] transition-colors hover:border-fg">
                   {i + 1}. {b.judul}
@@ -184,11 +229,15 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
           {sub.bagian.map((b, bi) => (
             <section key={b.judul} id={`bagian-${bi}`} className="flex max-w-[66ch] scroll-mt-24 flex-col gap-4">
               <div className="flex flex-col gap-3">
-                {bi > 0 && <hr className="w-14 border-0 border-t-2 border-line" />}
-                <h2 className="font-display text-[calc(1.5rem*var(--qs,1))] leading-[1.2] tracking-[-0.02em]">
-                  <span aria-hidden className="mr-3 font-sans text-[13px] font-semibold text-accent-ink tabular-nums">{String(bi + 1).padStart(2, "0")}</span>
-                  {b.judul}
+                <h2 className="flex items-baseline gap-3 font-display text-[calc(1.5rem*var(--qs,1))] leading-[1.2] tracking-[-0.02em]">
+                  <span aria-hidden className="grid size-8 shrink-0 translate-y-0.5 place-items-center rounded-full bg-select font-sans text-[12px] font-semibold text-accent-ink tabular-nums">
+                    {String(bi + 1).padStart(2, "0")}
+                  </span>
+                  <span>{b.judul}</span>
                 </h2>
+                <div aria-hidden className="h-px w-full bg-line">
+                  <div className="h-px w-16 bg-accent" />
+                </div>
               </div>
               {b.isi.map((p, i) => (
                 <p key={i} className={`leading-[1.8] [text-wrap:pretty] ${bi === 0 && i === 0 ? "lede" : "text-[calc(1.0625rem*var(--qs,1))]"}`}>
@@ -197,11 +246,23 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
               ))}
               {b.poin && (
                 <ul className="mt-1 flex flex-col gap-2.5 rounded-xl border border-line bg-bg px-5 py-4 [&>li]:relative [&>li]:pl-5 [&>li]:before:absolute [&>li]:before:top-[0.68em] [&>li]:before:left-0 [&>li]:before:size-1.5 [&>li]:before:rounded-full [&>li]:before:bg-accent">
-                  {b.poin.map((p) => (
-                    <li key={p} className="text-[calc(1rem*var(--qs,1))] leading-[1.7] [text-wrap:pretty]">
-                      {p}
-                    </li>
-                  ))}
+                  {b.poin.map((p) => {
+                    // sebagian poin berbentuk "Istilah: penjelasan"; istilahnya ditebalkan agar daftar bisa dipindai
+                    const n = p.indexOf(": ");
+                    const label = n > 2 && n < 42 && !p.slice(0, n).includes(",") ? p.slice(0, n) : null;
+                    return (
+                      <li key={p} className="text-[calc(1rem*var(--qs,1))] leading-[1.7] [text-wrap:pretty]">
+                        {label ? (
+                          <>
+                            <strong className="font-sans font-semibold">{label}</strong>
+                            {p.slice(n + 1)}
+                          </>
+                        ) : (
+                          p
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </section>
@@ -300,31 +361,36 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
         </section>
       </article>
 
-      {/* Outline bacaan: menandai bagian yang sedang dibaca dan seberapa jauh halaman ini sudah dilalui */}
+      {/* Outline bacaan: linimasa ringkas, bukan daftar penuh, agar hanya jadi penunjuk posisi */}
       <aside className="hidden xl:block">
-        <nav aria-label="Outline bacaan" className="sticky top-6 flex flex-col gap-3">
-          <p className="eyebrow">Isi bacaan</p>
-          <div className="h-1 overflow-hidden rounded-full bg-line" role="presentation">
-            <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${((aktif + 1) / sub.bagian.length) * 100}%` }} />
-          </div>
-          <ol className="flex flex-col">
+        <nav aria-label="Outline bacaan" className="sticky top-6 flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3">
+          <p className="flex items-center gap-2 px-1 text-[12px] font-semibold tracking-[0.08em] text-muted uppercase">
+            <Icon.Daftar /> Isi bacaan
+          </p>
+          <ol className="relative flex flex-col before:absolute before:top-3 before:bottom-3 before:left-[11px] before:w-px before:bg-line">
             {sub.bagian.map((b, i) => (
               <li key={b.judul}>
                 <a
                   href={`#bagian-${i}`}
                   aria-current={i === aktif ? "true" : undefined}
-                  className={`block border-l-2 py-1.5 pl-3 text-[13px] leading-[1.45] transition-colors ${
-                    i === aktif ? "border-accent font-medium text-fg" : "border-line text-muted hover:border-edge hover:text-fg"
-                  }`}
+                  className={`relative flex gap-2.5 rounded-lg px-1 py-1.5 transition-colors ${i === aktif ? "bg-select" : "hover:bg-bg"}`}
                 >
-                  {b.judul}
-                  <span className="mt-0.5 block text-[11px] text-muted">±{menitBagian[i]} menit</span>
+                  <span
+                    aria-hidden
+                    className={`mt-[5px] size-2.5 shrink-0 rounded-full border-2 transition-colors ${
+                      i === aktif ? "border-accent bg-accent" : "border-line bg-surface"
+                    }`}
+                  />
+                  <span className="min-w-0">
+                    <span className={`block text-[12.5px] leading-[1.35] ${i === aktif ? "font-medium text-fg" : "text-muted"}`}>{b.judul}</span>
+                    <span className="block text-[11px] text-muted">{menitBagian[i]} menit</span>
+                  </span>
                 </a>
               </li>
             ))}
           </ol>
-          <a href="#latihan" className="mt-1 self-start text-[13px] font-medium text-accent-ink underline-offset-4 hover:underline">
-            Langsung ke latihan →
+          <a href="#latihan" className="mt-1 flex items-center gap-1.5 px-1 py-1 text-[12.5px] font-medium text-accent-ink transition-opacity hover:opacity-80">
+            Langsung ke latihan <Icon.Arrow />
           </a>
         </nav>
       </aside>

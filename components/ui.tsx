@@ -107,6 +107,23 @@ export const Icon = {
       <path d="M4 6L8 10L12 6" />
     </svg>
   ),
+  Home: (p: IconProps) => (
+    <svg width="16" height="16" viewBox="0 0 16 16" strokeWidth="1.4" {...stroke} {...p}>
+      <path d="M2.5 6.75L8 2.5l5.5 4.25V13a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V6.75Z" />
+      <path d="M6.25 13.5v-4h3.5v4" />
+    </svg>
+  ),
+  Daftar: (p: IconProps) => (
+    <svg width="16" height="16" viewBox="0 0 16 16" strokeWidth="1.4" {...stroke} {...p}>
+      <path d="M6 4h7.5M6 8h7.5M6 12h7.5M2.5 4h.01M2.5 8h.01M2.5 12h.01" />
+    </svg>
+  ),
+  Panel: (p: IconProps) => (
+    <svg width="16" height="16" viewBox="0 0 16 16" strokeWidth="1.4" {...stroke} {...p}>
+      <rect x="2" y="2.75" width="12" height="10.5" rx="1.5" />
+      <path d="M6.25 2.75v10.5" />
+    </svg>
+  ),
 };
 
 /* Tooltip aksesibel (Radix): muncul saat hover DAN fokus keyboard. Jangan jadikan satu-satunya sumber info (G3). */
