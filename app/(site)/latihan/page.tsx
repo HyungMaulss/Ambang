@@ -27,6 +27,8 @@ export default function MateriPage() {
   const user = useUser();
   // jam & tanggal dihitung di browser agar sapaan sesuai zona waktu pengguna
   const [now, setNow] = useState<Date | null>(null);
+  // null = belum disentuh, pakai modul yang sedang dikerjakan; "" = semua ditutup sendiri oleh pengguna
+  const [buka, setBuka] = useState<string | null>(null);
   useEffect(() => setNow(new Date()), []);
 
   const all = stats(ALL_SUBS.map((x) => x.sub.id), progress);
@@ -39,6 +41,7 @@ export default function MateriPage() {
     .filter((v): v is number => v !== undefined);
   const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
   const next = ALL_SUBS.find((x) => progress[x.sub.id]?.status !== "selesai");
+  const terbuka = buka ?? next?.modul.id ?? MODULES[0].id;
   const firstName = (user?.user_metadata?.full_name as string | undefined)?.split(" ")[0];
   const certs = [
     ...MODULES.map((m) => ({ id: m.slug, code: m.id, title: m.judul, s: stats(m.subs.map((x) => x.id), progress) })),
@@ -166,52 +169,73 @@ export default function MateriPage() {
             </li>
           </ul>
         </div>
-        <div className="grid gap-5 xl:grid-cols-2">
+        {/* Satu panel per modul. Yang sedang dikerjakan terbuka, sisanya tertutup:
+            96 sub-materi yang terbuka sekaligus membuat halaman ini mustahil dipindai. */}
+        <div className="flex flex-col gap-4">
           {MODULES.map((m, mi) => {
             const s = stats(
               m.subs.map((x) => x.id),
               progress,
             );
+            const aktif = terbuka === m.id;
             return (
-              <article key={m.id} className="anim-fade-up flex min-w-0 flex-col rounded-3xl border border-line bg-surface p-2" style={{ animationDelay: `${mi * 60}ms` }}>
-                <div className="flex items-center gap-4 p-4 md:p-5">
-                  {ready ? <ProgressRing pct={s.pct} /> : <Skeleton className="size-16 shrink-0 rounded-full" />}
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[13px] font-semibold text-accent-ink">
-                      {m.id}
-                      {ready ? ` · ${s.done}/${s.total} selesai` : ""}
-                    </p>
-                    <h3 className="font-display text-[22px] leading-tight tracking-[-0.02em]">{m.judul}</h3>
-                    <p className="mt-1 text-[14px] leading-[1.5] text-muted">{m.ringkas}</p>
-                  </div>
-                </div>
-                <ol className="flex flex-col gap-0.5">
-                  {m.subs.map((sub, i) => {
-                    const e = progress[sub.id];
-                    return (
-                      <li key={sub.id}>
-                        <Link href={`/latihan/${m.slug}/${sub.slug}`} className="group flex items-center gap-3.5 rounded-2xl px-3 py-3 transition-colors hover:bg-bg md:px-4">
-                          <StatusIcon entry={e} />
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-medium">
-                              {i + 1}. {sub.judul}
-                            </span>
-                            {ready ? (
-                              <span className={`block text-[13px] ${e?.status === "selesai" ? "text-ok" : e ? "text-accent-ink" : "text-muted"}`}>
-                                {statusText(e)} · ±{sub.menit} menit
+              <article key={m.id} className="anim-fade-up min-w-0 overflow-hidden rounded-3xl border border-line bg-surface" style={{ animationDelay: `${mi * 60}ms` }}>
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setBuka(aktif ? "" : m.id)}
+                    aria-expanded={aktif}
+                    aria-controls={`modul-${m.id}`}
+                    className="flex w-full items-center gap-4 p-4 text-left transition-colors hover:bg-bg md:p-5"
+                  >
+                    {ready ? <ProgressRing pct={s.pct} /> : <Skeleton className="size-16 shrink-0 rounded-full" />}
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13px] font-semibold text-accent-ink">
+                        {m.id}
+                        {ready ? ` · ${s.done}/${s.total} selesai` : ""}
+                      </span>
+                      <span className="block font-display text-[22px] leading-tight tracking-[-0.02em]">{m.judul}</span>
+                      <span className="mt-1 block text-[14px] leading-[1.5] text-muted">{m.ringkas}</span>
+                    </span>
+                    <span aria-hidden className={`shrink-0 text-muted transition-transform duration-300 ${aktif ? "-rotate-90" : "rotate-90"}`}>
+                      <Icon.Arrow />
+                    </span>
+                  </button>
+                </h3>
+                {aktif && (
+                  <ol id={`modul-${m.id}`} className="grid gap-0.5 border-t border-line p-2 lg:grid-cols-2">
+                    {m.subs.map((sub, i) => {
+                      const e = progress[sub.id];
+                      const lanjut = next?.sub.id === sub.id;
+                      return (
+                        <li key={sub.id}>
+                          <Link
+                            href={`/latihan/${m.slug}/${sub.slug}`}
+                            className={`group flex h-full items-center gap-3.5 rounded-2xl px-3 py-3 transition-colors hover:bg-bg md:px-4 ${lanjut ? "bg-select" : ""}`}
+                          >
+                            <StatusIcon entry={e} />
+                            <span className="min-w-0 flex-1">
+                              <span className="block font-medium">
+                                {i + 1}. {sub.judul}
                               </span>
-                            ) : (
-                              <Skeleton className="mt-1 h-3 w-40" />
-                            )}
-                          </span>
-                          <span className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5">
-                            <Icon.Arrow />
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ol>
+                              {ready ? (
+                                <span className={`block text-[13px] ${e?.status === "selesai" ? "text-ok" : e ? "text-accent-ink" : "text-muted"}`}>
+                                  {lanjut ? "Lanjutkan dari sini · " : ""}
+                                  {statusText(e)} · ±{sub.menit} menit
+                                </span>
+                              ) : (
+                                <Skeleton className="mt-1 h-3 w-40" />
+                              )}
+                            </span>
+                            <span className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5">
+                              <Icon.Arrow />
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
               </article>
             );
           })}
