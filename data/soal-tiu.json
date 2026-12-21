@@ -9512,6 +9512,2736 @@
         0
       ],
       "explanation": "Warna berselang-seling, sehingga setelah persegi hitam datang persegi putih."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah bak berukuran 1,2 m kali 1 m kali 0,5 m. Volumenya dalam liter adalah",
+      "options": [
+        "60",
+        "120",
+        "600",
+        "1200",
+        "6000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Volumenya 0,6 meter kubik, dan satu meter kubik sama dengan 1.000 liter."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kecepatan 54 km per jam sama dengan berapa meter per detik",
+      "options": [
+        "12",
+        "15",
+        "18",
+        "20",
+        "25"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dari km per jam ke m per detik dibagi 3,6."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Kecepatan 25 m per detik sama dengan berapa km per jam",
+      "options": [
+        "72",
+        "80",
+        "90",
+        "100",
+        "120"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Dari m per detik ke km per jam dikali 3,6."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Luas sebuah lahan 45.000 meter persegi sama dengan berapa hektare",
+      "options": [
+        "0.45",
+        "4.5",
+        "45",
+        "450",
+        "4500"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Satu hektare sama dengan 10.000 meter persegi."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Berat 2,5 ton sama dengan berapa kilogram",
+      "options": [
+        "25",
+        "250",
+        "2500",
+        "25000",
+        "250000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Satu ton sama dengan 1.000 kilogram."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Banyak pensil dalam 5 lusin adalah",
+      "options": [
+        "50",
+        "55",
+        "60",
+        "65",
+        "72"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Satu lusin sama dengan 12 buah."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Satu rim kertas berisi berapa lembar",
+      "options": [
+        "100",
+        "250",
+        "480",
+        "500",
+        "1000"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Satu rim sama dengan 500 lembar."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Banyak kain dalam 3 kodi adalah",
+      "options": [
+        "30",
+        "40",
+        "50",
+        "60",
+        "72"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Satu kodi sama dengan 20 buah."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah keran berdebit 8 liter per menit mengisi bak 240 liter. Waktu yang diperlukan adalah",
+      "options": [
+        "20",
+        "25",
+        "30",
+        "35",
+        "40"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Waktu sama dengan volume dibagi debit."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Debit sebuah pipa 1.800 liter per jam. Dalam satuan liter per menit, debitnya adalah",
+      "options": [
+        "25",
+        "30",
+        "36",
+        "45",
+        "60"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Satu jam sama dengan 60 menit."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 86 dikali 5 adalah",
+      "options": [
+        "380",
+        "400",
+        "430",
+        "450",
+        "480"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Mengali dengan 5 sama dengan mengali 10 lalu membagi 2."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 36 dikali 25 adalah",
+      "options": [
+        "720",
+        "800",
+        "900",
+        "960",
+        "1000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Mengali dengan 25 sama dengan mengali 100 lalu membagi 4."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 8 persen dari 50 adalah",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Persen bersifat bolak-balik: 8 persen dari 50 sama dengan 50 persen dari 8."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 35 dikali 35 adalah",
+      "options": [
+        "1025",
+        "1125",
+        "1225",
+        "1325",
+        "1425"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Bilangan berakhiran 5 dikali dirinya: 3 dikali 4 lalu ditempel 25."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 48 dibagi 0,25 adalah",
+      "options": [
+        "96",
+        "120",
+        "144",
+        "180",
+        "192"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Membagi dengan 0,25 sama dengan mengali 4."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Hasil dari 57 kuadrat dikurangi 43 kuadrat adalah",
+      "options": [
+        "1200",
+        "1300",
+        "1400",
+        "1500",
+        "1600"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Selisih dua kuadrat sama dengan selisihnya dikali jumlahnya, yaitu 14 dikali 100."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rata-rata dari 16, 24, 32, dan 40 adalah",
+      "options": [
+        "24",
+        "26",
+        "28",
+        "30",
+        "32"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlahnya 112 dibagi empat."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Rata-rata nilai 8 siswa 76. Setelah dua siswa bernilai 90 dan 92 bergabung, rata-rata barunya adalah",
+      "options": [
+        "78",
+        "79",
+        "80",
+        "81",
+        "82"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlah semula 608 ditambah 182 menjadi 790, dibagi sepuluh siswa."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Kelas A berisi 15 siswa dengan rata-rata 80 dan kelas B berisi 25 siswa dengan rata-rata 72. Rata-rata gabungannya adalah",
+      "options": [
+        "73",
+        "74",
+        "75",
+        "76",
+        "78"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlah nilainya 1.200 ditambah 1.800 sama dengan 3.000, dibagi 40 siswa."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Median dari data 15, 8, 23, 11, 19 adalah",
+      "options": [
+        "8",
+        "11",
+        "15",
+        "19",
+        "23"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Setelah diurutkan menjadi 8, 11, 15, 19, 23, nilai tengahnya 15."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jangkauan dari data 12, 25, 8, 31, 17 adalah",
+      "options": [
+        "17",
+        "19",
+        "21",
+        "23",
+        "25"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Jangkauan adalah selisih nilai terbesar dan terkecil."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah barang dijual Rp693.000 setelah potongan 30 persen. Harga sebelum potongan adalah",
+      "options": [
+        "900000",
+        "950000",
+        "990000",
+        "1000000",
+        "1050000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Harga jual adalah 70 persen harga awal."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Potongan bertingkat 25 persen lalu 20 persen pada harga Rp800.000 menghasilkan harga bayar",
+      "options": [
+        "440000",
+        "460000",
+        "480000",
+        "500000",
+        "520000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Hitung berurutan: 600.000 lalu dikurangi dua puluh persen."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Pedagang membeli barang Rp360.000 dan ingin untung 25 persen. Harga jualnya adalah",
+      "options": [
+        "420000",
+        "440000",
+        "450000",
+        "460000",
+        "480000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Harga jual sama dengan harga beli dikali satu ditambah persentase keuntungan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 45 persen dari 160 adalah",
+      "options": [
+        "64",
+        "68",
+        "72",
+        "76",
+        "80"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "45 per 100 dikali 160."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tabungan Rp6.000.000 berbunga tunggal 7 persen setahun. Bunga selama 10 bulan adalah",
+      "options": [
+        "300000",
+        "320000",
+        "350000",
+        "380000",
+        "420000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Bunga setahun 420.000, untuk sepuluh bulan dikali 10 per 12."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Luas lingkaran dengan jari-jari 7 cm dan pi 22 per 7 adalah",
+      "options": [
+        "144",
+        "154",
+        "164",
+        "174",
+        "184"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Luas lingkaran sama dengan pi dikali jari-jari kuadrat."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Keliling persegi dengan luas 169 sentimeter persegi adalah",
+      "options": [
+        "44",
+        "48",
+        "52",
+        "56",
+        "60"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sisinya akar 169 yaitu 13, dan kelilingnya empat kali sisi."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Volume kerucut dengan jari-jari 7 cm, tinggi 12 cm, dan pi 22 per 7 adalah",
+      "options": [
+        "516",
+        "572",
+        "616",
+        "660",
+        "704"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Volume kerucut sama dengan sepertiga pi dikali jari-jari kuadrat dikali tinggi."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Luas permukaan balok berukuran 6 cm, 4 cm, dan 3 cm adalah",
+      "options": [
+        "96",
+        "108",
+        "118",
+        "124",
+        "132"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Luas permukaan balok sama dengan dua kali jumlah luas tiga pasang sisinya."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sisi miring segitiga siku-siku dengan sisi 8 cm dan 15 cm adalah",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "20"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tiga serangkai 8, 15, 17 sering muncul dan perlu dikenali."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah tangga bersandar pada dinding. Kaki tangga 9 m dari dinding dan puncaknya 12 m dari tanah. Panjang tangga adalah",
+      "options": [
+        "13",
+        "14",
+        "15",
+        "16",
+        "18"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tiga serangkai 9, 12, 15 adalah kelipatan dari 3, 4, 5."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 3 per 8 ditambah 1 per 4 dalam desimal adalah",
+      "options": [
+        "0.5",
+        "0.575",
+        "0.625",
+        "0.675",
+        "0.75"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Samakan penyebutnya menjadi 3 per 8 ditambah 2 per 8."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 2 per 3 dikali 9 per 10 adalah dalam desimal",
+      "options": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kalikan pembilang dengan pembilang dan penyebut dengan penyebut, lalu sederhanakan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Nilai x yang memenuhi 4 dikali x dikurangi 5 sama dengan 2 dikali x ditambah 11 adalah",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pindahkan 2x ke kiri dan 5 ke kanan, sehingga 2x sama dengan 16."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jumlah dua bilangan 56 dan selisihnya 12. Bilangan yang lebih besar adalah",
+      "options": [
+        "32",
+        "34",
+        "36",
+        "38",
+        "40"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlahkan lalu bagi dua untuk memperoleh bilangan yang lebih besar."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Harga 2 buku dan 5 pena Rp48.000, sedangkan 5 buku dan 2 pena Rp57.000. Harga satu pena adalah",
+      "options": [
+        "4000",
+        "5000",
+        "6000",
+        "7000",
+        "9000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kalikan persamaan pertama dengan 5 dan kedua dengan 2, lalu kurangkan: 21 pena sama dengan 126.000, sehingga satu pena 6.000."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Umur ibu tiga kali umur anak. Sepuluh tahun lagi umur ibu dua kali umur anak. Umur anak sekarang adalah",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "12",
+        "15"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Misalkan anak x dan ibu 3x. Sepuluh tahun lagi 3x ditambah 10 sama dengan dua kali x ditambah 10, sehingga 3x ditambah 10 sama dengan 2x ditambah 20 dan x sama dengan 10."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah pekerjaan selesai 16 hari oleh 9 orang. Bila dikerjakan 12 orang, waktunya menjadi",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlah orang dan waktu berbanding terbalik, sehingga hasil kalinya tetap."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "A menyelesaikan pekerjaan dalam 12 hari dan B dalam 18 hari. Bila dikerjakan bersama, selesai dalam",
+      "options": [
+        "6",
+        "7",
+        "7.2",
+        "8",
+        "9"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Laju gabungannya 1 per 12 ditambah 1 per 18 sama dengan 5 per 36."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Dua kota berjarak 420 km. Kendaraan berangkat berlawanan arah dengan 80 dan 60 km per jam. Keduanya berpapasan setelah",
+      "options": [
+        "2.5",
+        "3",
+        "3.5",
+        "4",
+        "4.5"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pada soal berpapasan, kecepatannya dijumlahkan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah mobil berangkat pukul 08.00 dengan 50 km per jam. Mobil kedua berangkat pukul 10.00 dengan 75 km per jam dari tempat yang sama. Mobil kedua menyusul setelah berapa jam",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Saat mobil kedua berangkat, mobil pertama sudah menempuh 100 km, dan selisih kecepatannya 25 km per jam."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perjalanan 150 km ditempuh 2 jam, lalu 90 km berikutnya ditempuh 1 jam. Kecepatan rata-ratanya adalah",
+      "options": [
+        "72",
+        "76",
+        "80",
+        "84",
+        "90"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kecepatan rata-rata sama dengan jarak total dibagi waktu total."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Dari 70 siswa, 42 ikut futsal, 35 ikut basket, dan 12 tidak ikut keduanya. Siswa yang ikut keduanya adalah",
+      "options": [
+        "15",
+        "17",
+        "19",
+        "21",
+        "23"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Yang ikut sedikitnya satu ada 58, sehingga irisannya 77 dikurangi 58."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Peluang muncul mata dadu prima pada satu lemparan dadu dalam persen adalah",
+      "options": [
+        "33",
+        "40",
+        "50",
+        "60",
+        "67"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Mata prima pada dadu adalah 2, 3, dan 5, yaitu tiga dari enam kemungkinan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tiga koin dilempar bersama. Banyak seluruh kemungkinan hasilnya adalah",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "12",
+        "16"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tiap koin punya dua kemungkinan, sehingga tiga koin menghasilkan dua pangkat tiga."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Banyak cara menyusun empat buku berbeda dalam satu baris adalah",
+      "options": [
+        "12",
+        "16",
+        "20",
+        "24",
+        "30"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Susunan empat benda berbeda sama dengan empat faktorial."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Suku ke-10 barisan aritmetika dengan suku pertama 6 dan beda 7 adalah",
+      "options": [
+        "63",
+        "66",
+        "69",
+        "72",
+        "76"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Suku ke-n sama dengan suku pertama ditambah n dikurangi satu dikali beda."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jumlah 25 suku pertama barisan 5, 9, 13, 17, … adalah",
+      "options": [
+        "1225",
+        "1325",
+        "1425",
+        "1525",
+        "1625"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bedanya 4, sehingga jumlahnya 12,5 dikali 106."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Suku ke-5 barisan geometri 4, 12, 36, … adalah",
+      "options": [
+        "108",
+        "216",
+        "324",
+        "432",
+        "648"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rasionya 3, sehingga suku ke-5 sama dengan 4 dikali 3 pangkat 4."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jumlah tak hingga deret 36, 12, 4, … adalah",
+      "options": [
+        "48",
+        "50",
+        "52",
+        "54",
+        "56"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rasionya sepertiga, sehingga jumlahnya 36 dibagi dua pertiga."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 4 pangkat 3 dikali 4 pangkat 2 adalah",
+      "options": [
+        "256",
+        "512",
+        "1024",
+        "2048",
+        "4096"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pangkat dengan basis sama dijumlahkan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 6 pangkat 5 dibagi 6 pangkat 3 adalah",
+      "options": [
+        "12",
+        "24",
+        "36",
+        "48",
+        "216"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pangkat dengan basis sama dibagi, pangkatnya dikurangkan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Nilai dari 3 pangkat negatif 2 adalah",
+      "options": [
+        "0.111111",
+        "0.333333",
+        "-9",
+        "9",
+        "-0.111111"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pangkat negatif berarti satu per bilangan itu berpangkat positif, yaitu satu per sembilan."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Nilai dari 81 pangkat tiga perempat adalah",
+      "options": [
+        "9",
+        "18",
+        "27",
+        "36",
+        "81"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Akar pangkat empat dari 81 adalah 3, lalu dipangkatkan tiga menjadi 27."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk sederhana dari akar 128 adalah n akar 2. Nilai n adalah",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "12",
+        "16"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "128 sama dengan 64 dikali 2, dan akar 64 adalah 8."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari akar 400 ditambah akar 225 adalah",
+      "options": [
+        "30",
+        "33",
+        "35",
+        "38",
+        "40"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Akar 400 adalah 20 dan akar 225 adalah 15."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari kuadrat 19 adalah",
+      "options": [
+        "341",
+        "351",
+        "361",
+        "371",
+        "381"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Mengenali kuadrat sampai dua puluh mempercepat soal akar."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Panjang sisi sebuah persegi yang luasnya 324 sentimeter persegi adalah",
+      "options": [
+        "16",
+        "17",
+        "18",
+        "19",
+        "21"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sisi persegi sama dengan akar luasnya."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "FPB dari 60 dan 84 adalah",
+      "options": [
+        "6",
+        "10",
+        "12",
+        "14",
+        "20"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "60 sama dengan 2 kuadrat kali 3 kali 5, dan 84 sama dengan 2 kuadrat kali 3 kali 7."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "KPK dari 9 dan 24 adalah",
+      "options": [
+        "48",
+        "54",
+        "60",
+        "72",
+        "108"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Ambil pangkat terbesar tiap faktor prima: 2 pangkat 3 dikali 3 kuadrat."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tiga lampu berkedip setiap 8, 12, dan 20 detik. Ketiganya berkedip bersama setiap",
+      "options": [
+        "60",
+        "80",
+        "100",
+        "120",
+        "240"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "KPK dari 8, 12, dan 20 adalah 120."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Jumlah bilangan ganjil dari 1 sampai 19 adalah",
+      "options": [
+        "81",
+        "90",
+        "95",
+        "100",
+        "110"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Ada sepuluh suku dengan suku pertama 1 dan terakhir 19, sehingga jumlahnya 10 per 2 dikali 20."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah peta berskala 1 banding 1.500.000. Jarak 9 cm pada peta sama dengan jarak sebenarnya",
+      "options": [
+        "105 km",
+        "120 km",
+        "135 km",
+        "150 km",
+        "165 km"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "9 dikali 1.500.000 sama dengan 13.500.000 cm, yaitu 135 km."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah drum terisi dua pertiga bagian. Setelah ditambah 40 liter, drum terisi penuh. Isi penuhnya adalah",
+      "options": [
+        "100",
+        "110",
+        "120",
+        "130",
+        "150"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sepertiga bagian setara 40 liter, sehingga isi penuhnya 120 liter."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 12 ditambah 8 dikali 3 dikurangi 6 dibagi 2 adalah",
+      "options": [
+        "27",
+        "30",
+        "33",
+        "36",
+        "39"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Perkalian dan pembagian dikerjakan lebih dahulu."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perbandingan uang Adi dan Budi 4 banding 7. Bila selisihnya Rp120.000, uang Budi adalah",
+      "options": [
+        "200000",
+        "240000",
+        "280000",
+        "320000",
+        "360000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Selisih bagiannya 3, yang setara 120.000, sehingga tiap bagian 40.000."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sebuah kelas berisi 45 siswa dengan perbandingan laki-laki dan perempuan 4 banding 5. Jumlah siswa laki-laki adalah",
+      "options": [
+        "18",
+        "20",
+        "22",
+        "24",
+        "25"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jumlah bagiannya 9, dan bagian laki-laki 4 per 9."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perbandingan panjang dan lebar persegi panjang 5 banding 3 dengan luas 240 sentimeter persegi. Panjangnya adalah",
+      "options": [
+        "15",
+        "18",
+        "20",
+        "24",
+        "25"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Misalkan panjang 5k dan lebar 3k, sehingga 15k kuadrat sama dengan 240 dan k sama dengan 4."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 0,6 dikali 0,45 adalah",
+      "options": [
+        "0.027",
+        "0.27",
+        "2.7",
+        "0.0027",
+        "27"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kalikan 6 dengan 45 menjadi 270, lalu tempatkan tiga angka di belakang koma."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 7,2 dibagi 0,9 adalah",
+      "options": [
+        "0.8",
+        "6.3",
+        "8",
+        "80",
+        "0.08"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kalikan keduanya dengan sepuluh menjadi 72 dibagi 9."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pekerja dibayar Rp45.000 per jam. Bila bekerja 7 jam sehari selama 24 hari, upahnya adalah",
+      "options": [
+        "6300000",
+        "7020000",
+        "7560000",
+        "8100000",
+        "8640000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kalikan upah per jam dengan jam per hari lalu dengan jumlah harinya."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 125 persen dari 240 adalah",
+      "options": [
+        "260",
+        "280",
+        "300",
+        "320",
+        "340"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Persentase di atas seratus berarti hasilnya lebih besar dari angka asalnya."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Harga sebuah barang naik 15 persen menjadi Rp460.000. Harga semula adalah",
+      "options": [
+        "380000",
+        "390000",
+        "400000",
+        "410000",
+        "420000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Harga baru adalah 115 persen harga semula."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Rata-rata dari lima bilangan adalah 32. Jumlah kelima bilangan itu adalah",
+      "options": [
+        "150",
+        "155",
+        "160",
+        "165",
+        "170"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlah sama dengan rata-rata dikali banyaknya data."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Rata-rata enam bilangan 45. Bila satu bilangan 30 dikeluarkan, rata-rata sisanya adalah",
+      "options": [
+        "46",
+        "47",
+        "48",
+        "49",
+        "50"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jumlah semula 270 dikurangi 30 menjadi 240, dibagi lima."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 15 persen dari 15 persen dari 400 adalah",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Persen dari persen dihitung berurutan, yaitu 60 lalu 9."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Luas trapesium dengan sisi sejajar 14 cm dan 22 cm serta tinggi 10 cm adalah",
+      "options": [
+        "160",
+        "170",
+        "180",
+        "190",
+        "200"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Luas trapesium sama dengan setengah jumlah sisi sejajar dikali tinggi."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah kolam renang berukuran 25 m kali 10 m dengan kedalaman rata-rata 2 m. Volumenya dalam liter adalah",
+      "options": [
+        "50000",
+        "250000",
+        "500000",
+        "2500000",
+        "5000000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Volumenya 500 meter kubik, dan satu meter kubik sama dengan 1.000 liter."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 1 jam 45 menit dalam menit adalah",
+      "options": [
+        "95",
+        "100",
+        "105",
+        "110",
+        "115"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Satu jam sama dengan 60 menit."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Kereta berangkat pukul 21.40 dan tiba pukul 05.25 keesokan harinya. Lama perjalanannya dalam menit adalah",
+      "options": [
+        "445",
+        "455",
+        "465",
+        "475",
+        "485"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Dari 21.40 ke tengah malam 140 menit, lalu dari tengah malam ke 05.25 sebanyak 325 menit."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dua per lima jam sama dengan berapa menit",
+      "options": [
+        "20",
+        "24",
+        "28",
+        "30",
+        "36"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kalikan pecahannya dengan 60 menit."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah mesin menghasilkan 180 barang dalam 45 menit. Dalam 2 jam, mesin itu menghasilkan",
+      "options": [
+        "420",
+        "440",
+        "460",
+        "480",
+        "500"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Mesin menghasilkan 4 barang per menit, dan 2 jam sama dengan 120 menit."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 20 persen dari 350 ditambah 30 persen dari 150 adalah",
+      "options": [
+        "105",
+        "110",
+        "115",
+        "120",
+        "125"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "70 ditambah 45 sama dengan 115."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Seorang pedagang membeli 50 kg gula seharga Rp600.000 dan menjualnya Rp15.000 per kg. Persentase keuntungannya adalah",
+      "options": [
+        "15",
+        "20",
+        "25",
+        "30",
+        "35"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Penjualan 750.000 dikurangi pembelian 600.000 sama dengan 150.000, dibagi 600.000."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari akar 576 adalah",
+      "options": [
+        "22",
+        "23",
+        "24",
+        "26",
+        "28"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "24 dikali 24 sama dengan 576."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Banyak bilangan antara 1 dan 100 yang habis dibagi 7 adalah",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kelipatan 7 dari 7 sampai 98, yaitu 98 dibagi 7 sama dengan 14."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebuah barang dibeli Rp250.000 dan dijual rugi 12 persen. Harga jualnya adalah",
+      "options": [
+        "210000",
+        "215000",
+        "220000",
+        "225000",
+        "230000"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rugi 12 persen berarti dijual 88 persen dari harga beli."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Hasil dari 2 pangkat 3 ditambah 3 pangkat 2 adalah",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Delapan ditambah sembilan sama dengan tujuh belas."
+    },
+    {
+      "category": "TIU-NUM",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Hasil dari 16 pangkat setengah dikali 27 pangkat sepertiga adalah",
+      "options": [
+        "9",
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Akar 16 adalah 4 dan akar pangkat tiga dari 27 adalah 3."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan jika p maka q bernilai salah hanya ketika",
+      "options": [
+        "p benar dan q benar",
+        "p benar dan q salah",
+        "p salah dan q benar",
+        "p salah dan q salah",
+        "Tidak pernah salah"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ketika sebabnya tidak terjadi, implikasi tetap bernilai benar apa pun akibatnya."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan p dan q bernilai benar hanya ketika",
+      "options": [
+        "p benar saja",
+        "q benar saja",
+        "Keduanya benar",
+        "Salah satunya benar",
+        "Keduanya salah"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Penghubung dan menuntut kedua bagian bernilai benar."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan p atau q bernilai salah hanya ketika",
+      "options": [
+        "Keduanya benar",
+        "p benar saja",
+        "q benar saja",
+        "Keduanya salah",
+        "Salah satunya salah"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Penghubung atau hanya salah bila kedua bagiannya salah."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk konvers dari jika p maka q adalah",
+      "options": [
+        "Jika q maka p",
+        "Jika bukan p maka bukan q",
+        "Jika bukan q maka bukan p",
+        "p dan bukan q",
+        "Bukan p atau q"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Konvers menukar tanpa menyangkal, dan tidak setara dengan pernyataan asalnya."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk invers dari jika p maka q adalah",
+      "options": [
+        "Jika q maka p",
+        "Jika bukan p maka bukan q",
+        "Jika bukan q maka bukan p",
+        "p dan bukan q",
+        "Bukan p atau q"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Invers menyangkal tanpa menukar, dan juga tidak setara dengan pernyataan asalnya."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan jika p maka q setara dengan",
+      "options": [
+        "p dan q",
+        "p atau q",
+        "Bukan p atau q",
+        "Bukan p dan q",
+        "p dan bukan q"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Kesetaraan ini sering dipakai untuk mengubah implikasi menjadi bentuk atau."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua pegawai bagian keuangan mengikuti pelatihan. Tidak ada peserta pelatihan yang absen. Pak Doni absen. Simpulannya adalah",
+      "options": [
+        "Pak Doni pegawai keuangan",
+        "Pak Doni bukan pegawai keuangan",
+        "Pak Doni mengikuti pelatihan",
+        "Pak Doni pejabat",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Karena absen, ia bukan peserta pelatihan. Karena bukan peserta, ia bukan pegawai bagian keuangan."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tidak ada dokumen rahasia yang boleh difotokopi. Dokumen Z boleh difotokopi. Simpulannya adalah",
+      "options": [
+        "Dokumen Z rahasia",
+        "Dokumen Z tidak rahasia",
+        "Dokumen Z hilang",
+        "Dokumen Z arsip lama",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dari tidak ada A yang B dan sebuah benda memiliki sifat B, dapat disimpulkan benda itu bukan A."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ingkaran dari pernyataan tidak ada pegawai yang terlambat adalah",
+      "options": [
+        "Semua pegawai terlambat",
+        "Ada pegawai yang terlambat",
+        "Semua pegawai tidak terlambat",
+        "Sebagian pegawai tepat waktu",
+        "Tidak ada yang hadir"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ingkaran dari tidak ada satu pun yang adalah ada yang."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua A adalah B. Tidak ada B yang C. Simpulan yang sah adalah",
+      "options": [
+        "Semua A adalah C",
+        "Tidak ada A yang C",
+        "Sebagian A adalah C",
+        "Semua C adalah A",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Karena seluruh A berada di dalam B dan B tidak beririsan dengan C, maka A pun tidak beririsan dengan C."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Sebagian A adalah B. Tidak ada B yang C. Simpulan yang sah adalah",
+      "options": [
+        "Semua A adalah C",
+        "Sebagian A bukan C",
+        "Semua A bukan C",
+        "Sebagian A adalah C",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bagian A yang termasuk B pasti bukan C, sehingga sah disimpulkan sebagian A bukan C."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima pegawai duduk berjajar. Arif di ujung kiri. Bima tepat di kanan Arif. Candra di ujung kanan. Dian tepat di kiri Candra. Yang duduk di tengah adalah",
+      "options": [
+        "Arif",
+        "Bima",
+        "Candra",
+        "Dian",
+        "Pegawai kelima"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Urutannya Arif, Bima, pegawai kelima, Dian, Candra, sehingga posisi tengah diisi pegawai kelima."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Empat berkas disusun. Berkas P di atas Q. Berkas R di bawah Q. Berkas S paling atas. Berkas pada urutan kedua dari atas adalah",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S",
+        "Tidak dapat ditentukan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Urutannya dari atas S, P, Q, R."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Nilai Fani lebih tinggi dari Gita. Nilai Hesti lebih rendah dari Gita. Nilai Indra lebih tinggi dari Fani. Nilai Jaka lebih rendah dari Hesti. Peserta dengan nilai tertinggi adalah",
+      "options": [
+        "Fani",
+        "Gita",
+        "Hesti",
+        "Indra",
+        "Jaka"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Urutan dari tertinggi: Indra, Fani, Gita, Hesti, Jaka."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tiga pegawai berjaga pada tiga hari berbeda. Lina bukan Senin. Mira bukan Selasa dan bukan Rabu. Nina bukan Rabu. Lina berjaga pada hari",
+      "options": [
+        "Senin",
+        "Selasa",
+        "Rabu",
+        "Selasa atau Rabu",
+        "Tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Mira pasti Senin. Nina bukan Rabu dan Senin sudah terisi, sehingga Nina Selasa dan Lina Rabu."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan jika dan hanya jika bernilai benar ketika",
+      "options": [
+        "Kedua bagian bernilai sama",
+        "Bagian pertama benar",
+        "Bagian kedua benar",
+        "Salah satu benar",
+        "Kedua bagian salah saja"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pernyataan dua arah benar ketika keduanya sama-sama benar atau sama-sama salah."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua berkas yang diterima diperiksa. Sebagian berkas yang diperiksa dikembalikan. Pernyataan yang pasti benar adalah",
+      "options": [
+        "Semua berkas diterima dikembalikan",
+        "Sebagian berkas diterima dikembalikan",
+        "Semua berkas yang diterima diperiksa",
+        "Tidak ada berkas yang dikembalikan",
+        "Semua berkas dikembalikan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Hanya premis pertama yang pasti benar. Berkas yang dikembalikan belum tentu berasal dari yang diterima."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ingkaran dari pernyataan ia rajin tetapi tidak teliti adalah",
+      "options": [
+        "Ia tidak rajin dan teliti",
+        "Ia tidak rajin atau teliti",
+        "Ia rajin dan teliti",
+        "Ia tidak rajin dan tidak teliti",
+        "Ia teliti tetapi tidak rajin"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pernyataan itu berbentuk p dan bukan q, sehingga ingkarannya bukan p atau q."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jika berkas lengkap maka permohonan diproses. Permohonan tidak diproses. Simpulannya adalah",
+      "options": [
+        "Berkas lengkap",
+        "Berkas tidak lengkap",
+        "Permohonan ditolak",
+        "Berkas hilang",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Modus tollens: akibat tidak terjadi, sehingga sebabnya tidak terjadi."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jika rapat dimajukan maka undangan diubah. Undangan diubah. Simpulan yang sah adalah",
+      "options": [
+        "Rapat dimajukan",
+        "Rapat tidak dimajukan",
+        "Rapat dibatalkan",
+        "Undangan salah",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Menegaskan akibat tidak sah, karena undangan dapat berubah karena sebab lain."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Enam orang duduk melingkar. Rani berhadapan dengan Sinta. Tari di sebelah kanan Rani. Umi di sebelah kiri Rani. Yang pasti tidak berhadapan dengan Rani adalah",
+      "options": [
+        "Sinta",
+        "Tari",
+        "Hanya Sinta",
+        "Tari dan Umi",
+        "Tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Karena Rani berhadapan dengan Sinta, orang lain tidak mungkin berhadapan dengannya, termasuk Tari dan Umi yang berada di sampingnya."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Semua peraturan daerah dibentuk DPRD bersama kepala daerah. Peraturan X dibentuk tanpa DPRD. Simpulannya adalah",
+      "options": [
+        "Peraturan X peraturan daerah",
+        "Peraturan X bukan peraturan daerah",
+        "Peraturan X batal",
+        "Peraturan X peraturan menteri",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Modus tollens dalam bentuk kategoris: tidak memenuhi ciri wajib berarti bukan anggota kelompok itu."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Semua yang hadir menandatangani daftar. Sebagian yang menandatangani daftar membawa berkas. Simpulan yang sah adalah",
+      "options": [
+        "Semua yang hadir membawa berkas",
+        "Sebagian yang hadir membawa berkas",
+        "Tidak ada yang hadir membawa berkas",
+        "Semua pembawa berkas hadir",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Premis kedua memakai sebagian, sehingga irisannya belum tentu memuat orang yang hadir."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan yang setara dengan tidak hadir atau mendapat izin adalah",
+      "options": [
+        "Jika hadir maka mendapat izin",
+        "Jika mendapat izin maka hadir",
+        "Hadir dan mendapat izin",
+        "Tidak hadir dan tidak mendapat izin",
+        "Jika tidak hadir maka tidak mendapat izin"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Bentuk bukan p atau q setara dengan jika p maka q."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima kota dihubungkan jalan. Jarak A ke B lebih jauh dari C ke D. Jarak C ke D lebih jauh dari E ke A. Jarak E ke A lebih jauh dari B ke C. Jarak terpendek adalah",
+      "options": [
+        "A ke B",
+        "C ke D",
+        "E ke A",
+        "B ke C",
+        "Tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rantai perbandingannya menghasilkan urutan dari terjauh: A ke B, C ke D, E ke A, lalu B ke C."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Ingkaran dari pernyataan semua peserta membawa kartu adalah",
+      "options": [
+        "Semua peserta tidak membawa kartu",
+        "Tidak ada peserta yang membawa kartu",
+        "Ada peserta yang tidak membawa kartu",
+        "Sebagian peserta membawa kartu",
+        "Semua peserta membawa berkas"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ingkaran dari semua adalah ada yang tidak, bukan semua tidak."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Tiga pegawai menempati tiga ruang. Ani bukan di ruang A dan bukan di ruang B. Budi bukan di ruang B. Ani menempati ruang",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "A atau C",
+        "Tidak dapat ditentukan"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ani pasti di ruang C. Budi bukan B, dan C sudah terisi, sehingga Budi di A dan sisanya B."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Jika anggaran disetujui maka kegiatan dilaksanakan, dan jika kegiatan dilaksanakan maka laporan disusun. Anggaran disetujui. Simpulannya adalah",
+      "options": [
+        "Laporan disusun",
+        "Laporan tidak disusun",
+        "Kegiatan dibatalkan",
+        "Anggaran ditolak",
+        "Tidak dapat disimpulkan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dua implikasi yang bersambung menghasilkan implikasi baru, lalu sebabnya ditegaskan."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Pernyataan yang pasti bernilai benar untuk seluruh keadaan adalah",
+      "options": [
+        "p dan bukan p",
+        "p atau bukan p",
+        "p dan q",
+        "p atau q",
+        "Jika p maka bukan p"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sebuah pernyataan bersama ingkarannya dengan penghubung atau selalu bernilai benar."
+    },
+    {
+      "category": "TIU-LOG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Empat pelari finis berurutan. Adi di depan Bayu. Cakra di belakang Bayu. Dedi di depan Adi. Pelari yang finis kedua adalah",
+      "options": [
+        "Adi",
+        "Bayu",
+        "Cakra",
+        "Dedi",
+        "Tidak dapat ditentukan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Urutannya Dedi, Adi, Bayu, Cakra."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata BAKU adalah",
+      "options": [
+        "Aneh",
+        "Standar",
+        "Lentur",
+        "Lama",
+        "Umum"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Baku berarti sesuai patokan atau standar yang ditetapkan."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata KAMPIUN adalah",
+      "options": [
+        "Pemula",
+        "Juara",
+        "Pelatih",
+        "Penonton",
+        "Wasit"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kampiun berarti juara atau yang terbaik dalam suatu bidang."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata FIKTIF adalah",
+      "options": [
+        "Nyata",
+        "Khayalan",
+        "Resmi",
+        "Terbukti",
+        "Terbuka"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Fiktif berarti rekaan atau tidak nyata."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim dari kata GASAL adalah",
+      "options": [
+        "Ganjil",
+        "Genap",
+        "Bulat",
+        "Pecahan",
+        "Prima"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Gasal adalah kata lain untuk ganjil, sehingga lawannya genap."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim dari kata LONGGAR adalah",
+      "options": [
+        "Lebar",
+        "Sempit",
+        "Lapang",
+        "Bebas",
+        "Luas"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Empat pilihan lain bersinonim dengan longgar."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Sinonim dari kata EKUIVALEN adalah",
+      "options": [
+        "Berlawanan",
+        "Setara",
+        "Bertingkat",
+        "Berbeda",
+        "Berganda"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ekuivalen berarti setara atau sepadan nilainya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Antonim dari kata ABSTRAK adalah",
+      "options": [
+        "Samar",
+        "Konkret",
+        "Umum",
+        "Luas",
+        "Dalam"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Abstrak berarti tidak berwujud, lawannya konkret yang berarti nyata."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perahu berbanding dayung seperti sepeda berbanding",
+      "options": [
+        "Roda",
+        "Pedal",
+        "Jalan",
+        "Rantai",
+        "Sadel"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya kendaraan dan bagian yang menggerakkannya dengan tenaga manusia."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Guru berbanding mengajar seperti petani berbanding",
+      "options": [
+        "Sawah",
+        "Bertani",
+        "Padi",
+        "Cangkul",
+        "Panen"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya pekerja dan pekerjaan yang dilakukannya."
+    },
+    {
+      "category": "TIU-VER",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Susu berbanding keju seperti kedelai berbanding",
+      "options": [
+        "Petani",
+        "Tahu",
+        "Ladang",
+        "Biji",
+        "Minyak"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Hubungannya bahan dasar dan hasil olahannya."
     }
   ]
 }

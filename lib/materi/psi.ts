@@ -3,6 +3,7 @@ import { PSI_KEPRIBADIAN } from "./tambahan-5.ts";
 import { PSI_GAMBAR, PSI_KRAEPELIN } from "./tambahan-9.ts";
 import { PSI_ARMYALPHA, PSI_WAWANCARA } from "./tambahan-11.ts";
 import { PSI_HARITES } from "./tambahan-15.ts";
+import { PSI_SANDI } from "./tambahan-18.ts";
 import type { Modul } from "./types.ts";
 
 export const PSI: Modul = {
@@ -60,6 +61,7 @@ export const PSI: Modul = {
     PSI_DERET,
     PSI_ANALOGI,
     PSI_TELITI,
+    PSI_SANDI,
     PSI_HARITES,
   ],
 };

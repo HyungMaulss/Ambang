@@ -1,0 +1,587 @@
+import type { Contoh } from "./types.ts";
+
+/** Contoh soal TKP tambahan. Bobot ditulis sebagai permutasi 1..5. */
+export const CONTOH_5: Record<string, Contoh[]> = {
+  "TKP-JEJ": [
+    {
+      soal: "Anda memerlukan tanda tangan dari unit lain untuk berkas yang mendesak, tetapi pejabatnya sedang rapat seharian. Yang Anda lakukan",
+      opsi: [
+        "Menunggu sampai rapat selesai",
+        "Menitipkan berkas beserta ringkasan satu halaman kepada staf dan menyepakati waktu pengambilan",
+        "Menandatangani sendiri",
+        "Menunda berkas ke hari berikutnya",
+        "Meminta atasan Anda yang menghubungi",
+      ],
+      bobot: [2, 5, 1, 3, 4],
+      bahas: "Ringkasan pendek memudahkan pejabat memutuskan pada jeda rapat, dan kesepakatan waktu memberi kepastian bagi Anda.",
+    },
+    {
+      soal: "Unit mitra mengirim data dengan format yang berbeda setiap bulan sehingga Anda harus merapikannya ulang. Sikap Anda",
+      opsi: [
+        "Merapikannya sendiri tiap bulan",
+        "Menyepakati satu format baku bersama mereka dan menyediakan contohnya",
+        "Mengembalikan datanya",
+        "Melaporkan kepada atasan",
+        "Memakai data apa adanya",
+      ],
+      bobot: [3, 5, 1, 2, 4],
+      bahas: "Menyepakati format baku menyelesaikan pekerjaan berulang, sedangkan merapikan sendiri membuatnya terulang tiap bulan.",
+    },
+  ],
+  "TKP-SOS": [
+    {
+      soal: "Seorang warga datang dengan pakaian lusuh dan petugas lain terlihat enggan melayaninya. Sikap Anda",
+      opsi: [
+        "Membiarkan karena bukan urusan Anda",
+        "Melayaninya seperti warga lain dan mengingatkan rekan setelahnya",
+        "Menunggu petugas lain melayani",
+        "Melaporkan rekan kepada atasan",
+        "Melayaninya lebih cepat agar segera selesai",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Kesamaan hak adalah asas pelayanan publik, dan mengingatkan rekan setelahnya mencegah kejadian yang sama terulang.",
+    },
+    {
+      soal: "Rekan Anda dari daerah lain sering salah memahami candaan di kantor dan terlihat tersinggung. Sikap Anda",
+      opsi: [
+        "Menyuruhnya tidak terlalu perasa",
+        "Menjelaskan maksud candaan itu kepadanya dan mengingatkan rekan agar lebih berhati-hati",
+        "Menghindari berbicara dengannya",
+        "Membiarkan sampai ia terbiasa",
+        "Melaporkannya kepada atasan",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Salah paham lintas kebiasaan selesai lewat penjelasan dua arah, bukan dengan menuntut satu pihak menyesuaikan diri.",
+    },
+  ],
+  "TKP-TIK": [
+    {
+      soal: "Anda diminta mengirim data melalui surel kepada banyak penerima dari instansi berbeda. Yang Anda perhatikan",
+      opsi: [
+        "Mengirim secepat mungkin",
+        "Memeriksa daftar penerima dan memakai salinan tersembunyi agar alamat tidak saling terlihat",
+        "Mengirim satu per satu",
+        "Memakai daftar penerima bulan lalu",
+        "Meminta rekan memeriksa daftarnya",
+      ],
+      bobot: [2, 5, 3, 1, 4],
+      bahas: "Alamat surel termasuk data pribadi, dan menampilkannya tanpa keperluan adalah kebocoran kecil yang sering terjadi.",
+    },
+    {
+      soal: "Komputer kerja Anda terasa lambat dan seorang rekan menawarkan memasang aplikasi pembersih dari internet. Sikap Anda",
+      opsi: [
+        "Menerimanya karena rekan yang memasang",
+        "Menanyakan kepada pengelola sistem apakah aplikasi itu diizinkan",
+        "Memasangnya sendiri",
+        "Mengabaikan keluhannya",
+        "Memakai komputer lain",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Perangkat lunak yang tidak diperiksa dapat membawa program berbahaya ke jaringan kantor.",
+    },
+  ],
+  "TKP-PRO": [
+    {
+      soal: "Anda diminta menggantikan rekan memaparkan hasil kerja tim besok pagi, padahal Anda belum menguasai seluruh bahannya. Sikap Anda",
+      opsi: [
+        "Menolak karena belum menguasai",
+        "Menerima, mempelajari bahannya malam ini, dan menghubungi rekan untuk bagian yang belum jelas",
+        "Menerima lalu membaca bahan di tempat",
+        "Meminta pemaparan ditunda",
+        "Meminta rekan lain menggantikan",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Menerima sambil menutup celah pengetahuan menunjukkan tanggung jawab sekaligus kemauan belajar.",
+    },
+    {
+      soal: "Atasan memberi pujian atas pekerjaan yang sebenarnya belum Anda periksa seluruhnya. Sikap Anda",
+      opsi: [
+        "Menerimanya dan berharap tidak ada kesalahan",
+        "Menyampaikan bahwa sebagian belum diperiksa dan meminta waktu memastikannya",
+        "Menerimanya lalu memeriksa diam-diam",
+        "Menolak pujian itu",
+        "Memeriksa ulang tanpa memberi tahu",
+      ],
+      bobot: [1, 5, 3, 2, 4],
+      bahas: "Menyampaikan keadaan yang sebenarnya mencegah keputusan diambil dari hasil kerja yang belum pasti.",
+    },
+  ],
+  "TKP-RAD": [
+    {
+      soal: "Seorang rekan menolak bersalaman dengan pegawai tertentu dengan alasan kelompoknya. Sikap Anda",
+      opsi: [
+        "Membiarkan karena urusan pribadi",
+        "Menanyakan alasannya secara pribadi dan mengingatkan kewajiban menjaga hubungan kerja",
+        "Menegurnya di depan pegawai lain",
+        "Melaporkannya kepada atasan",
+        "Ikut menjauhi pegawai itu",
+      ],
+      bobot: [2, 5, 3, 4, 1],
+      bahas: "Pembicaraan pribadi memberi kesempatan memahami alasannya sekaligus menegaskan batas yang berlaku di tempat kerja.",
+    },
+    {
+      soal: "Anda menemukan grup percakapan kantor dipakai menyebarkan ajakan memboikot produk tertentu atas dasar kelompok. Sikap Anda",
+      opsi: [
+        "Ikut menyebarkan",
+        "Mengingatkan bahwa grup kantor untuk urusan kedinasan dan tidak meneruskan ajakan itu",
+        "Keluar dari grup",
+        "Membalas dengan membantah panjang lebar",
+        "Melaporkannya kepada atasan",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Mengembalikan grup pada fungsinya menyelesaikan persoalan tanpa memperpanjang perdebatan.",
+    },
+  ],
+  "TKP-KOMUNIKASI": [
+    {
+      soal: "Anda harus menolak permohonan warga yang sudah menunggu dua pekan. Urutan penyampaian yang tepat adalah",
+      opsi: [
+        "Menjelaskan panjang lebar lalu menyebut penolakannya di akhir",
+        "Menyampaikan penolakannya di awal, lalu alasannya, lalu apa yang masih dapat dilakukan",
+        "Menyampaikan penolakan tanpa alasan",
+        "Meminta warga membaca surat resminya",
+        "Mengalihkan ke petugas lain",
+      ],
+      bobot: [3, 5, 1, 4, 2],
+      bahas: "Menunda pokok sampai akhir membuat warga merasa dipermainkan. Menyebutnya di awal lalu menjelaskan jalan keluar lebih menghormati waktunya.",
+    },
+    {
+      soal: "Setelah rapat panjang, Anda ragu apakah kesepakatannya dipahami sama oleh semua peserta. Yang Anda lakukan",
+      opsi: [
+        "Menganggapnya sudah jelas",
+        "Menuliskan kesepakatan dalam satu paragraf pendek dan mengirimkannya kepada peserta",
+        "Menanyakan kepada satu peserta",
+        "Mengulang rapat",
+        "Menunggu sampai ada yang bertanya",
+      ],
+      bobot: [1, 5, 3, 2, 4],
+      bahas: "Catatan tertulis yang pendek adalah cara paling murah memastikan semua pihak memahami hal yang sama.",
+    },
+  ],
+  "TKP-KEPUTUSAN": [
+    {
+      soal: "Anda memiliki dua pilihan: cara yang sudah terbukti tetapi lambat, atau cara baru yang mungkin lebih cepat tetapi belum pernah diuji. Tenggatnya ketat. Sikap Anda",
+      opsi: [
+        "Memakai cara baru sepenuhnya",
+        "Memakai cara yang terbukti untuk pekerjaan ini, dan menguji cara baru pada pekerjaan kecil berikutnya",
+        "Memakai keduanya bersamaan",
+        "Menunda keputusan",
+        "Meminta atasan memutuskan tanpa memberi pertimbangan",
+      ],
+      bobot: [2, 5, 1, 3, 4],
+      bahas: "Besarnya kehati-hatian menyesuaikan seberapa sulit keputusan ditarik kembali. Tenggat ketat bukan waktu untuk mencoba hal yang belum diuji.",
+    },
+    {
+      soal: "Keputusan yang Anda ambil pekan lalu ternyata keliru dan sudah mulai berjalan. Sikap Anda",
+      opsi: [
+        "Mempertahankannya agar tidak terlihat ragu",
+        "Menghentikannya, menjelaskan kekeliruannya, dan mengusulkan perbaikan",
+        "Membiarkannya berjalan sambil memperbaiki diam-diam",
+        "Menyalahkan keterangan yang Anda terima",
+        "Melaporkan kepada atasan tanpa menghentikan",
+      ],
+      bobot: [1, 5, 3, 2, 4],
+      bahas: "Mempertahankan keputusan yang salah selalu lebih mahal daripada menariknya lebih awal.",
+    },
+  ],
+  "TKP-WAKTU": [
+    {
+      soal: "Anda menerima permintaan mendadak setiap hari dari unit yang sama. Sikap Anda",
+      opsi: [
+        "Menolak permintaan mendadak",
+        "Mencatat berapa kali terjadi dalam sepekan, lalu membicarakan pengaturannya dengan unit itu",
+        "Mengerjakan semuanya tanpa berkata apa-apa",
+        "Mengeluh kepada rekan",
+        "Meminta atasan menegur unit itu",
+      ],
+      bobot: [2, 5, 3, 1, 4],
+      bahas: "Pola yang berulang adalah masalah pengaturan, dan data tentang seberapa sering terjadi membuat pembicaraannya berdasar.",
+    },
+    {
+      soal: "Anda memperkirakan sebuah pekerjaan selesai dua hari, tetapi selama ini pekerjaan serupa selalu memakan empat hari. Perkiraan yang Anda sampaikan adalah",
+      opsi: [
+        "Dua hari, agar terlihat cekatan",
+        "Empat hari, berdasarkan waktu yang sebenarnya terpakai sebelumnya",
+        "Tiga hari sebagai jalan tengah",
+        "Lima hari agar aman",
+        "Tidak menyebutkan perkiraan",
+      ],
+      bobot: [1, 5, 3, 4, 2],
+      bahas: "Perkiraan yang jujur berdasarkan catatan nyata lebih berguna bagi semua pihak daripada perkiraan yang menyenangkan.",
+    },
+  ],
+  "TKP-PIMPIN": [
+    {
+      soal: "Anggota tim Anda menyelesaikan tugas dengan cara yang berbeda dari yang Anda bayangkan, tetapi hasilnya memenuhi sasaran. Sikap Anda",
+      opsi: [
+        "Memintanya mengulang dengan cara Anda",
+        "Menerima hasilnya dan menanyakan pertimbangan di balik caranya",
+        "Membiarkan tanpa berkata apa-apa",
+        "Memperbaiki sendiri hasilnya",
+        "Mencatatnya sebagai kesalahan",
+      ],
+      bobot: [2, 5, 3, 1, 4],
+      bahas: "Yang disepakati di awal adalah hasilnya, bukan caranya. Menanyakan pertimbangannya sering menemukan cara yang lebih baik.",
+    },
+    {
+      soal: "Hasil kerja tim Anda dikritik atasan di depan unit lain. Sikap Anda",
+      opsi: [
+        "Menyebut anggota yang mengerjakan bagian itu",
+        "Menanggung kritiknya sebagai ketua tim, lalu membahas perbaikannya bersama tim",
+        "Membantah di tempat",
+        "Diam dan menyampaikan keberatan kemudian",
+        "Meminta kritik disampaikan tertutup",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Menanggung hasil di depan pihak luar adalah bagian dari memimpin, dan pembenahan dilakukan di dalam tim.",
+    },
+  ],
+  "TKP-INISIATIF": [
+    {
+      soal: "Anda melihat pekerjaan unit lain tersendat dan Anda tahu cara menyelesaikannya. Sikap Anda",
+      opsi: [
+        "Mengerjakannya sendiri tanpa memberi tahu",
+        "Menawarkan bantuan kepada unit itu dan menyampaikan caranya",
+        "Membiarkan karena bukan kewenangan Anda",
+        "Melaporkannya kepada atasan",
+        "Menunggu diminta",
+      ],
+      bobot: [1, 5, 2, 4, 3],
+      bahas: "Menawarkan menjaga kewenangan tetap pada unit itu sekaligus membantu pekerjaannya selesai.",
+    },
+    {
+      soal: "Anda menemukan satu tahap dalam prosedur yang sebenarnya tidak lagi diperlukan. Sikap Anda",
+      opsi: [
+        "Berhenti menjalankannya",
+        "Tetap menjalankannya sambil mengusulkan penyederhanaan disertai perhitungan waktunya",
+        "Menanyakan kepada rekan",
+        "Membiarkannya",
+        "Melaporkannya kepada pengawas",
+      ],
+      bobot: [1, 5, 3, 2, 4],
+      bahas: "Prosedur diubah lewat usulan, bukan lewat keputusan sepihak di meja kerja. Perhitungan waktu membuat usulnya lebih mudah diterima.",
+    },
+    {
+      soal: "Anda ingin mempelajari kemampuan baru yang berguna bagi unit, tetapi kantor belum menyediakan pelatihannya. Sikap Anda",
+      opsi: [
+        "Menunggu kantor mengadakan pelatihan",
+        "Mempelajarinya sendiri lebih dahulu, lalu mengajukan pelatihan untuk bagian yang sulit",
+        "Meminta rekan mengajari seluruhnya",
+        "Menganggapnya bukan tanggung jawab Anda",
+        "Mengusulkan pelatihan tanpa mempelajari lebih dahulu",
+      ],
+      bobot: [2, 5, 3, 1, 4],
+      bahas: "Mempelajari lebih dahulu membuat Anda tahu bagian mana yang benar-benar memerlukan pelatihan.",
+    },
+  ],
+  "TKP-TEKANAN": [
+    {
+      soal: "Anda dikritik keras di depan rapat atas kesalahan yang sebenarnya bukan Anda yang membuat. Sikap Anda",
+      opsi: [
+        "Membantah saat itu juga dengan nada tinggi",
+        "Menyampaikan dengan tenang bahwa Anda akan menelusurinya, lalu menjelaskan temuannya setelah rapat",
+        "Diam dan membiarkannya",
+        "Menyebut nama orang yang membuat kesalahan",
+        "Meminta rapat dihentikan",
+      ],
+      bobot: [2, 5, 3, 1, 4],
+      bahas: "Menelusuri lebih dahulu menjaga ketenangan rapat sekaligus memastikan penjelasan Anda berdasar.",
+    },
+    {
+      soal: "Beban kerja Anda bertambah terus sampai Anda mulai kehilangan waktu istirahat. Sikap Anda",
+      opsi: [
+        "Terus bekerja sampai selesai",
+        "Menyampaikan keadaannya kepada atasan beserta daftar pekerjaan dan usulan urutannya",
+        "Mengurangi mutu pekerjaan",
+        "Mengambil cuti mendadak",
+        "Meminta rekan membantu tanpa izin",
+      ],
+      bobot: [2, 5, 1, 4, 3],
+      bahas: "Daftar pekerjaan beserta usulan urutan mengubah keluhan menjadi bahan keputusan bagi atasan.",
+    },
+    {
+      soal: "Anda gagal mencapai target yang Anda tetapkan sendiri. Sikap Anda",
+      opsi: [
+        "Menurunkan target berikutnya",
+        "Menelusuri sebab kegagalannya dan menyesuaikan cara kerjanya",
+        "Menyalahkan keadaan",
+        "Berhenti menetapkan target",
+        "Menetapkan target yang sama tanpa perubahan",
+      ],
+      bobot: [3, 5, 1, 2, 4],
+      bahas: "Kegagalan berguna bila sebabnya ditelusuri. Menurunkan target tanpa memahami sebabnya hanya menyembunyikan masalahnya.",
+    },
+  ],
+  "TKP-NETRALITAS": [
+    {
+      soal: "Seorang calon kepala daerah meminta foto bersama Anda saat kunjungan dinas. Sikap Anda",
+      opsi: [
+        "Menerimanya dan mengunggahnya",
+        "Menghindari foto dengan atribut atau isyarat kampanye, dan tidak mengunggahnya",
+        "Menerimanya tanpa mengunggah",
+        "Menolak berinteraksi sama sekali",
+        "Meminta izin atasan lebih dahulu",
+      ],
+      bobot: [1, 5, 3, 2, 4],
+      bahas: "Kehadiran dalam kapasitas kedinasan masih boleh, tetapi atribut dan unggahan membuatnya terbaca sebagai dukungan.",
+    },
+    {
+      soal: "Kerabat Anda mencalonkan diri dan meminta Anda mengajak rekan sekantor mendukungnya. Sikap Anda",
+      opsi: [
+        "Mengajak rekan karena kerabat sendiri",
+        "Menolak dan menjelaskan bahwa ASN wajib menjaga netralitas",
+        "Mengajak secara diam-diam",
+        "Menolak tanpa penjelasan",
+        "Menyampaikan ajakan tanpa mengajak siapa pun",
+      ],
+      bobot: [1, 5, 2, 4, 3],
+      bahas: "Hubungan keluarga tidak menghapus kewajiban netral, dan pelanggarannya termasuk disiplin berat.",
+    },
+    {
+      soal: "Anda diundang menghadiri acara kenegaraan yang kebetulan dihadiri calon tertentu. Sikap Anda",
+      opsi: [
+        "Menolak hadir",
+        "Hadir dalam kapasitas kedinasan tanpa atribut dan tanpa menyatakan dukungan",
+        "Hadir dan berfoto dengan calon",
+        "Hadir lalu pulang lebih awal",
+        "Menanyakan kepada atasan lebih dahulu",
+      ],
+      bobot: [2, 5, 1, 3, 4],
+      bahas: "Netral tidak berarti menghindari kegiatan kedinasan, melainkan tidak menyatakan keberpihakan di dalamnya.",
+    },
+  ],
+  "TKP-KARAKTER": [
+    {
+      soal: "Pada subtes TKP yang berisi 45 soal, cara mengelola waktu yang tepat adalah",
+      opsi: [
+        "Membaca tiap soal dua kali agar yakin",
+        "Membaca sekali, menyisihkan pilihan yang jelas bernilai rendah, lalu memilih di antara sisanya",
+        "Mengerjakan soal pendek lebih dahulu",
+        "Mengosongkan soal yang membingungkan",
+        "Membandingkan dengan soal sebelumnya",
+      ],
+      kunci: 1,
+      bahas: "Targetnya sekitar dua puluh detik per soal. Mengosongkan soal merugikan karena nilai terendah pun tetap satu.",
+    },
+    {
+      soal: "Pernyataan yang benar tentang penilaian TKP adalah",
+      opsi: [
+        "Ada jawaban yang bernilai nol",
+        "Setiap pilihan bernilai antara satu sampai lima",
+        "Jawaban salah mengurangi nilai",
+        "Hanya satu pilihan yang bernilai",
+        "Nilai ditentukan kecepatan menjawab",
+      ],
+      kunci: 1,
+      bahas: "Karena nilai terendahnya satu, mengosongkan soal selalu lebih merugikan daripada memilih pilihan mana pun.",
+    },
+  ],
+  "TKP-RENTAN": [
+    {
+      soal: "Seorang warga tunanetra datang sendiri untuk mengurus dokumen. Sikap Anda",
+      opsi: [
+        "Memintanya datang dengan pendamping",
+        "Menawarkan bantuan, membacakan isinya, dan memastikan ia menyetujui sebelum menandatangani",
+        "Mengisikan seluruhnya tanpa membacakan",
+        "Mendahulukannya tanpa menjelaskan kepada antrean",
+        "Mengarahkannya ke petugas lain",
+      ],
+      bobot: [2, 5, 1, 4, 3],
+      bahas: "Persetujuan setelah isinya dibacakan menjaga hak warga atas dokumen yang ia tanda tangani.",
+    },
+    {
+      soal: "Kantor Anda belum memiliki jalur landai bagi pengguna kursi roda. Sikap Anda",
+      opsi: [
+        "Membiarkan karena bukan kewenangan Anda",
+        "Membantu di tempat dan mengusulkan penyediaan jalur landai kepada bagian sarana",
+        "Meminta warga datang dengan pendamping",
+        "Melayani di luar gedung tanpa melaporkannya",
+        "Menanyakan kepada atasan",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Bantuan di tempat menolong hari ini, dan usulan sarana menyelesaikan sebabnya.",
+    },
+  ],
+  "TKP-KELUHAN": [
+    {
+      soal: "Seorang warga mengadu lewat media sosial sebelum mengadu ke kantor. Sikap Anda",
+      opsi: [
+        "Menganggapnya tidak sah",
+        "Menanggapinya lewat saluran resmi, mencatat pengaduannya, dan menindaklanjutinya",
+        "Membalas di media sosial dengan membantah",
+        "Menghapus komentarnya bila ada di akun kantor",
+        "Menunggu ia datang ke kantor",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Saluran pengaduan yang tidak biasa tetap memuat keluhan yang nyata, dan menanggapinya lewat jalur resmi menjaga catatannya.",
+    },
+    {
+      soal: "Pengaduan warga sudah selesai ditangani tetapi hasilnya tidak sesuai harapannya. Sikap Anda",
+      opsi: [
+        "Tidak menghubunginya lagi",
+        "Menghubunginya, menjelaskan hasil dan dasarnya, serta menyebutkan jalur keberatan bila ia tidak puas",
+        "Menunggu ia menanyakan",
+        "Meminta maaf tanpa menjelaskan",
+        "Meneruskan ke atasan",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Pengaduan yang tidak ditutup akan kembali sebagai pengaduan yang lebih besar, meski hasilnya memang tidak dapat diubah.",
+    },
+  ],
+  "TKP-TOLERANSI": [
+    {
+      soal: "Rekan Anda meminta izin menjalankan ibadah pada jam kerja secara berkala. Sikap Anda",
+      opsi: [
+        "Menolak karena mengganggu pekerjaan",
+        "Mengatur pembagian tugas agar layanan tetap berjalan selama ia beribadah",
+        "Membiarkannya tanpa pengaturan",
+        "Melaporkannya kepada atasan",
+        "Memintanya mengganti waktu kerja",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Ibadah dihormati sepanjang layanan tetap berjalan, dan itu diselesaikan lewat pengaturan, bukan lewat larangan.",
+    },
+    {
+      soal: "Anda menjadi panitia kegiatan dan harus memilih waktu yang dapat diikuti pegawai dari berbagai latar belakang. Sikap Anda",
+      opsi: [
+        "Menetapkan waktu menurut kebiasaan mayoritas",
+        "Menanyakan waktu yang memungkinkan bagi semua kelompok sebelum menetapkan",
+        "Menetapkan waktu paling awal",
+        "Menyerahkan kepada atasan",
+        "Menetapkan dua pilihan waktu",
+      ],
+      bobot: [2, 5, 1, 3, 4],
+      bahas: "Bertanya lebih dahulu mencegah penyesuaian mendadak yang justru terlihat setengah hati.",
+    },
+  ],
+  "TKP-EMPATI": [
+    {
+      soal: "Rekan Anda baru kehilangan anggota keluarga dan kembali bekerja lebih cepat dari perkiraan. Sikap Anda",
+      opsi: [
+        "Memperlakukannya seperti biasa tanpa berkata apa-apa",
+        "Menyampaikan turut berduka secara singkat dan menawarkan membantu pekerjaannya bila diperlukan",
+        "Menanyakan rinci tentang kejadiannya",
+        "Menghindarinya agar tidak mengingatkan",
+        "Memberinya seluruh pekerjaan yang ringan",
+      ],
+      bobot: [3, 5, 1, 2, 4],
+      bahas: "Tawaran bantuan yang konkret lebih menolong daripada pertanyaan rinci maupun diam sama sekali.",
+    },
+    {
+      soal: "Seorang pegawai selalu menolak diajak makan bersama sejak awal bulan. Sikap Anda",
+      opsi: [
+        "Berhenti mengajaknya",
+        "Tetap mengajak sambil memilih tempat yang terjangkau, tanpa menanyakan alasannya di depan orang lain",
+        "Menanyakan alasannya di depan rekan",
+        "Menganggapnya tidak mau bergaul",
+        "Membayari makannya tanpa bertanya",
+      ],
+      bobot: [2, 5, 1, 3, 4],
+      bahas: "Kemungkinan yang paling sering adalah kesulitan keuangan, dan memilih tempat terjangkau menolong tanpa mempermalukan.",
+    },
+  ],
+  "TKP-DIGITAL": [
+    {
+      soal: "Anda menerima kabar lewat grup keluarga tentang kebijakan instansi tempat Anda bekerja yang Anda tahu tidak benar. Sikap Anda",
+      opsi: [
+        "Mendiamkannya",
+        "Menyampaikan keterangan yang benar beserta sumber resminya satu kali",
+        "Meneruskannya ke grup lain untuk ditanyakan",
+        "Membantahnya berulang kali",
+        "Keluar dari grup",
+      ],
+      bobot: [2, 5, 1, 3, 4],
+      bahas: "Satu keterangan yang benar beserta sumbernya sudah cukup, dan perdebatan berulang jarang mengubah pendapat.",
+    },
+    {
+      soal: "Kantor Anda mulai memakai tanda tangan elektronik. Sikap Anda",
+      opsi: [
+        "Tetap memakai tanda tangan basah",
+        "Mempelajari cara pakainya dan memastikan sertifikat elektronik Anda aktif",
+        "Meminta rekan menandatangani untuk Anda",
+        "Memakai keduanya bergantian",
+        "Menunggu pelatihan resmi",
+      ],
+      bobot: [2, 5, 1, 3, 4],
+      bahas: "Meminta rekan menandatangani berarti memindahkan tanggung jawab tanda tangan Anda kepada orang lain.",
+    },
+  ],
+  "TKP-DATA": [
+    {
+      soal: "Pimpinan meminta angka capaian unit secara lisan dan Anda belum sempat memeriksanya. Sikap Anda",
+      opsi: [
+        "Menyebut angka dari ingatan",
+        "Menyebut angka terakhir yang tercatat beserta tanggal dan sumbernya, lalu menjanjikan pembaruan",
+        "Mengatakan tidak tahu",
+        "Menyebut perkiraan",
+        "Meminta waktu memeriksa lebih dahulu",
+      ],
+      bobot: [1, 5, 3, 2, 4],
+      bahas: "Angka yang disertai tanggal dan sumber dapat dipakai dengan hati-hati, sedangkan angka dari ingatan tidak.",
+    },
+    {
+      soal: "Sebuah angka pada laporan unit Anda terlihat jauh berbeda dari bulan-bulan sebelumnya. Sikap Anda",
+      opsi: [
+        "Memakainya apa adanya",
+        "Menelusuri sebabnya sebelum laporan dikirim",
+        "Menggantinya dengan rata-rata bulan sebelumnya",
+        "Menghapus angka itu",
+        "Mencantumkan catatan tanpa menelusuri",
+      ],
+      bobot: [2, 5, 1, 3, 4],
+      bahas: "Perubahan tajam biasanya berasal dari kesalahan pencatatan atau perubahan cara menghitung, dan keduanya perlu diketahui.",
+    },
+  ],
+  "TKP-PROVOKASI": [
+    {
+      soal: "Seorang warga memaki Anda karena kecewa dengan kebijakan yang bukan Anda yang membuat. Sikap Anda",
+      opsi: [
+        "Membalas dengan nada yang sama",
+        "Mendengarkan sampai selesai, lalu menjelaskan jalur penyampaian keberatan atas kebijakan itu",
+        "Mengabaikannya",
+        "Memanggil petugas keamanan",
+        "Meminta ia menurunkan suaranya",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Kemarahan tertuju pada kebijakan, bukan pada Anda. Menunjukkan jalur keberatan mengubahnya menjadi langkah yang berguna.",
+    },
+    {
+      soal: "Di sebuah forum daring, seseorang berulang kali memancing perdebatan tentang suku dan agama. Sikap Anda",
+      opsi: [
+        "Meladeninya sampai tuntas",
+        "Tidak meladeni dan melaporkan unggahannya bila melanggar ketentuan forum",
+        "Membalas dengan sindiran",
+        "Keluar dari forum",
+        "Mengajak peserta lain membantahnya",
+      ],
+      bobot: [1, 5, 2, 4, 3],
+      bahas: "Pemancing perdebatan memperoleh apa yang dicarinya ketika diladeni. Pelaporan adalah tindakan yang mengubah keadaan.",
+    },
+  ],
+  "TKP-KEBANGSAAN": [
+    {
+      soal: "Dalam penyusunan jadwal piket, seorang rekan mengusulkan pembagian berdasarkan kesamaan daerah asal. Sikap Anda",
+      opsi: [
+        "Menyetujuinya karena memudahkan koordinasi",
+        "Mengusulkan pembagian berdasarkan kemampuan dan ketersediaan waktu",
+        "Membiarkannya",
+        "Menolak tanpa memberi usul lain",
+        "Menyerahkan kepada atasan",
+      ],
+      bobot: [1, 5, 2, 3, 4],
+      bahas: "Pengelompokan berdasarkan latar belakang akan menimbulkan masalah meski pada awalnya terasa memudahkan.",
+    },
+    {
+      soal: "Anda diminta menyusun sambutan untuk upacara kantor. Isi yang paling tepat adalah",
+      opsi: [
+        "Pujian kepada pimpinan",
+        "Kaitan antara nilai kebangsaan dan pekerjaan sehari-hari pegawai",
+        "Ringkasan capaian anggaran",
+        "Kritik terhadap kebijakan pusat",
+        "Cerita pribadi penyusun",
+      ],
+      bobot: [2, 5, 3, 1, 4],
+      bahas: "Nilai kebangsaan menjadi nyata ketika dihubungkan dengan pekerjaan yang dijalankan pendengarnya.",
+    },
+  ],
+};
