@@ -92,6 +92,7 @@
   --color-danger: var(--danger);
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-jakarta), sans-serif;
+  --font-serif: var(--font-literata), Georgia, "Times New Roman", serif;
 }
 
 /* Sudut membulat lembut: kecil untuk tag/nomor, sedang untuk tombol/input, besar untuk kartu dan panel.
@@ -601,4 +602,46 @@ dialog[open] {
 }
 .q-in {
   animation: q-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Lembar bacaan materi.
+   Permukaan seperti kertas di atas latar halaman, dan badan teks memakai serif layar (Literata)
+   karena bacaan materi kini ratusan kata per halaman, bukan lagi ringkasan beberapa baris. */
+.lembar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(1.25rem, 0.25rem + 3.2vw, 3.25rem);
+  box-shadow: 0 1px 2px rgb(11 22 38 / 0.05), 0 16px 40px -24px rgb(11 22 38 / 0.22);
+}
+.dark .lembar {
+  box-shadow: none;
+}
+.bacaan p,
+.bacaan li {
+  font-family: var(--font-serif);
+  letter-spacing: 0;
+}
+.bacaan .lede {
+  font-size: calc(1.125rem * var(--qs, 1));
+  line-height: 1.75;
+}
+@media (min-width: 768px) {
+  .bacaan .lede {
+    font-size: calc(1.1875rem * var(--qs, 1));
+  }
+}
+/* Putih penuh di atas navy terasa menyilaukan pada bacaan panjang; diredam sedikit tanpa menurunkan kontras di bawah ambang. */
+.dark .bacaan p,
+.dark .bacaan li {
+  color: color-mix(in oklab, var(--fg) 93%, var(--bg));
+}
+/* Di layar kecil lembar menempel ke tepi agar satu baris memuat lebih banyak kata. */
+@media (max-width: 639px) {
+  .lembar {
+    margin-inline: -1.25rem;
+    border-inline: 0;
+    border-radius: 0;
+    padding-inline: 1.125rem;
+  }
 }

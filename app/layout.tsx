@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Literata, Plus_Jakarta_Sans } from "next/font/google";
 import { JejakMenu } from "@/components/jejak-menu";
 import { Providers } from "@/components/providers";
 import "./globals.css";
@@ -7,6 +7,8 @@ import "./globals.css";
 // Sistem logo v1: Bricolage Grotesque untuk wordmark & judul, Plus Jakarta Sans untuk teks antarmuka.
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
+// Literata dirancang untuk membaca di layar; dipakai hanya pada badan bacaan materi.
+const literata = Literata({ subsets: ["latin"], variable: "--font-literata", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Ambang · Latihan SKD & Excel", template: "%s · Ambang" },
@@ -22,7 +24,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" suppressHydrationWarning className={`${bricolage.variable} ${jakarta.variable}`}>
+    <html lang="id" suppressHydrationWarning className={`${bricolage.variable} ${jakarta.variable} ${literata.variable}`}>
       <body className="app-in min-h-dvh">
         <Providers>
           <JejakMenu />
