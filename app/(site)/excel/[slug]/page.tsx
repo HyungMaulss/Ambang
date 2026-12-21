@@ -21,7 +21,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
 
   return (
     <div className="mx-auto grid max-w-[1440px] gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 lg:grid-cols-[380px_1fr] xl:px-20">
-      <aside className="anim-fade-up flex flex-col gap-6 lg:sticky lg:top-8 lg:self-start">
+      <aside className="anim-fade-up flex flex-col gap-6 lg:sticky lg:top-[calc(var(--nav)+1rem)] lg:self-start">
         <Link href="/excel" className="group inline-flex items-center gap-2 text-[14px] text-muted transition-colors hover:text-fg">
           <span className="transition-transform group-hover:-translate-x-1">
             <Icon.Back />

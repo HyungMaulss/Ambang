@@ -22,13 +22,18 @@ export function ThemeToggle({ size = 48 }: { size?: number }) {
         className="icon-btn group"
         style={{ width: size, height: size }}
       >
-        <span className="transition-transform duration-500 group-hover:rotate-[-25deg]">{dark ? <Icon.Sun /> : <Icon.Moon />}</span>
+        <span className="transition-transform duration-500 group-hover:rotate-[-25deg]">
+          {dark ? <Icon.Sun /> : <Icon.Moon />}
+        </span>
       </button>
     </Tip>
   );
 }
 
-const signOut = async () => (await logEvent("auth.keluar"), supabase!.auth.signOut());
+const signOut = async () => (
+  await logEvent("auth.keluar"),
+  supabase!.auth.signOut()
+);
 
 /** Tombol akun. Desktop: avatar dengan menu Profil dan Keluar. inline: versi daftar untuk menu ponsel. */
 function AuthButton({ inline = false }: { inline?: boolean }) {
@@ -39,18 +44,25 @@ function AuthButton({ inline = false }: { inline?: boolean }) {
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     if (!open) return;
-    const away = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const away = (e: PointerEvent) =>
+      !box.current?.contains(e.target as Node) && setOpen(false);
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     addEventListener("pointerdown", away);
     addEventListener("keydown", esc);
-    return () => (removeEventListener("pointerdown", away), removeEventListener("keydown", esc));
+    return () => (
+      removeEventListener("pointerdown", away),
+      removeEventListener("keydown", esc)
+    );
   }, [open]);
 
   if (!supabase) return null; // mode demo: tidak ada login
   if (user === undefined) return <span className="size-11" />;
   if (!user)
     return (
-      <Link href="/masuk" className={`btn btn-primary ${inline ? "w-full" : ""}`}>
+      <Link
+        href="/masuk"
+        className={`btn btn-primary ${inline ? "w-full" : ""}`}
+      >
         Masuk
       </Link>
     );
@@ -61,16 +73,24 @@ function AuthButton({ inline = false }: { inline?: boolean }) {
     return (
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-3 rounded-2xl bg-surface p-3">
-          <span className="flex size-10 items-center justify-center rounded-full bg-accent font-display text-[16px] text-on-accent">{initial}</span>
+          <span className="flex size-10 items-center justify-center rounded-full bg-accent font-display text-[16px] text-on-accent">
+            {initial}
+          </span>
           <span className="min-w-0">
             <span className="block truncate font-medium">{name}</span>
-            <span className="block truncate text-[13px] text-muted">{user.email}</span>
+            <span className="block truncate text-[13px] text-muted">
+              {user.email}
+            </span>
           </span>
         </div>
         <Link href="/profil" className="btn btn-secondary justify-between">
           Profil <Icon.Arrow />
         </Link>
-        <button type="button" className="btn btn-secondary text-danger" onClick={signOut}>
+        <button
+          type="button"
+          className="btn btn-secondary text-danger"
+          onClick={signOut}
+        >
           Keluar
         </button>
       </div>
@@ -89,16 +109,28 @@ function AuthButton({ inline = false }: { inline?: boolean }) {
         {initial}
       </button>
       {open && (
-        <div role="menu" className="anim-fade-in absolute top-[calc(100%+10px)] right-0 z-50 w-64 overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-[0_20px_50px_-24px_rgb(6_14_28/0.55)]">
+        <div
+          role="menu"
+          className="anim-fade-in absolute top-[calc(100%+10px)] right-0 z-50 w-64 overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-[0_20px_50px_-24px_rgb(6_14_28/0.55)]"
+        >
           <div className="px-3 py-2.5">
             <p className="truncate font-medium">{name}</p>
             <p className="truncate text-[13px] text-muted">{user.email}</p>
           </div>
           <div className="my-1 h-px bg-line" />
-          <Link role="menuitem" href="/profil" className="flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] transition-colors hover:bg-bg">
+          <Link
+            role="menuitem"
+            href="/profil"
+            className="flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] transition-colors hover:bg-bg"
+          >
             Profil <Icon.Arrow />
           </Link>
-          <button role="menuitem" type="button" onClick={signOut} className="flex w-full items-center rounded-xl px-3 py-2.5 text-left text-[15px] text-danger transition-colors hover:bg-bg">
+          <button
+            role="menuitem"
+            type="button"
+            onClick={signOut}
+            className="flex w-full items-center rounded-xl px-3 py-2.5 text-left text-[15px] text-danger transition-colors hover:bg-bg"
+          >
             Keluar
           </button>
         </div>
@@ -107,7 +139,8 @@ function AuthButton({ inline = false }: { inline?: boolean }) {
   );
 }
 
-const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+const isActive = (path: string, href: string) =>
+  href === "/" ? path === "/" : path.startsWith(href);
 
 export function Header() {
   const path = usePathname();
@@ -115,40 +148,55 @@ export function Header() {
   useEffect(() => menu.current?.close(), [path]);
   // Menu dari master menu sesuai role; Admin selalu khusus superadmin dan tidak bisa diatur dari master menu
   const { role, allowed } = useAccess();
-  const all = [...allowed.map((m) => ({ href: m.path, label: m.label })), ...(role === "superadmin" ? [{ href: "/admin", label: "Admin" }] : [])];
+  const all = [
+    ...allowed.map((m) => ({ href: m.path, label: m.label })),
+    ...(role === "superadmin" ? [{ href: "/admin", label: "Admin" }] : []),
+  ];
   const links = all.filter((n) => n.href !== "/unggah"); // desktop: Unggah tetap hanya di menu mobile seperti sebelumnya
 
   return (
-    <header className="relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-4 md:px-10 md:py-7 xl:px-20">
-      <Link href="/" aria-label="Ambang, ke beranda">
-        <Logo />
-      </Link>
+    <header className="sticky top-0 z-30 px-5 py-3 md:px-10 md:py-4 xl:px-20">
+      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 rounded-2xl border border-line bg-surface/70 px-4 py-2.5 backdrop-blur-xl md:px-5 md:py-3">
+        <Link href="/" aria-label="Ambang, ke beranda">
+          <Logo />
+        </Link>
 
-      <nav aria-label="Utama" className="hidden gap-0.5 rounded-xl border border-line bg-surface p-[5px] lg:flex">
-        {links.map((n) => (
-          <Link
-            key={n.href}
-            href={n.href}
-            aria-current={isActive(path, n.href) ? "page" : undefined}
-            className={`rounded-lg px-4 py-[9px] text-[14px] font-medium transition-colors duration-200 ${
-              isActive(path, n.href) ? "bg-fg text-bg" : "text-muted hover:bg-bg hover:text-fg"
-            }`}
-          >
-            {n.label}
-          </Link>
-        ))}
-      </nav>
+        <nav
+          aria-label="Utama"
+          className="hidden gap-0.5 rounded-xl border border-line bg-surface p-[5px] lg:flex"
+        >
+          {links.map((n) => (
+            <Link
+              key={n.href}
+              href={n.href}
+              aria-current={isActive(path, n.href) ? "page" : undefined}
+              className={`rounded-lg px-4 py-[9px] text-[14px] font-medium transition-colors duration-200 ${
+                isActive(path, n.href)
+                  ? "bg-fg text-bg"
+                  : "text-muted hover:bg-bg hover:text-fg"
+              }`}
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
 
-      <div className="flex items-center gap-2 md:gap-2.5">
-        <div className="hidden lg:contents">
-          <ThemeToggle />
-          <AuthButton />
-        </div>
-        <div className="flex gap-2 lg:hidden">
-          <ThemeToggle size={44} />
-          <button type="button" aria-label="Buka menu" className="icon-btn" onClick={() => menu.current?.showModal()}>
-            <Icon.Menu />
-          </button>
+        <div className="flex items-center gap-2 md:gap-2.5">
+          <div className="hidden lg:contents">
+            <ThemeToggle />
+            <AuthButton />
+          </div>
+          <div className="flex gap-2 lg:hidden">
+            <ThemeToggle size={44} />
+            <button
+              type="button"
+              aria-label="Buka menu"
+              className="icon-btn"
+              onClick={() => menu.current?.showModal()}
+            >
+              <Icon.Menu />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -160,7 +208,12 @@ export function Header() {
       >
         <div className="flex items-center justify-between">
           <Logo />
-          <button type="button" aria-label="Tutup menu" className="icon-btn" onClick={() => menu.current?.close()}>
+          <button
+            type="button"
+            aria-label="Tutup menu"
+            className="icon-btn"
+            onClick={() => menu.current?.close()}
+          >
             <Icon.Close />
           </button>
         </div>

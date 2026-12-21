@@ -232,7 +232,7 @@ export default function LogPage() {
 
       {days.map(([label, items]) => (
         <section key={label} className="flex flex-col">
-          <h2 className="sticky top-0 z-10 border-b border-line bg-bg py-2 text-[13px] font-medium text-muted">{label}</h2>
+          <h2 className="sticky top-[var(--nav)] z-10 border-b border-line bg-bg py-2 text-[13px] font-medium text-muted">{label}</h2>
           <ol>
             {items.map((l) => (
               <li key={l.id} className="grid grid-cols-[52px_minmax(0,1fr)] gap-3 border-b border-line py-3 sm:grid-cols-[64px_minmax(0,1fr)]">

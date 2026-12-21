@@ -134,8 +134,8 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
       {loading && <LoadingOverlay label="Menyiapkan latihan" hint={`Mengambil ${QUIZ_SIZE} soal ${sub.judul.split(":")[0]}.`} />}
 
       {/* Daftar sub-materi modul ini */}
-      <aside className="order-last min-w-0 overflow-hidden lg:order-first lg:pr-10 xl:pr-8" inert={lipat && lebar}>
-        <div className="flex flex-col gap-4 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:pr-1">
+      <aside className="order-last min-w-0 overflow-hidden lg:order-first lg:sticky lg:top-[calc(var(--nav)+1rem)] lg:max-h-[calc(100dvh-var(--nav)-2rem)] lg:self-start" inert={lipat && lebar}>
+        <div className="flex flex-col gap-4 lg:h-full lg:overflow-y-auto lg:pr-10 xl:pr-8">
           <Link href="/latihan" className="link self-start text-[14px] text-muted hover:text-fg">
             ← Semua materi
           </Link>
@@ -385,7 +385,7 @@ export function MateriView({ modulSlug, subSlug }: { modulSlug: string; subSlug:
 
       {/* Outline bacaan: linimasa ringkas, bukan daftar penuh, agar hanya jadi penunjuk posisi */}
       <aside className="hidden xl:block xl:pl-8">
-        <nav aria-label="Outline bacaan" className="sticky top-6 flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3">
+        <nav aria-label="Outline bacaan" className="sticky top-[calc(var(--nav)+1rem)] flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3">
           <p className="flex items-center gap-2 px-1 text-[12px] font-semibold tracking-[0.08em] text-muted uppercase">
             <Icon.Daftar /> Isi bacaan
           </p>

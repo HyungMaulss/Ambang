@@ -55,7 +55,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-[1440px] px-5 pt-4 pb-20 md:px-10 md:pt-8 lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-12 xl:px-20">
       <aside className="mb-6 lg:mb-0">
-        <div className="lg:sticky lg:top-6">
+        <div className="lg:sticky lg:top-[calc(var(--nav)+1rem)]">
           <p className="eyebrow mb-3 hidden lg:block">Superadmin</p>
           <nav aria-label="Menu admin" className="-mx-5 flex gap-1 overflow-x-auto border-y border-line px-5 py-2 lg:mx-0 lg:flex-col lg:gap-0 lg:border-0 lg:p-0">
             {TABS.map((t) => {
