@@ -463,6 +463,19 @@ dialog::backdrop {
 dialog[open] {
   animation: fade-up 0.25s ease;
 }
+dialog[open]::backdrop {
+  animation: fade-in 0.25s ease;
+}
+/* Panel samping menempel di tepi kanan, jadi gerakan masuknya menggeser, bukan naik. */
+@keyframes drawer-in {
+  from {
+    transform: translateX(6%);
+    opacity: 0;
+  }
+}
+dialog.drawer[open] {
+  animation: drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -179,7 +179,7 @@ export default function ProfilPage() {
 function Notice({ msg }: { msg: Msg }) {
   if (!msg) return null;
   return (
-    <p role="status" className={`rounded-xl border-l-4 bg-bg px-3 py-2 text-[14px] ${msg.ok ? "border-ok" : "border-danger text-danger"}`}>
+    <p role="status" className={`anim-fade-up rounded-xl border-l-4 bg-bg px-3 py-2 text-[14px] ${msg.ok ? "border-ok" : "border-danger text-danger"}`}>
       {msg.text}
     </p>
   );

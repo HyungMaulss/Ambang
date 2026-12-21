@@ -78,7 +78,7 @@ export function ReportButton({ questionId, kind }: { questionId: string; kind: "
   const label = kind === "ai" ? "Laporkan penjelasan" : "Laporkan soal salah";
   return open ? (
     <form
-      className="flex flex-col gap-2 sm:flex-row"
+      className="anim-fade-up flex flex-col gap-2 sm:flex-row"
       onSubmit={async (e) => {
         e.preventDefault();
         try {

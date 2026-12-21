@@ -50,7 +50,7 @@ export function Drawer({ open, title, onClose, children }: { open: boolean; titl
       aria-label={title}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-0 ml-auto h-dvh max-h-none w-full max-w-none border-l border-line bg-bg p-0 text-fg sm:w-[min(560px,92vw)] sm:rounded-l-2xl"
+      className="drawer m-0 ml-auto h-dvh max-h-none w-full max-w-none border-l border-line bg-bg p-0 text-fg sm:w-[min(560px,92vw)] sm:rounded-l-2xl"
     >
       {open && (
         <div className="flex h-full flex-col">

@@ -107,7 +107,8 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
       </div>
 
       {/* Daftar soal */}
-      <ol className="flex flex-col gap-4">
+      {/* kunci berubah saat saringan diganti, sehingga daftar baru masuk dengan halus */}
+      <ol key={`${filter}-${group}`} className="anim-fade-up flex flex-col gap-4">
         {shown.map(({ it, i, status, got, max, label }) => {
           const { q } = it;
           const badge =

@@ -454,6 +454,8 @@ function UserDetail({ id, self, roles, onChanged, onDeleted }: { id: string; sel
         ))}
       </div>
 
+      {/* kunci berubah mengikuti tab, sehingga isinya masuk dengan halus alih-alih bertukar seketika */}
+      <div key={tab} className="anim-fade-up">
       {tab === "kelola" && <ManageAccount d={d.user} self={self} roles={roles} onChanged={onChanged} onDeleted={onDeleted} />}
       {tab === "excel" && (
         <ul className="flex flex-col">
@@ -477,6 +479,7 @@ function UserDetail({ id, self, roles, onChanged, onDeleted }: { id: string; sel
           {!(tab === "tryout" ? tryouts : practices).length && <li className="py-6 text-[14px] text-muted">Belum ada riwayat.</li>}
         </ul>
       )}
+      </div>
     </div>
   );
 }
