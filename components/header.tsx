@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { logEvent, supabase, useAccess, useUser } from "@/lib/supabase";
+import { usePasang } from "./pasang";
 import { Icon, Logo, Spinner, Tip } from "./ui";
 
 export function ThemeToggle({ size = 48 }: { size?: number }) {
@@ -38,6 +39,7 @@ const signOut = async () => (
 /** Tombol akun. Desktop: avatar dengan menu Profil dan Keluar. inline: versi daftar untuk menu ponsel. */
 function AuthButton({ inline = false }: { inline?: boolean }) {
   const user = useUser();
+  const pasang = usePasang();
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [keluar, setKeluar] = useState(false);
@@ -136,6 +138,16 @@ function AuthButton({ inline = false }: { inline?: boolean }) {
           >
             Profil <Icon.Arrow />
           </Link>
+          {pasang && (
+            <button
+              role="menuitem"
+              type="button"
+              onClick={() => (setOpen(false), pasang())}
+              className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-[15px] transition-colors hover:bg-bg"
+            >
+              Pasang aplikasi <Icon.Unduh />
+            </button>
+          )}
           <button
             role="menuitem"
             type="button"
@@ -156,6 +168,7 @@ const isActive = (path: string, href: string) =>
 
 export function Header() {
   const path = usePathname();
+  const pasang = usePasang();
   const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => menu.current?.close(), [path]);
   // Menu dari master menu sesuai role; Admin selalu khusus superadmin dan tidak bisa diatur dari master menu
@@ -244,6 +257,15 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        {pasang && (
+          <button
+            type="button"
+            onClick={() => (menu.current?.close(), pasang())}
+            className="btn btn-secondary mt-8 w-full justify-between"
+          >
+            Pasang aplikasi <Icon.Unduh />
+          </button>
+        )}
         <div className="mt-8">
           <AuthButton inline />
         </div>

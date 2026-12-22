@@ -131,6 +131,11 @@ export const Icon = {
       <path d="M6.25 2.75v10.5" />
     </svg>
   ),
+  Unduh: (p: IconProps) => (
+    <svg width="16" height="16" viewBox="0 0 16 16" strokeWidth="1.5" {...stroke} {...p}>
+      <path d="M8 2.25v7.5M5 7l3 2.75L11 7M2.75 13.25h10.5" />
+    </svg>
+  ),
 };
 
 /* Tooltip aksesibel (Radix): muncul saat hover DAN fokus keyboard. Jangan jadikan satu-satunya sumber info (G3). */

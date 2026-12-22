@@ -1,30 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { LogoMark } from "./ui";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { Icon, LogoMark } from "./ui";
 
-// Ditulis saat ajakan pertama kali muncul, jadi ia hanya tampil sekali sampai pengguna menghapus data situs.
+// Ditulis saat ajakan pertama kali muncul, jadi kartunya hanya tampil sekali sampai pengguna menghapus data situs.
 const KUNCI = "ambang:ajakan-pasang";
 
 type AcaraPasang = Event & { prompt: () => Promise<void> };
 
-/** Ajakan memasang Ambang ke layar utama. Peramban hanya memicu beforeinstallprompt
- *  kalau aplikasinya belum terpasang, jadi tidak perlu diperiksa lagi di sini. */
+// Peramban mengirim beforeinstallprompt sekali saja ke window, jadi acaranya disimpan
+// di modul agar kartu ajakan dan tombol di menu memakai acara yang sama.
+let tersimpan: AcaraPasang | null = null;
+const pendengar = new Set<() => void>();
+const simpan = (acara: AcaraPasang | null) => {
+  tersimpan = acara;
+  for (const beri of pendengar) beri();
+};
+
+/** Fungsi pemasang, atau null kalau aplikasi tidak bisa dipasang (sudah terpasang, atau peramban tak mendukung). */
+export function usePasang() {
+  const acara = useSyncExternalStore(
+    (beri) => (pendengar.add(beri), () => void pendengar.delete(beri)),
+    () => tersimpan,
+    () => null,
+  );
+  return acara && (() => acara.prompt().finally(() => simpan(null)));
+}
+
+/** Ajakan memasang Ambang ke layar utama, sekaligus penampung acara pasang untuk seluruh aplikasi. */
 export function Pasang() {
-  const [acara, setAcara] = useState<AcaraPasang | null>(null);
+  const pasang = usePasang();
+  const [tampil, setTampil] = useState(false);
 
   useEffect(() => {
-    if (localStorage.getItem(KUNCI)) return;
     const tangkap = (e: Event) => {
       e.preventDefault(); // tahan ajakan bawaan peramban agar bisa ditampilkan dengan gaya Ambang
+      simpan(e as AcaraPasang);
+      if (localStorage.getItem(KUNCI)) return;
       localStorage.setItem(KUNCI, "1");
-      setAcara(e as AcaraPasang);
+      setTampil(true);
     };
+    const terpasang = () => simpan(null);
     addEventListener("beforeinstallprompt", tangkap);
-    return () => removeEventListener("beforeinstallprompt", tangkap);
+    addEventListener("appinstalled", terpasang);
+    return () => (removeEventListener("beforeinstallprompt", tangkap), removeEventListener("appinstalled", terpasang));
   }, []);
 
-  if (!acara) return null;
+  if (!tampil || !pasang) return null;
   return (
     <section
       aria-label="Pasang Ambang"
@@ -38,10 +60,10 @@ export function Pasang() {
         Terbuka langsung dari layar utama, dan materi yang pernah dibuka tetap terbaca saat tanpa internet.
       </p>
       <div className="flex gap-2">
-        <button type="button" className="btn btn-primary" onClick={() => acara.prompt().finally(() => setAcara(null))}>
-          Pasang
+        <button type="button" className="btn btn-primary" onClick={pasang}>
+          <Icon.Unduh /> Pasang
         </button>
-        <button type="button" className="btn btn-secondary" onClick={() => setAcara(null)}>
+        <button type="button" className="btn btn-secondary" onClick={() => setTampil(false)}>
           Nanti saja
         </button>
       </div>
