@@ -20,11 +20,13 @@ const svg = (porsi, radius) => {
 </svg>`;
 };
 
-const tulis = (nama, sumber, ukuran) =>
-  sharp(Buffer.from(sumber)).resize(ukuran, ukuran).png().toFile(`public/${nama}`);
+const tulis = (jalur, sumber, ukuran) =>
+  sharp(Buffer.from(sumber)).resize(ukuran, ukuran).png().toFile(jalur);
 
 // Ikon biasa diberi sudut tumpul; ikon maskable harus penuh dan isinya kecil agar tidak terpotong topeng.
-await tulis("ikon-192.png", svg(0.62, 96), 192);
-await tulis("ikon-512.png", svg(0.62, 96), 512);
-await tulis("ikon-maskable-512.png", svg(0.46, 0), 512);
-console.log("Ikon PWA dibuat di public/");
+await tulis("public/ikon-192.png", svg(0.62, 96), 192);
+await tulis("public/ikon-512.png", svg(0.62, 96), 512);
+await tulis("public/ikon-maskable-512.png", svg(0.46, 0), 512);
+// iOS membulatkan sendiri sudut ikon layar utama dan tidak menopengnya: latar penuh persegi, isi sebesar ikon biasa.
+await tulis("app/apple-icon.png", svg(0.62, 0), 180);
+console.log("Ikon PWA dibuat di public/ dan app/apple-icon.png");

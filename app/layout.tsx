@@ -14,6 +14,8 @@ const literata = Literata({ subsets: ["latin"], variable: "--font-literata", dis
 export const metadata: Metadata = {
   title: { default: "Ambang · Latihan SKD & Excel", template: "%s · Ambang" },
   description: "Latihan SKD & Excel sampai lewat ambang batas.",
+  // iOS tidak membaca display:standalone dari manifest; tanpa tanda ini ikon layar utama tetap membuka Safari biasa.
+  appleWebApp: { capable: true, title: "Ambang" },
 };
 
 export const viewport: Viewport = {
