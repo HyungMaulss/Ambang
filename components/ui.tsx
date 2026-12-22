@@ -113,6 +113,12 @@ export const Icon = {
       <path d="M6.25 13.5v-4h3.5v4" />
     </svg>
   ),
+  Gembok: (p: IconProps) => (
+    <svg width="16" height="16" viewBox="0 0 16 16" strokeWidth="1.5" {...stroke} {...p}>
+      <rect x="2.75" y="6.75" width="10.5" height="7" rx="1.5" />
+      <path d="M5.25 6.75V4.5a2.75 2.75 0 0 1 5.5 0v2.25" />
+    </svg>
+  ),
   Daftar: (p: IconProps) => (
     <svg width="16" height="16" viewBox="0 0 16 16" strokeWidth="1.4" {...stroke} {...p}>
       <path d="M6 4h7.5M6 8h7.5M6 12h7.5M2.5 4h.01M2.5 8h.01M2.5 12h.01" />

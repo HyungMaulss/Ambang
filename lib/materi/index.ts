@@ -22,6 +22,12 @@ export const MODULES: Modul[] = [TWK, TIU, TKP, PSI, SKB].map((m) => ({
 /** Nilai minimal latihan sub-materi agar dihitung selesai (ceklis hijau). */
 export const PASS_PCT = 60;
 
+/** Jatah baca untuk yang belum masuk: tiga sub-materi pertama tiap modul, sisanya terkunci.
+    Per modul, bukan tiga untuk seluruh situs, supaya tiap subtes masih bisa dicicipi. */
+export const GRATIS = 3;
+export const nomorSub = (modul: Modul, subId: string) => modul.subs.findIndex((s) => s.id === subId);
+export const terkunci = (modul: Modul, subId: string) => nomorSub(modul, subId) >= GRATIS;
+
 export const findModul = (slug: string) => MODULES.find((m) => m.slug === slug);
 
 /** Sub-materi beserta tetangganya, untuk tombol sebelumnya/berikutnya. */

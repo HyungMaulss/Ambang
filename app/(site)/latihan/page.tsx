@@ -3,11 +3,21 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Mascot } from "@/components/mascot";
-import { ProgressBar, ProgressRing, StatusIcon, statusText } from "@/components/materi-ui";
+import {
+  ProgressBar,
+  ProgressRing,
+  StatusIcon,
+  statusText,
+} from "@/components/materi-ui";
 import { Skeleton } from "@/components/skeleton";
 import { Icon, LogoMark } from "@/components/ui";
-import { ALL_SUBS, MODULES, PASS_PCT } from "@/lib/materi";
-import { localDay, useActivity, useProgress, useProgressReady } from "@/lib/progress";
+import { ALL_SUBS, GRATIS, MODULES, PASS_PCT } from "@/lib/materi";
+import {
+  localDay,
+  useActivity,
+  useProgress,
+  useProgressReady,
+} from "@/lib/progress";
 import { cheer, lastWeek, stats, streak } from "@/lib/progress-core";
 import { supabase, useUser } from "@/lib/supabase";
 
@@ -17,7 +27,15 @@ const DAY = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
     Tinggi hanya diatur dari efek, tidak lewat prop style: bila React ikut menuliskannya,
     render yang tidak berhubungan (misalnya progres selesai dimuat) akan memotong animasi
     yang sedang berjalan. useLayoutEffect dipakai agar panel tertutup tidak sempat terlihat. */
-function Lipatan({ terbuka, id, children }: { terbuka: boolean; id: string; children: React.ReactNode }) {
+function Lipatan({
+  terbuka,
+  id,
+  children,
+}: {
+  terbuka: boolean;
+  id: string;
+  children: React.ReactNode;
+}) {
   const kotak = useRef<HTMLDivElement>(null);
   const isi = useRef<HTMLDivElement>(null);
   const awal = useRef(true);
@@ -34,10 +52,15 @@ function Lipatan({ terbuka, id, children }: { terbuka: boolean; id: string; chil
     const dari = luar.getBoundingClientRect().height;
     const ke = terbuka ? dalam.scrollHeight : 0;
     luar.style.height = `${ke}px`;
-    const anim = luar.animate([{ height: `${dari}px` }, { height: `${ke}px` }], {
-      duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320,
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-    });
+    const anim = luar.animate(
+      [{ height: `${dari}px` }, { height: `${ke}px` }],
+      {
+        duration: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? 0
+          : 320,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+    );
     const selesai = () => {
       if (terbuka) luar.style.height = "auto";
     };
@@ -71,13 +94,18 @@ export default function MateriPage() {
   const ready = useProgressReady();
   const days = useActivity();
   const user = useUser();
+  // user undefined berarti sesi belum terbaca: jangan pasang gembok dulu supaya daftarnya tidak berkedip
+  const gembok = !!supabase && user === null;
   // jam & tanggal dihitung di browser agar sapaan sesuai zona waktu pengguna
   const [now, setNow] = useState<Date | null>(null);
   // null = belum disentuh, pakai modul yang sedang dikerjakan; "" = semua ditutup sendiri oleh pengguna
   const [buka, setBuka] = useState<string | null>(null);
   useEffect(() => setNow(new Date()), []);
 
-  const all = stats(ALL_SUBS.map((x) => x.sub.id), progress);
+  const all = stats(
+    ALL_SUBS.map((x) => x.sub.id),
+    progress,
+  );
   const today = now ? localDay(now) : "";
   const run = today ? streak(days, today) : 0;
   const week = today ? lastWeek(days, today) : [];
@@ -85,12 +113,24 @@ export default function MateriPage() {
   const scores = Object.values(progress)
     .map((e) => e.score)
     .filter((v): v is number => v !== undefined);
-  const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+  const avg = scores.length
+    ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
+    : null;
   const next = ALL_SUBS.find((x) => progress[x.sub.id]?.status !== "selesai");
   const terbuka = buka ?? next?.modul.id ?? MODULES[0].id;
-  const firstName = (user?.user_metadata?.full_name as string | undefined)?.split(" ")[0];
+  const firstName = (
+    user?.user_metadata?.full_name as string | undefined
+  )?.split(" ")[0];
   const certs = [
-    ...MODULES.map((m) => ({ id: m.slug, code: m.id, title: m.judul, s: stats(m.subs.map((x) => x.id), progress) })),
+    ...MODULES.map((m) => ({
+      id: m.slug,
+      code: m.id,
+      title: m.judul,
+      s: stats(
+        m.subs.map((x) => x.id),
+        progress,
+      ),
+    })),
     { id: "semua", code: "Lengkap", title: "Seluruh materi", s: all },
   ];
 
@@ -98,7 +138,12 @@ export default function MateriPage() {
     <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
       {/* Dasbor atas. Selagi progres dibaca, tampilkan skeleton: angka nol di sini terbaca sebagai "belum belajar apa pun". */}
       {!ready && (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]" role="status" aria-live="polite" aria-label="Memuat progres belajar">
+        <div
+          className="grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]"
+          role="status"
+          aria-live="polite"
+          aria-label="Memuat progres belajar"
+        >
           <Skeleton className="h-[340px] rounded-3xl" />
           <div className="grid min-w-0 gap-5 md:grid-cols-2">
             <Skeleton className="h-[340px] rounded-3xl" />
@@ -106,17 +151,25 @@ export default function MateriPage() {
           </div>
         </div>
       )}
-      <div className={`grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] ${ready ? "" : "hidden"}`}>
+      <div
+        className={`grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] ${ready ? "" : "hidden"}`}
+      >
         {/* Panel sapaan dengan maskot */}
         <section className="inverse anim-fade-up relative flex min-w-0 flex-col gap-5 overflow-hidden rounded-3xl p-6 md:p-7">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[14px] text-muted">{now ? greeting(now.getHours()) : "Halo"}</p>
+              <p className="text-[14px] text-muted">
+                {now ? greeting(now.getHours()) : "Halo"}
+              </p>
               <h1 className="mt-1 font-display text-[30px] leading-[1.1] tracking-[-0.03em] md:text-[34px]">
                 {firstName ? `Halo, ${firstName}!` : "Halo, pejuang NIP!"}
               </h1>
             </div>
-            <Mascot size={118} mood={all.complete ? "bangga" : "senang"} className="-mt-2 -mr-2 shrink-0" />
+            <Mascot
+              size={118}
+              mood={all.complete ? "bangga" : "senang"}
+              className="-mt-2 -mr-2 shrink-0"
+            />
           </div>
           {/* gelembung ucapan Ambi */}
           <p className="relative rounded-2xl bg-surface px-4 py-3 text-[15px] leading-[1.55] before:absolute before:-top-2 before:right-12 before:size-4 before:rotate-45 before:bg-surface">
@@ -133,65 +186,113 @@ export default function MateriPage() {
             ).map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-surface px-4 py-3">
                 <dt className="text-[12px] text-muted">{k}</dt>
-                <dd className="font-display text-[22px] leading-tight tabular-nums">{v}</dd>
+                <dd className="font-display text-[22px] leading-tight tabular-nums">
+                  {v}
+                </dd>
               </div>
             ))}
           </dl>
-          {supabase && user === null && <p className="text-[13px] text-muted">Progres tersimpan di perangkat ini. Masuk supaya ikut ke akunmu.</p>}
+          {supabase && user === null && (
+            <p className="text-[13px] text-muted">
+              Progres tersimpan di perangkat ini. Masuk supaya ikut ke akunmu.
+            </p>
+          )}
         </section>
 
         <div className="grid min-w-0 gap-5 md:grid-cols-2">
           {/* Lanjutkan */}
-          <section className="anim-fade-up flex min-w-0 flex-col gap-4 rounded-3xl border border-line bg-surface p-6" style={{ animationDelay: "60ms" }}>
+          <section
+            className="anim-fade-up flex min-w-0 flex-col gap-4 rounded-3xl border border-line bg-surface p-6"
+            style={{ animationDelay: "60ms" }}
+          >
             <div className="flex items-center gap-4">
               <ProgressRing pct={all.pct} size={72} />
               <div className="min-w-0">
                 <p className="text-[13px] text-muted">Progres keseluruhan</p>
-                <p className="font-display text-[19px] leading-tight">{all.done ? `${all.done} sub-materi beres` : "Belum ada yang selesai"}</p>
+                <p className="font-display text-[19px] leading-tight">
+                  {all.done
+                    ? `${all.done} sub-materi beres`
+                    : "Belum ada yang selesai"}
+                </p>
               </div>
             </div>
             <ProgressBar done={all.done} going={all.going} total={all.total} />
             {next ? (
               <div className="mt-auto flex flex-col gap-3 rounded-2xl bg-select p-4">
-                <p className="text-[13px] text-muted">{all.done || all.going ? "Lanjutkan dari sini" : "Rekomendasi pertama"}</p>
+                <p className="text-[13px] text-muted">
+                  {all.done || all.going
+                    ? "Lanjutkan dari sini"
+                    : "Rekomendasi pertama"}
+                </p>
                 <p className="font-medium leading-snug">
                   <span className="text-accent-ink">{next.modul.id} · </span>
                   {next.sub.judul}
                 </p>
-                <Link href={`/latihan/${next.modul.slug}/${next.sub.slug}`} className="btn btn-primary justify-between">
-                  {progress[next.sub.id] ? "Lanjutkan" : "Mulai belajar"} <Icon.Arrow />
+                <Link
+                  href={`/latihan/${next.modul.slug}/${next.sub.slug}`}
+                  className="btn btn-primary justify-between"
+                >
+                  {progress[next.sub.id] ? "Lanjutkan" : "Mulai belajar"}{" "}
+                  <Icon.Arrow />
                 </Link>
               </div>
             ) : (
-              <Link href="/latihan/sertifikat/semua" className="btn btn-accent mt-auto justify-between">
+              <Link
+                href="/latihan/sertifikat/semua"
+                className="btn btn-accent mt-auto justify-between"
+              >
                 Ambil sertifikat lengkap <Icon.Arrow />
               </Link>
             )}
           </section>
 
           {/* Aktivitas 7 hari */}
-          <section className="anim-fade-up flex min-w-0 flex-col gap-4 rounded-3xl border border-line bg-surface p-6" style={{ animationDelay: "120ms" }}>
+          <section
+            className="anim-fade-up flex min-w-0 flex-col gap-4 rounded-3xl border border-line bg-surface p-6"
+            style={{ animationDelay: "120ms" }}
+          >
             <div>
               <p className="font-display text-[19px]">Aktivitas minggu ini</p>
-              <p className="text-[13px] text-muted">Materi yang dibuka atau dikerjakan per hari, di perangkat ini.</p>
+              <p className="text-[13px] text-muted">
+                Materi yang dibuka atau dikerjakan per hari, di perangkat ini.
+              </p>
             </div>
-            <div className="flex h-36 items-end gap-2" role="img" aria-label={`Aktivitas 7 hari: ${week.map((d) => d.count).join(", ")}`}>
+            <div
+              className="flex h-36 items-end gap-2"
+              role="img"
+              aria-label={`Aktivitas 7 hari: ${week.map((d) => d.count).join(", ")}`}
+            >
               {week.map((d) => {
                 const isToday = d.day === today;
                 const label = DAY[new Date(`${d.day}T00:00:00`).getDay()];
                 return (
-                  <div key={d.day} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
-                    <span className="text-[11px] tabular-nums text-muted">{d.count || ""}</span>
+                  <div
+                    key={d.day}
+                    className="flex h-full flex-1 flex-col items-center justify-end gap-1.5"
+                  >
+                    <span className="text-[11px] tabular-nums text-muted">
+                      {d.count || ""}
+                    </span>
                     <span
                       className={`w-full max-w-9 rounded-lg transition-[height] duration-700 ${d.active ? (isToday ? "bg-accent" : "bg-fg/80") : "bg-line"}`}
-                      style={{ height: `${d.active ? Math.max(12, (d.count / peak) * 100) : 8}%` }}
+                      style={{
+                        height: `${d.active ? Math.max(12, (d.count / peak) * 100) : 8}%`,
+                      }}
                     />
-                    <span className={`text-[12px] ${isToday ? "font-semibold text-fg" : "text-muted"}`}>{label}</span>
+                    <span
+                      className={`text-[12px] ${isToday ? "font-semibold text-fg" : "text-muted"}`}
+                    >
+                      {label}
+                    </span>
                   </div>
                 );
               })}
             </div>
-            <p className="mt-auto text-[13px] text-muted">{run ? `Beruntun ${run} hari. Jangan putus hari ini.` : "Belajar hari ini untuk memulai rantai hari beruntun."}</p>
+            <p className="mt-auto text-[13px] text-muted">
+              {run
+                ? `Beruntun ${run} hari. Jangan putus hari ini.`
+                : "Belajar hari ini untuk memulai rantai hari beruntun."}
+            </p>
           </section>
         </div>
       </div>
@@ -200,15 +301,25 @@ export default function MateriPage() {
       <section className="flex flex-col gap-5">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="font-display text-[28px] tracking-[-0.02em]">Modul belajar</h2>
-            <p className="mt-1 text-[15px] text-muted">Lulus latihan sub-materi (nilai minimal {PASS_PCT}%) untuk tanda hijau.</p>
+            <h2 className="font-display text-[28px] tracking-[-0.02em]">
+              Modul belajar
+            </h2>
+            <p className="mt-1 text-[15px] text-muted">
+              Lulus latihan sub-materi (nilai minimal {PASS_PCT}%) untuk tanda
+              hijau.
+            </p>
           </div>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted" aria-label="Keterangan status">
+          <ul
+            className="flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted"
+            aria-label="Keterangan status"
+          >
             <li className="flex items-center gap-1.5">
-              <StatusIcon size="sm" entry={{ status: "selesai", at: "" }} /> Selesai
+              <StatusIcon size="sm" entry={{ status: "selesai", at: "" }} />{" "}
+              Selesai
             </li>
             <li className="flex items-center gap-1.5">
-              <StatusIcon size="sm" entry={{ status: "baca", at: "" }} /> Berjalan
+              <StatusIcon size="sm" entry={{ status: "baca", at: "" }} />{" "}
+              Berjalan
             </li>
             <li className="flex items-center gap-1.5">
               <StatusIcon size="sm" /> Belum mulai
@@ -225,7 +336,11 @@ export default function MateriPage() {
             );
             const aktif = terbuka === m.id;
             return (
-              <article key={m.id} className="anim-fade-up min-w-0 overflow-hidden rounded-3xl border border-line bg-surface" style={{ animationDelay: `${mi * 60}ms` }}>
+              <article
+                key={m.id}
+                className="anim-fade-up min-w-0 overflow-hidden rounded-3xl border border-line bg-surface"
+                style={{ animationDelay: `${mi * 60}ms` }}
+              >
                 <h3>
                   <button
                     type="button"
@@ -234,16 +349,27 @@ export default function MateriPage() {
                     aria-controls={`modul-${m.id}`}
                     className="flex w-full items-center gap-4 p-4 text-left transition-colors hover:bg-bg md:p-5"
                   >
-                    {ready ? <ProgressRing pct={s.pct} /> : <Skeleton className="size-16 shrink-0 rounded-full" />}
+                    {ready ? (
+                      <ProgressRing pct={s.pct} />
+                    ) : (
+                      <Skeleton className="size-16 shrink-0 rounded-full" />
+                    )}
                     <span className="min-w-0 flex-1">
                       <span className="block text-[13px] font-semibold text-accent-ink">
                         {m.id}
                         {ready ? ` · ${s.done}/${s.total} selesai` : ""}
                       </span>
-                      <span className="block font-display text-[22px] leading-tight tracking-[-0.02em]">{m.judul}</span>
-                      <span className="mt-1 block text-[14px] leading-[1.5] text-muted">{m.ringkas}</span>
+                      <span className="block font-display text-[22px] leading-tight tracking-[-0.02em]">
+                        {m.judul}
+                      </span>
+                      <span className="mt-1 block text-[14px] leading-[1.5] text-muted">
+                        {m.ringkas}
+                      </span>
                     </span>
-                    <span aria-hidden className={`shrink-0 text-muted transition-transform duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${aktif ? "-rotate-90" : "rotate-90"}`}>
+                    <span
+                      aria-hidden
+                      className={`shrink-0 text-muted transition-transform duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${aktif ? "-rotate-90" : "rotate-90"}`}
+                    >
                       <Icon.Arrow />
                     </span>
                   </button>
@@ -253,22 +379,40 @@ export default function MateriPage() {
                     {m.subs.map((sub, i) => {
                       const e = progress[sub.id];
                       const lanjut = next?.sub.id === sub.id;
+                      const kunci = gembok && i >= GRATIS;
                       return (
                         <li key={sub.id}>
                           <Link
                             href={`/latihan/${m.slug}/${sub.slug}`}
-                            style={aktif ? { animationDelay: `${Math.min(i, 12) * 22}ms` } : undefined}
+                            style={
+                              aktif
+                                ? {
+                                    animationDelay: `${Math.min(i, 12) * 22}ms`,
+                                  }
+                                : undefined
+                            }
                             className={`group flex h-full items-center gap-3.5 rounded-2xl px-3 py-3 transition-colors hover:bg-bg md:px-4 ${lanjut ? "bg-select" : ""} ${aktif ? "anim-fade-up" : ""}`}
                           >
-                            <StatusIcon entry={e} />
+                            {kunci ? (
+                              <span className="flex size-7 shrink-0 items-center justify-center text-muted">
+                                <Icon.Gembok />
+                              </span>
+                            ) : (
+                              <StatusIcon entry={e} />
+                            )}
                             <span className="min-w-0 flex-1">
-                              <span className="block font-medium">
+                              <span
+                                className={`block font-medium ${kunci ? "text-muted" : ""}`}
+                              >
                                 {i + 1}. {sub.judul}
                               </span>
                               {ready ? (
-                                <span className={`block text-[13px] ${e?.status === "selesai" ? "text-ok" : e ? "text-accent-ink" : "text-muted"}`}>
-                                  {lanjut ? "Lanjutkan dari sini · " : ""}
-                                  {statusText(e)} · ±{sub.menit} menit
+                                <span
+                                  className={`block text-[13px] ${kunci ? "text-muted" : e?.status === "selesai" ? "text-ok" : e ? "text-accent-ink" : "text-muted"}`}
+                                >
+                                  {kunci
+                                    ? `Terkunci · masuk untuk membuka · ±${sub.menit} menit`
+                                    : `${lanjut ? "Lanjutkan dari sini · " : ""}${statusText(e)} · ±${sub.menit} menit`}
                                 </span>
                               ) : (
                                 <Skeleton className="mt-1 h-3 w-40" />
@@ -292,8 +436,13 @@ export default function MateriPage() {
       {/* Sertifikat per kategori + lengkap */}
       <section className="flex flex-col gap-5">
         <div>
-          <h2 className="font-display text-[28px] tracking-[-0.02em]">Sertifikat</h2>
-          <p className="mt-1 text-[15px] text-muted">Satu sertifikat untuk tiap kategori yang tuntas, plus satu sertifikat lengkap.</p>
+          <h2 className="font-display text-[28px] tracking-[-0.02em]">
+            Sertifikat
+          </h2>
+          <p className="mt-1 text-[15px] text-muted">
+            Satu sertifikat untuk tiap kategori yang tuntas, plus satu
+            sertifikat lengkap.
+          </p>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4">
           {certs.map((c) => (
@@ -306,27 +455,54 @@ export default function MateriPage() {
             >
               <div
                 className={`mx-auto flex aspect-[297/210] w-full max-w-[260px] flex-col items-center justify-center gap-1 rounded-xl border px-2 text-center ${
-                  c.s.complete ? "border-[#c9962b] bg-[#fbf8f1] text-[#0b1626]" : "border-dashed border-edge text-muted"
+                  c.s.complete
+                    ? "border-[#c9962b] bg-[#fbf8f1] text-[#0b1626]"
+                    : "border-dashed border-edge text-muted"
                 }`}
               >
-                <LogoMark size={14} className={c.s.complete ? "text-[#0b1626]" : "text-muted"} />
-                <span className="text-[9px] font-semibold tracking-[0.25em] uppercase">Sertifikat</span>
-                <span className="font-display text-[15px] leading-tight font-semibold">{c.code}</span>
+                <LogoMark
+                  size={14}
+                  className={c.s.complete ? "text-[#0b1626]" : "text-muted"}
+                />
+                <span className="text-[9px] font-semibold tracking-[0.25em] uppercase">
+                  Sertifikat
+                </span>
+                <span className="font-display text-[15px] leading-tight font-semibold">
+                  {c.code}
+                </span>
               </div>
               <div className="min-w-0">
                 <p className="truncate font-medium">{c.title}</p>
-                <p className={`text-[13px] ${c.s.complete ? "text-ok" : "text-muted"}`}>{c.s.complete ? "Terbuka, siap diunduh" : `${c.s.done}/${c.s.total} · ${c.s.pct}%`}</p>
+                <p
+                  className={`text-[13px] ${c.s.complete ? "text-ok" : "text-muted"}`}
+                >
+                  {c.s.complete
+                    ? "Terbuka, siap diunduh"
+                    : `${c.s.done}/${c.s.total} · ${c.s.pct}%`}
+                </p>
               </div>
-              {!c.s.complete && <ProgressBar done={c.s.done} going={c.s.going} total={c.s.total} />}
+              {!c.s.complete && (
+                <ProgressBar
+                  done={c.s.done}
+                  going={c.s.going}
+                  total={c.s.total}
+                />
+              )}
             </Link>
           ))}
         </div>
       </section>
 
-      <Link href="/latihan/bebas" className="group flex items-center justify-between gap-4 rounded-3xl border border-line p-5 transition-colors hover:bg-surface md:p-6">
+      <Link
+        href="/latihan/bebas"
+        className="group flex items-center justify-between gap-4 rounded-3xl border border-line p-5 transition-colors hover:bg-surface md:p-6"
+      >
         <span className="min-w-0">
           <span className="block font-display text-[20px]">Latihan bebas</span>
-          <span className="text-[14px] text-muted">Pilih kategori dan jumlah soal sendiri. Tidak mengubah progres modul.</span>
+          <span className="text-[14px] text-muted">
+            Pilih kategori dan jumlah soal sendiri. Tidak mengubah progres
+            modul.
+          </span>
         </span>
         <span className="shrink-0 transition-transform group-hover:translate-x-1">
           <Icon.Arrow />
