@@ -63,29 +63,39 @@ test("pecah: kalimat bercampur bentuk terurai sesuai urutannya", () => {
    diperiksa dengan satu aturan: kalimatnya menyebutkan perlakuan, dan kuncinya harus hasil
    perlakuan itu bila dihitung dari kisinya. */
 const SUDUT: Record<string, 90 | 180 | 270> = { "sembilan puluh": 90, "seratus delapan puluh": 180, "dua ratus tujuh puluh": 270 };
-const PENUH = "1111/1111/1111/1111";
 const satu = (t: string) => t.match(/\[gbr:([^\]|]+)\]/)?.[1] ?? "";
+
+/** Berapa kali tiap aturan dijalankan. Soal yang tidak cocok dengan satu aturan pun lolos diam-diam,
+    jadi tes menuntut setiap aturan punya hitungan: pola yang berhenti cocok langsung ketahuan.
+    Pernah terjadi dua kali, dan dua-duanya tesnya tetap hijau. */
+export const terperiksa = new Map<string, number>();
+const catat = (jenis: string) => terperiksa.set(jenis, (terperiksa.get(jenis) ?? 0) + 1);
 
 /** Memeriksa satu soal: mengembalikan pesan bila salah, atau null bila benar / bukan soal gambar. */
 export function periksaSoalGambar(body: string, opsi: string[], kunci: number): string | null {
   const jawab = satu(opsi[kunci]);
   const cerminkan = body.match(/Bayangan bentuk \[gbr:([^\]]+)\] pada cermin dengan sumbu (tegak|datar)/);
   if (cerminkan) {
+    catat("cermin");
     const benar = tulis(cermin(baca(cerminkan[1]), cerminkan[2] as "tegak" | "datar"));
     return jawab === benar ? null : `cermin ${cerminkan[2]} seharusnya ${benar}, kunci ${jawab}`;
   }
-  const berputar = body.match(/Bentuk \[gbr:([^\]]+)\] diputar ([a-z ]+) derajat searah jarum jam/);
+  const berputar = body.match(/Bentuk \[gbr:([^\]]+)\] diputar ([a-z ]+) derajat (ber|se)(?:lawanan )?arah jarum jam/);
   if (berputar) {
+    catat("putar");
     const d = SUDUT[berputar[2].trim()];
     if (!d) return `sudut tidak dikenal: ${berputar[2]}`;
-    const benar = tulis(putar(baca(berputar[1]), d));
-    return jawab === benar ? null : `putar ${d} seharusnya ${benar}, kunci ${jawab}`;
+    // berlawanan arah jarum jam sebesar d sama dengan searah jarum jam sebesar 360 dikurangi d
+    const arah = berputar[3] === "ber" ? ((360 - d) as 90 | 180 | 270) : d;
+    const benar = tulis(putar(baca(berputar[1]), arah));
+    return jawab === benar ? null : `putar ${berputar[3] === "ber" ? "berlawanan" : "searah"} ${d} seharusnya ${benar}, kunci ${jawab}`;
   }
   const ANGKA = ["sisi", "putar", "titik", "panah"] as const;
   const SIFAT = ["sisi", "putar", "titik", "panah", "dalam", "isi"] as const;
 
   const matriks = body.match(/\[gbr:(m3:[^\]]+)\]/);
   if (matriks) {
+    catat("matriks");
     const sel = bacaMatriks(matriks[1]);
     const kosong = sel.indexOf("?");
     const isiSel = sel.map((x) => (x === "?" ? bacaBangun(jawab) : bacaBangun(x)));
@@ -116,6 +126,7 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
   const deret = body.match(/\[gbr:([^\]]*\|[^\]]*)\]/);
   if (deret && adaMatriks(deret[1])) return null;
   if (deret && /\|\?$/.test(deret[1]) && jenisBentuk(deret[1].split("|")[0]) === "bangun") {
+    catat("deret bangun");
     const urut = deret[1].split("|").slice(0, -1).map(bacaBangun);
     const kunci = bacaBangun(jawab);
     // setiap sifat berangka harus berubah dengan langkah tetap, dan kuncinya meneruskan langkah itu
@@ -141,6 +152,7 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
 
   const analogi = body.match(/\[gbr:([^\]]+)\] berpasangan dengan \[gbr:([^\]]+)\] seperti \[gbr:([^\]]+)\] berpasangan dengan/);
   if (analogi) {
+    catat("analogi");
     const [p1, p2, q1] = analogi.slice(1, 4).map(bacaBangun);
     const kunci = bacaBangun(jawab);
     for (const k of ANGKA) if (kunci[k] - q1[k] !== p2[k] - p1[k]) return `perubahan ${k} tidak sama dengan pasangan kiri`;
@@ -153,6 +165,7 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
   // tidak ada satu pun di badan soal. Mengandalkan kata-kata soal pernah membuat enam soal lolos
   // tanpa diperiksa sama sekali, hanya karena kalimatnya ditulis dengan susunan lain.
   if (!/\[gbr:/.test(body) && opsi.every((o) => /^\[gbr:/.test(o))) {
+    catat("ketidaksamaan");
     const bangun = opsi.map((o) => bacaBangun(satu(o)));
     const sifat: Record<string, (b: Bangun) => string> = {
       "ganjil-genap sisi": (b) => String(b.sisi % 2),
@@ -172,6 +185,7 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
   }
 
   if (deret && /\|\?$/.test(deret[1])) {
+    catat("deret kisi");
     const anggota = deret[1].split("|").slice(0, -1).map(baca);
     const langkah: (90 | 180 | 270)[] = [90, 180, 270];
     const sudut = langkah.find((d) => anggota.every((a, i) => i === 0 || sama(a, putar(anggota[0], ((d * i) % 360) as 90 | 180 | 270))));
@@ -181,12 +195,17 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
   }
   const sambung = body.match(/Potongan \[gbr:([^\]]+)\] akan disambung/);
   if (sambung) {
-    const hasil = gabung(baca(sambung[1]), baca(jawab));
-    if (!hasil || !sama(hasil, baca(PENUH))) return `potongan tidak melengkapi persegi: ${jawab}`;
+    catat("sambung");
+    const awal = baca(sambung[1]);
+    // persegi penuhnya diturunkan dari ukuran potongannya, bukan ditulis tetap empat kali empat,
+    // supaya soal pada kisi lima kali lima tidak diam-diam lolos tanpa diperiksa
+    const penuh = baca(Array(awal.length).fill("1".repeat(awal.length)).join("/"));
+    const hasil = gabung(awal, baca(jawab));
+    if (!hasil || !sama(hasil, penuh)) return `potongan tidak melengkapi persegi: ${jawab}`;
     for (const [i, o] of opsi.entries()) {
       if (i === kunci) continue;
-      const lain = gabung(baca(sambung[1]), baca(satu(o)));
-      if (lain && sama(lain, baca(PENUH))) return `pengecoh ikut melengkapi persegi: ${satu(o)}`;
+      const lain = gabung(awal, baca(satu(o)));
+      if (lain && sama(lain, penuh)) return `pengecoh ikut melengkapi persegi: ${satu(o)}`;
     }
     return null;
   }
@@ -196,20 +215,18 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
 test("soal gambar: kunci cocok dengan hasil hitungan kisinya", async () => {
   const { readFileSync } = await import("node:fs");
   const bank = JSON.parse(readFileSync(new URL("../data/soal-tiu.json", import.meta.url), "utf8"));
+  terperiksa.clear();
   let diperiksa = 0;
-  let matriks = 0;
-  let beda = 0;
   for (const q of bank.questions as { body: string; options: string[]; scores: number[] }[]) {
     const pesan = periksaSoalGambar(q.body, q.options, q.scores.indexOf(5));
     assert.equal(pesan, null, `${pesan}\npada: ${q.body}`);
     if (/\[gbr:/.test(q.body)) diperiksa++;
-    if (/\[gbr:m3:/.test(q.body)) matriks++;
-    if (!/\[gbr:/.test(q.body) && q.options.every((o) => /^\[gbr:/.test(o))) beda++;
   }
   assert.ok(diperiksa > 40, `soal bergambar terlalu sedikit: ${diperiksa}`);
-  // tanpa hitungan ini, satu aturan bisa saja tidak pernah dijalankan dan tesnya tetap hijau
-  assert.ok(matriks >= 10, `soal matriks terlalu sedikit: ${matriks}`);
-  assert.ok(beda >= 10, `soal ketidaksamaan terlalu sedikit: ${beda}`);
+  // tiap aturan harus benar-benar dijalankan. Tanpa tuntutan ini, satu pola yang berhenti cocok
+  // membuat puluhan soal lolos tanpa diperiksa, dan tesnya tetap hijau.
+  for (const [jenis, paling] of [["cermin", 30], ["putar", 30], ["deret kisi", 10], ["sambung", 10], ["matriks", 10], ["deret bangun", 10], ["analogi", 10], ["ketidaksamaan", 10]] as const)
+    assert.ok((terperiksa.get(jenis) ?? 0) >= paling, `aturan ${jenis} jarang dijalankan: ${terperiksa.get(jenis) ?? 0} soal`);
 
   const { MODULES } = await import("./materi/index.ts");
   let contoh = 0;

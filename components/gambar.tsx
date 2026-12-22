@@ -10,8 +10,11 @@ export function Bentuk({ spec, ukuran = 64 }: { spec: string; ukuran?: number })
     return null; // bentuk cacat tidak menjatuhkan halaman; soalnya tetap terbaca lewat kalimatnya
   }
   const n = kisi.length;
+  // ukuran yang diminta berlaku untuk kisi empat kali empat; kisi yang lebih besar digambar lebih
+  // besar pula supaya satu petak tetap seluas itu dan bentuknya masih terbaca di daftar pilihan
+  const lebar = Math.round((ukuran * n) / 4);
   return (
-    <svg width={ukuran} height={ukuran} viewBox={`0 0 ${n} ${n}`} className="shrink-0 rounded-sm" role="img" aria-label={`Bentuk ${n} kali ${n}`}>
+    <svg width={lebar} height={lebar} viewBox={`0 0 ${n} ${n}`} className="shrink-0 rounded-sm" role="img" aria-label={`Bentuk ${n} kali ${n}`}>
       {kisi.map((baris, i) =>
         baris.map((isi, j) => (
           <rect

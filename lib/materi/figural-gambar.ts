@@ -53,6 +53,30 @@ export const BAGIAN_FIGURAL: Record<string, Bagian[]> = {
         "Bila satu pilihan adalah gambar yang sudah tampak di deret, ia hampir selalu pengecoh.",
       ],
     },
+    {
+      judul: "Searah dan berlawanan arah jarum jam",
+      isi: [
+        "Sebagian soal menyebut arah putarnya berlawanan dengan jarum jam. Tidak perlu belajar aturan baru untuk itu. Ubah saja menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat, dan berlawanan dua ratus tujuh puluh derajat sama dengan searah sembilan puluh derajat. Seratus delapan puluh derajat sama saja ke mana pun arahnya.",
+        "Yang membuat soal ini memakan korban bukan hitungannya, melainkan kata berlawanan yang terlewat saat membaca. Pengecohnya hampir selalu hasil putar searah dengan sudut yang sama, jadi pilihan itu akan terasa benar bagi siapa pun yang membaca sekilas.",
+      ],
+      poin: [
+        "Berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat.",
+        "Seratus delapan puluh derajat tidak punya arah: hasilnya sama untuk kedua arah.",
+        "Beri tanda pada kata arahnya sebelum mulai menghitung, bukan sesudah.",
+      ],
+    },
+    {
+      judul: "Kisi yang lebih besar",
+      isi: [
+        "Soal dapat memakai kisi lima kali lima, dan rasanya langsung jauh lebih berat. Padahal aturannya sama persis. Yang berubah hanya satu hal: sel penanda tidak lagi berada di tepi, sehingga membandingkan bentuk secara keseluruhan benar-benar tidak mungkin lagi.",
+        "Di kisi sebesar ini, menelusuri satu sel adalah satu-satunya cara yang masuk akal. Pilih sel yang paling menonjol, catat nomor baris dan kolomnya, lalu hitung ke mana ia pergi. Bila sel itu cocok, periksa satu sel lagi sebagai pemeriksaan ulang, dan hentikan di situ.",
+      ],
+      poin: [
+        "Pada kisi lima kali lima, kolom kesatu bertukar dengan kolom kelima saat dicerminkan tegak, dan kolom ketiga tetap di tempatnya.",
+        "Sel di tengah kisi ganjil tidak pernah berpindah, baik diputar maupun dicerminkan, sehingga ia tidak berguna sebagai penanda.",
+        "Dua sel yang cocok sudah cukup; memeriksa kesembilan sel hanya menghabiskan waktu.",
+      ],
+    },
   ],
   "TIU-FIG2": [
     {
@@ -103,6 +127,20 @@ export const BAGIAN_FIGURAL: Record<string, Bagian[]> = {
         "Dua bangun luar yang kebetulan sama bukan petunjuk; yang dicari adalah sifat yang dimiliki empat bangun dan tidak dimiliki satu bangun.",
       ],
     },
+    {
+      judul: "Deret yang mengubah dua sifat sekaligus",
+      isi: [
+        "Deret yang sulit jarang sulit karena langkahnya aneh. Ia sulit karena ada dua aturan berjalan bersamaan, misalnya jumlah sisinya bertambah satu sementara banyak titiknya justru berkurang satu. Kesalahan yang paling sering terjadi adalah berhenti setelah satu aturan ketemu, lalu memilih pilihan yang benar pada aturan itu saja.",
+        "Obatnya sederhana dan membosankan: daftar dulu sifat apa saja yang berubah dari gambar pertama ke gambar kedua, baru cari langkahnya satu per satu. Sifat yang tidak berubah sama pentingnya, karena pilihan yang mengubahnya bisa langsung dicoret.",
+        "Hal yang sama berlaku pada matriks tiga kali tiga yang kotak kosongnya bukan di sudut kanan bawah. Aturannya tidak berubah, hanya tempat membacanya yang bergeser, jadi tunjuk dulu baris dan kolom kotak itu sebelum menghitung apa pun.",
+      ],
+      poin: [
+        "Hitung dulu berapa sifat yang berubah, baru cari langkah masing-masing.",
+        "Pilihan yang benar pada satu aturan tetapi salah pada aturan lain adalah pengecoh yang paling sering terambil.",
+        "Sifat yang tetap sepanjang deret adalah alat coret tercepat.",
+        "Pada matriks, kotak kosong di tengah tetap ditentukan oleh baris dan kolomnya sendiri, bukan oleh urutan membaca.",
+      ],
+    },
   ],
 };
 
@@ -149,6 +187,27 @@ export const CONTOH_FIGURAL: Record<string, Contoh[]> = {
       kunci: 1,
       bahas:
         "Bandingkan gambar pertama dengan gambar kedua saja. Sudut siku yang semula menghadap kiri atas berpindah ke kiri bawah, artinya langkahnya dua ratus tujuh puluh derajat searah jarum jam, sama saja dengan sembilan puluh derajat berlawanan arah. Teruskan satu langkah dari gambar ketiga, bukan menghitung ulang dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret.",
+    },
+    {
+      soal: "Bentuk [gbr:0111/0110/0010/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      opsi: ["[gbr:0000/0011/0111/0001]", "[gbr:1000/1110/1100/0000]", "[gbr:0000/0100/0110/1110]", "[gbr:1110/0110/0100/0000]", "[gbr:0000/0010/0110/0111]"],
+      kunci: 1,
+      bahas:
+        "Ubah dulu arahnya: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Setelah itu hitungannya seperti biasa, yaitu baris paling atas menjadi kolom paling kiri. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca.",
+    },
+    {
+      soal: "Bayangan bentuk [gbr:11100/00100/00110/00011/00010] pada cermin dengan sumbu tegak adalah",
+      opsi: ["[gbr:01000/11000/01100/00100/00111]", "[gbr:00111/00100/01100/11000/01000]", "[gbr:00001/00001/00111/11100/01000]", "[gbr:00010/00011/00110/00100/11100]", "[gbr:00010/00111/11100/10000/10000]"],
+      kunci: 1,
+      bahas:
+        "Kisi lima kali lima hanya terasa berat; aturannya tetap sama. Sumbu tegak membalik nomor kolom, jadi kolom kesatu bertukar dengan kolom kelima dan kolom ketiga tinggal di tempatnya. Telusuri satu sel saja, misalnya ujung kiri atas yang terisi tiga sel berderet: setelah dicerminkan ia harus berada di ujung kanan atas. Jangan memakai sel tengah sebagai penanda, karena sel itu tidak pernah berpindah.",
+    },
+    {
+      soal: "Potongan [gbr:1111/0010/0010/0000] akan disambung dengan satu potongan lain sehingga menjadi persegi penuh [gbr:1111/1111/1111/1111] tanpa ada bagian yang bertumpuk. Potongan pasangannya adalah",
+      opsi: ["[gbr:1110/1110/1000/1110]", "[gbr:1111/1011/1011/0000]", "[gbr:0000/1101/1101/1111]", "[gbr:0111/0001/0111/0111]", "[gbr:0000/1011/1011/1111]"],
+      kunci: 2,
+      bahas:
+        "Kedua potongan di sini tidak sama besar, jadi patokan membagi delapan delapan tidak berlaku dan tidak perlu dicari. Yang berlaku tetap sama: tiap petak yang terisi pada potongan pertama harus kosong pada pasangannya. Baris paling atas potongan pertama terisi penuh, sehingga baris paling atas pasangannya harus kosong seluruhnya. Hanya dua pilihan yang memenuhi syarat itu, dan satu di antaranya tersaring pada baris berikutnya.",
     },
   ],
   "TIU-FIG2": [
@@ -223,6 +282,21 @@ export const CONTOH_FIGURAL: Record<string, Contoh[]> = {
       kunci: 2,
       bahas:
         "Jumlah sisinya tiga, empat, tujuh, lima, dan enam: berbeda-beda, jadi sifat itu tidak memisahkan satu bangun pun dan bukan jawabannya. Pindah ke isi bangunnya. Empat bangun memuat dua titik, satu bangun kosong. Berhenti di situ, jangan teruskan memeriksa sifat lain.",
+    },
+    {
+      soal: "Perhatikan deret berikut.\n\n[gbr:titik=1|sisi=5;titik=2|sisi=6;titik=3|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      opsi: ["[gbr:sisi=7;titik=3]", "[gbr:sisi=6;titik=4]", "[gbr:sisi=7;titik=4]", "[gbr:sisi=6;titik=3]", "[gbr:sisi=7;titik=1]"],
+      kunci: 2,
+      bahas:
+        "Ada dua aturan dan keduanya harus dipakai. Jumlah sisinya bertambah satu: empat, lima, enam, lalu tujuh. Banyak titiknya juga bertambah satu: satu, dua, tiga, lalu empat. Dua pilihan benar pada satu aturan saja, dan satu pilihan sekadar mengulang gambar ketiga. Berhenti setelah satu aturan ketemu sudah cukup untuk salah.",
+    },
+    {
+      soal:
+        "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=4|sisi=6|sisi=8|sisi=6|?|sisi=4|sisi=8|sisi=4|sisi=6]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      opsi: ["[gbr:sisi=4]", "[gbr:sisi=8]", "[gbr:sisi=6]", "[gbr:sisi=8;isi=arsir]", "[gbr:sisi=8;dalam=3]"],
+      kunci: 1,
+      bahas:
+        "Kotak kosongnya ada di tengah, jadi membaca matriks berurutan dari kiri atas tidak membantu sama sekali. Tunjuk dulu baris dan kolomnya. Baris kedua sudah memuat segi enam dan segi empat, sehingga yang belum muncul tinggal segi delapan. Kolom kedua memberi jawaban yang sama, dan itulah cara memeriksa ulang. Dua pilihan jumlah sisinya benar tetapi isi atau bagian dalamnya ikut berubah.",
     },
   ],
 };
