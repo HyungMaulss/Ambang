@@ -44,6 +44,19 @@ export const BAGIAN_FIGURAL: Record<string, Bagian[]> = {
   ],
   "TIU-FIG2": [
     {
+      judul: "Matriks tiga kali tiga",
+      isi: [
+        "Bentuk soal yang di internet sering disebut sembilan kotak ini sebenarnya tidak menuntut Anda membaca seluruh matriks. Aturannya hampir selalu sama: tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali, persis seperti teka-teki angka.",
+        "Karena itu kotak kosong cukup dicari dari barisnya saja. Dua kotak lain di baris yang sama sudah menyebut dua nilai, sehingga nilai ketiga tinggal satu kemungkinan. Kolomnya dipakai untuk memeriksa ulang, bukan untuk menghitung dari awal.",
+        "Bila ada dua sifat yang berjalan bersamaan, misalnya jumlah sisi ditentukan barisnya sementara isinya berputar, periksa kedua sifat itu terpisah. Menggabungkan keduanya sekaligus adalah cara tercepat untuk tersesat.",
+      ],
+      poin: [
+        "Mulai dari baris atau kolom yang paling banyak terisi.",
+        "Pilihan yang nilainya benar tetapi sifat lainnya berbeda adalah pengecoh yang paling sering memakan korban.",
+        "Bila baris dan kolom memberi jawaban berbeda, berarti pembacaan aturannya keliru, bukan soalnya yang salah.",
+      ],
+    },
+    {
       judul: "Deret yang berputar",
       isi: [
         "Deret figural paling umum memutar satu bentuk dengan besar sudut yang tetap pada tiap langkah. Yang perlu dicari hanyalah besar sudut itu, dan cara mencarinya adalah membandingkan gambar pertama dengan gambar kedua, bukan gambar pertama dengan gambar terakhir.",
@@ -89,6 +102,14 @@ export const CONTOH_FIGURAL: Record<string, Contoh[]> = {
     },
   ],
   "TIU-FIG2": [
+    {
+      soal:
+        "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=3|sisi=4|sisi=5|sisi=4|sisi=5|sisi=3|sisi=5|sisi=3|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      opsi: ["[gbr:sisi=4]", "[gbr:sisi=3]", "[gbr:sisi=5]", "[gbr:sisi=4;isi=penuh]", "[gbr:sisi=4;dalam=3]"],
+      kunci: 0,
+      bahas:
+        "Jangan membaca seluruh matriks. Lihat baris ketiga saja: sudah ada segi lima dan segitiga, jadi yang belum muncul tinggal segi empat. Kolom ketiga memberi jawaban yang sama, dan itulah cara memeriksa ulang. Dua pilihan memang segi empat tetapi isinya atau bagian dalamnya berbeda, padahal matriks ini hanya mengatur jumlah sisi.",
+    },
     {
       soal: "Perhatikan deret berikut.\n\n[gbr:sisi=4|sisi=5|sisi=6|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
       opsi: ["[gbr:sisi=7]", "[gbr:sisi=6]", "[gbr:sisi=5]", "[gbr:sisi=7;isi=penuh]", "[gbr:sisi=4]"],

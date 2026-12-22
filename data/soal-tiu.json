@@ -14006,6 +14006,216 @@
         0
       ],
       "explanation": "Empat bangun lainnya memuat bangun lain di dalamnya, sedangkan satu bangun kosong di dalam. Periksa satu sifat pada satu waktu: jumlah sisi lebih dahulu, baru isinya, baru apa yang ada di dalamnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=3|sisi=4|sisi=5|sisi=4|sisi=5|sisi=3|sisi=5|sisi=3|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:sisi=4]",
+        "[gbr:sisi=3]",
+        "[gbr:sisi=5]",
+        "[gbr:isi=penuh]",
+        "[gbr:dalam=3]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Baris ketiga sudah memuat dua bangun, dan kolom ketiga juga. Bangun yang belum muncul di keduanya hanya satu, yaitu segi 4. Dua pilihan lain memang bersisi 4 tetapi isinya atau bagian dalamnya berbeda, padahal matriks ini hanya mengatur jumlah sisi."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=4|sisi=5|sisi=6|sisi=5|sisi=6|sisi=4|sisi=6|sisi=4|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:sisi=5;isi=penuh]",
+        "[gbr:sisi=5;dalam=3]",
+        "[gbr:sisi=5]",
+        "[gbr:sisi=4]",
+        "[gbr:sisi=6]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Baris ketiga sudah memuat dua bangun, dan kolom ketiga juga. Bangun yang belum muncul di keduanya hanya satu, yaitu segi 5. Dua pilihan lain memang bersisi 5 tetapi isinya atau bagian dalamnya berbeda, padahal matriks ini hanya mengatur jumlah sisi."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=5|sisi=6|sisi=7|sisi=6|sisi=7|sisi=5|sisi=7|sisi=5|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:sisi=5]",
+        "[gbr:sisi=7]",
+        "[gbr:sisi=6;isi=penuh]",
+        "[gbr:sisi=6;dalam=3]",
+        "[gbr:sisi=6]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Baris ketiga sudah memuat dua bangun, dan kolom ketiga juga. Bangun yang belum muncul di keduanya hanya satu, yaitu segi 6. Dua pilihan lain memang bersisi 6 tetapi isinya atau bagian dalamnya berbeda, padahal matriks ini hanya mengatur jumlah sisi."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=3|sisi=5|sisi=7|sisi=5|sisi=7|sisi=3|sisi=7|sisi=3|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:sisi=5;isi=penuh]",
+        "[gbr:sisi=5;dalam=3]",
+        "[gbr:sisi=5]",
+        "[gbr:sisi=3]",
+        "[gbr:sisi=7]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Baris ketiga sudah memuat dua bangun, dan kolom ketiga juga. Bangun yang belum muncul di keduanya hanya satu, yaitu segi 5. Dua pilihan lain memang bersisi 5 tetapi isinya atau bagian dalamnya berbeda, padahal matriks ini hanya mengatur jumlah sisi."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=3|sisi=3;isi=arsir|sisi=3;isi=penuh|isi=arsir|isi=penuh|sisi=4|sisi=5;isi=penuh|sisi=5|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:sisi=5]",
+        "[gbr:sisi=5;isi=penuh]",
+        "[gbr:isi=arsir]",
+        "[gbr:sisi=3;isi=arsir]",
+        "[gbr:sisi=5;isi=arsir]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Dua aturan berjalan bersamaan. Jumlah sisi ditentukan barisnya, jadi baris ketiga seluruhnya segi 5. Isinya yang berputar: tiap baris dan tiap kolom memuat polos, arsir, dan penuh masing-masing sekali, sehingga kotak kosong harus arsir. Periksa kedua aturan itu terpisah, jangan sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=4|isi=arsir|isi=penuh|sisi=6;isi=arsir|sisi=6;isi=penuh|sisi=6|sisi=8;isi=penuh|sisi=8|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:isi=arsir]",
+        "[gbr:sisi=8;isi=arsir]",
+        "[gbr:sisi=8]",
+        "[gbr:sisi=8;isi=penuh]",
+        "[gbr:sisi=6;isi=arsir]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dua aturan berjalan bersamaan. Jumlah sisi ditentukan barisnya, jadi baris ketiga seluruhnya segi 8. Isinya yang berputar: tiap baris dan tiap kolom memuat polos, arsir, dan penuh masing-masing sekali, sehingga kotak kosong harus arsir. Periksa kedua aturan itu terpisah, jangan sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=5|sisi=5;isi=arsir|sisi=5;isi=penuh|sisi=6;isi=arsir|sisi=6;isi=penuh|sisi=6|sisi=7;isi=penuh|sisi=7|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:sisi=7;isi=penuh]",
+        "[gbr:sisi=6;isi=arsir]",
+        "[gbr:sisi=5;isi=arsir]",
+        "[gbr:sisi=7;isi=arsir]",
+        "[gbr:sisi=7]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Dua aturan berjalan bersamaan. Jumlah sisi ditentukan barisnya, jadi baris ketiga seluruhnya segi 7. Isinya yang berputar: tiap baris dan tiap kolom memuat polos, arsir, dan penuh masing-masing sekali, sehingga kotak kosong harus arsir. Periksa kedua aturan itu terpisah, jangan sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=0;titik=1|sisi=0;titik=2|sisi=0;titik=3|sisi=0;titik=3|sisi=0;titik=1|sisi=0;titik=2|sisi=0;titik=2|sisi=0;titik=3|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:sisi=0;isi=arsir;titik=1]",
+        "[gbr:sisi=0;titik=1]",
+        "[gbr:sisi=0;titik=2]",
+        "[gbr:sisi=0;titik=3]",
+        "[gbr:titik=1]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Yang diatur di sini banyaknya titik. Lihat baris ketiga: dua nilai sudah ada, sehingga nilai ketiga tinggal satu kemungkinan. Kolom ketiga memberi jawaban yang sama, dan itulah cara memeriksa ulang tanpa menghitung seluruh matriks."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=0;titik=2|sisi=0;titik=3|sisi=0;titik=4|sisi=0;titik=4|sisi=0;titik=2|sisi=0;titik=3|sisi=0;titik=3|sisi=0;titik=4|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:sisi=0;titik=4]",
+        "[gbr:titik=2]",
+        "[gbr:sisi=0;isi=arsir;titik=2]",
+        "[gbr:sisi=0;titik=2]",
+        "[gbr:sisi=0;titik=3]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Yang diatur di sini banyaknya titik. Lihat baris ketiga: dua nilai sudah ada, sehingga nilai ketiga tinggal satu kemungkinan. Kolom ketiga memberi jawaban yang sama, dan itulah cara memeriksa ulang tanpa menghitung seluruh matriks."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=0;titik=1|sisi=0;titik=3|sisi=0;titik=5|sisi=0;titik=5|sisi=0;titik=1|sisi=0;titik=3|sisi=0;titik=3|sisi=0;titik=5|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:sisi=0;isi=arsir;titik=1]",
+        "[gbr:sisi=0;titik=1]",
+        "[gbr:sisi=0;titik=3]",
+        "[gbr:sisi=0;titik=5]",
+        "[gbr:titik=1]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Yang diatur di sini banyaknya titik. Lihat baris ketiga: dua nilai sudah ada, sehingga nilai ketiga tinggal satu kemungkinan. Kolom ketiga memberi jawaban yang sama, dan itulah cara memeriksa ulang tanpa menghitung seluruh matriks."
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { baca, bacaBangun, jenisBentuk, pecah, type Bangun } from "@/lib/gambar";
+import { adaMatriks, baca, bacaBangun, bacaMatriks, jenisBentuk, pecah, type Bangun } from "@/lib/gambar";
 
 /** Satu bentuk: kisi persegi, sel terisi diwarnai tinta, sel kosong hanya bergaris. */
 export function Bentuk({ spec, ukuran = 64 }: { spec: string; ukuran?: number }) {
@@ -94,8 +94,30 @@ const Tanya = ({ ukuran }: { ukuran: number }) => (
   </span>
 );
 
-/** Isi satu penanda: satu bentuk, atau deret bentuk yang dipisah garis tegak. */
+/** Matriks tiga kali tiga, dengan satu sel bertanda tanya. */
+function Matriks({ spec, ukuran }: { spec: string; ukuran: number }) {
+  let sel;
+  try {
+    sel = bacaMatriks(spec);
+  } catch {
+    return null;
+  }
+  return (
+    // w-full memaksa matriks menempati barisnya sendiri di dalam pembungkus yang membungkus baris,
+    // sehingga kalimat sesudahnya turun ke bawah, bukan berdesakan di sampingnya
+    <span className="grid w-full grid-cols-[repeat(3,max-content)] gap-2" role="group" aria-label="Matriks tiga kali tiga">
+      {sel.map((a, i) => (
+        <span key={i} className="inline-flex">
+          {a === "?" ? <Tanya ukuran={ukuran} /> : <Bentuk spec={a} ukuran={ukuran} />}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Isi satu penanda: satu bentuk, deret bentuk, atau matriks. */
 function Deret({ spec, ukuran }: { spec: string; ukuran: number }) {
+  if (adaMatriks(spec)) return <Matriks spec={spec} ukuran={ukuran} />;
   const anggota = spec.split("|");
   if (anggota.length === 1) return <Bentuk spec={spec} ukuran={ukuran} />;
   return (

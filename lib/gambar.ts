@@ -137,3 +137,17 @@ export const samaBangun = (a: Bangun, b: Bangun) => tulisBangun(a) === tulisBang
 
 /** Bentuk kisi ditulis hanya dengan 0, 1, dan garis miring; selain itu dianggap bangun bergaris. */
 export const jenisBentuk = (spec: string) => (/^[01/]+$/.test(spec.trim()) ? "kisi" : "bangun");
+
+/** Penanda matriks tiga kali tiga: "m3:" diikuti sembilan sel yang dipisah garis tegak,
+    salah satunya "?" sebagai sel yang ditanyakan. Dipisahkan dari deret karena tata letaknya
+    berbeda dan aturannya berlaku per baris dan per kolom, bukan sepanjang satu garis. */
+export const AWALAN_MATRIKS = "m3:";
+
+export function bacaMatriks(spec: string): string[] {
+  const sel = spec.slice(AWALAN_MATRIKS.length).split("|");
+  if (sel.length !== 9) throw new Error(`matriks butuh sembilan sel, ada ${sel.length}`);
+  if (sel.filter((s) => s === "?").length !== 1) throw new Error("matriks harus punya tepat satu sel yang ditanyakan");
+  return sel;
+}
+
+export const adaMatriks = (spec: string) => spec.startsWith(AWALAN_MATRIKS);

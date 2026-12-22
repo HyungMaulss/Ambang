@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { asimetris, baca, bacaBangun, cermin, gabung, jenisBentuk, pecah, putar, sama, semuaPutaran, terisi, tulis, tulisBangun, type Bangun } from "./gambar.ts";
+import { adaMatriks, asimetris, baca, bacaBangun, bacaMatriks, cermin, gabung, jenisBentuk, pecah, putar, sama, semuaPutaran, terisi, tulis, tulisBangun, type Bangun } from "./gambar.ts";
 
 const L = "1000/1000/1100/0000";
 
@@ -82,7 +82,39 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
     return jawab === benar ? null : `putar ${d} seharusnya ${benar}, kunci ${jawab}`;
   }
   const ANGKA = ["sisi", "putar", "titik", "panah"] as const;
+  const SIFAT = ["sisi", "putar", "titik", "panah", "dalam", "isi"] as const;
+
+  const matriks = body.match(/\[gbr:(m3:[^\]]+)\]/);
+  if (matriks) {
+    const sel = bacaMatriks(matriks[1]);
+    const kosong = sel.indexOf("?");
+    const isiSel = sel.map((x) => (x === "?" ? bacaBangun(jawab) : bacaBangun(x)));
+    const baris = Math.floor(kosong / 3);
+    const kolom = kosong % 3;
+    const lainBaris = [0, 1, 2].filter((k) => k !== kolom).map((k) => isiSel[baris * 3 + k]);
+    const lainKolom = [0, 1, 2].filter((b) => b !== baris).map((b) => isiSel[b * 3 + kolom]);
+    const diketahui = isiSel.filter((_, i) => i !== kosong);
+    for (const k of SIFAT) {
+      const semua = [...new Set(diketahui.map((b) => b[k]))];
+      if (semua.length === 1) continue; // sifat yang sama di seluruh matriks tidak mengatur apa pun
+      // deret dua nilai sama berarti sifat itu tetap sepanjang baris atau kolomnya;
+      // dua nilai berbeda berarti nilai ketiga yang belum muncul di situ
+      const harap = (dua: Bangun[]) => {
+        if (dua[0][k] === dua[1][k]) return dua[0][k];
+        const sisa = semua.filter((v) => v !== dua[0][k] && v !== dua[1][k]);
+        return sisa.length === 1 ? sisa[0] : null;
+      };
+      const dariBaris = harap(lainBaris);
+      const dariKolom = harap(lainKolom);
+      if (dariBaris === null || dariKolom === null) return `sifat ${k} tidak menentukan isi kotak kosong`;
+      if (dariBaris !== dariKolom) return `sifat ${k}: baris meminta ${dariBaris}, kolom meminta ${dariKolom}`;
+      if (isiSel[kosong][k] !== dariBaris) return `sifat ${k} seharusnya ${dariBaris}, kunci ${isiSel[kosong][k]}`;
+    }
+    return null;
+  }
+
   const deret = body.match(/\[gbr:([^\]]*\|[^\]]*)\]/);
+  if (deret && adaMatriks(deret[1])) return null;
   if (deret && /\|\?$/.test(deret[1]) && jenisBentuk(deret[1].split("|")[0]) === "bangun") {
     const urut = deret[1].split("|").slice(0, -1).map(bacaBangun);
     const kunci = bacaBangun(jawab);
@@ -163,12 +195,16 @@ test("soal gambar: kunci cocok dengan hasil hitungan kisinya", async () => {
   const { readFileSync } = await import("node:fs");
   const bank = JSON.parse(readFileSync(new URL("../data/soal-tiu.json", import.meta.url), "utf8"));
   let diperiksa = 0;
+  let matriks = 0;
   for (const q of bank.questions as { body: string; options: string[]; scores: number[] }[]) {
     const pesan = periksaSoalGambar(q.body, q.options, q.scores.indexOf(5));
     assert.equal(pesan, null, `${pesan}\npada: ${q.body}`);
     if (/\[gbr:/.test(q.body)) diperiksa++;
+    if (/\[gbr:m3:/.test(q.body)) matriks++;
   }
   assert.ok(diperiksa > 40, `soal bergambar terlalu sedikit: ${diperiksa}`);
+  // tanpa hitungan ini, aturan matriks bisa saja tidak pernah dijalankan dan tesnya tetap hijau
+  assert.ok(matriks >= 10, `soal matriks terlalu sedikit: ${matriks}`);
 
   const { MODULES } = await import("./materi/index.ts");
   let contoh = 0;
