@@ -180,7 +180,7 @@ export default function UnggahPage() {
                     }
                   }}
                 >
-                  Simpan ke akun <Icon.Arrow />
+                  {busy ? <Spinner /> : null} {busy ? "Menyimpan..." : "Simpan ke akun"} <Icon.Arrow />
                 </button>
               </div>
             ) : (

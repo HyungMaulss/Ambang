@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { logEvent, supabase, useAccess, useUser } from "@/lib/supabase";
-import { Icon, Logo, Tip } from "./ui";
+import { Icon, Logo, Spinner, Tip } from "./ui";
 
 export function ThemeToggle({ size = 48 }: { size?: number }) {
   const { resolvedTheme, setTheme } = useTheme();
@@ -40,7 +40,17 @@ function AuthButton({ inline = false }: { inline?: boolean }) {
   const user = useUser();
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [keluar, setKeluar] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  // keluar memanggil jaringan lebih dulu (catat jejak, cabut sesi): tanpa penanda, tombolnya terasa mati
+  const onKeluar = async () => {
+    setKeluar(true);
+    try {
+      await signOut();
+    } finally {
+      setKeluar(false);
+    }
+  };
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     if (!open) return;
@@ -89,9 +99,10 @@ function AuthButton({ inline = false }: { inline?: boolean }) {
         <button
           type="button"
           className="btn btn-secondary text-danger"
-          onClick={signOut}
+          onClick={onKeluar}
+          disabled={keluar}
         >
-          Keluar
+          {keluar && <Spinner />} {keluar ? "Keluar..." : "Keluar"}
         </button>
       </div>
     );
@@ -128,10 +139,11 @@ function AuthButton({ inline = false }: { inline?: boolean }) {
           <button
             role="menuitem"
             type="button"
-            onClick={signOut}
-            className="flex w-full items-center rounded-xl px-3 py-2.5 text-left text-[15px] text-danger transition-colors hover:bg-bg"
+            onClick={onKeluar}
+            disabled={keluar}
+            className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-[15px] text-danger transition-colors hover:bg-bg disabled:opacity-60"
           >
-            Keluar
+            {keluar && <Spinner />} {keluar ? "Keluar..." : "Keluar"}
           </button>
         </div>
       )}

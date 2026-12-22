@@ -10,7 +10,7 @@ const SAVED = ["Riwayat tryout dan skor per tes", "Ringkasan latihan di halaman 
 /* Panel kiri (desktop): identitas Ambang dan apa yang tersimpan setelah masuk */
 function BrandPanel() {
   return (
-    <aside className="inverse relative hidden min-h-[600px] flex-col justify-between overflow-hidden p-10 lg:flex xl:p-12">
+    <aside className="inverse relative hidden min-h-[600px] flex-col justify-between overflow-hidden rounded-l-3xl p-10 lg:flex xl:p-12">
       <Logo tagline />
       <div className="relative z-10 flex flex-col gap-6">
         <p className="font-display text-[40px] leading-[1.05] tracking-[-0.03em] xl:text-[46px]">
@@ -64,7 +64,7 @@ export default function MasukPage() {
     <div className="mx-auto grid max-w-[1120px] px-5 py-8 md:px-10 md:py-14 lg:grid-cols-2">
       <BrandPanel />
 
-      <section className="anim-fade-up flex flex-col gap-7 border border-line bg-surface p-6 sm:p-8 lg:border-l-0 lg:p-12">
+      <section className="anim-fade-up flex flex-col gap-7 rounded-3xl border border-line bg-surface p-6 sm:p-8 lg:rounded-l-none lg:border-l-0 lg:p-12">
         <div>
           <p className="eyebrow">Akun</p>
           <h1 className="mt-3 font-display text-[34px] leading-[1.05] tracking-[-0.03em] md:text-[40px]">Masuk ke Ambang</h1>
@@ -72,7 +72,7 @@ export default function MasukPage() {
         </div>
 
         {state === "sent" ? (
-          <div className="anim-pop flex gap-3 border border-line bg-bg p-5" role="status">
+          <div className="anim-pop flex gap-3 rounded-2xl border border-line bg-bg p-5" role="status">
             <span className="mt-0.5 text-accent-ink">
               <Icon.Check />
             </span>
@@ -101,7 +101,7 @@ export default function MasukPage() {
                 else setState(mode === "sandi" ? "idle" : "sent");
               }}
             >
-              <div className="mb-2 flex border border-line bg-bg p-1" role="tablist" aria-label="Cara masuk">
+              <div className="mb-2 flex rounded-xl border border-line bg-bg p-1" role="tablist" aria-label="Cara masuk">
                 {(["sandi", "tautan"] as const).map((m) => (
                   <button
                     key={m}
@@ -109,7 +109,7 @@ export default function MasukPage() {
                     role="tab"
                     aria-selected={mode === m}
                     onClick={() => (setMode(m), setState("idle"))}
-                    className={`flex-1 px-3 py-2.5 text-[14px] font-medium transition-colors ${mode === m ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
+                    className={`flex-1 rounded-lg px-3 py-2.5 text-[14px] font-medium transition-colors ${mode === m ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
                   >
                     {m === "sandi" ? "Kata sandi" : "Tautan email"}
                   </button>

@@ -46,7 +46,16 @@ async function switchTo(uid: string | null) {
   // progres tamu di perangkat ini ikut dibawa saat masuk (biasanya orang yang sama)
   state = uid ? mergeProgress(storage.get<Progress>(keyFor(uid), {}), guest) : storage.get<Progress>(keyFor("tamu"), {});
   storage.set(keyFor(scope), state);
+  const hariTamu = storage.get<Record<string, number>>(daysKey("tamu"), {});
   days = storage.get(daysKey(scope), {});
+  if (uid) {
+    // Hari aktif tamu ikut pindah, lalu salinan tamunya dikosongkan. Tanpa ini progres dan rantai hari
+    // milik akun masih terlihat setelah keluar, seolah orang yang belum masuk sudah punya riwayat.
+    for (const [h, n] of Object.entries(hariTamu)) days[h] = (days[h] ?? 0) + n;
+    storage.set(daysKey(scope), days);
+    storage.set(keyFor("tamu"), {});
+    storage.set(daysKey("tamu"), {});
+  }
   ready = true;
   emit();
   if (!uid || !supabase) return;
