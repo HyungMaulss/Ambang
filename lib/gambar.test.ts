@@ -149,8 +149,10 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
     return null;
   }
 
-  // soal lama berbunyi mirip tetapi pilihannya kata, bukan bangun: hanya yang bergambar yang diperiksa
-  if (/tidak sekelompok|tidak memilikinya|menyimpang dari pola|tidak satu kelompok/.test(body) && opsi.every((o) => /^\[gbr:/.test(o))) {
+  // Ketidaksamaan dikenali dari bentuknya, bukan dari kalimatnya: bangunnya ada di pilihan dan
+  // tidak ada satu pun di badan soal. Mengandalkan kata-kata soal pernah membuat enam soal lolos
+  // tanpa diperiksa sama sekali, hanya karena kalimatnya ditulis dengan susunan lain.
+  if (!/\[gbr:/.test(body) && opsi.every((o) => /^\[gbr:/.test(o))) {
     const bangun = opsi.map((o) => bacaBangun(satu(o)));
     const sifat: Record<string, (b: Bangun) => string> = {
       "ganjil-genap sisi": (b) => String(b.sisi % 2),
@@ -196,15 +198,18 @@ test("soal gambar: kunci cocok dengan hasil hitungan kisinya", async () => {
   const bank = JSON.parse(readFileSync(new URL("../data/soal-tiu.json", import.meta.url), "utf8"));
   let diperiksa = 0;
   let matriks = 0;
+  let beda = 0;
   for (const q of bank.questions as { body: string; options: string[]; scores: number[] }[]) {
     const pesan = periksaSoalGambar(q.body, q.options, q.scores.indexOf(5));
     assert.equal(pesan, null, `${pesan}\npada: ${q.body}`);
     if (/\[gbr:/.test(q.body)) diperiksa++;
     if (/\[gbr:m3:/.test(q.body)) matriks++;
+    if (!/\[gbr:/.test(q.body) && q.options.every((o) => /^\[gbr:/.test(o))) beda++;
   }
   assert.ok(diperiksa > 40, `soal bergambar terlalu sedikit: ${diperiksa}`);
-  // tanpa hitungan ini, aturan matriks bisa saja tidak pernah dijalankan dan tesnya tetap hijau
+  // tanpa hitungan ini, satu aturan bisa saja tidak pernah dijalankan dan tesnya tetap hijau
   assert.ok(matriks >= 10, `soal matriks terlalu sedikit: ${matriks}`);
+  assert.ok(beda >= 10, `soal ketidaksamaan terlalu sedikit: ${beda}`);
 
   const { MODULES } = await import("./materi/index.ts");
   let contoh = 0;

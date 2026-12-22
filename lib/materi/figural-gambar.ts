@@ -41,6 +41,18 @@ export const BAGIAN_FIGURAL: Record<string, Bagian[]> = {
         "Periksa satu baris saja, biasanya baris paling atas: bila baris itu tidak genap menutup, pilihan tersebut gugur.",
       ],
     },
+    {
+      judul: "Deret yang berputar ke arah sebaliknya",
+      isi: [
+        "Tidak semua deret melangkah sembilan puluh derajat searah jarum jam. Ada yang melangkah dua ratus tujuh puluh derajat, dan itu sama saja dengan sembilan puluh derajat berlawanan arah jarum jam. Mata biasanya membaca deret semacam ini sebagai perputaran searah jarum jam yang kacau, lalu menyerah.",
+        "Obatnya satu: tentukan arah dari gambar pertama ke gambar kedua saja, jangan dari keseluruhan deret. Setelah arahnya pasti, teruskan satu langkah dari gambar terakhir yang terlihat, bukan menghitung ulang dari gambar pertama.",
+      ],
+      poin: [
+        "Dua ratus tujuh puluh derajat searah jarum jam sama dengan sembilan puluh derajat berlawanan arah.",
+        "Deret empat gambar yang melangkah dua ratus tujuh puluh derajat berakhir pada posisi sembilan puluh derajat dari gambar pertama.",
+        "Bila satu pilihan adalah gambar yang sudah tampak di deret, ia hampir selalu pengecoh.",
+      ],
+    },
   ],
   "TIU-FIG2": [
     {
@@ -65,6 +77,30 @@ export const BAGIAN_FIGURAL: Record<string, Bagian[]> = {
       poin: [
         "Pilihan yang berisi bentuk asli hampir selalu pengecoh untuk deret empat gambar yang berputar sembilan puluh derajat.",
         "Bila satu pilihan adalah bayangan cermin, ia dapat langsung dicoret pada deret yang hanya berputar.",
+      ],
+    },
+    {
+      judul: "Analogi bangun",
+      isi: [
+        "Soal analogi memberi sepasang bangun di kiri dan satu bangun di kanan, lalu meminta pasangannya. Kesalahan yang paling sering terjadi bukan salah hitung, melainkan terburu-buru melihat pilihan sebelum hubungan pasangan kirinya dirumuskan.",
+        "Rumuskan dulu hubungan itu dengan satu kalimat pendek, misalnya banyak sisinya bertambah dua, atau ditambahkan segi empat di dalamnya. Baru setelah kalimat itu ada, lihat pilihannya. Keempat pengecoh biasanya adalah perlakuan lain yang sama-sama masuk akal, dan semuanya terasa benar bila hubungannya belum dirumuskan.",
+      ],
+      poin: [
+        "Satu kalimat, satu perlakuan. Bila kalimat Anda memuat kata dan, berarti ada sifat yang sebenarnya tidak berubah.",
+        "Sifat yang tidak disebut dalam kalimat itu harus tetap pada jawabannya.",
+        "Perlakuan yang mengurangi sama lazimnya dengan yang menambah: jangan berasumsi arahnya selalu bertambah.",
+      ],
+    },
+    {
+      judul: "Mencari bangun yang menyimpang",
+      isi: [
+        "Soal ketidaksamaan menyodorkan lima bangun dan meminta satu yang tidak sekelompok. Yang membuat soal ini melelahkan adalah godaan membandingkan kelimanya sekaligus. Jangan. Periksa satu sifat pada satu waktu, dan hentikan pencarian begitu satu sifat memisahkan tepat satu bangun.",
+        "Urutannya hampir selalu sama karena itulah urutan yang paling cepat terbaca: isi lebih dahulu, baru jumlah sisi dan ganjil genapnya, baru apa yang ada di dalam bangun. Sifat yang berbeda-beda pada kelima bangun justru bukan jawabannya, karena ia tidak memisahkan satu pun.",
+      ],
+      poin: [
+        "Sifat yang nilainya berbeda pada kelima bangun tidak pernah menjadi pembedanya.",
+        "Pembuat soal sering membuat jumlah sisi berbeda-beda supaya perhatian tertuju ke sana, padahal pembedanya ada di dalam bangun.",
+        "Dua bangun luar yang kebetulan sama bukan petunjuk; yang dicari adalah sifat yang dimiliki empat bangun dan tidak dimiliki satu bangun.",
       ],
     },
   ],
@@ -99,6 +135,20 @@ export const CONTOH_FIGURAL: Record<string, Contoh[]> = {
       kunci: 0,
       bahas:
         "Dari gambar pertama ke kedua bentuknya berputar sembilan puluh derajat searah jarum jam, dan langkah itu berulang pada gambar ketiga. Gambar keempat berarti tiga langkah dari gambar pertama, yaitu dua ratus tujuh puluh derajat. Dua pilihan berisi gambar yang sudah muncul di deret, sehingga dapat langsung dicoret.",
+    },
+    {
+      soal: "Bayangan bentuk [gbr:0111/1100/1000/0000] pada cermin dengan sumbu datar adalah",
+      opsi: ["[gbr:0110/0011/0001/0001]", "[gbr:0000/1000/1100/0111]", "[gbr:0000/0001/0011/1110]", "[gbr:1110/0011/0001/0000]", "[gbr:1000/1000/1100/0110]"],
+      kunci: 1,
+      bahas:
+        "Sumbu datar membalik nomor baris: baris pertama bertukar dengan baris keempat, baris kedua dengan baris ketiga. Kolomnya tidak berubah sama sekali, jadi sel yang semula berada di kolom paling kiri harus tetap di kolom paling kiri. Pilihan yang menggeser sel ke kolom lain pasti hasil perputaran, bukan bayangan.",
+    },
+    {
+      soal: "Perhatikan deret berikut.\n\n[gbr:1111/1000/1000/0000|1000/1000/1000/1110|0000/0001/0001/1111|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      opsi: ["[gbr:0000/0001/0001/1111]", "[gbr:0111/0001/0001/0001]", "[gbr:1111/1000/1000/0000]", "[gbr:1111/0001/0001/0000]", "[gbr:0001/0001/0001/0111]"],
+      kunci: 1,
+      bahas:
+        "Bandingkan gambar pertama dengan gambar kedua saja. Sudut siku yang semula menghadap kiri atas berpindah ke kiri bawah, artinya langkahnya dua ratus tujuh puluh derajat searah jarum jam, sama saja dengan sembilan puluh derajat berlawanan arah. Teruskan satu langkah dari gambar ketiga, bukan menghitung ulang dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret.",
     },
   ],
   "TIU-FIG2": [
@@ -151,6 +201,28 @@ export const CONTOH_FIGURAL: Record<string, Contoh[]> = {
       kunci: 0,
       bahas:
         "Tiap langkah bentuknya berputar sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama, yaitu dua ratus tujuh puluh derajat. Tiga pilihan lain adalah gambar yang sudah muncul di deret, sehingga dapat langsung dicoret.",
+    },
+    {
+      soal:
+        "Perhatikan matriks berikut. Tiap baris dan tiap kolom memuat setiap pilihan tepat satu kali.\n\n[gbr:m3:sisi=0;dalam=3|sisi=0;dalam=4|sisi=0;dalam=6|sisi=0;dalam=4|sisi=0;dalam=6|sisi=0;dalam=3|sisi=0;dalam=6|sisi=0;dalam=3|?]\n\nBangun yang tepat untuk mengisi kotak kosong adalah",
+      opsi: ["[gbr:sisi=0;dalam=3]", "[gbr:sisi=0;dalam=4]", "[gbr:sisi=0;dalam=6]", "[gbr:dalam=4]", "[gbr:sisi=0;isi=arsir;dalam=4]"],
+      kunci: 1,
+      bahas:
+        "Bangun luarnya lingkaran di kesembilan kotak, jadi ia tidak mengatur apa pun. Yang berputar adalah bangun di dalamnya. Baris ketiga sudah memuat segi enam dan segitiga, sehingga yang belum muncul tinggal segi empat. Kolom ketiga memberi jawaban yang sama. Dua pilihan terakhir bagian dalamnya benar tetapi bangun luar atau isinya ikut berubah, dan itulah pengecoh yang paling sering terambil.",
+    },
+    {
+      soal: "Perhatikan deret berikut.\n\n[gbr:sisi=4|sisi=4;putar=18|sisi=4;putar=36|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      opsi: ["[gbr:sisi=4;putar=36]", "[gbr:sisi=4;putar=72]", "[gbr:sisi=4;putar=54]", "[gbr:sisi=4;putar=18]", "[gbr:isi=penuh;putar=54]"],
+      kunci: 2,
+      bahas:
+        "Bangunnya tetap segi empat dan isinya tetap polos; yang berubah hanya kemiringannya, delapan belas derajat tiap langkah. Gambar keempat berarti tiga langkah dari gambar pertama, yaitu lima puluh empat derajat. Satu pilihan kemiringannya benar tetapi isinya berubah menjadi penuh, dan satu pilihan melompat ke tujuh puluh dua derajat, yaitu satu langkah terlalu jauh.",
+    },
+    {
+      soal: "Dari kelima bangun di bawah ini, empat di antaranya berbagi satu ciri. Bangun yang tidak berbagi ciri itu adalah",
+      opsi: ["[gbr:sisi=3;titik=2]", "[gbr:titik=2]", "[gbr:sisi=7]", "[gbr:sisi=5;titik=2]", "[gbr:sisi=6;titik=2]"],
+      kunci: 2,
+      bahas:
+        "Jumlah sisinya tiga, empat, tujuh, lima, dan enam: berbeda-beda, jadi sifat itu tidak memisahkan satu bangun pun dan bukan jawabannya. Pindah ke isi bangunnya. Empat bangun memuat dua titik, satu bangun kosong. Berhenti di situ, jangan teruskan memeriksa sifat lain.",
     },
   ],
 };
