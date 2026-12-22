@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Question } from "@/lib/bank";
 import { AiPanel, ExplainButton, ReportButton } from "./explain";
+import { Isi } from "./gambar";
 
 export type ReviewItem = { q: Question; picked?: string; scores: Record<string, number>; explanation: string };
 type Status = "benar" | "salah" | "kosong";
@@ -130,7 +131,9 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
                 <span className={`rounded-md border px-2.5 py-1 text-[13px] font-semibold ${badge.cls}`}>{badge.text}</span>
               </div>
 
-              <p className="text-[17px] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line">{q.body}</p>
+              <p className="text-[17px] leading-[1.55] font-medium [text-wrap:pretty]">
+                <Isi teks={q.body} ukuran={64} />
+              </p>
 
               <ul className="flex flex-col gap-1.5">
                 {q.options.map((o) => {

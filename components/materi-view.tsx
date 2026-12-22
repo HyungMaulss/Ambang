@@ -26,6 +26,7 @@ import { supabase, useUser } from "@/lib/supabase";
 import { useTextScale } from "@/lib/text-scale";
 import { LoadingOverlay } from "./loading";
 import { Mascot } from "./mascot";
+import { Isi } from "./gambar";
 import { MateriArt } from "./materi-art";
 import { ProgressBar, StatusIcon, statusText } from "./materi-ui";
 import { PracticeSession } from "./practice";
@@ -698,8 +699,8 @@ function ContohSoal({ c, n }: { c: Contoh; n: number }) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 md:p-5">
       <p className="text-[13px] font-medium text-muted">Contoh {n}</p>
-      <p className="text-[17px] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line">
-        {c.soal}
+      <p className="text-[17px] leading-[1.55] font-medium [text-wrap:pretty]">
+        <Isi teks={c.soal} ukuran={64} />
       </p>
       <div
         className="flex flex-col gap-1.5"
@@ -727,7 +728,9 @@ function ContohSoal({ c, n }: { c: Contoh; n: number }) {
               <span className="w-5 shrink-0 font-display font-semibold">
                 {"ABCDE"[i]}
               </span>
-              <span className="flex-1">{o}</span>
+              <span className="flex-1">
+                <Isi teks={o} ukuran={52} />
+              </span>
               {done && c.bobot && (
                 <span className="shrink-0 text-[13px] font-semibold tabular-nums">
                   +{c.bobot[i]}
@@ -749,7 +752,9 @@ function ContohSoal({ c, n }: { c: Contoh; n: number }) {
                 ? "Benar."
                 : `Belum tepat. Jawaban: ${"ABCDE"[c.kunci ?? 0]}.`}
           </p>
-          <p className="text-[15px] leading-[1.6]">{c.bahas}</p>
+          <p className="text-[15px] leading-[1.6]">
+            <Isi teks={c.bahas} ukuran={52} />
+          </p>
           <button
             type="button"
             className="link self-start text-[13px] text-muted hover:text-fg"

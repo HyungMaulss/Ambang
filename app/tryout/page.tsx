@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CountUp } from "@/components/count-up";
 import { AiPanel, ExplainButton, ReportButton } from "@/components/explain";
+import { Isi } from "@/components/gambar";
 import { ThemeToggle } from "@/components/header";
 import { reviewState } from "@/components/practice";
 import { LoadingOverlay } from "@/components/loading";
@@ -385,8 +386,8 @@ export default function TryoutPage() {
           {/* Huruf baca (bukan huruf judul yang rapat) agar soal panjang nyaman dibaca selama 100 menit */}
           {/* Satu pembungkus berkunci: soal dan pilihannya masuk bersama saat berpindah nomor */}
           <div key={q.id} className="q-in flex flex-col gap-5 md:gap-7">
-            <h1 className="max-w-[720px] text-[calc(1.25rem*var(--qs,1))] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line md:text-[calc(1.5rem*var(--qs,1))]">
-              {q.body}
+            <h1 className="max-w-[720px] text-[calc(1.25rem*var(--qs,1))] leading-[1.55] font-medium [text-wrap:pretty] md:text-[calc(1.5rem*var(--qs,1))]">
+              <Isi teks={q.body} ukuran={72} />
             </h1>
             <div className="flex max-w-[720px] flex-col gap-2 md:gap-2.5" role="group" aria-label="Pilihan jawaban">
               {q.options.map((o) => (

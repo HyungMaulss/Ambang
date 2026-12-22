@@ -1,6 +1,7 @@
 import * as Tooltip from "@radix-ui/react-tooltip";
 import type { ReactNode, SVGProps } from "react";
 import { SCALES } from "@/lib/text-scale";
+import { Isi } from "./gambar";
 
 /* Sistem logo v1: tiga batang (TWK, TIU, TKP) melewati garis ambang batas. Proporsi diukur dari lembar logo. */
 export function LogoMark({ size = 28, className = "" }: { size?: number; className?: string }) {
@@ -209,7 +210,9 @@ export function OptionButton({
         {label}
       </span>
       {/* --qs = skala teks pilihan peserta (A− / A+ di tryout); default 1 */}
-      <span className="flex-1 text-[calc(1.0625rem*var(--qs,1))] leading-[1.5]">{body}</span>
+      <span className="flex-1 text-[calc(1.0625rem*var(--qs,1))] leading-[1.5]">
+        <Isi teks={body} ukuran={56} />
+      </span>
       {state === "selected" && (
         <span className="shrink-0 text-select-ring [&_svg]:size-5" aria-hidden>
           <Icon.Check />

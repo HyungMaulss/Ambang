@@ -12242,6 +12242,1140 @@
         0
       ],
       "explanation": "Hubungannya bahan dasar dan hasil olahannya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0001/0001/1111/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:1000/1000/1111/0000]",
+        "[gbr:0100/0100/0100/0111]",
+        "[gbr:0000/1111/1000/1000]",
+        "[gbr:1110/0010/0010/0010]",
+        "[gbr:0000/1111/0001/0001]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak menukar kiri dengan kanan, sedangkan atas dan bawah tidak berubah. Pilihan lain adalah hasil perputaran, yang mempertahankan arah putar bentuknya, atau bayangan pada sumbu datar."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0001/0001/1111/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0000/1111/0001/0001]",
+        "[gbr:0100/0100/0100/0111]",
+        "[gbr:0000/1111/1000/1000]",
+        "[gbr:1110/0010/0010/0010]",
+        "[gbr:1000/1000/1111/0000]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar menukar atas dengan bawah, sedangkan kiri dan kanan tidak berubah. Perhatikan sel yang menjorok: setelah dicerminkan ia pindah ke baris pasangannya, bukan ke kolom lain."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0010/1110/0010/0010] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0000/1111/0100/0100]",
+        "[gbr:0010/0010/1110/0010]",
+        "[gbr:0100/0111/0100/0100]",
+        "[gbr:0010/0010/1111/0000]",
+        "[gbr:0100/0100/0111/0100]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak menukar kiri dengan kanan, sedangkan atas dan bawah tidak berubah. Pilihan lain adalah hasil perputaran, yang mempertahankan arah putar bentuknya, atau bayangan pada sumbu datar."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0010/1110/0010/0010] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0010/0010/1111/0000]",
+        "[gbr:0100/0100/0111/0100]",
+        "[gbr:0000/1111/0100/0100]",
+        "[gbr:0100/0111/0100/0100]",
+        "[gbr:0010/0010/1110/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Sumbu datar menukar atas dengan bawah, sedangkan kiri dan kanan tidak berubah. Perhatikan sel yang menjorok: setelah dicerminkan ia pindah ke baris pasangannya, bukan ke kolom lain."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0100/0100/1100/0100] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0010/0010/0011/0010]",
+        "[gbr:0100/1111/0000/0000]",
+        "[gbr:0010/0011/0010/0010]",
+        "[gbr:0000/0000/1111/0010]",
+        "[gbr:0100/1100/0100/0100]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak menukar kiri dengan kanan, sedangkan atas dan bawah tidak berubah. Pilihan lain adalah hasil perputaran, yang mempertahankan arah putar bentuknya, atau bayangan pada sumbu datar."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0100/0100/1100/0100] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0000/0000/1111/0010]",
+        "[gbr:0010/0010/0011/0010]",
+        "[gbr:0100/1100/0100/0100]",
+        "[gbr:0100/1111/0000/0000]",
+        "[gbr:0010/0011/0010/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar menukar atas dengan bawah, sedangkan kiri dan kanan tidak berubah. Perhatikan sel yang menjorok: setelah dicerminkan ia pindah ke baris pasangannya, bukan ke kolom lain."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0100/1100/1000/1100] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:1110/1011/0000/0000]",
+        "[gbr:0011/0001/0011/0010]",
+        "[gbr:0000/0000/1101/0111]",
+        "[gbr:1100/1000/1100/0100]",
+        "[gbr:0010/0011/0001/0011]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Sumbu tegak menukar kiri dengan kanan, sedangkan atas dan bawah tidak berubah. Pilihan lain adalah hasil perputaran, yang mempertahankan arah putar bentuknya, atau bayangan pada sumbu datar."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0100/1100/1000/1100] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:1100/1000/1100/0100]",
+        "[gbr:1110/1011/0000/0000]",
+        "[gbr:0011/0001/0011/0010]",
+        "[gbr:0000/0000/1101/0111]",
+        "[gbr:0010/0011/0001/0011]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar menukar atas dengan bawah, sedangkan kiri dan kanan tidak berubah. Perhatikan sel yang menjorok: setelah dicerminkan ia pindah ke baris pasangannya, bukan ke kolom lain."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0111/1100/0100/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0000/0100/1100/0111]",
+        "[gbr:1110/0011/0010/0000]",
+        "[gbr:0010/0111/0001/0001]",
+        "[gbr:0000/0010/0011/1110]",
+        "[gbr:1000/1000/1110/0100]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak menukar kiri dengan kanan, sedangkan atas dan bawah tidak berubah. Pilihan lain adalah hasil perputaran, yang mempertahankan arah putar bentuknya, atau bayangan pada sumbu datar."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0111/1100/0100/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0000/0010/0011/1110]",
+        "[gbr:1000/1000/1110/0100]",
+        "[gbr:1110/0011/0010/0000]",
+        "[gbr:0000/0100/1100/0111]",
+        "[gbr:0010/0111/0001/0001]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Sumbu datar menukar atas dengan bawah, sedangkan kiri dan kanan tidak berubah. Perhatikan sel yang menjorok: setelah dicerminkan ia pindah ke baris pasangannya, bukan ke kolom lain."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1000/1100/0111/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0001/0011/1110/0000]",
+        "[gbr:0011/0110/0100/0100]",
+        "[gbr:0000/1110/0011/0001]",
+        "[gbr:0010/0010/0110/1100]",
+        "[gbr:0000/0111/1100/1000]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak menukar kiri dengan kanan, sedangkan atas dan bawah tidak berubah. Pilihan lain adalah hasil perputaran, yang mempertahankan arah putar bentuknya, atau bayangan pada sumbu datar."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1000/1100/0111/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0001/0011/1110/0000]",
+        "[gbr:0000/0111/1100/1000]",
+        "[gbr:0011/0110/0100/0100]",
+        "[gbr:0000/1110/0011/0001]",
+        "[gbr:0010/0010/0110/1100]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar menukar atas dengan bawah, sedangkan kiri dan kanan tidak berubah. Perhatikan sel yang menjorok: setelah dicerminkan ia pindah ke baris pasangannya, bukan ke kolom lain."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1100/0100/0111/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0000/1110/0010/0011]",
+        "[gbr:0010/0010/1110/1000]",
+        "[gbr:0000/0111/0100/1100]",
+        "[gbr:0011/0010/1110/0000]",
+        "[gbr:0001/0111/0100/0100]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Sumbu tegak menukar kiri dengan kanan, sedangkan atas dan bawah tidak berubah. Pilihan lain adalah hasil perputaran, yang mempertahankan arah putar bentuknya, atau bayangan pada sumbu datar."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1100/0100/0111/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0001/0111/0100/0100]",
+        "[gbr:0000/1110/0010/0011]",
+        "[gbr:0010/0010/1110/1000]",
+        "[gbr:0011/0010/1110/0000]",
+        "[gbr:0000/0111/0100/1100]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Sumbu datar menukar atas dengan bawah, sedangkan kiri dan kanan tidak berubah. Perhatikan sel yang menjorok: setelah dicerminkan ia pindah ke baris pasangannya, bukan ke kolom lain."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1110/0011/0000/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0111/1100/0000/0000]",
+        "[gbr:0001/0001/0011/0010]",
+        "[gbr:0000/0000/1100/0111]",
+        "[gbr:0100/1100/1000/1000]",
+        "[gbr:0000/0000/0011/1110]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak menukar kiri dengan kanan, sedangkan atas dan bawah tidak berubah. Pilihan lain adalah hasil perputaran, yang mempertahankan arah putar bentuknya, atau bayangan pada sumbu datar."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1110/0011/0000/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0100/1100/1000/1000]",
+        "[gbr:0111/1100/0000/0000]",
+        "[gbr:0000/0000/0011/1110]",
+        "[gbr:0001/0001/0011/0010]",
+        "[gbr:0000/0000/1100/0111]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar menukar atas dengan bawah, sedangkan kiri dan kanan tidak berubah. Perhatikan sel yang menjorok: setelah dicerminkan ia pindah ke baris pasangannya, bukan ke kolom lain."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:0001/0001/1111/0000] diputar sembilan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/1111/1000/1000]",
+        "[gbr:1110/0010/0010/0010]",
+        "[gbr:1000/1000/1111/0000]",
+        "[gbr:0000/1111/0001/0001]",
+        "[gbr:0100/0100/0100/0111]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Putar sembilan puluh derajat searah jarum jam memindahkan sisi atas ke kanan. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Bentuk [gbr:0001/0001/1111/0000] diputar seratus delapan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/1111/1000/1000]",
+        "[gbr:0100/0100/0100/0111]",
+        "[gbr:1110/0010/0010/0010]",
+        "[gbr:1000/1000/1111/0000]",
+        "[gbr:0000/1111/0001/0001]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Putar seratus delapan puluh derajat menukar atas dengan bawah dan kiri dengan kanan sekaligus. Satu pilihan adalah bayangan cermin, yang terlihat mirip tetapi arah putarnya berlawanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:0001/0001/1111/0000] diputar dua ratus tujuh puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:1000/1000/1111/0000]",
+        "[gbr:0000/1111/0001/0001]",
+        "[gbr:1110/0010/0010/0010]",
+        "[gbr:0100/0100/0100/0111]",
+        "[gbr:0000/1111/1000/1000]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Putar dua ratus tujuh puluh derajat searah jarum jam memindahkan sisi atas ke kiri. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:0010/1110/0010/0010] diputar sembilan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0100/0100/0111/0100]",
+        "[gbr:0000/1111/0100/0100]",
+        "[gbr:0100/0111/0100/0100]",
+        "[gbr:0010/0010/1110/0010]",
+        "[gbr:0010/0010/1111/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Putar sembilan puluh derajat searah jarum jam memindahkan sisi atas ke kanan. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Bentuk [gbr:0010/1110/0010/0010] diputar seratus delapan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0100/0100/0111/0100]",
+        "[gbr:0010/0010/1111/0000]",
+        "[gbr:0000/1111/0100/0100]",
+        "[gbr:0100/0111/0100/0100]",
+        "[gbr:0010/0010/1110/0010]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Putar seratus delapan puluh derajat menukar atas dengan bawah dan kiri dengan kanan sekaligus. Satu pilihan adalah bayangan cermin, yang terlihat mirip tetapi arah putarnya berlawanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:0010/1110/0010/0010] diputar dua ratus tujuh puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0010/0010/1110/0010]",
+        "[gbr:0000/1111/0100/0100]",
+        "[gbr:0010/0010/1111/0000]",
+        "[gbr:0100/0100/0111/0100]",
+        "[gbr:0100/0111/0100/0100]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Putar dua ratus tujuh puluh derajat searah jarum jam memindahkan sisi atas ke kiri. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:0100/0100/1100/0100] diputar sembilan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/0000/1111/0010]",
+        "[gbr:0010/0010/0011/0010]",
+        "[gbr:0100/1100/0100/0100]",
+        "[gbr:0100/1111/0000/0000]",
+        "[gbr:0010/0011/0010/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Putar sembilan puluh derajat searah jarum jam memindahkan sisi atas ke kanan. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Bentuk [gbr:0100/0100/1100/0100] diputar seratus delapan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0010/0011/0010/0010]",
+        "[gbr:0100/1111/0000/0000]",
+        "[gbr:0000/0000/1111/0010]",
+        "[gbr:0010/0010/0011/0010]",
+        "[gbr:0100/1100/0100/0100]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Putar seratus delapan puluh derajat menukar atas dengan bawah dan kiri dengan kanan sekaligus. Satu pilihan adalah bayangan cermin, yang terlihat mirip tetapi arah putarnya berlawanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:0100/0100/1100/0100] diputar dua ratus tujuh puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0100/1100/0100/0100]",
+        "[gbr:0000/0000/1111/0010]",
+        "[gbr:0100/1111/0000/0000]",
+        "[gbr:0010/0011/0010/0010]",
+        "[gbr:0010/0010/0011/0010]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Putar dua ratus tujuh puluh derajat searah jarum jam memindahkan sisi atas ke kiri. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:0100/1100/1000/1100] diputar sembilan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/0000/1101/0111]",
+        "[gbr:0010/0011/0001/0011]",
+        "[gbr:1100/1000/1100/0100]",
+        "[gbr:1110/1011/0000/0000]",
+        "[gbr:0011/0001/0011/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Putar sembilan puluh derajat searah jarum jam memindahkan sisi atas ke kanan. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Bentuk [gbr:0100/1100/1000/1100] diputar seratus delapan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:1110/1011/0000/0000]",
+        "[gbr:0000/0000/1101/0111]",
+        "[gbr:0010/0011/0001/0011]",
+        "[gbr:1100/1000/1100/0100]",
+        "[gbr:0011/0001/0011/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Putar seratus delapan puluh derajat menukar atas dengan bawah dan kiri dengan kanan sekaligus. Satu pilihan adalah bayangan cermin, yang terlihat mirip tetapi arah putarnya berlawanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:0100/1100/1000/1100] diputar dua ratus tujuh puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/0000/1101/0111]",
+        "[gbr:1110/1011/0000/0000]",
+        "[gbr:0011/0001/0011/0010]",
+        "[gbr:0010/0011/0001/0011]",
+        "[gbr:1100/1000/1100/0100]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Putar dua ratus tujuh puluh derajat searah jarum jam memindahkan sisi atas ke kiri. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:0111/1100/0100/0000] diputar sembilan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:1110/0011/0010/0000]",
+        "[gbr:0000/0100/1100/0111]",
+        "[gbr:0010/0111/0001/0001]",
+        "[gbr:0000/0010/0011/1110]",
+        "[gbr:1000/1000/1110/0100]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Putar sembilan puluh derajat searah jarum jam memindahkan sisi atas ke kanan. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Bentuk [gbr:0111/1100/0100/0000] diputar seratus delapan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0010/0111/0001/0001]",
+        "[gbr:1000/1000/1110/0100]",
+        "[gbr:1110/0011/0010/0000]",
+        "[gbr:0000/0100/1100/0111]",
+        "[gbr:0000/0010/0011/1110]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Putar seratus delapan puluh derajat menukar atas dengan bawah dan kiri dengan kanan sekaligus. Satu pilihan adalah bayangan cermin, yang terlihat mirip tetapi arah putarnya berlawanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:0111/1100/0100/0000] diputar dua ratus tujuh puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:1000/1000/1110/0100]",
+        "[gbr:0010/0111/0001/0001]",
+        "[gbr:0000/0010/0011/1110]",
+        "[gbr:1110/0011/0010/0000]",
+        "[gbr:0000/0100/1100/0111]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Putar dua ratus tujuh puluh derajat searah jarum jam memindahkan sisi atas ke kiri. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:1000/1100/0111/0000] diputar sembilan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0001/0011/1110/0000]",
+        "[gbr:0000/0111/1100/1000]",
+        "[gbr:0011/0110/0100/0100]",
+        "[gbr:0000/1110/0011/0001]",
+        "[gbr:0010/0010/0110/1100]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Putar sembilan puluh derajat searah jarum jam memindahkan sisi atas ke kanan. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Bentuk [gbr:1000/1100/0111/0000] diputar seratus delapan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0010/0010/0110/1100]",
+        "[gbr:0001/0011/1110/0000]",
+        "[gbr:0000/0111/1100/1000]",
+        "[gbr:0000/1110/0011/0001]",
+        "[gbr:0011/0110/0100/0100]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Putar seratus delapan puluh derajat menukar atas dengan bawah dan kiri dengan kanan sekaligus. Satu pilihan adalah bayangan cermin, yang terlihat mirip tetapi arah putarnya berlawanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:1000/1100/0111/0000] diputar dua ratus tujuh puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0010/0010/0110/1100]",
+        "[gbr:0011/0110/0100/0100]",
+        "[gbr:0000/1110/0011/0001]",
+        "[gbr:0001/0011/1110/0000]",
+        "[gbr:0000/0111/1100/1000]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Putar dua ratus tujuh puluh derajat searah jarum jam memindahkan sisi atas ke kiri. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:1100/0100/0111/0000] diputar sembilan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/0111/0100/1100]",
+        "[gbr:0001/0111/0100/0100]",
+        "[gbr:0000/1110/0010/0011]",
+        "[gbr:0010/0010/1110/1000]",
+        "[gbr:0011/0010/1110/0000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Putar sembilan puluh derajat searah jarum jam memindahkan sisi atas ke kanan. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Bentuk [gbr:1100/0100/0111/0000] diputar seratus delapan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0010/0010/1110/1000]",
+        "[gbr:0011/0010/1110/0000]",
+        "[gbr:0000/0111/0100/1100]",
+        "[gbr:0000/1110/0010/0011]",
+        "[gbr:0001/0111/0100/0100]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Putar seratus delapan puluh derajat menukar atas dengan bawah dan kiri dengan kanan sekaligus. Satu pilihan adalah bayangan cermin, yang terlihat mirip tetapi arah putarnya berlawanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:1100/0100/0111/0000] diputar dua ratus tujuh puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0010/0010/1110/1000]",
+        "[gbr:0001/0111/0100/0100]",
+        "[gbr:0000/1110/0010/0011]",
+        "[gbr:0011/0010/1110/0000]",
+        "[gbr:0000/0111/0100/1100]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Putar dua ratus tujuh puluh derajat searah jarum jam memindahkan sisi atas ke kiri. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:1110/0011/0000/0000] diputar sembilan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/0000/0011/1110]",
+        "[gbr:0001/0001/0011/0010]",
+        "[gbr:0000/0000/1100/0111]",
+        "[gbr:0100/1100/1000/1000]",
+        "[gbr:0111/1100/0000/0000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Putar sembilan puluh derajat searah jarum jam memindahkan sisi atas ke kanan. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 1,
+      "body": "Bentuk [gbr:1110/0011/0000/0000] diputar seratus delapan puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0100/1100/1000/1000]",
+        "[gbr:0111/1100/0000/0000]",
+        "[gbr:0000/0000/0011/1110]",
+        "[gbr:0000/0000/1100/0111]",
+        "[gbr:0001/0001/0011/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Putar seratus delapan puluh derajat menukar atas dengan bawah dan kiri dengan kanan sekaligus. Satu pilihan adalah bayangan cermin, yang terlihat mirip tetapi arah putarnya berlawanan."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bentuk [gbr:1110/0011/0000/0000] diputar dua ratus tujuh puluh derajat searah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0001/0001/0011/0010]",
+        "[gbr:0000/0000/1100/0111]",
+        "[gbr:0111/1100/0000/0000]",
+        "[gbr:0000/0000/0011/1110]",
+        "[gbr:0100/1100/1000/1000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Putar dua ratus tujuh puluh derajat searah jarum jam memindahkan sisi atas ke kiri. Telusuri satu sel penanda saja, jangan seluruh bentuk sekaligus."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0001/0001/1111/0000|0100/0100/0100/0111|0000/1111/1000/1000|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:1110/0010/0010/0010]",
+        "[gbr:0001/0001/1111/0000]",
+        "[gbr:0100/0100/0100/0111]",
+        "[gbr:1000/1000/1111/0000]",
+        "[gbr:0010/0010/0010/1110]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dari gambar pertama ke kedua, bentuknya berputar sembilan puluh derajat searah jarum jam, dan langkah itu berulang. Gambar keempat berarti tiga langkah dari gambar pertama, yaitu dua ratus tujuh puluh derajat."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0010/1110/0010/0010|0010/0010/1111/0000|0100/0100/0111/0100|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0100/0111/0100/0100]",
+        "[gbr:0100/0100/1111/0000]",
+        "[gbr:0000/1111/0100/0100]",
+        "[gbr:0010/1110/0010/0010]",
+        "[gbr:0010/0010/1111/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Dari gambar pertama ke kedua, bentuknya berputar sembilan puluh derajat searah jarum jam, dan langkah itu berulang. Gambar keempat berarti tiga langkah dari gambar pertama, yaitu dua ratus tujuh puluh derajat."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0100/0100/1100/0100|0100/1111/0000/0000|0010/0011/0010/0010|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0100/0100/1100/0100]",
+        "[gbr:0100/1111/0000/0000]",
+        "[gbr:0010/0010/0011/0010]",
+        "[gbr:0010/1111/0000/0000]",
+        "[gbr:0000/0000/1111/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Dari gambar pertama ke kedua, bentuknya berputar sembilan puluh derajat searah jarum jam, dan langkah itu berulang. Gambar keempat berarti tiga langkah dari gambar pertama, yaitu dua ratus tujuh puluh derajat."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0100/1100/1000/1100|1110/1011/0000/0000|0011/0001/0011/0010|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0000/0000/1101/0111]",
+        "[gbr:0100/1100/1000/1100]",
+        "[gbr:1110/1011/0000/0000]",
+        "[gbr:0010/0011/0001/0011]",
+        "[gbr:0111/1101/0000/0000]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dari gambar pertama ke kedua, bentuknya berputar sembilan puluh derajat searah jarum jam, dan langkah itu berulang. Gambar keempat berarti tiga langkah dari gambar pertama, yaitu dua ratus tujuh puluh derajat."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0111/1100/0100/0000|0010/0111/0001/0001|0000/0010/0011/1110|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:1110/0011/0010/0000]",
+        "[gbr:0100/1110/1000/1000]",
+        "[gbr:1000/1000/1110/0100]",
+        "[gbr:0111/1100/0100/0000]",
+        "[gbr:0010/0111/0001/0001]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Dari gambar pertama ke kedua, bentuknya berputar sembilan puluh derajat searah jarum jam, dan langkah itu berulang. Gambar keempat berarti tiga langkah dari gambar pertama, yaitu dua ratus tujuh puluh derajat."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:1000/1100/0111/0000|0011/0110/0100/0100|0000/1110/0011/0001|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0011/0110/0100/0100]",
+        "[gbr:0001/0011/1110/0000]",
+        "[gbr:1100/0110/0010/0010]",
+        "[gbr:0010/0010/0110/1100]",
+        "[gbr:1000/1100/0111/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Dari gambar pertama ke kedua, bentuknya berputar sembilan puluh derajat searah jarum jam, dan langkah itu berulang. Gambar keempat berarti tiga langkah dari gambar pertama, yaitu dua ratus tujuh puluh derajat."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:1100/0100/0111/0000|0001/0111/0100/0100|0000/1110/0010/0011|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0010/0010/1110/1000]",
+        "[gbr:1100/0100/0111/0000]",
+        "[gbr:0001/0111/0100/0100]",
+        "[gbr:0011/0010/1110/0000]",
+        "[gbr:1000/1110/0010/0010]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dari gambar pertama ke kedua, bentuknya berputar sembilan puluh derajat searah jarum jam, dan langkah itu berulang. Gambar keempat berarti tiga langkah dari gambar pertama, yaitu dua ratus tujuh puluh derajat."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:1110/0011/0000/0000|0001/0001/0011/0010|0000/0000/1100/0111|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:1000/1000/1100/0100]",
+        "[gbr:0100/1100/1000/1000]",
+        "[gbr:1110/0011/0000/0000]",
+        "[gbr:0001/0001/0011/0010]",
+        "[gbr:0111/1100/0000/0000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Dari gambar pertama ke kedua, bentuknya berputar sembilan puluh derajat searah jarum jam, dan langkah itu berulang. Gambar keempat berarti tiga langkah dari gambar pertama, yaitu dua ratus tujuh puluh derajat."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Potongan [gbr:0000/0001/1011/1111] akan disambung dengan satu potongan lain sehingga menjadi persegi penuh [gbr:1111/1111/1111/1111] tanpa ada bagian yang bertumpuk. Potongan pasangannya adalah",
+      "options": [
+        "[gbr:0000/0010/0111/1111]",
+        "[gbr:1000/1100/1110/1100]",
+        "[gbr:1111/0111/0010/0000]",
+        "[gbr:1111/1110/0100/0000]",
+        "[gbr:0011/0111/0011/0001]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Pasangannya adalah kebalikan potongan pertama: setiap sel yang kosong di potongan pertama harus terisi, dan sebaliknya. Pilihan lain adalah pasangan yang diputar atau dicerminkan, sehingga ada sel yang bertabrakan atau tersisa kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Potongan [gbr:0000/0111/0111/0011] akan disambung dengan satu potongan lain sehingga menjadi persegi penuh [gbr:1111/1111/1111/1111] tanpa ada bagian yang bertumpuk. Potongan pasangannya adalah",
+      "options": [
+        "[gbr:1111/1000/1000/1100]",
+        "[gbr:1111/1001/0001/0001]",
+        "[gbr:0011/0001/0001/1111]",
+        "[gbr:1000/1000/1001/1111]",
+        "[gbr:1111/0001/0001/0011]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasangannya adalah kebalikan potongan pertama: setiap sel yang kosong di potongan pertama harus terisi, dan sebaliknya. Pilihan lain adalah pasangan yang diputar atau dicerminkan, sehingga ada sel yang bertabrakan atau tersisa kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Potongan [gbr:0011/0001/0001/1111] akan disambung dengan satu potongan lain sehingga menjadi persegi penuh [gbr:1111/1111/1111/1111] tanpa ada bagian yang bertumpuk. Potongan pasangannya adalah",
+      "options": [
+        "[gbr:0011/0111/0111/0000]",
+        "[gbr:1100/1110/1110/0000]",
+        "[gbr:0111/0111/0110/0000]",
+        "[gbr:0000/0111/0111/0011]",
+        "[gbr:0000/0110/1110/1110]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasangannya adalah kebalikan potongan pertama: setiap sel yang kosong di potongan pertama harus terisi, dan sebaliknya. Pilihan lain adalah pasangan yang diputar atau dicerminkan, sehingga ada sel yang bertabrakan atau tersisa kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Potongan [gbr:0111/0111/0110/0000] akan disambung dengan satu potongan lain sehingga menjadi persegi penuh [gbr:1111/1111/1111/1111] tanpa ada bagian yang bertumpuk. Potongan pasangannya adalah",
+      "options": [
+        "[gbr:0011/0001/0001/1111]",
+        "[gbr:0001/0001/1001/1111]",
+        "[gbr:1000/1000/1001/1111]",
+        "[gbr:1111/1000/1000/1100]",
+        "[gbr:1111/1001/0001/0001]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Pasangannya adalah kebalikan potongan pertama: setiap sel yang kosong di potongan pertama harus terisi, dan sebaliknya. Pilihan lain adalah pasangan yang diputar atau dicerminkan, sehingga ada sel yang bertabrakan atau tersisa kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Potongan [gbr:1100/1110/1100/1000] akan disambung dengan satu potongan lain sehingga menjadi persegi penuh [gbr:1111/1111/1111/1111] tanpa ada bagian yang bertumpuk. Potongan pasangannya adalah",
+      "options": [
+        "[gbr:0000/1000/1101/1111]",
+        "[gbr:1110/1100/1000/1100]",
+        "[gbr:1111/1011/0001/0000]",
+        "[gbr:1100/1000/1100/1110]",
+        "[gbr:0011/0001/0011/0111]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Pasangannya adalah kebalikan potongan pertama: setiap sel yang kosong di potongan pertama harus terisi, dan sebaliknya. Pilihan lain adalah pasangan yang diputar atau dicerminkan, sehingga ada sel yang bertabrakan atau tersisa kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Potongan [gbr:1111/0111/0100/0000] akan disambung dengan satu potongan lain sehingga menjadi persegi penuh [gbr:1111/1111/1111/1111] tanpa ada bagian yang bertumpuk. Potongan pasangannya adalah",
+      "options": [
+        "[gbr:0000/1000/1011/1111]",
+        "[gbr:1110/1000/1100/1100]",
+        "[gbr:1111/1101/0001/0000]",
+        "[gbr:0011/0011/0001/0111]",
+        "[gbr:0000/0001/1101/1111]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Pasangannya adalah kebalikan potongan pertama: setiap sel yang kosong di potongan pertama harus terisi, dan sebaliknya. Pilihan lain adalah pasangan yang diputar atau dicerminkan, sehingga ada sel yang bertabrakan atau tersisa kosong."
     }
   ]
 }

@@ -5,6 +5,7 @@ import { checkAnswer, savePractice, type Question } from "@/lib/bank";
 import { scoreAnswers, type Breakdown } from "@/lib/scoring";
 import { AiPanel, ExplainButton, ReportButton } from "./explain";
 import { ReviewList } from "./review-list";
+import { Isi } from "./gambar";
 import { Icon, OptionButton, Spinner, type OptionState } from "./ui";
 
 type Result = { scores: Record<string, number>; explanation: string };
@@ -137,8 +138,8 @@ export function PracticeSession({
       </div>
       {/* Soal dan pilihannya masuk bersama saat berpindah nomor; --qs = ukuran teks pilihan peserta */}
       <div key={q.id} className="q-in flex flex-col gap-6">
-        <h2 className="text-[calc(1.25rem*var(--qs,1))] leading-[1.55] font-medium [text-wrap:pretty] whitespace-pre-line md:text-[calc(1.5rem*var(--qs,1))]">
-          {q.body}
+        <h2 className="text-[calc(1.25rem*var(--qs,1))] leading-[1.55] font-medium [text-wrap:pretty] md:text-[calc(1.5rem*var(--qs,1))]">
+          <Isi teks={q.body} ukuran={72} />
         </h2>
         <div className="flex flex-col gap-2.5" role="group" aria-label="Pilihan jawaban">
           {q.options.map((o) => (
