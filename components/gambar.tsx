@@ -1,7 +1,8 @@
-import { baca, pecah } from "@/lib/gambar";
+import { baca, bacaBangun, jenisBentuk, pecah, type Bangun } from "@/lib/gambar";
 
 /** Satu bentuk: kisi persegi, sel terisi diwarnai tinta, sel kosong hanya bergaris. */
 export function Bentuk({ spec, ukuran = 64 }: { spec: string; ukuran?: number }) {
+  if (jenisBentuk(spec) === "bangun") return <BentukBangun spec={spec} ukuran={ukuran} />;
   let kisi;
   try {
     kisi = baca(spec);
@@ -28,6 +29,57 @@ export function Bentuk({ spec, ukuran = 64 }: { spec: string; ukuran?: number })
       )}
       <rect x={0} y={0} width={n} height={n} fill="none" stroke="var(--edge)" strokeWidth={2} vectorEffect="non-scaling-stroke" />
     </svg>
+  );
+}
+
+/** Titik sudut bangun beraturan bersisi n.
+    Bangun bersisi genap diputar setengah langkah supaya duduk seperti yang biasa digambar:
+    tanpa itu segi empat tergambar sebagai belah ketupat dan segi delapan jadi runcing di atas. */
+function sudut(n: number, putar: number, jari: number) {
+  const tegak = n % 2 === 0 ? 180 / n : 0;
+  return Array.from({ length: n }, (_, i) => {
+    const a = ((i * 360) / n - 90 + tegak + putar) * (Math.PI / 180);
+    return `${(50 + jari * Math.cos(a)).toFixed(2)},${(50 + jari * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
+}
+
+/** Satu bangun bergaris: segi n atau lingkaran, boleh berisi arsir, bangun dalam, titik, atau panah. */
+function Gambaran({ b, id }: { b: Bangun; id: string }) {
+  const luar =
+    b.sisi === 0 ? (
+      <circle cx={50} cy={50} r={38} fill={b.isi === "penuh" ? "currentColor" : b.isi === "arsir" ? `url(#${id})` : "none"} stroke="currentColor" strokeWidth={4} />
+    ) : (
+      <polygon
+        points={sudut(b.sisi, b.putar, 38)}
+        fill={b.isi === "penuh" ? "currentColor" : b.isi === "arsir" ? `url(#${id})` : "none"}
+        stroke="currentColor"
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+    );
+  return (
+    <>
+      <defs>
+        <pattern id={id} width={8} height={8} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1={0} y1={0} x2={0} y2={8} stroke="currentColor" strokeWidth={3} />
+        </pattern>
+      </defs>
+      {luar}
+      {b.dalam > 0 && <polygon points={sudut(b.dalam, b.putar, 18)} fill="none" stroke="currentColor" strokeWidth={4} strokeLinejoin="round" />}
+      {b.titik > 0 &&
+        Array.from({ length: b.titik }, (_, i) => {
+          const a = ((i * 360) / b.titik - 90) * (Math.PI / 180);
+          const r = b.titik === 1 ? 0 : 20;
+          return <circle key={i} cx={50 + r * Math.cos(a)} cy={50 + r * Math.sin(a)} r={5} fill="currentColor" />;
+        })}
+      {b.panah >= 0 && (
+        <g transform={`rotate(${b.panah} 50 50)`}>
+          {/* dibuat lebih pendek dari jari-jari bangunnya supaya tidak menjorok keluar segitiga */}
+          <line x1={50} y1={66} x2={50} y2={36} stroke="currentColor" strokeWidth={5} strokeLinecap="round" />
+          <polyline points="41,45 50,34 59,45" fill="none" stroke="currentColor" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      )}
+    </>
   );
 }
 
@@ -76,5 +128,24 @@ export function Isi({ teks, ukuran = 64, className = "" }: { teks: string; ukura
         ),
       )}
     </span>
+  );
+}
+
+/** Bangun bergaris di dalam bingkai persegi, seperti soal figural SKD pada umumnya. */
+function BentukBangun({ spec, ukuran }: { spec: string; ukuran: number }) {
+  let b;
+  try {
+    b = bacaBangun(spec);
+  } catch {
+    return null;
+  }
+  // id pola arsir diturunkan dari spec-nya, bukan dari penghitung: penghitung menghasilkan nilai
+  // berbeda di server dan di peramban, sehingga hidrasi React tidak cocok. Bentuk yang sama boleh
+  // berbagi satu pola karena isinya memang sama persis.
+  const id = `arsir-${[...spec].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1000000, 7)}`;
+  return (
+    <svg width={ukuran} height={ukuran} viewBox="0 0 100 100" className="shrink-0 rounded-sm border border-line" role="img" aria-label="Bangun">
+      <Gambaran b={b} id={id} />
+    </svg>
   );
 }

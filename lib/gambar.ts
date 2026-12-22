@@ -92,3 +92,48 @@ export function pecah(teks: string): { jenis: "teks" | "gambar"; isi: string }[]
 
 /** true bila teks memuat setidaknya satu bentuk. */
 export const bergambar = (teks: string) => new RegExp(PENANDA.source).test(teks);
+
+/* ───────── Bangun bergaris ─────────
+   Kisi di atas cukup untuk putar, cermin, dan sambung, tetapi soal figural SKD yang sebenarnya
+   memakai bangun bergaris: segitiga sampai segi delapan, berisi polos, arsir, atau penuh, kadang
+   dengan bangun lain di dalamnya, titik, atau panah. Bentuk itu ditulis sebagai pasangan kunci
+   dan nilai: "sisi=5;isi=arsir;putar=30;dalam=3". Semua nilainya angka atau kata terbatas,
+   sehingga aturan deret maupun matriks bisa dihitung dan diperiksa, bukan dipercaya. */
+
+export type Bangun = { sisi: number; isi: "polos" | "arsir" | "penuh"; putar: number; dalam: number; titik: number; panah: number };
+
+export const BANGUN_BAWAAN: Bangun = { sisi: 4, isi: "polos", putar: 0, dalam: 0, titik: 0, panah: -1 };
+
+const ISI = ["polos", "arsir", "penuh"] as const;
+
+/** "sisi=5;isi=arsir" → bangun. sisi=0 berarti lingkaran. panah=-1 berarti tanpa panah. */
+export function bacaBangun(spec: string): Bangun {
+  const b = { ...BANGUN_BAWAAN };
+  for (const bagian of spec.trim().split(";")) {
+    const [k, v] = bagian.split("=");
+    if (k === "isi") {
+      if (!ISI.includes(v as (typeof ISI)[number])) throw new Error(`isi tidak dikenal: ${v}`);
+      b.isi = v as Bangun["isi"];
+      continue;
+    }
+    if (!(k in b)) throw new Error(`kunci bangun tidak dikenal: ${k}`);
+    const n = Number(v);
+    if (!Number.isFinite(n)) throw new Error(`nilai ${k} bukan angka: ${v}`);
+    (b as unknown as Record<string, number>)[k] = n;
+  }
+  if (b.sisi !== 0 && (b.sisi < 3 || b.sisi > 8)) throw new Error(`sisi di luar jangkauan: ${b.sisi}`);
+  if (b.dalam !== 0 && (b.dalam < 3 || b.dalam > 8)) throw new Error(`sisi dalam di luar jangkauan: ${b.dalam}`);
+  if (b.titik < 0 || b.titik > 6) throw new Error(`titik di luar jangkauan: ${b.titik}`);
+  return b;
+}
+
+export const tulisBangun = (b: Bangun) =>
+  (["sisi", "isi", "putar", "dalam", "titik", "panah"] as const)
+    .filter((k) => b[k] !== BANGUN_BAWAAN[k])
+    .map((k) => `${k}=${b[k]}`)
+    .join(";") || "sisi=4";
+
+export const samaBangun = (a: Bangun, b: Bangun) => tulisBangun(a) === tulisBangun(b);
+
+/** Bentuk kisi ditulis hanya dengan 0, 1, dan garis miring; selain itu dianggap bangun bergaris. */
+export const jenisBentuk = (spec: string) => (/^[01/]+$/.test(spec.trim()) ? "kisi" : "bangun");

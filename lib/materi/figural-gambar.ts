@@ -90,6 +90,34 @@ export const CONTOH_FIGURAL: Record<string, Contoh[]> = {
   ],
   "TIU-FIG2": [
     {
+      soal: "Perhatikan deret berikut.\n\n[gbr:sisi=4|sisi=5|sisi=6|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      opsi: ["[gbr:sisi=7]", "[gbr:sisi=6]", "[gbr:sisi=5]", "[gbr:sisi=7;isi=penuh]", "[gbr:sisi=4]"],
+      kunci: 0,
+      bahas:
+        "Banyak sisinya bertambah satu pada tiap langkah: empat, lima, enam, lalu tujuh. Tidak ada sifat lain yang berubah, sehingga pilihan yang isinya penuh gugur meski jumlah sisinya benar.",
+    },
+    {
+      soal: "Perhatikan deret berikut.\n\n[gbr:panah=0|panah=90|panah=180|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      opsi: ["[gbr:panah=270]", "[gbr:panah=0]", "[gbr:panah=90]", "[gbr:panah=180]", "[gbr:sisi=3;panah=270]"],
+      kunci: 0,
+      bahas:
+        "Panahnya berputar sembilan puluh derajat searah jarum jam pada tiap langkah, sedangkan bingkainya tetap persegi. Tiga pilihan mengulang arah yang sudah muncul di deret, dan satu pilihan mengganti bingkainya menjadi segitiga.",
+    },
+    {
+      soal: "[gbr:sisi=3] berpasangan dengan [gbr:sisi=3;isi=penuh] seperti [gbr:sisi=6] berpasangan dengan",
+      opsi: ["[gbr:sisi=6;isi=penuh]", "[gbr:sisi=6;isi=arsir]", "[gbr:sisi=7;isi=penuh]", "[gbr:sisi=6;dalam=3]", "[gbr:sisi=6]"],
+      kunci: 0,
+      bahas:
+        "Rumuskan hubungan pasangan kiri dengan kalimat: isinya berubah dari polos menjadi penuh, dan jumlah sisinya tidak berubah. Terapkan kalimat yang sama pada segi enam, tanpa menambah sisi dan tanpa menambah bangun di dalamnya.",
+    },
+    {
+      soal: "Empat dari lima bangun berikut memiliki satu sifat yang sama. Bangun yang tidak memilikinya adalah",
+      opsi: ["[gbr:sisi=7;isi=penuh]", "[gbr:sisi=3;isi=arsir]", "[gbr:isi=arsir]", "[gbr:sisi=5;isi=arsir]", "[gbr:sisi=6;isi=arsir]"],
+      kunci: 0,
+      bahas:
+        "Periksa satu sifat pada satu waktu. Jumlah sisinya berbeda-beda pada kelimanya, jadi bukan itu pembedanya. Isinya yang menentukan: empat bangun diarsir, satu bangun terisi penuh.",
+    },
+    {
       soal: "Bayangan bentuk [gbr:1110/0010/0011/0001] pada cermin dengan sumbu tegak adalah",
       opsi: ["[gbr:0111/0100/1100/1000]", "[gbr:0001/0001/0111/1100]", "[gbr:1000/1100/0100/0111]", "[gbr:0011/1110/1000/1000]", "[gbr:0001/0011/0010/1110]"],
       kunci: 0,

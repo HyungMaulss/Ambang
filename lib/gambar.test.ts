@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { asimetris, baca, cermin, gabung, pecah, putar, sama, semuaPutaran, terisi, tulis } from "./gambar.ts";
+import { asimetris, baca, bacaBangun, cermin, gabung, jenisBentuk, pecah, putar, sama, semuaPutaran, terisi, tulis, tulisBangun, type Bangun } from "./gambar.ts";
 
 const L = "1000/1000/1100/0000";
 
@@ -81,7 +81,62 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
     const benar = tulis(putar(baca(berputar[1]), d));
     return jawab === benar ? null : `putar ${d} seharusnya ${benar}, kunci ${jawab}`;
   }
+  const ANGKA = ["sisi", "putar", "titik", "panah"] as const;
   const deret = body.match(/\[gbr:([^\]]*\|[^\]]*)\]/);
+  if (deret && /\|\?$/.test(deret[1]) && jenisBentuk(deret[1].split("|")[0]) === "bangun") {
+    const urut = deret[1].split("|").slice(0, -1).map(bacaBangun);
+    const kunci = bacaBangun(jawab);
+    // setiap sifat berangka harus berubah dengan langkah tetap, dan kuncinya meneruskan langkah itu
+    for (const k of ANGKA) {
+      // panah bernilai -1 berarti tidak ada panah sama sekali; hitungan putaran tidak berlaku di situ
+      const berputar = k === "panah" && urut.every((u) => u[k] >= 0);
+      if (k === "panah" && !berputar) {
+        if (urut.some((u) => u[k] >= 0) || kunci[k] >= 0) return "panah muncul di sebagian anggota deret saja";
+        continue;
+      }
+      const langkah = urut[1][k] - urut[0][k];
+      for (let i = 2; i < urut.length; i++) {
+        const diharap = berputar ? (((urut[0][k] + langkah * i) % 360) + 360) % 360 : urut[0][k] + langkah * i;
+        if (urut[i][k] !== diharap) return `deret ${k} tidak berlangkah tetap`;
+      }
+      const lanjut = berputar ? (((urut[0][k] + langkah * urut.length) % 360) + 360) % 360 : urut[0][k] + langkah * urut.length;
+      if (kunci[k] !== lanjut) return `lanjutan ${k} seharusnya ${lanjut}, kunci ${kunci[k]}`;
+    }
+    if (urut.some((u) => u.isi !== urut[0].isi || u.dalam !== urut[0].dalam)) return "deret mengubah lebih dari sifat berangka";
+    if (kunci.isi !== urut[0].isi || kunci.dalam !== urut[0].dalam) return "kunci mengubah sifat yang tetap pada deret";
+    return null;
+  }
+
+  const analogi = body.match(/\[gbr:([^\]]+)\] berpasangan dengan \[gbr:([^\]]+)\] seperti \[gbr:([^\]]+)\] berpasangan dengan/);
+  if (analogi) {
+    const [p1, p2, q1] = analogi.slice(1, 4).map(bacaBangun);
+    const kunci = bacaBangun(jawab);
+    for (const k of ANGKA) if (kunci[k] - q1[k] !== p2[k] - p1[k]) return `perubahan ${k} tidak sama dengan pasangan kiri`;
+    if ((p2.isi === p1.isi) !== (kunci.isi === q1.isi)) return "perubahan isi tidak sama dengan pasangan kiri";
+    if (p2.isi !== p1.isi && kunci.isi !== p2.isi) return `isi seharusnya ${p2.isi}, kunci ${kunci.isi}`;
+    return null;
+  }
+
+  // soal lama berbunyi mirip tetapi pilihannya kata, bukan bangun: hanya yang bergambar yang diperiksa
+  if (/tidak sekelompok|tidak memilikinya|menyimpang dari pola|tidak satu kelompok/.test(body) && opsi.every((o) => /^\[gbr:/.test(o))) {
+    const bangun = opsi.map((o) => bacaBangun(satu(o)));
+    const sifat: Record<string, (b: Bangun) => string> = {
+      "ganjil-genap sisi": (b) => String(b.sisi % 2),
+      isi: (b) => b.isi,
+      "ada bangun dalam": (b) => String(b.dalam > 0),
+      "ada titik": (b) => String(b.titik > 0),
+    };
+    let ketemu = 0;
+    for (const [nama, f] of Object.entries(sifat)) {
+      const nilai = bangun.map(f);
+      const sendiri = nilai.findIndex((v) => nilai.filter((w) => w === v).length === 1);
+      if (sendiri < 0) continue;
+      ketemu++;
+      if (sendiri !== kunci) return `menurut ${nama}, yang menyimpang adalah pilihan ke-${sendiri + 1}, bukan kunci`;
+    }
+    return ketemu ? null : "tidak ada satu sifat pun yang memisahkan satu bangun dari empat lainnya";
+  }
+
   if (deret && /\|\?$/.test(deret[1])) {
     const anggota = deret[1].split("|").slice(0, -1).map(baca);
     const langkah: (90 | 180 | 270)[] = [90, 180, 270];
@@ -118,12 +173,16 @@ test("soal gambar: kunci cocok dengan hasil hitungan kisinya", async () => {
   const { MODULES } = await import("./materi/index.ts");
   let contoh = 0;
   for (const m of MODULES)
-    for (const s of m.subs)
+    for (const s of m.subs) {
+      // dua peta di figural-gambar.ts memakai kunci sub yang sama, jadi contoh pernah salah
+      // mendarat di daftar bagian bacaan dan baru ketahuan sebagai galat di peramban
+      for (const b of s.bagian) assert.ok(Array.isArray(b.isi), `bagian tanpa isi di ${s.id}: ${JSON.stringify(b).slice(0, 80)}`);
       for (const c of s.contoh) {
         if (!/\[gbr:/.test(c.soal)) continue;
         contoh++;
         const pesan = periksaSoalGambar(c.soal, c.opsi, c.kunci ?? 0);
         assert.equal(pesan, null, `${pesan}\npada contoh ${s.id}: ${c.soal}`);
       }
+    }
   assert.ok(contoh >= 6, `contoh bergambar terlalu sedikit: ${contoh}`);
 });

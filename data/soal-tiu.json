@@ -13376,6 +13376,636 @@
         0
       ],
       "explanation": "Pasangannya adalah kebalikan potongan pertama: setiap sel yang kosong di potongan pertama harus terisi, dan sebaliknya. Pilihan lain adalah pasangan yang diputar atau dicerminkan, sehingga ada sel yang bertabrakan atau tersisa kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:sisi=3|sisi=4|sisi=5|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:sisi=6]",
+        "[gbr:sisi=5]",
+        "[gbr:sisi=4]",
+        "[gbr:sisi=6;isi=penuh]",
+        "[gbr:sisi=3]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Banyak sisinya bertambah satu pada tiap langkah, dan tidak ada sifat lain yang berubah. Pilihan yang isinya berbeda dapat langsung dicoret karena deret ini hanya mengubah jumlah sisi."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:sisi=4|sisi=5|sisi=6|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:sisi=7;isi=penuh]",
+        "[gbr:sisi=4]",
+        "[gbr:sisi=7]",
+        "[gbr:sisi=6]",
+        "[gbr:sisi=5]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Banyak sisinya bertambah satu pada tiap langkah, dan tidak ada sifat lain yang berubah. Pilihan yang isinya berbeda dapat langsung dicoret karena deret ini hanya mengubah jumlah sisi."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:sisi=5|sisi=6|sisi=7|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:sisi=7]",
+        "[gbr:sisi=6]",
+        "[gbr:sisi=8;isi=penuh]",
+        "[gbr:sisi=5]",
+        "[gbr:sisi=8]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Banyak sisinya bertambah satu pada tiap langkah, dan tidak ada sifat lain yang berubah. Pilihan yang isinya berbeda dapat langsung dicoret karena deret ini hanya mengubah jumlah sisi."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:panah=0|panah=90|panah=180|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:sisi=3;panah=270]",
+        "[gbr:panah=270]",
+        "[gbr:panah=180]",
+        "[gbr:panah=0]",
+        "[gbr:panah=90]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Panah berputar sembilan puluh derajat searah jarum jam pada tiap langkah. Gambar keempat berarti tiga langkah dari gambar pertama. Satu pilihan memakai bangun luar yang berbeda, sehingga gugur tanpa perlu melihat arah panahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:panah=90|panah=180|panah=270|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:panah=90]",
+        "[gbr:panah=180]",
+        "[gbr:sisi=3;panah=0]",
+        "[gbr:panah=0]",
+        "[gbr:panah=270]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Panah berputar sembilan puluh derajat searah jarum jam pada tiap langkah. Gambar keempat berarti tiga langkah dari gambar pertama. Satu pilihan memakai bangun luar yang berbeda, sehingga gugur tanpa perlu melihat arah panahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:panah=180|panah=270|panah=0|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:panah=0]",
+        "[gbr:panah=180]",
+        "[gbr:panah=270]",
+        "[gbr:sisi=3;panah=90]",
+        "[gbr:panah=90]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Panah berputar sembilan puluh derajat searah jarum jam pada tiap langkah. Gambar keempat berarti tiga langkah dari gambar pertama. Satu pilihan memakai bangun luar yang berbeda, sehingga gugur tanpa perlu melihat arah panahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:panah=270|panah=0|panah=90|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:panah=0]",
+        "[gbr:sisi=3;panah=180]",
+        "[gbr:panah=180]",
+        "[gbr:panah=90]",
+        "[gbr:panah=270]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Panah berputar sembilan puluh derajat searah jarum jam pada tiap langkah. Gambar keempat berarti tiga langkah dari gambar pertama. Satu pilihan memakai bangun luar yang berbeda, sehingga gugur tanpa perlu melihat arah panahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:sisi=0;titik=1|sisi=0;titik=2|sisi=0;titik=3|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:sisi=0;titik=2]",
+        "[gbr:sisi=0;titik=1]",
+        "[gbr:titik=4]",
+        "[gbr:sisi=0;titik=4]",
+        "[gbr:sisi=0;titik=3]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Banyak titik di dalam lingkaran bertambah satu pada tiap langkah. Perhatikan bahwa bangun luarnya tidak pernah berubah, sehingga pilihan yang bangun luarnya berbeda dapat dicoret lebih dahulu."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:sisi=0;titik=2|sisi=0;titik=3|sisi=0;titik=4|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:titik=5]",
+        "[gbr:sisi=0;titik=5]",
+        "[gbr:sisi=0;titik=4]",
+        "[gbr:sisi=0;titik=3]",
+        "[gbr:sisi=0;titik=2]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Banyak titik di dalam lingkaran bertambah satu pada tiap langkah. Perhatikan bahwa bangun luarnya tidak pernah berubah, sehingga pilihan yang bangun luarnya berbeda dapat dicoret lebih dahulu."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:sisi=0;titik=3|sisi=0;titik=4|sisi=0;titik=5|?]\n\nBangun yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:sisi=0;titik=3]",
+        "[gbr:titik=6]",
+        "[gbr:sisi=0;titik=6]",
+        "[gbr:sisi=0;titik=5]",
+        "[gbr:sisi=0;titik=4]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Banyak titik di dalam lingkaran bertambah satu pada tiap langkah. Perhatikan bahwa bangun luarnya tidak pernah berubah, sehingga pilihan yang bangun luarnya berbeda dapat dicoret lebih dahulu."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=3] berpasangan dengan [gbr:sisi=4] seperti [gbr:sisi=5] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=5;isi=penuh]",
+        "[gbr:sisi=5;dalam=3]",
+        "[gbr:sisi=5;isi=arsir]",
+        "[gbr:sisi=5]",
+        "[gbr:sisi=6]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: banyak sisinya bertambah satu. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=4] berpasangan dengan [gbr:sisi=5] seperti [gbr:sisi=6] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=6]",
+        "[gbr:sisi=7]",
+        "[gbr:sisi=6;isi=penuh]",
+        "[gbr:sisi=6;dalam=3]",
+        "[gbr:sisi=6;isi=arsir]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: banyak sisinya bertambah satu. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=5] berpasangan dengan [gbr:sisi=6] seperti [gbr:sisi=7] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=7;dalam=3]",
+        "[gbr:sisi=7;isi=arsir]",
+        "[gbr:sisi=7]",
+        "[gbr:sisi=8]",
+        "[gbr:sisi=7;isi=penuh]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: banyak sisinya bertambah satu. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=6] berpasangan dengan [gbr:sisi=7] seperti [gbr:sisi=4] berpasangan dengan",
+      "options": [
+        "[gbr:isi=penuh]",
+        "[gbr:dalam=3]",
+        "[gbr:isi=arsir]",
+        "[gbr:sisi=4]",
+        "[gbr:sisi=5]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: banyak sisinya bertambah satu. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=3] berpasangan dengan [gbr:sisi=3;isi=penuh] seperti [gbr:sisi=5] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=5;isi=arsir]",
+        "[gbr:sisi=5]",
+        "[gbr:sisi=5;isi=penuh]",
+        "[gbr:sisi=6]",
+        "[gbr:sisi=5;dalam=3]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: isinya berubah dari polos menjadi penuh. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=4] berpasangan dengan [gbr:isi=penuh] seperti [gbr:sisi=6] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=6;dalam=3]",
+        "[gbr:sisi=6;isi=arsir]",
+        "[gbr:sisi=6]",
+        "[gbr:sisi=6;isi=penuh]",
+        "[gbr:sisi=7]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: isinya berubah dari polos menjadi penuh. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=5] berpasangan dengan [gbr:sisi=5;isi=penuh] seperti [gbr:sisi=7] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=7]",
+        "[gbr:sisi=7;isi=penuh]",
+        "[gbr:sisi=8]",
+        "[gbr:sisi=7;dalam=3]",
+        "[gbr:sisi=7;isi=arsir]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: isinya berubah dari polos menjadi penuh. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=6] berpasangan dengan [gbr:sisi=6;isi=penuh] seperti [gbr:sisi=4] berpasangan dengan",
+      "options": [
+        "[gbr:isi=arsir]",
+        "[gbr:sisi=4]",
+        "[gbr:isi=penuh]",
+        "[gbr:sisi=5]",
+        "[gbr:dalam=3]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: isinya berubah dari polos menjadi penuh. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=3] berpasangan dengan [gbr:sisi=3;dalam=3] seperti [gbr:sisi=5] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=6]",
+        "[gbr:sisi=5;isi=penuh]",
+        "[gbr:sisi=5;isi=arsir]",
+        "[gbr:sisi=5]",
+        "[gbr:sisi=5;dalam=3]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: ditambahkan segitiga di dalamnya. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=4] berpasangan dengan [gbr:dalam=3] seperti [gbr:sisi=6] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=6]",
+        "[gbr:sisi=6;dalam=3]",
+        "[gbr:sisi=7]",
+        "[gbr:sisi=6;isi=penuh]",
+        "[gbr:sisi=6;isi=arsir]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: ditambahkan segitiga di dalamnya. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=5] berpasangan dengan [gbr:sisi=5;dalam=3] seperti [gbr:sisi=7] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=7;isi=penuh]",
+        "[gbr:sisi=7;isi=arsir]",
+        "[gbr:sisi=7]",
+        "[gbr:sisi=7;dalam=3]",
+        "[gbr:sisi=8]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: ditambahkan segitiga di dalamnya. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=6] berpasangan dengan [gbr:sisi=6;dalam=3] seperti [gbr:sisi=4] berpasangan dengan",
+      "options": [
+        "[gbr:dalam=3]",
+        "[gbr:sisi=5]",
+        "[gbr:isi=penuh]",
+        "[gbr:isi=arsir]",
+        "[gbr:sisi=4]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: ditambahkan segitiga di dalamnya. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=3] berpasangan dengan [gbr:sisi=3;isi=arsir] seperti [gbr:sisi=5] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=5;dalam=3]",
+        "[gbr:sisi=5]",
+        "[gbr:sisi=5;isi=arsir]",
+        "[gbr:sisi=6]",
+        "[gbr:sisi=5;isi=penuh]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: isinya berubah dari polos menjadi arsir. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=4] berpasangan dengan [gbr:isi=arsir] seperti [gbr:sisi=6] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=7]",
+        "[gbr:sisi=6;isi=penuh]",
+        "[gbr:sisi=6;dalam=3]",
+        "[gbr:sisi=6]",
+        "[gbr:sisi=6;isi=arsir]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: isinya berubah dari polos menjadi arsir. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=5] berpasangan dengan [gbr:sisi=5;isi=arsir] seperti [gbr:sisi=7] berpasangan dengan",
+      "options": [
+        "[gbr:sisi=7]",
+        "[gbr:sisi=7;isi=arsir]",
+        "[gbr:sisi=8]",
+        "[gbr:sisi=7;isi=penuh]",
+        "[gbr:sisi=7;dalam=3]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: isinya berubah dari polos menjadi arsir. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:sisi=6] berpasangan dengan [gbr:sisi=6;isi=arsir] seperti [gbr:sisi=4] berpasangan dengan",
+      "options": [
+        "[gbr:isi=penuh]",
+        "[gbr:dalam=3]",
+        "[gbr:sisi=4]",
+        "[gbr:isi=arsir]",
+        "[gbr:sisi=5]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan kalimat: isinya berubah dari polos menjadi arsir. Terapkan kalimat yang sama pada bangun ketiga, tanpa mengubah sifat lainnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Dari lima bangun berikut, yang tidak sekelompok dengan yang lain adalah",
+      "options": [
+        "[gbr:sisi=3]",
+        "[gbr:sisi=5]",
+        "[gbr:sisi=7]",
+        "[gbr:sisi=5;putar=36]",
+        "[gbr:sisi=4]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Empat bangun lainnya banyak sisinya ganjil, sedangkan satu bangun genap. Periksa satu sifat pada satu waktu: jumlah sisi lebih dahulu, baru isinya, baru apa yang ada di dalamnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Empat dari lima bangun berikut memiliki satu sifat yang sama. Bangun yang tidak memilikinya adalah",
+      "options": [
+        "[gbr:sisi=8]",
+        "[gbr:putar=45]",
+        "[gbr:sisi=5]",
+        "[gbr:sisi=4]",
+        "[gbr:sisi=6]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Empat bangun lainnya banyak sisinya genap, sedangkan satu bangun ganjil. Periksa satu sifat pada satu waktu: jumlah sisi lebih dahulu, baru isinya, baru apa yang ada di dalamnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Satu dari lima bangun berikut menyimpang dari pola keempat lainnya. Bangun itu adalah",
+      "options": [
+        "[gbr:isi=arsir]",
+        "[gbr:sisi=5;isi=arsir]",
+        "[gbr:sisi=6;isi=arsir]",
+        "[gbr:sisi=7;isi=penuh]",
+        "[gbr:sisi=3;isi=arsir]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Empat bangun lainnya isinya arsir, sedangkan satu bangun penuh. Periksa satu sifat pada satu waktu: jumlah sisi lebih dahulu, baru isinya, baru apa yang ada di dalamnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan kelima bangun berikut. Yang tidak satu kelompok dengan empat sisanya adalah",
+      "options": [
+        "[gbr:sisi=6;dalam=3]",
+        "[gbr:sisi=7]",
+        "[gbr:sisi=3;dalam=3]",
+        "[gbr:dalam=3]",
+        "[gbr:sisi=5;dalam=3]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Empat bangun lainnya memuat bangun lain di dalamnya, sedangkan satu bangun kosong di dalam. Periksa satu sifat pada satu waktu: jumlah sisi lebih dahulu, baru isinya, baru apa yang ada di dalamnya."
     }
   ]
 }
