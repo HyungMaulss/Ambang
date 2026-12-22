@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Literata, Plus_Jakarta_Sans } from "next/font/google";
 import { JejakMenu } from "@/components/jejak-menu";
 import { Luring } from "@/components/luring";
+import { Pasang } from "@/components/pasang";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <JejakMenu />
           {children}
           <Luring />
+          <Pasang />
         </Providers>
       </body>
     </html>
