@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { adaMatriks, asimetris, baca, bacaBangun, bacaMatriks, cermin, gabung, jenisBentuk, pecah, putar, sama, semuaPutaran, terisi, tulis, tulisBangun, type Bangun } from "./gambar.ts";
+import { adaMatriks, asimetris, baca, bacaBangun, bacaMatriks, cermin, gabung, jenisBentuk, pecah, putar, sama, semuaPutaran, terisi, tulis, tulisBangun, type Bangun, type Kisi } from "./gambar.ts";
 
 const L = "1000/1000/1100/0000";
 
@@ -98,7 +98,21 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
     catat("matriks");
     const sel = bacaMatriks(matriks[1]);
     const kosong = sel.indexOf("?");
-    const isiSel = sel.map((x) => (x === "?" ? bacaBangun(jawab) : bacaBangun(x)));
+    const teks = sel.map((x) => (x === "?" ? jawab : x));
+    // Matriks berisi kisi memakai aturan lain sama sekali: pada tiap baris, gambar ketiga adalah
+    // gabungan gambar pertama dan kedua. Jenis selnya yang menentukan aturan mana yang berlaku,
+    // bukan kalimat soalnya, supaya kalimat yang ditulis lain tidak membuat soal lolos diam-diam.
+    if (jenisBentuk(teks[0]) === "kisi") {
+      catat("matriks gabungan");
+      for (let b = 0; b < 3; b++) {
+        const [kiri, tengah, kanan] = [0, 1, 2].map((k) => baca(teks[b * 3 + k]));
+        const gab = gabung(kiri, tengah);
+        if (!gab) return `baris ${b + 1}: dua gambar pertama saling bertumpuk`;
+        if (!sama(gab, kanan)) return `baris ${b + 1}: gabungan seharusnya ${tulis(gab)}, tertulis ${tulis(kanan)}`;
+      }
+      return null;
+    }
+    const isiSel = teks.map(bacaBangun);
     const baris = Math.floor(kosong / 3);
     const kolom = kosong % 3;
     const lainBaris = [0, 1, 2].filter((k) => k !== kolom).map((k) => isiSel[baris * 3 + k]);
@@ -151,6 +165,22 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
   }
 
   const analogi = body.match(/\[gbr:([^\]]+)\] berpasangan dengan \[gbr:([^\]]+)\] seperti \[gbr:([^\]]+)\] berpasangan dengan/);
+  if (analogi && jenisBentuk(analogi[1]) === "kisi") {
+    catat("analogi kisi");
+    const [p1, p2, q1] = analogi.slice(1, 4).map(baca);
+    const ubah: [string, (k: Kisi) => Kisi][] = [
+      ["putar sembilan puluh derajat", (k) => putar(k, 90)],
+      ["putar seratus delapan puluh derajat", (k) => putar(k, 180)],
+      ["putar dua ratus tujuh puluh derajat", (k) => putar(k, 270)],
+      ["cermin sumbu tegak", (k) => cermin(k, "tegak")],
+      ["cermin sumbu datar", (k) => cermin(k, "datar")],
+    ];
+    const cocok = ubah.filter(([, f]) => sama(f(p1), p2));
+    // bentuk yang setangkup bisa cocok dengan lebih dari satu perlakuan, dan soalnya jadi bermakna ganda
+    if (cocok.length !== 1) return `hubungan pasangan kiri tidak tunggal: ${cocok.length} perlakuan cocok`;
+    const benar = tulis(cocok[0][1](q1));
+    return jawab === benar ? null : `${cocok[0][0]} seharusnya ${benar}, kunci ${jawab}`;
+  }
   if (analogi) {
     catat("analogi");
     const [p1, p2, q1] = analogi.slice(1, 4).map(bacaBangun);
@@ -165,6 +195,15 @@ export function periksaSoalGambar(body: string, opsi: string[], kunci: number): 
   // tidak ada satu pun di badan soal. Mengandalkan kata-kata soal pernah membuat enam soal lolos
   // tanpa diperiksa sama sekali, hanya karena kalimatnya ditulis dengan susunan lain.
   if (!/\[gbr:/.test(body) && opsi.every((o) => /^\[gbr:/.test(o))) {
+    if (jenisBentuk(satu(opsi[0])) === "kisi") {
+      catat("ketidaksamaan kisi");
+      // empat bentuk adalah perputaran dari bentuk yang sama, satu bentuk bukan
+      const kelas = opsi.map((o) => semuaPutaran(baca(satu(o))).map(tulis).sort()[0]);
+      if (new Set(kelas).size !== 2) return `bentuk terbagi ke ${new Set(kelas).size} kelompok, seharusnya dua`;
+      const sendiri = kelas.findIndex((k) => kelas.filter((x) => x === k).length === 1);
+      if (sendiri < 0) return "tidak ada satu bentuk pun yang sendirian";
+      return sendiri === kunci ? null : `yang menyimpang adalah pilihan ke-${sendiri + 1}, bukan kunci`;
+    }
     catat("ketidaksamaan");
     const bangun = opsi.map((o) => bacaBangun(satu(o)));
     const sifat: Record<string, (b: Bangun) => string> = {
@@ -225,7 +264,7 @@ test("soal gambar: kunci cocok dengan hasil hitungan kisinya", async () => {
   assert.ok(diperiksa > 40, `soal bergambar terlalu sedikit: ${diperiksa}`);
   // tiap aturan harus benar-benar dijalankan. Tanpa tuntutan ini, satu pola yang berhenti cocok
   // membuat puluhan soal lolos tanpa diperiksa, dan tesnya tetap hijau.
-  for (const [jenis, paling] of [["cermin", 30], ["putar", 30], ["deret kisi", 10], ["sambung", 10], ["matriks", 10], ["deret bangun", 10], ["analogi", 10], ["ketidaksamaan", 10]] as const)
+  for (const [jenis, paling] of [["cermin", 30], ["putar", 30], ["deret kisi", 10], ["sambung", 10], ["matriks", 10], ["deret bangun", 10], ["analogi", 10], ["ketidaksamaan", 10], ["analogi kisi", 10], ["ketidaksamaan kisi", 8], ["matriks gabungan", 8]] as const)
     assert.ok((terperiksa.get(jenis) ?? 0) >= paling, `aturan ${jenis} jarang dijalankan: ${terperiksa.get(jenis) ?? 0} soal`);
 
   const { MODULES } = await import("./materi/index.ts");

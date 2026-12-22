@@ -77,6 +77,19 @@ export const BAGIAN_FIGURAL: Record<string, Bagian[]> = {
         "Dua sel yang cocok sudah cukup; memeriksa kesembilan sel hanya menghabiskan waktu.",
       ],
     },
+    {
+      judul: "Analogi dan ketidaksamaan pada bentuk kisi",
+      isi: [
+        "Dua jenis soal yang sama-sama bertumpu pada satu kemampuan: membedakan bentuk yang diputar dari bentuk yang dicerminkan. Pada soal analogi, hubungan pasangan kiri adalah satu perlakuan, entah diputar entah dicerminkan, dan perlakuan itulah yang diterapkan pada bentuk ketiga. Rumuskan dulu perlakuannya dengan satu kalimat sebelum melihat pilihan, karena keempat pengecohnya adalah perlakuan lain yang semuanya terasa masuk akal.",
+        "Pada soal ketidaksamaan, empat bentuk adalah satu bentuk yang diputar-putar dan satu bentuk adalah bayangan cerminnya. Jangan mencari bentuk yang terlihat paling aneh; kelimanya memang terlihat berbeda karena posisinya berbeda. Yang dicari adalah bentuk yang tidak bisa dicapai dengan memutar yang lain.",
+        "Alatnya satu dan selalu sama: pilih sel yang menjorok sendirian, lalu baca urutan sel di sekitarnya searah jarum jam. Pada bentuk yang sekelompok urutan itu tetap, berapa pun bentuknya diputar. Pada bayangan cermin urutannya terbalik, dan tidak ada perputaran yang bisa mengembalikannya.",
+      ],
+      poin: [
+        "Perputaran mempertahankan urutan sel searah jarum jam; pencerminan membalikkannya.",
+        "Pada analogi, tuliskan perlakuannya sebelum melihat pilihan, bukan sesudah.",
+        "Pada ketidaksamaan, bentuk yang paling aneh posisinya biasanya justru bukan jawabannya.",
+      ],
+    },
   ],
   "TIU-FIG2": [
     {
@@ -139,6 +152,20 @@ export const BAGIAN_FIGURAL: Record<string, Bagian[]> = {
         "Pilihan yang benar pada satu aturan tetapi salah pada aturan lain adalah pengecoh yang paling sering terambil.",
         "Sifat yang tetap sepanjang deret adalah alat coret tercepat.",
         "Pada matriks, kotak kosong di tengah tetap ditentukan oleh baris dan kolomnya sendiri, bukan oleh urutan membaca.",
+      ],
+    },
+    {
+      judul: "Matriks yang menggabungkan dua gambar",
+      isi: [
+        "Tidak semua matriks tiga kali tiga memakai aturan persegi Latin. Ada bentuk lain yang sama seringnya muncul: pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua. Petak yang terisi di salah satu gambar akan terisi di gambar hasil, dan tidak ada petak yang terisi di kedua gambar sekaligus.",
+        "Bedakan kedua aturan ini sebelum menghitung apa pun. Pada persegi Latin, perhatian tertuju ke baris dan kolom. Pada matriks gabungan, kolom tidak berarti apa-apa; yang berlaku hanya baris. Cara tercepat mengenalinya adalah melihat baris yang sudah lengkap: bila gambar ketiga memuat semua petak dari dua gambar sebelumnya, aturannya gabungan.",
+        "Bila yang kosong justru salah satu gambar yang digabungkan, bukan gambar hasilnya, caranya dibalik. Ambil gambar hasil, lalu buang petak yang sudah terisi oleh gambar pasangannya. Sisanya adalah jawabannya.",
+      ],
+      poin: [
+        "Pastikan aturannya pada baris yang sudah lengkap sebelum menghitung baris yang kosong.",
+        "Pada matriks gabungan, kolom tidak mengatur apa pun.",
+        "Bila yang ditanyakan salah satu masukan, kurangkan: gambar hasil dikurangi gambar pasangannya.",
+        "Petak yang terisi di kedua gambar sekaligus tidak pernah ada, jadi pilihan yang membuat tumpukan dapat langsung dicoret.",
       ],
     },
   ],
@@ -208,6 +235,20 @@ export const CONTOH_FIGURAL: Record<string, Contoh[]> = {
       kunci: 2,
       bahas:
         "Kedua potongan di sini tidak sama besar, jadi patokan membagi delapan delapan tidak berlaku dan tidak perlu dicari. Yang berlaku tetap sama: tiap petak yang terisi pada potongan pertama harus kosong pada pasangannya. Baris paling atas potongan pertama terisi penuh, sehingga baris paling atas pasangannya harus kosong seluruhnya. Hanya dua pilihan yang memenuhi syarat itu, dan satu di antaranya tersaring pada baris berikutnya.",
+    },
+    {
+      soal: "[gbr:0011/0111/1100/0000] berpasangan dengan [gbr:1100/1110/0011/0000] seperti [gbr:1100/0110/0011/0000] berpasangan dengan",
+      opsi: ["[gbr:0001/0011/0110/0100]", "[gbr:0000/1100/0110/0011]", "[gbr:0011/0110/1100/0000]", "[gbr:0010/0110/1100/1000]", "[gbr:0000/0011/0110/1100]"],
+      kunci: 2,
+      bahas:
+        "Rumuskan hubungan pasangan kiri lebih dahulu, sebelum melihat pilihan. Bentuk kedua bukan hasil memutar bentuk pertama: arah putar selnya terbalik, dan itu hanya terjadi pada pencerminan. Sumbunya tegak, karena nomor barisnya tidak berubah. Terapkan perlakuan yang sama pada bentuk ketiga. Keempat pengecoh adalah perputaran dan pencerminan pada sumbu yang lain, yang semuanya terasa masuk akal bila hubungannya belum dirumuskan.",
+    },
+    {
+      soal: "Empat bentuk berikut sebenarnya satu bentuk yang diputar-putar. Bentuk kelima tidak. Bentuk kelima itu adalah",
+      opsi: ["[gbr:0110/0100/1110/0000]", "[gbr:0100/0111/0101/0000]", "[gbr:0110/0010/0111/0000]", "[gbr:0000/0111/0010/0110]", "[gbr:0000/1010/1110/0010]"],
+      kunci: 2,
+      bahas:
+        "Kelimanya terlihat berbeda karena posisinya berbeda, jadi mencari yang paling aneh tidak membantu. Pilih satu sel penanda, yaitu sel yang menjorok sendirian, lalu baca urutan sel di sekitarnya searah jarum jam. Pada empat bentuk urutan itu sama meski bentuknya diputar. Pada satu bentuk urutannya terbalik, dan tidak ada perputaran yang bisa mengembalikannya: itulah bayangan cerminnya.",
     },
   ],
   "TIU-FIG2": [
@@ -297,6 +338,14 @@ export const CONTOH_FIGURAL: Record<string, Contoh[]> = {
       kunci: 1,
       bahas:
         "Kotak kosongnya ada di tengah, jadi membaca matriks berurutan dari kiri atas tidak membantu sama sekali. Tunjuk dulu baris dan kolomnya. Baris kedua sudah memuat segi enam dan segi empat, sehingga yang belum muncul tinggal segi delapan. Kolom kedua memberi jawaban yang sama, dan itulah cara memeriksa ulang. Dua pilihan jumlah sisinya benar tetapi isi atau bagian dalamnya ikut berubah.",
+    },
+    {
+      soal:
+        "Perhatikan matriks berikut. Pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua.\n\n[gbr:m3:1010/0101/0010/0000|0100/0010/0000/0000|1110/0111/0010/0000|0001/0010/0101/0010|0000/0001/0010/0000|0001/0011/0111/0010|0000/0100/1010/0101|0000/0000/0100/0010|?]\n\nGambar yang tepat untuk mengisi kotak kosong adalah",
+      opsi: ["[gbr:0100/1110/1100/1000]", "[gbr:0000/0100/1110/0111]", "[gbr:0000/0010/0111/1110]", "[gbr:1000/0100/1110/0111]", "[gbr:0100/0100/1110/0111]"],
+      kunci: 1,
+      bahas:
+        "Aturannya bukan persegi Latin, jadi kolomnya tidak perlu dilihat sama sekali. Periksa dulu baris pertama: gambar ketiga memuat semua petak dari dua gambar sebelumnya, tidak lebih dan tidak kurang. Baris kedua memastikan aturan itu berlaku. Setelah itu tumpuk saja dua gambar di baris ketiga. Tiga pengecoh berbeda satu petak saja dari jawabannya, jadi menghitung petak demi petak adalah satu-satunya cara, bukan melihat bentuk keseluruhan.",
     },
   ],
 };

@@ -19907,6 +19907,2064 @@
         0
       ],
       "explanation": "Yang diatur banyaknya titik. Kotak kosongnya di kiri bawah, jadi baris dan kolomnya harus ditunjuk dulu sebelum dihitung. Dua kotak lain pada baris itu sudah menyebut dua nilai, sehingga nilai ketiga tinggal satu kemungkinan, dan kolomnya dipakai untuk memeriksa ulang."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0111/1100/1000/0000] berpasangan dengan [gbr:0110/0011/0001/0001] seperti [gbr:0111/1110/1000/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0110/0011/0011/0001]",
+        "[gbr:0000/0001/0111/1110]",
+        "[gbr:1000/1100/1100/0110]",
+        "[gbr:1110/0111/0001/0000]",
+        "[gbr:0000/1000/1110/0111]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar sembilan puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:1001/1111/1000/0000] berpasangan dengan [gbr:0111/0010/0010/0011] seperti [gbr:1010/1110/0100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0101/0111/0010/0000]",
+        "[gbr:0000/0100/1110/1010]",
+        "[gbr:0011/0110/0011/0000]",
+        "[gbr:0000/0010/0111/0101]",
+        "[gbr:0000/1100/0110/1100]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar sembilan puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:1110/0111/0100/0000] berpasangan dengan [gbr:0001/0111/0011/0010] seperti [gbr:0110/1111/0100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/0010/1111/0110]",
+        "[gbr:0100/1100/1110/0100]",
+        "[gbr:0110/1111/0010/0000]",
+        "[gbr:0000/0100/1111/0110]",
+        "[gbr:0010/0111/0011/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar sembilan puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0011/0110/1100/0000] berpasangan dengan [gbr:0100/0110/0011/0001] seperti [gbr:0011/0111/1100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/1100/0111/0011]",
+        "[gbr:0100/0110/0011/0011]",
+        "[gbr:0000/0011/1110/1100]",
+        "[gbr:1100/1100/0110/0010]",
+        "[gbr:1100/1110/0011/0000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar sembilan puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0110/1110/1010/0000] berpasangan dengan [gbr:0110/0011/0111/0000] seperti [gbr:1100/0110/0110/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/0110/1110/1000]",
+        "[gbr:0011/0110/0110/0000]",
+        "[gbr:0000/0110/0110/1100]",
+        "[gbr:0001/0111/0110/0000]",
+        "[gbr:0000/0110/0110/0011]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar sembilan puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0111/0010/1110/0000] berpasangan dengan [gbr:0100/0101/0111/0001] seperti [gbr:0100/0111/1110/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/1110/0111/0100]",
+        "[gbr:0100/0111/0110/0010]",
+        "[gbr:0000/0111/1110/0010]",
+        "[gbr:0100/0110/1110/0010]",
+        "[gbr:0010/1110/0111/0000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar sembilan puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0111/1100/1000/0000] berpasangan dengan [gbr:0000/0001/0011/1110] seperti [gbr:0111/1110/1000/0000] berpasangan dengan",
+      "options": [
+        "[gbr:1000/1100/1100/0110]",
+        "[gbr:1110/0111/0001/0000]",
+        "[gbr:0000/1000/1110/0111]",
+        "[gbr:0000/0001/0111/1110]",
+        "[gbr:0110/0011/0011/0001]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar seratus delapan puluh derajat. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:1001/1111/1000/0000] berpasangan dengan [gbr:0000/0001/1111/1001] seperti [gbr:1010/1110/0100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/0010/0111/0101]",
+        "[gbr:0011/0110/0011/0000]",
+        "[gbr:0000/1100/0110/1100]",
+        "[gbr:0101/0111/0010/0000]",
+        "[gbr:0000/0100/1110/1010]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar seratus delapan puluh derajat. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:1110/0111/0100/0000] berpasangan dengan [gbr:0000/0010/1110/0111] seperti [gbr:0110/1111/0100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0110/1111/0010/0000]",
+        "[gbr:0000/0100/1111/0110]",
+        "[gbr:0000/0010/1111/0110]",
+        "[gbr:0010/0111/0011/0010]",
+        "[gbr:0100/1100/1110/0100]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar seratus delapan puluh derajat. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0011/0110/1100/0000] berpasangan dengan [gbr:0000/0011/0110/1100] seperti [gbr:0011/0111/1100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0100/0110/0011/0011]",
+        "[gbr:1100/1100/0110/0010]",
+        "[gbr:1100/1110/0011/0000]",
+        "[gbr:0000/1100/0111/0011]",
+        "[gbr:0000/0011/1110/1100]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar seratus delapan puluh derajat. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0110/1110/1010/0000] berpasangan dengan [gbr:0000/0101/0111/0110] seperti [gbr:1100/0110/0110/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0011/0110/0110/0000]",
+        "[gbr:0000/0110/0110/1100]",
+        "[gbr:0000/0110/0110/0011]",
+        "[gbr:0001/0111/0110/0000]",
+        "[gbr:0000/0110/1110/1000]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar seratus delapan puluh derajat. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0111/0010/1110/0000] berpasangan dengan [gbr:0000/0111/0100/1110] seperti [gbr:0100/0111/1110/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0100/0111/0110/0010]",
+        "[gbr:0100/0110/1110/0010]",
+        "[gbr:0010/1110/0111/0000]",
+        "[gbr:0000/1110/0111/0100]",
+        "[gbr:0000/0111/1110/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar seratus delapan puluh derajat. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0111/1100/1000/0000] berpasangan dengan [gbr:1000/1000/1100/0110] seperti [gbr:0111/1110/1000/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/1000/1110/0111]",
+        "[gbr:1000/1100/1100/0110]",
+        "[gbr:0110/0011/0011/0001]",
+        "[gbr:0000/0001/0111/1110]",
+        "[gbr:1110/0111/0001/0000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar dua ratus tujuh puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:1001/1111/1000/0000] berpasangan dengan [gbr:1100/0100/0100/1110] seperti [gbr:1010/1110/0100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/0010/0111/0101]",
+        "[gbr:0101/0111/0010/0000]",
+        "[gbr:0000/0100/1110/1010]",
+        "[gbr:0000/1100/0110/1100]",
+        "[gbr:0011/0110/0011/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar dua ratus tujuh puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:1110/0111/0100/0000] berpasangan dengan [gbr:0100/1100/1110/1000] seperti [gbr:0110/1111/0100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0100/1100/1110/0100]",
+        "[gbr:0010/0111/0011/0010]",
+        "[gbr:0000/0010/1111/0110]",
+        "[gbr:0110/1111/0010/0000]",
+        "[gbr:0000/0100/1111/0110]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar dua ratus tujuh puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0011/0110/1100/0000] berpasangan dengan [gbr:1000/1100/0110/0010] seperti [gbr:0011/0111/1100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/0011/1110/1100]",
+        "[gbr:1100/1110/0011/0000]",
+        "[gbr:0000/1100/0111/0011]",
+        "[gbr:1100/1100/0110/0010]",
+        "[gbr:0100/0110/0011/0011]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar dua ratus tujuh puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0110/1110/1010/0000] berpasangan dengan [gbr:0000/1110/1100/0110] seperti [gbr:1100/0110/0110/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/0110/1110/1000]",
+        "[gbr:0001/0111/0110/0000]",
+        "[gbr:0000/0110/0110/0011]",
+        "[gbr:0011/0110/0110/0000]",
+        "[gbr:0000/0110/0110/1100]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar dua ratus tujuh puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0111/0010/1110/0000] berpasangan dengan [gbr:1000/1110/1010/0010] seperti [gbr:0100/0111/1110/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0010/1110/0111/0000]",
+        "[gbr:0000/1110/0111/0100]",
+        "[gbr:0100/0110/1110/0010]",
+        "[gbr:0100/0111/0110/0010]",
+        "[gbr:0000/0111/1110/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami putar dua ratus tujuh puluh derajat searah jarum jam. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0111/1100/1000/0000] berpasangan dengan [gbr:1110/0011/0001/0000] seperti [gbr:0111/1110/1000/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0110/0011/0011/0001]",
+        "[gbr:0000/0001/0111/1110]",
+        "[gbr:1000/1100/1100/0110]",
+        "[gbr:0000/1000/1110/0111]",
+        "[gbr:1110/0111/0001/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu tegak. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:1001/1111/1000/0000] berpasangan dengan [gbr:1001/1111/0001/0000] seperti [gbr:1010/1110/0100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/1100/0110/1100]",
+        "[gbr:0000/0100/1110/1010]",
+        "[gbr:0101/0111/0010/0000]",
+        "[gbr:0011/0110/0011/0000]",
+        "[gbr:0000/0010/0111/0101]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu tegak. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:1110/0111/0100/0000] berpasangan dengan [gbr:0111/1110/0010/0000] seperti [gbr:0110/1111/0100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0010/0111/0011/0010]",
+        "[gbr:0000/0010/1111/0110]",
+        "[gbr:0100/1100/1110/0100]",
+        "[gbr:0000/0100/1111/0110]",
+        "[gbr:0110/1111/0010/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu tegak. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0011/0110/1100/0000] berpasangan dengan [gbr:1100/0110/0011/0000] seperti [gbr:0011/0111/1100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/1100/0111/0011]",
+        "[gbr:1100/1110/0011/0000]",
+        "[gbr:0100/0110/0011/0011]",
+        "[gbr:0000/0011/1110/1100]",
+        "[gbr:1100/1100/0110/0010]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu tegak. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0110/1110/1010/0000] berpasangan dengan [gbr:0110/0111/0101/0000] seperti [gbr:1100/0110/0110/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/0110/0110/0011]",
+        "[gbr:0000/0110/1110/1000]",
+        "[gbr:0000/0110/0110/1100]",
+        "[gbr:0011/0110/0110/0000]",
+        "[gbr:0001/0111/0110/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu tegak. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0111/0010/1110/0000] berpasangan dengan [gbr:1110/0100/0111/0000] seperti [gbr:0100/0111/1110/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0010/1110/0111/0000]",
+        "[gbr:0100/0111/0110/0010]",
+        "[gbr:0000/0111/1110/0010]",
+        "[gbr:0100/0110/1110/0010]",
+        "[gbr:0000/1110/0111/0100]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu tegak. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0111/1100/1000/0000] berpasangan dengan [gbr:0000/1000/1100/0111] seperti [gbr:0111/1110/1000/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/0001/0111/1110]",
+        "[gbr:1000/1100/1100/0110]",
+        "[gbr:1110/0111/0001/0000]",
+        "[gbr:0000/1000/1110/0111]",
+        "[gbr:0110/0011/0011/0001]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu datar. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:1001/1111/1000/0000] berpasangan dengan [gbr:0000/1000/1111/1001] seperti [gbr:1010/1110/0100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/0100/1110/1010]",
+        "[gbr:0011/0110/0011/0000]",
+        "[gbr:0000/0010/0111/0101]",
+        "[gbr:0000/1100/0110/1100]",
+        "[gbr:0101/0111/0010/0000]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu datar. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:1110/0111/0100/0000] berpasangan dengan [gbr:0000/0100/0111/1110] seperti [gbr:0110/1111/0100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0100/1100/1110/0100]",
+        "[gbr:0110/1111/0010/0000]",
+        "[gbr:0000/0100/1111/0110]",
+        "[gbr:0010/0111/0011/0010]",
+        "[gbr:0000/0010/1111/0110]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu datar. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0011/0110/1100/0000] berpasangan dengan [gbr:0000/1100/0110/0011] seperti [gbr:0011/0111/1100/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0100/0110/0011/0011]",
+        "[gbr:0000/0011/1110/1100]",
+        "[gbr:1100/1100/0110/0010]",
+        "[gbr:1100/1110/0011/0000]",
+        "[gbr:0000/1100/0111/0011]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu datar. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0110/1110/1010/0000] berpasangan dengan [gbr:0000/1010/1110/0110] seperti [gbr:1100/0110/0110/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0000/0110/1110/1000]",
+        "[gbr:0011/0110/0110/0000]",
+        "[gbr:0000/0110/0110/1100]",
+        "[gbr:0001/0111/0110/0000]",
+        "[gbr:0000/0110/0110/0011]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu datar. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "[gbr:0111/0010/1110/0000] berpasangan dengan [gbr:0000/1110/0010/0111] seperti [gbr:0100/0111/1110/0000] berpasangan dengan",
+      "options": [
+        "[gbr:0100/0111/0110/0010]",
+        "[gbr:0000/0111/1110/0010]",
+        "[gbr:0100/0110/1110/0010]",
+        "[gbr:0010/1110/0111/0000]",
+        "[gbr:0000/1110/0111/0100]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Rumuskan dulu hubungan pasangan kiri dengan satu kalimat: bentuknya mengalami cermin pada sumbu datar. Baru setelah kalimat itu ada, terapkan pada bentuk ketiga. Keempat pengecoh adalah perlakuan lain yang sama-sama mungkin, jadi melihat pilihan lebih dahulu hampir pasti menyesatkan. Ingat bahwa perputaran tidak pernah mengubah arah putar bentuknya, sedangkan pencerminan selalu mengubahnya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Empat dari lima bentuk berikut adalah bentuk yang sama dalam posisi berbeda. Bentuk yang bukan termasuk adalah",
+      "options": [
+        "[gbr:1000/1000/1100/0110]",
+        "[gbr:1110/0011/0001/0000]",
+        "[gbr:0111/1100/1000/0000]",
+        "[gbr:0110/0011/0001/0001]",
+        "[gbr:0000/0001/0011/1110]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jangan mencari bentuk yang terlihat paling aneh, karena kelimanya memang terlihat berbeda. Yang dicari adalah bentuk yang tidak bisa dicapai dengan memutar yang lain. Pilih satu sel penanda, misalnya sel yang menjorok sendirian, lalu perhatikan urutan sel di sekitarnya searah jarum jam. Pada keempat bentuk yang sekelompok urutan itu sama; pada bayangan cermin urutannya terbalik."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Satu dari lima bentuk berikut tidak dapat diperoleh dengan memutar keempat lainnya. Bentuk itu adalah",
+      "options": [
+        "[gbr:0110/0011/0011/0001]",
+        "[gbr:0000/0001/0111/1110]",
+        "[gbr:1000/1100/1100/0110]",
+        "[gbr:1110/0111/0001/0000]",
+        "[gbr:0111/1110/1000/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Jangan mencari bentuk yang terlihat paling aneh, karena kelimanya memang terlihat berbeda. Yang dicari adalah bentuk yang tidak bisa dicapai dengan memutar yang lain. Pilih satu sel penanda, misalnya sel yang menjorok sendirian, lalu perhatikan urutan sel di sekitarnya searah jarum jam. Pada keempat bentuk yang sekelompok urutan itu sama; pada bayangan cermin urutannya terbalik."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Kelima bentuk berikut tampak mirip, tetapi hanya empat yang benar-benar bentuk yang sama. Yang berbeda adalah",
+      "options": [
+        "[gbr:1001/1111/0001/0000]",
+        "[gbr:1001/1111/1000/0000]",
+        "[gbr:0111/0010/0010/0011]",
+        "[gbr:0000/0001/1111/1001]",
+        "[gbr:1100/0100/0100/1110]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jangan mencari bentuk yang terlihat paling aneh, karena kelimanya memang terlihat berbeda. Yang dicari adalah bentuk yang tidak bisa dicapai dengan memutar yang lain. Pilih satu sel penanda, misalnya sel yang menjorok sendirian, lalu perhatikan urutan sel di sekitarnya searah jarum jam. Pada keempat bentuk yang sekelompok urutan itu sama; pada bayangan cermin urutannya terbalik."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan kelima bentuk berikut. Empat di antaranya sekadar diputar dari satu bentuk yang sama; yang tidak demikian adalah",
+      "options": [
+        "[gbr:0011/0110/0011/0000]",
+        "[gbr:0000/0010/0111/0101]",
+        "[gbr:0000/1100/0110/1100]",
+        "[gbr:0101/0111/0010/0000]",
+        "[gbr:1010/1110/0100/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Jangan mencari bentuk yang terlihat paling aneh, karena kelimanya memang terlihat berbeda. Yang dicari adalah bentuk yang tidak bisa dicapai dengan memutar yang lain. Pilih satu sel penanda, misalnya sel yang menjorok sendirian, lalu perhatikan urutan sel di sekitarnya searah jarum jam. Pada keempat bentuk yang sekelompok urutan itu sama; pada bayangan cermin urutannya terbalik."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Dari kelima bentuk di bawah ini, satu bentuk merupakan bayangan cermin dari yang lain. Bentuk itu adalah",
+      "options": [
+        "[gbr:0111/1110/0010/0000]",
+        "[gbr:1110/0111/0100/0000]",
+        "[gbr:0001/0111/0011/0010]",
+        "[gbr:0000/0010/1110/0111]",
+        "[gbr:0100/1100/1110/1000]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jangan mencari bentuk yang terlihat paling aneh, karena kelimanya memang terlihat berbeda. Yang dicari adalah bentuk yang tidak bisa dicapai dengan memutar yang lain. Pilih satu sel penanda, misalnya sel yang menjorok sendirian, lalu perhatikan urutan sel di sekitarnya searah jarum jam. Pada keempat bentuk yang sekelompok urutan itu sama; pada bayangan cermin urutannya terbalik."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Empat bentuk berikut dapat ditumpuk persis setelah diputar. Bentuk yang tidak bisa adalah",
+      "options": [
+        "[gbr:0000/0010/1111/0110]",
+        "[gbr:0100/1100/1110/0100]",
+        "[gbr:0110/1111/0010/0000]",
+        "[gbr:0110/1111/0100/0000]",
+        "[gbr:0010/0111/0011/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Jangan mencari bentuk yang terlihat paling aneh, karena kelimanya memang terlihat berbeda. Yang dicari adalah bentuk yang tidak bisa dicapai dengan memutar yang lain. Pilih satu sel penanda, misalnya sel yang menjorok sendirian, lalu perhatikan urutan sel di sekitarnya searah jarum jam. Pada keempat bentuk yang sekelompok urutan itu sama; pada bayangan cermin urutannya terbalik."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Satu bentuk berikut berbeda arah putarnya dari empat bentuk lainnya. Bentuk itu adalah",
+      "options": [
+        "[gbr:0011/0110/1100/0000]",
+        "[gbr:0100/0110/0011/0001]",
+        "[gbr:0000/0011/0110/1100]",
+        "[gbr:1000/1100/0110/0010]",
+        "[gbr:1100/0110/0011/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Jangan mencari bentuk yang terlihat paling aneh, karena kelimanya memang terlihat berbeda. Yang dicari adalah bentuk yang tidak bisa dicapai dengan memutar yang lain. Pilih satu sel penanda, misalnya sel yang menjorok sendirian, lalu perhatikan urutan sel di sekitarnya searah jarum jam. Pada keempat bentuk yang sekelompok urutan itu sama; pada bayangan cermin urutannya terbalik."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Carilah bentuk yang tidak dapat disamakan dengan keempat bentuk lain hanya dengan memutarnya",
+      "options": [
+        "[gbr:1100/1100/0110/0010]",
+        "[gbr:1100/1110/0011/0000]",
+        "[gbr:0011/0111/1100/0000]",
+        "[gbr:0100/0110/0011/0011]",
+        "[gbr:0000/0011/1110/1100]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jangan mencari bentuk yang terlihat paling aneh, karena kelimanya memang terlihat berbeda. Yang dicari adalah bentuk yang tidak bisa dicapai dengan memutar yang lain. Pilih satu sel penanda, misalnya sel yang menjorok sendirian, lalu perhatikan urutan sel di sekitarnya searah jarum jam. Pada keempat bentuk yang sekelompok urutan itu sama; pada bayangan cermin urutannya terbalik."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Lima bentuk berikut berasal dari satu bentuk, kecuali satu yang sudah dibalik. Bentuk yang dibalik itu adalah",
+      "options": [
+        "[gbr:0110/1110/1010/0000]",
+        "[gbr:0110/0011/0111/0000]",
+        "[gbr:0000/0101/0111/0110]",
+        "[gbr:0000/1110/1100/0110]",
+        "[gbr:0110/0111/0101/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Jangan mencari bentuk yang terlihat paling aneh, karena kelimanya memang terlihat berbeda. Yang dicari adalah bentuk yang tidak bisa dicapai dengan memutar yang lain. Pilih satu sel penanda, misalnya sel yang menjorok sendirian, lalu perhatikan urutan sel di sekitarnya searah jarum jam. Pada keempat bentuk yang sekelompok urutan itu sama; pada bayangan cermin urutannya terbalik."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan kelima bentuk berikut dengan saksama. Bentuk yang tidak satu keluarga dengan empat sisanya adalah",
+      "options": [
+        "[gbr:0000/0110/1110/1000]",
+        "[gbr:0011/0110/0110/0000]",
+        "[gbr:1100/0110/0110/0000]",
+        "[gbr:0001/0111/0110/0000]",
+        "[gbr:0000/0110/0110/0011]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Jangan mencari bentuk yang terlihat paling aneh, karena kelimanya memang terlihat berbeda. Yang dicari adalah bentuk yang tidak bisa dicapai dengan memutar yang lain. Pilih satu sel penanda, misalnya sel yang menjorok sendirian, lalu perhatikan urutan sel di sekitarnya searah jarum jam. Pada keempat bentuk yang sekelompok urutan itu sama; pada bayangan cermin urutannya terbalik."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua.\n\n[gbr:m3:0010/0100/0000/0000|0101/1010/0100/0000|0111/1110/0100/0000|0000/0010/0001/0000|0010/0101/0010/0001|0010/0111/0011/0001|0000/0000/0010/0100|0000/0010/0101/1010|?]\n\nGambar yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:0000/0100/1110/0111]",
+        "[gbr:1000/0010/0111/1110]",
+        "[gbr:0100/0010/0111/1110]",
+        "[gbr:0000/0010/0111/1110]",
+        "[gbr:1000/1100/1110/0100]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Aturannya bukan persegi Latin. Tumpuk gambar pertama dan kedua pada baris yang sama: petak yang terisi di salah satunya akan terisi pada gambar ketiga, dan tidak ada petak yang terisi di keduanya sekaligus. Pastikan dulu aturannya berlaku pada baris yang sudah lengkap, baru hitung baris yang kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua.\n\n[gbr:m3:0111/1110/0000/0000|0000/0000/0100/0000|?|0010/0011/0011/0001|0000/0100/0000/0000|0010/0111/0011/0001|0000/0000/0111/1110|0000/0010/0000/0000|0000/0010/0111/1110]\n\nGambar yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:0111/1110/0100/0000]",
+        "[gbr:1000/1100/1110/0100]",
+        "[gbr:1110/0111/0010/0000]",
+        "[gbr:1111/1110/0100/0000]",
+        "[gbr:0011/1110/0100/0000]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Aturannya bukan persegi Latin. Tumpuk gambar pertama dan kedua pada baris yang sama: petak yang terisi di salah satunya akan terisi pada gambar ketiga, dan tidak ada petak yang terisi di keduanya sekaligus. Pastikan dulu aturannya berlaku pada baris yang sudah lengkap, baru hitung baris yang kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua.\n\n[gbr:m3:1010/0100/0010/0000|0100/0010/0001/0000|1110/0110/0011/0000|0001/0010/0101/0000|0000/0001/0010/0100|?|0000/0100/0010/0101|0000/1000/0100/0010|0000/1100/0110/0111]\n\nGambar yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:1000/1100/1110/0010]",
+        "[gbr:1001/0011/0111/0100]",
+        "[gbr:0101/0011/0111/0100]",
+        "[gbr:0001/0011/0111/0100]",
+        "[gbr:0010/1110/1100/1000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Aturannya bukan persegi Latin. Tumpuk gambar pertama dan kedua pada baris yang sama: petak yang terisi di salah satunya akan terisi pada gambar ketiga, dan tidak ada petak yang terisi di keduanya sekaligus. Pastikan dulu aturannya berlaku pada baris yang sudah lengkap, baru hitung baris yang kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua.\n\n[gbr:m3:1110/0110/0000/0000|0000/0000/0011/0000|1110/0110/0011/0000|0001/0011/0011/0000|0000/0000/0100/0100|0001/0011/0111/0100|?|0000/1100/0000/0000|0000/1100/0110/0111]\n\nGambar yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:0000/0000/0110/0111]",
+        "[gbr:0000/1100/1100/1000]",
+        "[gbr:0000/0000/0110/1110]",
+        "[gbr:1000/0000/0110/0111]",
+        "[gbr:0100/0000/0110/0111]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Kotak kosongnya bukan gambar hasil, melainkan salah satu gambar yang digabungkan, jadi caranya dibalik. Ambil gambar hasil di ujung baris itu, lalu buang petak yang sudah terisi oleh gambar pasangannya. Sisanya itulah jawabannya. Periksa baris yang sudah lengkap dulu untuk memastikan aturannya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua.\n\n[gbr:m3:0010/0101/0000/0000|0100/1010/0100/0000|0110/1111/0100/0000|0000/0010/0001/0010|0010/0101/0010/0000|0010/0111/0011/0010|0000/0000/1010/0100|0000/0010/0101/0010|?]\n\nGambar yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:1000/0010/1111/0110]",
+        "[gbr:0100/0010/1111/0110]",
+        "[gbr:0000/0010/1111/0110]",
+        "[gbr:0100/1100/1110/0100]",
+        "[gbr:0000/0100/1111/0110]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Aturannya bukan persegi Latin. Tumpuk gambar pertama dan kedua pada baris yang sama: petak yang terisi di salah satunya akan terisi pada gambar ketiga, dan tidak ada petak yang terisi di keduanya sekaligus. Pastikan dulu aturannya berlaku pada baris yang sudah lengkap, baru hitung baris yang kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua.\n\n[gbr:m3:0110/1111/0000/0000|0000/0000/0100/0000|?|0010/0011/0011/0010|0000/0100/0000/0000|0010/0111/0011/0010|0000/0000/1111/0110|0000/0010/0000/0000|0000/0010/1111/0110]\n\nGambar yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:0100/1100/1110/0100]",
+        "[gbr:0110/1111/0010/0000]",
+        "[gbr:1110/1111/0100/0000]",
+        "[gbr:0010/1111/0100/0000]",
+        "[gbr:0110/1111/0100/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Aturannya bukan persegi Latin. Tumpuk gambar pertama dan kedua pada baris yang sama: petak yang terisi di salah satunya akan terisi pada gambar ketiga, dan tidak ada petak yang terisi di keduanya sekaligus. Pastikan dulu aturannya berlaku pada baris yang sudah lengkap, baru hitung baris yang kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua.\n\n[gbr:m3:1000/0101/0010/0000|0100/0010/0000/0000|1100/0111/0010/0000|0001/0010/0100/0010|0000/0001/0010/0000|?|0000/0100/1010/0001|0000/0000/0100/0010|0000/0100/1110/0011]\n\nGambar yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:0101/0011/0110/0010]",
+        "[gbr:0001/0011/0110/0010]",
+        "[gbr:0100/0110/1100/1000]",
+        "[gbr:1000/1100/0110/0100]",
+        "[gbr:1001/0011/0110/0010]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Aturannya bukan persegi Latin. Tumpuk gambar pertama dan kedua pada baris yang sama: petak yang terisi di salah satunya akan terisi pada gambar ketiga, dan tidak ada petak yang terisi di keduanya sekaligus. Pastikan dulu aturannya berlaku pada baris yang sudah lengkap, baru hitung baris yang kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua.\n\n[gbr:m3:1100/0111/0000/0000|0000/0000/0010/0000|1100/0111/0010/0000|0001/0011/0010/0010|0000/0000/0100/0000|0001/0011/0110/0010|?|0000/0100/0000/0000|0000/0100/1110/0011]\n\nGambar yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:0100/0100/1100/1000]",
+        "[gbr:0000/0000/0111/1100]",
+        "[gbr:1000/0000/1110/0011]",
+        "[gbr:0100/0000/1110/0011]",
+        "[gbr:0000/0000/1110/0011]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Kotak kosongnya bukan gambar hasil, melainkan salah satu gambar yang digabungkan, jadi caranya dibalik. Ambil gambar hasil di ujung baris itu, lalu buang petak yang sudah terisi oleh gambar pasangannya. Sisanya itulah jawabannya. Periksa baris yang sudah lengkap dulu untuk memastikan aturannya."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua.\n\n[gbr:m3:0010/0100/1000/0000|0001/1010/0100/0000|0011/1110/1100/0000|0100/0010/0001/0000|0010/0100/0010/0001|0110/0110/0011/0001|0000/0001/0010/0100|0000/0010/0101/1000|?]\n\nGambar yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:0100/0011/0111/1100]",
+        "[gbr:0000/0011/0111/1100]",
+        "[gbr:1000/1100/0110/0110]",
+        "[gbr:0000/1100/1110/0011]",
+        "[gbr:1000/0011/0111/1100]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Aturannya bukan persegi Latin. Tumpuk gambar pertama dan kedua pada baris yang sama: petak yang terisi di salah satunya akan terisi pada gambar ketiga, dan tidak ada petak yang terisi di keduanya sekaligus. Pastikan dulu aturannya berlaku pada baris yang sudah lengkap, baru hitung baris yang kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Perhatikan matriks berikut. Pada tiap baris, gambar ketiga adalah gabungan gambar pertama dan gambar kedua.\n\n[gbr:m3:0011/1110/0000/0000|0000/0000/1100/0000|?|0010/0010/0011/0001|0100/0100/0000/0000|0110/0110/0011/0001|0000/0000/0111/1100|0000/0011/0000/0000|0000/0011/0111/1100]\n\nGambar yang tepat untuk mengisi kotak kosong adalah",
+      "options": [
+        "[gbr:1100/0111/0011/0000]",
+        "[gbr:1011/1110/1100/0000]",
+        "[gbr:0111/1110/1100/0000]",
+        "[gbr:0011/1110/1100/0000]",
+        "[gbr:1000/1100/0110/0110]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Aturannya bukan persegi Latin. Tumpuk gambar pertama dan kedua pada baris yang sama: petak yang terisi di salah satunya akan terisi pada gambar ketiga, dan tidak ada petak yang terisi di keduanya sekaligus. Pastikan dulu aturannya berlaku pada baris yang sudah lengkap, baru hitung baris yang kosong."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0111/1100/1000/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:1110/0011/0001/0000]",
+        "[gbr:0110/0011/0001/0001]",
+        "[gbr:0000/0001/0011/1110]",
+        "[gbr:1000/1000/1100/0110]",
+        "[gbr:0000/1000/1100/0111]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0111/1100/1000/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0000/0001/0011/1110]",
+        "[gbr:1000/1000/1100/0110]",
+        "[gbr:1110/0011/0001/0000]",
+        "[gbr:0000/1000/1100/0111]",
+        "[gbr:0110/0011/0001/0001]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:0111/1100/1000/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:1000/1000/1100/0110]",
+        "[gbr:0110/0011/0001/0001]",
+        "[gbr:0000/0001/0011/1110]",
+        "[gbr:1110/0011/0001/0000]",
+        "[gbr:0000/1000/1100/0111]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0111/1100/1000/0000|0110/0011/0001/0001|0000/0001/0011/1110|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:1110/0011/0001/0000]",
+        "[gbr:0110/1100/1000/1000]",
+        "[gbr:1000/1000/1100/0110]",
+        "[gbr:0111/1100/1000/0000]",
+        "[gbr:0110/0011/0001/0001]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0111/1110/1000/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0110/0011/0011/0001]",
+        "[gbr:0000/0001/0111/1110]",
+        "[gbr:1000/1100/1100/0110]",
+        "[gbr:0000/1000/1110/0111]",
+        "[gbr:1110/0111/0001/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0111/1110/1000/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:1110/0111/0001/0000]",
+        "[gbr:0000/1000/1110/0111]",
+        "[gbr:0110/0011/0011/0001]",
+        "[gbr:0000/0001/0111/1110]",
+        "[gbr:1000/1100/1100/0110]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:0111/1110/1000/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0110/0011/0011/0001]",
+        "[gbr:0000/0001/0111/1110]",
+        "[gbr:1110/0111/0001/0000]",
+        "[gbr:0000/1000/1110/0111]",
+        "[gbr:1000/1100/1100/0110]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0111/1110/1000/0000|0110/0011/0011/0001|0000/0001/0111/1110|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0110/1100/1100/1000]",
+        "[gbr:1000/1100/1100/0110]",
+        "[gbr:0111/1110/1000/0000]",
+        "[gbr:0110/0011/0011/0001]",
+        "[gbr:1110/0111/0001/0000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1001/1111/1000/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0000/0001/1111/1001]",
+        "[gbr:1100/0100/0100/1110]",
+        "[gbr:0000/1000/1111/1001]",
+        "[gbr:1001/1111/0001/0000]",
+        "[gbr:0111/0010/0010/0011]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1001/1111/1000/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0000/1000/1111/1001]",
+        "[gbr:0111/0010/0010/0011]",
+        "[gbr:0000/0001/1111/1001]",
+        "[gbr:1100/0100/0100/1110]",
+        "[gbr:1001/1111/0001/0000]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:1001/1111/1000/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:1001/1111/0001/0000]",
+        "[gbr:0000/1000/1111/1001]",
+        "[gbr:1100/0100/0100/1110]",
+        "[gbr:0111/0010/0010/0011]",
+        "[gbr:0000/0001/1111/1001]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:1001/1111/1000/0000|0111/0010/0010/0011|0000/0001/1111/1001|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:1100/0100/0100/1110]",
+        "[gbr:1001/1111/1000/0000]",
+        "[gbr:0111/0010/0010/0011]",
+        "[gbr:1001/1111/0001/0000]",
+        "[gbr:1110/0100/0100/1100]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1010/1110/0100/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0000/1100/0110/1100]",
+        "[gbr:0000/0100/1110/1010]",
+        "[gbr:0101/0111/0010/0000]",
+        "[gbr:0011/0110/0011/0000]",
+        "[gbr:0000/0010/0111/0101]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1010/1110/0100/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0011/0110/0011/0000]",
+        "[gbr:0000/0010/0111/0101]",
+        "[gbr:0000/1100/0110/1100]",
+        "[gbr:0101/0111/0010/0000]",
+        "[gbr:0000/0100/1110/1010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:1010/1110/0100/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/0100/1110/1010]",
+        "[gbr:0000/1100/0110/1100]",
+        "[gbr:0011/0110/0011/0000]",
+        "[gbr:0000/0010/0111/0101]",
+        "[gbr:0101/0111/0010/0000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:1010/1110/0100/0000|0011/0110/0011/0000|0000/0010/0111/0101|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:1010/1110/0100/0000]",
+        "[gbr:0011/0110/0011/0000]",
+        "[gbr:0101/0111/0010/0000]",
+        "[gbr:1100/0110/1100/0000]",
+        "[gbr:0000/1100/0110/1100]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1110/0111/0100/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0000/0100/0111/1110]",
+        "[gbr:0111/1110/0010/0000]",
+        "[gbr:0001/0111/0011/0010]",
+        "[gbr:0000/0010/1110/0111]",
+        "[gbr:0100/1100/1110/1000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1110/0111/0100/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0000/0010/1110/0111]",
+        "[gbr:0100/1100/1110/1000]",
+        "[gbr:0111/1110/0010/0000]",
+        "[gbr:0000/0100/0111/1110]",
+        "[gbr:0001/0111/0011/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:1110/0111/0100/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0100/1100/1110/1000]",
+        "[gbr:0001/0111/0011/0010]",
+        "[gbr:0000/0010/1110/0111]",
+        "[gbr:0111/1110/0010/0000]",
+        "[gbr:0000/0100/0111/1110]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:1110/0111/0100/0000|0001/0111/0011/0010|0000/0010/1110/0111|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0111/1110/0010/0000]",
+        "[gbr:1000/1110/1100/0100]",
+        "[gbr:0100/1100/1110/1000]",
+        "[gbr:1110/0111/0100/0000]",
+        "[gbr:0001/0111/0011/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0110/1111/0100/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0110/1111/0010/0000]",
+        "[gbr:0010/0111/0011/0010]",
+        "[gbr:0000/0010/1111/0110]",
+        "[gbr:0100/1100/1110/0100]",
+        "[gbr:0000/0100/1111/0110]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0110/1111/0100/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0100/1100/1110/0100]",
+        "[gbr:0110/1111/0010/0000]",
+        "[gbr:0000/0100/1111/0110]",
+        "[gbr:0010/0111/0011/0010]",
+        "[gbr:0000/0010/1111/0110]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:0110/1111/0100/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0010/0111/0011/0010]",
+        "[gbr:0000/0010/1111/0110]",
+        "[gbr:0110/1111/0010/0000]",
+        "[gbr:0000/0100/1111/0110]",
+        "[gbr:0100/1100/1110/0100]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0110/1111/0100/0000|0010/0111/0011/0010|0000/0010/1111/0110|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0100/1110/1100/0100]",
+        "[gbr:0100/1100/1110/0100]",
+        "[gbr:0110/1111/0100/0000]",
+        "[gbr:0010/0111/0011/0010]",
+        "[gbr:0110/1111/0010/0000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0011/0110/1100/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0100/0110/0011/0001]",
+        "[gbr:0000/0011/0110/1100]",
+        "[gbr:1000/1100/0110/0010]",
+        "[gbr:0000/1100/0110/0011]",
+        "[gbr:1100/0110/0011/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0011/0110/1100/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:1100/0110/0011/0000]",
+        "[gbr:0000/1100/0110/0011]",
+        "[gbr:0100/0110/0011/0001]",
+        "[gbr:0000/0011/0110/1100]",
+        "[gbr:1000/1100/0110/0010]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:0011/0110/1100/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/0011/0110/1100]",
+        "[gbr:1100/0110/0011/0000]",
+        "[gbr:0000/1100/0110/0011]",
+        "[gbr:1000/1100/0110/0010]",
+        "[gbr:0100/0110/0011/0001]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0011/0110/1100/0000|0100/0110/0011/0001|0000/0011/0110/1100|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:1000/1100/0110/0010]",
+        "[gbr:0011/0110/1100/0000]",
+        "[gbr:0100/0110/0011/0001]",
+        "[gbr:1100/0110/0011/0000]",
+        "[gbr:0010/0110/1100/1000]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0011/0111/1100/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:1100/1100/0110/0010]",
+        "[gbr:0000/1100/0111/0011]",
+        "[gbr:1100/1110/0011/0000]",
+        "[gbr:0100/0110/0011/0011]",
+        "[gbr:0000/0011/1110/1100]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0011/0111/1100/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0000/1100/0111/0011]",
+        "[gbr:0100/0110/0011/0011]",
+        "[gbr:0000/0011/1110/1100]",
+        "[gbr:1100/1100/0110/0010]",
+        "[gbr:1100/1110/0011/0000]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:0011/0111/1100/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:1100/1110/0011/0000]",
+        "[gbr:0000/1100/0111/0011]",
+        "[gbr:1100/1100/0110/0010]",
+        "[gbr:0100/0110/0011/0011]",
+        "[gbr:0000/0011/1110/1100]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0011/0111/1100/0000|0100/0110/0011/0011|0000/0011/1110/1100|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0011/0111/1100/0000]",
+        "[gbr:0100/0110/0011/0011]",
+        "[gbr:1100/1110/0011/0000]",
+        "[gbr:0010/0110/1100/1100]",
+        "[gbr:1100/1100/0110/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0110/1110/1010/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0000/1010/1110/0110]",
+        "[gbr:0110/0111/0101/0000]",
+        "[gbr:0110/0011/0111/0000]",
+        "[gbr:0000/0101/0111/0110]",
+        "[gbr:0000/1110/1100/0110]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0110/1110/1010/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0000/0101/0111/0110]",
+        "[gbr:0000/1110/1100/0110]",
+        "[gbr:0110/0111/0101/0000]",
+        "[gbr:0000/1010/1110/0110]",
+        "[gbr:0110/0011/0111/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:0110/1110/1010/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/1010/1110/0110]",
+        "[gbr:0000/1110/1100/0110]",
+        "[gbr:0110/0011/0111/0000]",
+        "[gbr:0000/0101/0111/0110]",
+        "[gbr:0110/0111/0101/0000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0110/1110/1010/0000|0110/0011/0111/0000|0000/0101/0111/0110|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0110/0011/0111/0000]",
+        "[gbr:0110/0111/0101/0000]",
+        "[gbr:0110/1100/1110/0000]",
+        "[gbr:0000/1110/1100/0110]",
+        "[gbr:0110/1110/1010/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1100/0110/0110/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0011/0110/0110/0000]",
+        "[gbr:0001/0111/0110/0000]",
+        "[gbr:0000/0110/0110/0011]",
+        "[gbr:0000/0110/1110/1000]",
+        "[gbr:0000/0110/0110/1100]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:1100/0110/0110/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0000/0110/1110/1000]",
+        "[gbr:0011/0110/0110/0000]",
+        "[gbr:0000/0110/0110/1100]",
+        "[gbr:0001/0111/0110/0000]",
+        "[gbr:0000/0110/0110/0011]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:1100/0110/0110/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/0110/1110/1000]",
+        "[gbr:0001/0111/0110/0000]",
+        "[gbr:0000/0110/0110/0011]",
+        "[gbr:0011/0110/0110/0000]",
+        "[gbr:0000/0110/0110/1100]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:1100/0110/0110/0000|0001/0111/0110/0000|0000/0110/0110/0011|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0011/0110/0110/0000]",
+        "[gbr:1000/1110/0110/0000]",
+        "[gbr:0000/0110/1110/1000]",
+        "[gbr:1100/0110/0110/0000]",
+        "[gbr:0001/0111/0110/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0111/0010/1110/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0100/0101/0111/0001]",
+        "[gbr:0000/0111/0100/1110]",
+        "[gbr:1000/1110/1010/0010]",
+        "[gbr:0000/1110/0010/0111]",
+        "[gbr:1110/0100/0111/0000]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0111/0010/1110/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:1110/0100/0111/0000]",
+        "[gbr:0000/1110/0010/0111]",
+        "[gbr:0100/0101/0111/0001]",
+        "[gbr:0000/0111/0100/1110]",
+        "[gbr:1000/1110/1010/0010]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:0111/0010/1110/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0000/0111/0100/1110]",
+        "[gbr:1110/0100/0111/0000]",
+        "[gbr:0000/1110/0010/0111]",
+        "[gbr:1000/1110/1010/0010]",
+        "[gbr:0100/0101/0111/0001]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0111/0010/1110/0000|0100/0101/0111/0001|0000/0111/0100/1110|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0010/1010/1110/1000]",
+        "[gbr:1000/1110/1010/0010]",
+        "[gbr:0111/0010/1110/0000]",
+        "[gbr:0100/0101/0111/0001]",
+        "[gbr:1110/0100/0111/0000]"
+      ],
+      "scores": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0100/0111/1110/0000] pada cermin dengan sumbu tegak adalah",
+      "options": [
+        "[gbr:0000/0111/1110/0010]",
+        "[gbr:0100/0110/1110/0010]",
+        "[gbr:0000/1110/0111/0100]",
+        "[gbr:0010/1110/0111/0000]",
+        "[gbr:0100/0111/0110/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      "explanation": "Sumbu tegak membalik nomor kolom dan membiarkan nomor baris. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Bayangan bentuk [gbr:0100/0111/1110/0000] pada cermin dengan sumbu datar adalah",
+      "options": [
+        "[gbr:0000/1110/0111/0100]",
+        "[gbr:0100/0111/0110/0010]",
+        "[gbr:0000/0111/1110/0010]",
+        "[gbr:0100/0110/1110/0010]",
+        "[gbr:0010/1110/0111/0000]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Sumbu datar membalik nomor baris dan membiarkan nomor kolom. Cara tercepat memeriksa jawaban adalah melihat arah putar bentuknya: pencerminan selalu membalik arah itu, perputaran tidak pernah."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 3,
+      "body": "Bentuk [gbr:0100/0111/1110/0000] diputar sembilan puluh derajat berlawanan arah jarum jam. Hasilnya adalah",
+      "options": [
+        "[gbr:0010/1110/0111/0000]",
+        "[gbr:0000/1110/0111/0100]",
+        "[gbr:0100/0110/1110/0010]",
+        "[gbr:0100/0111/0110/0010]",
+        "[gbr:0000/0111/1110/0010]"
+      ],
+      "scores": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "explanation": "Ubah dulu arahnya menjadi searah: berlawanan sembilan puluh derajat sama dengan searah dua ratus tujuh puluh derajat. Satu pilihan adalah hasil putar sembilan puluh derajat searah jarum jam, dan itulah yang terambil bila kata berlawanan terlewat saat membaca."
+    },
+    {
+      "category": "TIU-FIG",
+      "type": "single",
+      "difficulty": 2,
+      "body": "Perhatikan deret berikut.\n\n[gbr:0100/0111/1110/0000|0100/0111/0110/0010|0000/0111/1110/0010|?]\n\nBentuk yang tepat untuk melanjutkannya adalah",
+      "options": [
+        "[gbr:0100/0110/1110/0010]",
+        "[gbr:0100/0111/1110/0000]",
+        "[gbr:0100/0111/0110/0010]",
+        "[gbr:0010/1110/0111/0000]",
+        "[gbr:0010/1110/0110/0100]"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "explanation": "Tentukan besar langkahnya dari gambar pertama ke gambar kedua saja, yaitu sembilan puluh derajat searah jarum jam. Gambar keempat berarti tiga langkah dari gambar pertama. Dua pilihan mengulang gambar yang sudah tampak di deret."
     }
   ]
 }
