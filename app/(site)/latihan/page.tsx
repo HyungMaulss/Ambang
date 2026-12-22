@@ -136,8 +136,42 @@ export default function MateriPage() {
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
+      {/* Tanpa akun tidak ada progres, jadi dasbor angkanya diganti ajakan: yang bisa ditampilkan
+          hanyalah nol dari materi yang memang terkunci baginya. */}
+      {gembok && (
+        <section className="inverse anim-fade-up relative flex min-w-0 flex-col gap-5 overflow-hidden rounded-3xl p-6 md:flex-row md:items-center md:gap-8 md:p-8">
+          <Mascot size={118} mood="senang" className="shrink-0" />
+          <div className="flex min-w-0 flex-col gap-3">
+            <h1 className="font-display text-[30px] leading-[1.1] tracking-[-0.03em] md:text-[34px]">
+              Coba dulu, baru bikin akun.
+            </h1>
+            <p className="max-w-[60ch] text-[15px] leading-[1.6] text-muted">
+              {GRATIS} sub-materi pertama tiap modul terbuka penuh, berikut
+              latihan soalnya. Masuk untuk membuka{" "}
+              {ALL_SUBS.length - GRATIS * MODULES.length} sisanya, menyimpan
+              progres dan rantai hari belajar, serta mengambil sertifikat tiap
+              modul yang tuntas.
+            </p>
+            <div className="flex flex-col gap-2.5 sm:flex-row">
+              <Link
+                href="/masuk"
+                className="btn btn-accent justify-between sm:justify-center"
+              >
+                Masuk <Icon.Arrow />
+              </Link>
+              <Link
+                href={`/latihan/${MODULES[0].slug}/${MODULES[0].subs[0].slug}`}
+                className="btn btn-secondary justify-between sm:justify-center"
+              >
+                Mulai dari {MODULES[0].id} <Icon.Arrow />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Dasbor atas. Selagi progres dibaca, tampilkan skeleton: angka nol di sini terbaca sebagai "belum belajar apa pun". */}
-      {!ready && (
+      {!gembok && !ready && (
         <div
           className="grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]"
           role="status"
@@ -152,7 +186,7 @@ export default function MateriPage() {
         </div>
       )}
       <div
-        className={`grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] ${ready ? "" : "hidden"}`}
+        className={`grid gap-5 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)] ${ready && !gembok ? "" : "hidden"}`}
       >
         {/* Panel sapaan dengan maskot */}
         <section className="inverse anim-fade-up relative flex min-w-0 flex-col gap-5 overflow-hidden rounded-3xl p-6 md:p-7">
@@ -305,12 +339,13 @@ export default function MateriPage() {
               Modul belajar
             </h2>
             <p className="mt-1 text-[15px] text-muted">
-              Lulus latihan sub-materi (nilai minimal {PASS_PCT}%) untuk tanda
-              hijau.
+              {gembok
+                ? `${GRATIS} sub-materi pertama tiap modul terbuka tanpa akun.`
+                : `Lulus latihan sub-materi (nilai minimal ${PASS_PCT}%) untuk tanda hijau.`}
             </p>
           </div>
           <ul
-            className="flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted"
+            className={`flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted ${gembok ? "hidden" : "flex"}`}
             aria-label="Keterangan status"
           >
             <li className="flex items-center gap-1.5">
@@ -349,7 +384,11 @@ export default function MateriPage() {
                     aria-controls={`modul-${m.id}`}
                     className="flex w-full items-center gap-4 p-4 text-left transition-colors hover:bg-bg md:p-5"
                   >
-                    {ready ? (
+                    {gembok ? (
+                      <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-line text-muted">
+                        <Icon.Gembok />
+                      </span>
+                    ) : ready ? (
                       <ProgressRing pct={s.pct} />
                     ) : (
                       <Skeleton className="size-16 shrink-0 rounded-full" />
@@ -357,7 +396,11 @@ export default function MateriPage() {
                     <span className="min-w-0 flex-1">
                       <span className="block text-[13px] font-semibold text-accent-ink">
                         {m.id}
-                        {ready ? ` · ${s.done}/${s.total} selesai` : ""}
+                        {gembok
+                          ? ` · ${GRATIS} dari ${m.subs.length} terbuka`
+                          : ready
+                            ? ` · ${s.done}/${s.total} selesai`
+                            : ""}
                       </span>
                       <span className="block font-display text-[22px] leading-tight tracking-[-0.02em]">
                         {m.judul}
@@ -412,7 +455,9 @@ export default function MateriPage() {
                                 >
                                   {kunci
                                     ? `Terkunci · masuk untuk membuka · ±${sub.menit} menit`
-                                    : `${lanjut ? "Lanjutkan dari sini · " : ""}${statusText(e)} · ±${sub.menit} menit`}
+                                    : gembok
+                                      ? `${lanjut ? "Mulai dari sini · " : ""}Terbuka · ±${sub.menit} menit`
+                                      : `${lanjut ? "Lanjutkan dari sini · " : ""}${statusText(e)} · ±${sub.menit} menit`}
                                 </span>
                               ) : (
                                 <Skeleton className="mt-1 h-3 w-40" />
@@ -433,8 +478,8 @@ export default function MateriPage() {
         </div>
       </section>
 
-      {/* Sertifikat per kategori + lengkap */}
-      <section className="flex flex-col gap-5">
+      {/* Sertifikat per kategori + lengkap; tanpa akun tidak ada yang bisa tuntas, jadi tidak ditampilkan */}
+      <section className={`flex flex-col gap-5 ${gembok ? "hidden" : ""}`}>
         <div>
           <h2 className="font-display text-[28px] tracking-[-0.02em]">
             Sertifikat

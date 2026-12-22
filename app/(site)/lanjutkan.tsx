@@ -6,7 +6,6 @@ import { Icon } from "@/components/ui";
 import { ALL_SUBS } from "@/lib/materi";
 import { localDay, useActivity, useProgress, useProgressReady } from "@/lib/progress";
 import { stats, streak } from "@/lib/progress-core";
-import { useUser } from "@/lib/supabase";
 
 /**
  * Sambutan untuk yang sudah mulai belajar: lanjut dari sub-materi terakhir tanpa mampir ke daftar modul.
@@ -16,7 +15,6 @@ export function Lanjutkan() {
   const progress = useProgress();
   const ready = useProgressReady();
   const days = useActivity();
-  const user = useUser();
 
   if (!ready || !Object.keys(progress).length) return null;
 
@@ -46,8 +44,6 @@ export function Lanjutkan() {
           ) : (
             <p className="mt-1.5 font-display text-[22px] leading-tight tracking-[-0.02em] md:text-[26px]">Semua materi beres. Sekarang uji di tryout.</p>
           )}
-          {/* tanpa akun, progres ini milik peramban ini saja: tanpa keterangan, orang mengira akunnya yang menyimpan */}
-          {user === null && <p className="mt-2 text-[13px] text-muted">Progres ini tersimpan di perangkat ini. Masuk supaya ikut ke akunmu.</p>}
         </div>
 
         <div className="flex flex-col gap-2.5 sm:flex-row md:shrink-0">

@@ -133,6 +133,8 @@ export function MateriView({
   const user = useUser();
   // user undefined berarti sesi belum terbaca: jangan kunci dulu, supaya isinya tidak berkedip
   const kunci = !!supabase && user === null && terkunci(modul, sub.id);
+  // tanpa akun tidak ada progres sama sekali, jadi batang, status, dan kartu semangat tidak ditampilkan
+  const tamu = !!supabase && user === null;
   const [quiz, setQuiz] = useState<Question[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -244,7 +246,11 @@ export function MateriView({
             <p className="font-display text-[18px] leading-tight">
               {modul.judul}
             </p>
-            {ready ? (
+            {tamu ? (
+              <p className="text-[13px] text-muted">
+                {GRATIS} dari {modul.subs.length} terbuka tanpa akun
+              </p>
+            ) : ready ? (
               <>
                 <ProgressBar done={s.done} going={s.going} total={s.total} />
                 <p className="text-[13px] text-muted">
@@ -271,7 +277,7 @@ export function MateriView({
                         : "text-muted hover:bg-surface hover:text-fg"
                     }`}
                   >
-                    {!!supabase && user === null && i >= GRATIS ? (
+                    {tamu && i >= GRATIS ? (
                       <span className="mt-0.5 shrink-0">
                         <Icon.Gembok />
                       </span>
@@ -294,7 +300,7 @@ export function MateriView({
               Sertifikat {modul.id} <Icon.Arrow />
             </Link>
           )}
-          {ready && (
+          {ready && !tamu && (
             <Semangat
               done={s.done}
               going={s.going}
@@ -380,7 +386,7 @@ export function MateriView({
             </div>
           </div>
 
-          {ready ? (
+          {tamu ? null : ready ? (
             <p
               className={`flex items-center gap-2 text-[14px] font-medium ${entry?.status === "selesai" ? "text-ok" : "text-accent-ink"}`}
             >
@@ -509,9 +515,9 @@ export function MateriView({
                       {QUIZ_SIZE} soal untuk mengunci pemahaman
                     </h2>
                     <p className="mt-2 max-w-[620px] text-[15px] leading-[1.6] text-muted">
-                      Nilai minimal {PASS_PCT}% untuk ceklis hijau. Kalau
-                      dilewati, statusnya kuning dan tidak dihitung untuk
-                      sertifikat.
+                      {tamu
+                        ? `Nilai minimal ${PASS_PCT}% untuk lulus. Tanpa akun, hasilnya tidak disimpan: soalnya boleh diulang sesering yang kamu mau, tapi tidak dihitung untuk sertifikat.`
+                        : `Nilai minimal ${PASS_PCT}% untuk ceklis hijau. Kalau dilewati, statusnya kuning dan tidak dihitung untuk sertifikat.`}
                     </p>
                   </div>
                   {outcome && (
@@ -527,9 +533,11 @@ export function MateriView({
                           : `Nilai ${Math.round(outcome.pct)}%, butuh ${PASS_PCT}%`}
                       </p>
                       <p className="text-[15px] text-muted">
-                        {outcome.pass
-                          ? "Sub-materi ini mendapat ceklis hijau."
-                          : "Baca ulang bagian yang belum dikuasai, lalu ulangi latihan dengan soal yang diacak ulang."}
+                        {!outcome.pass
+                          ? "Baca ulang bagian yang belum dikuasai, lalu ulangi latihan dengan soal yang diacak ulang."
+                          : tamu
+                            ? "Masuk supaya hasil seperti ini tersimpan dan dihitung untuk sertifikat."
+                            : "Sub-materi ini mendapat ceklis hijau."}
                       </p>
                     </div>
                   )}

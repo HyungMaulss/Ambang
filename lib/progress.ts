@@ -7,8 +7,11 @@ import { logEvent, supabase } from "./supabase";
 
 export type { Entry, Progress, Status } from "./progress-core.ts";
 
-// Progres disimpan per akun di perangkat (kunci terpisah untuk tamu dan tiap akun),
-// lalu disinkronkan ke tabel learning_progress bila login. Tanpa tabel itu, progres tetap jalan secara lokal.
+// Progres disimpan per akun di perangkat, lalu disinkronkan ke tabel learning_progress.
+// Tanpa tabel itu, progres tetap jalan secara lokal.
+// Yang belum masuk tidak punya progres sama sekali: angkanya hanya akan mengukur materi yang
+// terkunci baginya, dan progres justru alasan orang membuat akun. Pada pemasangan tanpa Supabase
+// tidak ada login, jadi di sana semua orang memakai kunci "tamu" seperti biasa.
 let state: Progress = {};
 let scope = "";
 let userId: string | null = null;
@@ -40,13 +43,11 @@ const toRow = (uid: string, id: string, e: Entry) => ({ user_id: uid, lesson_id:
 async function switchTo(uid: string | null) {
   const next = uid ?? "tamu";
   if (scope === next) return;
-  const guest = scope === "tamu" ? state : storage.get<Progress>(keyFor("tamu"), {});
-  // Keluar dari akun. Apa pun yang tersisa di kunci tamu adalah salinan yang sudah pindah ke akun
-  // waktu masuk, jadi halaman harus kembali kosong, bukan menampilkan bayangan riwayat akun itu.
-  const keluarAkun = !uid && scope !== "" && scope !== "tamu";
   scope = next;
   userId = uid;
-  if (keluarAkun) {
+  if (!uid && supabase) {
+    // Belum masuk: mulai dari kosong, dan sisa kunci tamu dari versi lama ikut dibuang supaya
+    // bayangan riwayat akun tidak muncul kembali setelah keluar.
     state = {};
     days = {};
     storage.set(keyFor("tamu"), state);
@@ -55,19 +56,8 @@ async function switchTo(uid: string | null) {
     emit();
     return;
   }
-  // progres tamu di perangkat ini ikut dibawa saat masuk (biasanya orang yang sama)
-  state = uid ? mergeProgress(storage.get<Progress>(keyFor(uid), {}), guest) : storage.get<Progress>(keyFor("tamu"), {});
-  storage.set(keyFor(scope), state);
-  const hariTamu = storage.get<Record<string, number>>(daysKey("tamu"), {});
+  state = storage.get<Progress>(keyFor(scope), {});
   days = storage.get(daysKey(scope), {});
-  if (uid) {
-    // Hari aktif tamu ikut pindah, lalu salinan tamunya dikosongkan. Tanpa ini progres dan rantai hari
-    // milik akun masih terlihat setelah keluar, seolah orang yang belum masuk sudah punya riwayat.
-    for (const [h, n] of Object.entries(hariTamu)) days[h] = (days[h] ?? 0) + n;
-    storage.set(daysKey(scope), days);
-    storage.set(keyFor("tamu"), {});
-    storage.set(daysKey("tamu"), {});
-  }
   ready = true;
   emit();
   if (!uid || !supabase) return;
@@ -82,29 +72,10 @@ async function switchTo(uid: string | null) {
   if (push.length) await supabase.from("learning_progress").upsert(push.map(([k, v]) => toRow(uid, k, v)));
 }
 
-/** Sekali seumur perangkat: sebelum salinan tamu dibersihkan waktu masuk, perangkat yang pernah
-    dipakai login menyimpan bayangan riwayat akun di kunci tamu. Itu yang masih terlihat setelah
-    keluar. Hanya dijalankan pada perangkat yang kuncinya memang sudah telanjur ada. */
-const SUDAH_BERSIH = "ambang:progress:tamu-bersih";
-function bersihkanBayangan() {
-  if (storage.get(SUDAH_BERSIH, false)) return;
-  storage.set(SUDAH_BERSIH, true);
-  let pernahMasuk = false;
-  try {
-    pernahMasuk = Object.keys(localStorage).some((k) => k.startsWith("ambang:progress:") && k !== keyFor("tamu") && k !== SUDAH_BERSIH);
-  } catch {
-    return; // penyimpanan diblokir: tidak ada yang perlu dibersihkan
-  }
-  if (!pernahMasuk) return;
-  storage.set(keyFor("tamu"), {});
-  storage.set(daysKey("tamu"), {});
-}
-
 let started = false;
 function start() {
   if (started || typeof window === "undefined") return;
   started = true;
-  bersihkanBayangan();
   if (!supabase) return void switchTo(null);
   supabase.auth.getSession().then(({ data }) => switchTo(data.session?.user.id ?? null));
   supabase.auth.onAuthStateChange((_e, s) => setTimeout(() => switchTo(s?.user.id ?? null), 0));
@@ -113,6 +84,7 @@ function start() {
 /** Catat progres satu sub-materi. Status tidak pernah turun; nilai latihan terbaik yang disimpan. */
 export function markProgress(id: string, status: Status, score?: number) {
   start();
+  if (!userId && supabase) return undefined; // belum masuk: tidak ada yang dicatat
   const before = state[id];
   const merged = mergeEntry(before, { status, score, at: new Date().toISOString() })!;
   const changed = !(before && before.status === merged.status && before.score === merged.score);
