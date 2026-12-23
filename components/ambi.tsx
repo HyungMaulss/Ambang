@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { saatSenggang } from "@/lib/senggang";
 import { pilihUcapan, UCAPAN } from "@/lib/ucapan";
-import type { Kendali, KendaliPanggung, Suasana } from "./ambi-3d";
+import type { Kendali, Suasana } from "./ambi-3d";
 
 const KUNCI_SUARA = "ambang:suara";
 const HURUF_PER_DETIK = 34;
@@ -45,8 +45,8 @@ function useSuara() {
   return { ada, nyala, bacakan, ubah };
 }
 
-/** Menyambungkan kalimat acak, suara, dan gerak mulut. Dipakai Ambi sendirian maupun di panggung beranda. */
-export function useUcapan(daftar: string[], awal: string) {
+/** Menyambungkan kalimat acak, suara, dan gerak mulut. */
+function useUcapan(daftar: string[], awal: string) {
   const [teks, setTeks] = useState(awal);
   const kendali = useRef<Kendali | null>(null);
   const suara = useSuara();
@@ -66,7 +66,7 @@ export function useUcapan(daftar: string[], awal: string) {
 }
 
 /** Gelembung ucapan. Teks penuh sudah menempati ruangnya sejak awal, jadi ketikan tidak menggeser tata letak. */
-export function Gelembung({ teks, suara, ekor, className = "" }: { teks: string; suara: ReturnType<typeof useSuara>; ekor: "kiri" | "bawah" | "atas"; className?: string }) {
+function Gelembung({ teks, suara, ekor, className = "" }: { teks: string; suara: ReturnType<typeof useSuara>; ekor: "kiri" | "bawah" | "atas"; className?: string }) {
   // kalimat yang tampil tanpa ketikan: saat tiba lewat morph, karena puluhan animasi huruf berebut tenaga dengan
   // perpindahannya, dan setelah selesai diketik, supaya elemennya tidak menumpuk
   const [utuh, setUtuh] = useState(() => (typeof document !== "undefined" && document.documentElement.dataset.morph !== undefined ? teks : null));
@@ -132,12 +132,11 @@ export function AmbiDatar({ className = "" }: { className?: string }) {
 }
 
 type Modul3D = typeof import("./ambi-3d");
-type Jenis = { ambi: Kendali; panggung: KendaliPanggung };
-type Isi<K> = { kanvas: HTMLCanvasElement; k: K };
+type Isi = { kanvas: HTMLCanvasElement; k: Kendali };
 
 /** Kanvas 3D dari halaman yang ditinggalkan. Halaman berikutnya memakainya lagi, jadi Ambi tidak dibuat ulang
     dan sudah tampil utuh saat halaman menjelma. */
-const gudang: { [J in keyof Jenis]?: Isi<Jenis[J]> } = {};
+let gudang: Isi | null = null;
 
 /** Perangkat yang meminta hemat data atau bertenaga kecil tidak memuat 3D sama sekali; versi datarnya sudah lengkap. */
 function boleh3D() {
@@ -146,7 +145,7 @@ function boleh3D() {
 }
 
 /** Memberi tahu layar pembuka bahwa 3D sudah tampil, atau tidak akan datang. */
-const kabari3D = () => dispatchEvent(new Event("ambang:3d"));
+export const kabari3D = () => dispatchEvent(new Event("ambang:3d"));
 /** Ada 3D di layar yang sedang disiapkan selama pembuka tampil. */
 let disiapkan = false;
 
@@ -191,27 +190,20 @@ const kanvasBaru = () => {
   return kanvas;
 };
 
-/** Memasang kanvas 3D ke dalam `wadah`: dari gudang bila ada, kalau tidak dibuat setelah halaman senggang. */
-export function use3D<J extends keyof Jenis>(
-  jenis: J,
-  buat: (m: Modul3D, kanvas: HTMLCanvasElement, siap: () => void) => Jenis[J],
-  kendali: React.RefObject<Kendali | null>,
-  sambung?: (k: Jenis[J]) => void,
-) {
+/** Memasang kanvas Ambi ke dalam `wadah`: dari gudang bila ada, kalau tidak dibuat setelah halaman senggang. */
+function use3D(kendali: React.RefObject<Kendali | null>) {
   const wadah = useRef<HTMLSpanElement>(null);
-  const [siap, setSiap] = useState(() => !!gudang[jenis]);
-  const cara = useRef({ buat, sambung });
+  const [siap, setSiap] = useState(() => !!gudang);
   // layout effect: kanvas lama harus lepas, dan yang baru terpasang, dalam satu pemasangan halaman
   useLayoutEffect(() => {
     const el = wadah.current!;
-    let isi: Isi<Jenis[J]> | undefined;
+    let isi: Isi | null = null;
     const dariGudang = () => {
-      isi = gudang[jenis] as Isi<Jenis[J]> | undefined;
+      isi = gudang;
       if (!isi) return false;
-      delete gudang[jenis];
+      gudang = null;
       el.append(isi.kanvas);
       kendali.current = isi.k;
-      cara.current.sambung?.(isi.k);
       isi.k.bangun();
       setSiap(true);
       return true;
@@ -223,7 +215,7 @@ export function use3D<J extends keyof Jenis>(
         if (dariGudang()) return;
         const kanvas = kanvasBaru();
         el.append(kanvas);
-        const k = cara.current.buat(m, kanvas, () => (setSiap(true), kabari3D()));
+        const k = m.pasangAmbi(kanvas, () => (setSiap(true), kabari3D()));
         kendali.current = k;
         isi = { kanvas, k };
       });
@@ -232,25 +224,25 @@ export function use3D<J extends keyof Jenis>(
       batal();
       kendali.current = null;
       if (!isi) return;
-      if (!gudang[jenis] && isi.k.tidur()) (gudang as Record<string, unknown>)[jenis] = isi;
+      if (!gudang && isi.k.tidur()) gudang = isi;
       else isi.k.lepas();
       isi.kanvas.remove();
     };
-  }, [jenis, kendali]);
+  }, [kendali]);
   return { wadah, siap };
 }
 
 /** Menyiapkan Ambi sendirian selagi pengguna masih di beranda, supaya perpindahan pertama pun sudah 3D. */
-export const hangatkanAmbi = () =>
+export const hangatkanAmbi = (tunda: number) =>
   saatSenggang(async () => {
-    if (gudang.ambi || !boleh3D()) return;
+    if (gudang || !boleh3D()) return;
     const { pasangAmbi } = await import("./ambi-3d");
     const kanvas = kanvasBaru();
     const k = pasangAmbi(kanvas, () => {
-      if (!gudang.ambi && k.tidur()) gudang.ambi = { kanvas, k };
+      if (!gudang && k.tidur()) gudang = { kanvas, k };
       else k.lepas();
     });
-  }, 1200);
+  }, tunda);
 
 /**
  * Ambi, maskot Ambang. Matanya mengikuti penunjuk; disentuh, ia melompat dan mengucapkan kalimat lain.
@@ -272,7 +264,7 @@ export function Ambi({
   className?: string;
 }) {
   const { teks, ucapkan, kendali, suara } = useUcapan(daftar, kata);
-  const { wadah, siap } = use3D("ambi", (m, kanvas, siap) => m.pasangAmbi(kanvas, siap), kendali);
+  const { wadah, siap } = use3D(kendali);
 
   useEffect(() => void kendali.current?.suasana(suasana), [suasana, siap, kendali]);
 

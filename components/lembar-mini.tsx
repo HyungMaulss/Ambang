@@ -2,12 +2,12 @@
  * Potongan lembar kerja yang mengetik rumusnya sendiri lalu menampilkan hasilnya.
  * Angkanya sungguhan: 42.000 + 50.000 + 165.000 = 257.000, sama dengan soal pertama di Excel Lab.
  */
-const BARIS = [
+export const BARIS = [
   ["Pulpen", "3.500", "12", "42.000"],
   ["Map", "2.000", "25", "50.000"],
   ["Kertas A4", "55.000", "3", "165.000"],
 ];
-const RUMUS = "=SUM(D2:D4)";
+export const RUMUS = "=SUM(D2:D4)";
 
 export function LembarMini({ className = "" }: { className?: string }) {
   return (

@@ -53,7 +53,7 @@ export function Luring() {
   return (
     <p
       role="status"
-      className="pointer-events-none fixed inset-x-3 bottom-3 z-50 mx-auto max-w-[560px] rounded-2xl border border-line bg-surface px-4 py-3 text-center text-[14px] text-muted shadow-lg"
+      className={`${luring ? "" : "kabar-unduh "}pointer-events-none fixed inset-x-3 bottom-3 z-50 mx-auto max-w-[560px] rounded-2xl border border-line bg-surface px-4 py-3 text-center text-[14px] text-muted shadow-lg`}
     >
       {teks}
     </p>

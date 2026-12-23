@@ -9,22 +9,27 @@ export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
   const atas = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    // paling banyak sekali per frame: membaca scrollHeight di setiap event scroll memaksa hitung ulang tata letak
+    // tinggi halaman hanya dibaca saat berubah: membacanya tiap frame gulir memaksa hitung ulang tata letak
     let raf = 0;
+    let max = 0;
     const on = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        const max = document.documentElement.scrollHeight - innerHeight;
         ref.current?.style.setProperty("--p", String(max > 0 ? scrollY / max : 0));
         // kelas, bukan state: menggambar ulang React di setiap frame gulir terlalu mahal
         atas.current?.classList.toggle("tampil", scrollY > innerHeight * 0.8);
       });
     };
-    on();
+    const ukur = () => {
+      max = document.documentElement.scrollHeight - innerHeight;
+      on();
+    };
+    const tinggi = new ResizeObserver(ukur); // langsung melapor sekali saat dipasang
+    tinggi.observe(document.body);
     addEventListener("scroll", on, { passive: true });
-    addEventListener("resize", on);
-    return () => (removeEventListener("scroll", on), removeEventListener("resize", on), cancelAnimationFrame(raf));
+    addEventListener("resize", ukur);
+    return () => (tinggi.disconnect(), removeEventListener("scroll", on), removeEventListener("resize", ukur), cancelAnimationFrame(raf));
   }, []);
   return (
     <>

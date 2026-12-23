@@ -1,15 +1,14 @@
 /**
- * Ambi dalam tiga dimensi, plus panggung beranda tempat ia melompat di atas batang TWK, TIU, dan TKP.
+ * Ambi dalam tiga dimensi, dan perender yang dipakainya bersama panggung beranda (beranda-3d.ts).
  *
  * Bentuknya berasal dari Ambang sendiri: tiga rambut = tiga batang logo, kartu di dada = tanda
- * pengenal pegawai yang sedang dikejar. Berkas ini dimuat belakangan (import dinamis di ambi.tsx dan panggung.tsx) supaya three
+ * pengenal pegawai yang sedang dikejar. Berkas ini dimuat belakangan (import dinamis di ambi.tsx dan beranda.tsx) supaya three
  * tidak ikut unduhan awal halaman.
  *
  * Perender tidur sendiri beberapa detik setelah gerakan terakhir, jadi tidak ada animasi tanpa akhir
  * dan baterai ponsel tidak terkuras oleh halaman yang didiamkan.
  */
 import {
-  Box3,
   BoxGeometry,
   CanvasTexture,
   CapsuleGeometry,
@@ -20,7 +19,6 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
-  PCFShadowMap,
   PerspectiveCamera,
   PlaneGeometry,
   Scene,
@@ -42,7 +40,7 @@ const TINTA = 0x0b1626;
 
 const gerakDikurangi = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const jeda = () => new Promise((r) => setTimeout(r));
-const redam = (kini: number, tujuan: number, laju: number, dt: number) => kini + (tujuan - kini) * (1 - Math.exp(-laju * dt));
+export const redam = (kini: number, tujuan: number, laju: number, dt: number) => kini + (tujuan - kini) * (1 - Math.exp(-laju * dt));
 
 /* ---------- Bentuk badan ---------- */
 // Superelips: di antara bola dan kubus, supaya siluetnya membulat tapi tetap punya "muka" yang datar.
@@ -85,7 +83,7 @@ function tempel(bentuk: Shape, x0: number, y0: number, angkat: number) {
 const lonjong = (rx: number, ry: number) => new Shape().absellipse(0, 0, rx, ry, 0, Math.PI * 2, false, 0) as Shape;
 
 /* ---------- Ambi ---------- */
-function buatAmbi() {
+export function buatAmbi() {
   const kulit = new MeshStandardMaterial({ color: EMAS, roughness: 0.44 });
   const tua = new MeshStandardMaterial({ color: EMAS_TUA, roughness: 0.55 });
   const putih = new MeshStandardMaterial({ color: 0xffffff, roughness: 0.25 });
@@ -297,7 +295,7 @@ function buatAmbi() {
 type Pemeran = ReturnType<typeof buatAmbi>;
 
 /* ---------- Perender bersama ---------- */
-function pasang(kanvas: HTMLCanvasElement, adegan: Scene, kamera: PerspectiveCamera, tiapBingkai: (dt: number, terjaga: boolean) => void, saatUkuran?: (w: number, h: number) => void) {
+export function pasang(kanvas: HTMLCanvasElement, adegan: Scene, kamera: PerspectiveCamera, tiapBingkai: (dt: number, terjaga: boolean) => void, saatUkuran?: (w: number, h: number) => void) {
   const perender = new WebGLRenderer({ canvas: kanvas, alpha: true, antialias: true, powerPreference: "low-power" });
   perender.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // di atas 1,5 bedanya nyaris tak terlihat, pikselnya hampir dua kali lipat
   perender.debug.checkShaderErrors = process.env.NODE_ENV !== "production"; // pemeriksaannya memaksa CPU menunggu GPU
@@ -414,19 +412,10 @@ function pasang(kanvas: HTMLCanvasElement, adegan: Scene, kamera: PerspectiveCam
   };
 }
 
-function cahaya(adegan: Scene, bayangan = false) {
+function cahaya(adegan: Scene) {
   adegan.add(new HemisphereLight(0xffffff, 0xe3cfa6, 2.3));
   const utama = new DirectionalLight(0xfff4dc, 2.3);
   utama.position.set(-3.5, 7, 6);
-  if (bayangan) {
-    utama.position.set(-5, 14, 8);
-    utama.castShadow = true;
-    utama.shadow.mapSize.set(768, 768);
-    Object.assign(utama.shadow.camera, { left: -7, right: 7, top: 9, bottom: -7, near: 1, far: 34 });
-    utama.shadow.radius = 5;
-    utama.shadow.bias = -0.0008;
-    utama.shadow.normalBias = 0.03;
-  }
   adegan.add(utama);
   const tepi = new DirectionalLight(0x9cc4ff, 1.1);
   tepi.position.set(4, 2, -4);
@@ -449,7 +438,7 @@ function ikutiPenunjuk(kanvas: HTMLCanvasElement, ambi: Pemeran, titikMata: () =
 }
 
 /** Sesekali Ambi berbuat sesuatu sendiri: melambai, melirik, atau melompat kecil. */
-function iseng(ambi: Pemeran, bangunkan: (ms?: number) => void, boleh: () => boolean) {
+export function iseng(ambi: Pemeran, bangunkan: (ms?: number) => void, boleh: () => boolean) {
   let t = 0;
   const jadwal = () => {
     t = window.setTimeout(() => {
@@ -524,174 +513,5 @@ export function pasangAmbi(kanvas: HTMLCanvasElement, siap: () => void): Kendali
     tidur: p.tidur,
     bangun: () => (ambi.lihat(0, 0), p.bangun()),
     lepas: () => (lepasPenunjuk(), lepasIseng(), p.lepas()),
-  };
-}
-
-/* ---------- Panggung beranda ---------- */
-// Proporsi diambil dari LogoMark: tinggi 50, 64, 57 dengan garis ambang di 40.
-const SKALA = 0.085;
-const TINGGI = [50, 64, 57].map((t) => t * SKALA);
-const GARIS = 40 * SKALA;
-const JARAK = 2.45;
-const LEBAR = 1.62;
-
-export type KendaliPanggung = Kendali & {
-  keBatang(i: number): void;
-  /** Mengganti penerima letak label dan gelembung saat panggung dipakai lagi. */
-  lapor(f: (l: Letak) => void): void;
-  /** Gambar tiap benda di kanvasnya sendiri, tepat di posisinya, supaya masing-masing bisa meluncur saat morph. */
-  pecah(): HTMLCanvasElement[];
-};
-export type Letak = { kepala: { x: number; y: number }; label: { x: number; y: number }[] };
-
-export function pasangPanggung(kanvas: HTMLCanvasElement, siap: () => void, saatLetak: (l: Letak) => void): KendaliPanggung {
-  const adegan = new Scene();
-  cahaya(adegan, true);
-
-  const bahan = new MeshStandardMaterial({ roughness: 0.72 });
-  // navy --fg nyaris hitam begitu terkena bayangan, jadi di tema terang dipakai navy yang sedikit lebih muda
-  const warnai = () => bahan.color.set(document.documentElement.classList.contains("dark") ? 0xf4f7fb : 0x14294a);
-  warnai();
-
-  const dunia = new Group();
-  adegan.add(dunia);
-  const BAWAH = 7; // batang diteruskan ke bawah tepi kanvas, jadi terlihat berdiri di batas bagian berikutnya
-  const batang = TINGGI.map((t, i) => {
-    const m = new Mesh(new RoundedBoxGeometry(LEBAR, t + BAWAH, LEBAR, 4, 0.09), bahan);
-    m.position.set((i - 1) * JARAK, (t - BAWAH) / 2, 0);
-    m.castShadow = m.receiveShadow = true;
-    dunia.add(m);
-    return m;
-  });
-  const garis = new Mesh(
-    new RoundedBoxGeometry(JARAK * 2 + LEBAR + 1.5, 0.36, 0.3, 3, 0.06),
-    new MeshStandardMaterial({ color: EMAS, roughness: 0.42, emissive: EMAS, emissiveIntensity: 0.22 }),
-  );
-  garis.position.set(0, GARIS, LEBAR / 2 + 0.17);
-  garis.castShadow = true;
-  dunia.add(garis);
-
-  const ambi = buatAmbi();
-  ambi.akar.scale.setScalar(0.86);
-  const puncak = (i: number) => new Vector3((i - 1) * JARAK, TINGGI[i], 0);
-  ambi.akar.position.copy(puncak(1));
-  ambi.lambaikan(); // batangnya sudah tampil di versi datar, jadi yang pertama bergerak cukup Ambi
-  dunia.add(ambi.akar);
-
-  const kamera = new PerspectiveCamera(24, 1, 0.1, 80);
-  let jauh = 24;
-  let px = 0;
-  let py = 0;
-  let ix = 0;
-  let iy = 0;
-
-  const v = new Vector3();
-  const proyeksi = (x: number, y: number, z: number) => {
-    v.set(x, y, z).project(kamera);
-    return { x: ((v.x + 1) / 2) * kanvas.clientWidth, y: ((1 - v.y) / 2) * kanvas.clientHeight };
-  };
-
-  const p = pasang(
-    kanvas,
-    adegan,
-    kamera,
-    (dt, terjaga) => {
-      // bayangan hanya dihitung ulang selama Ambi melompat, termasuk bingkai pendaratannya
-      if (ambi.terbang) p.perender.shadowMap.needsUpdate = true;
-      ambi.perbarui(dt, terjaga);
-
-      ix = redam(ix, px, 3, dt);
-      iy = redam(iy, py, 3, dt);
-      const a = -0.3 + ix * 0.17;
-      kamera.position.set(Math.sin(a) * jauh, 7.6 - iy * 0.9, Math.cos(a) * jauh);
-      kamera.lookAt(0, 4.05, 0);
-      kamera.updateMatrixWorld();
-
-      const kepala = ambi.akar.position;
-      saatLetak({
-        kepala: proyeksi(kepala.x, kepala.y + 2.5, 0),
-        label: TINGGI.map((_, i) => proyeksi((i - 1) * JARAK, GARIS - 1.15, LEBAR / 2)),
-      });
-    },
-    // kanvas sempit: mundur sampai ketiga batang dan garisnya muat
-    (w, h) => (jauh = Math.max(23.5, 19.5 / Math.min(1, w / h))),
-  );
-  p.perender.shadowMap.enabled = true;
-  p.perender.shadowMap.type = PCFShadowMap;
-  p.perender.shadowMap.autoUpdate = false;
-  p.perender.shadowMap.needsUpdate = true;
-
-  const tema = new MutationObserver(() => (warnai(), p.bangunkan(400)));
-  tema.observe(document.documentElement, { attributeFilter: ["class"] });
-
-  const paralaks = (e: PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    px = (e.clientX / innerWidth) * 2 - 1;
-    py = (e.clientY / innerHeight) * 2 - 1;
-  };
-  addEventListener("pointermove", paralaks, { passive: true });
-  const mata = () => {
-    const a = ambi.akar.position;
-    return proyeksi(a.x, a.y + 1, 0);
-  };
-  const lepasPenunjuk = p.tenang ? () => {} : ikutiPenunjuk(kanvas, ambi, mata, p.bangunkan);
-  const lepasIseng = p.tenang ? () => {} : iseng(ambi, p.bangunkan, () => !ambi.terbang);
-  void p.nyalakan(2400, siap);
-
-  let tujuan = 1;
-  return {
-    suasana: (s) => (ambi.suasana(s), p.bangunkan()),
-    bicara: (d) => (ambi.bicarakan(p.tenang ? 0 : d), p.bangunkan(d * 1000 + 1500)),
-    lompat() {
-      if (ambi.terbang || p.tenang) return;
-      ambi.lompatKe(undefined, 0.8, 0.55);
-      p.bangunkan(3000);
-    },
-    keBatang(i) {
-      if (i === tujuan) return this.lompat();
-      const langkah = Math.abs(i - tujuan);
-      tujuan = i;
-      ambi.lompatKe(puncak(i), 1.1 + langkah * 0.35, 0.55 + langkah * 0.12);
-      p.bangunkan(3200);
-    },
-    lapor: (f) => (saatLetak = f),
-    pecah() {
-      const lebar = kanvas.clientWidth;
-      const tinggi = kanvas.clientHeight;
-      const rasio = p.perender.getPixelRatio();
-      const kotak = (o: Object3D) => {
-        const { min, max } = new Box3().setFromObject(o);
-        const t = [min.x, max.x].flatMap((x) => [min.y, max.y].flatMap((y) => [min.z, max.z].map((z) => proyeksi(x, y, z))));
-        const [x0, x1] = [Math.max(0, Math.min(...t.map((q) => q.x)) - 1), Math.min(lebar, Math.max(...t.map((q) => q.x)) + 1)];
-        const [y0, y1] = [Math.max(0, Math.min(...t.map((q) => q.y)) - 1), Math.min(tinggi, Math.max(...t.map((q) => q.y)) + 1)];
-        return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-      };
-      // kotak Ambi sebanding dengan bingkai kamera pasangAmbi, jadi ukurannya pas dengan Ambi di halaman lain
-      const { x, y } = ambi.akar.position;
-      const pusat = proyeksi(x, y + 1.26 * 0.86, 0);
-      const sisi = 2 * Math.abs(pusat.y - proyeksi(x, y + (1.26 + 1.64) * 0.86, 0).y);
-      const benda: [string, Object3D, ReturnType<typeof kotak>][] = [
-        ...batang.map((m, i): [string, Object3D, ReturnType<typeof kotak>] => [`batang-${i + 1}`, m, kotak(m)]),
-        ["garis", garis, kotak(garis)],
-        ["ambi", ambi.akar, { x: pusat.x - sisi / 2, y: pusat.y - sisi / 2, w: sisi, h: sisi }],
-      ];
-      const hasil = benda.map(([nama, o, k]) => {
-        for (const [, lain] of benda) lain.visible = lain === o;
-        p.gambar();
-        const l = document.createElement("canvas");
-        l.width = Math.ceil(k.w * rasio);
-        l.height = Math.ceil(k.h * rasio);
-        l.getContext("2d")!.drawImage(kanvas, k.x * rasio, k.y * rasio, k.w * rasio, k.h * rasio, 0, 0, l.width, l.height);
-        l.style.cssText = `position:absolute;left:${k.x}px;top:${k.y}px;width:${k.w}px;height:${k.h}px`;
-        l.dataset.jelma = nama;
-        return l;
-      });
-      for (const [, o] of benda) o.visible = true;
-      p.gambar();
-      return hasil;
-    },
-    tidur: p.tidur,
-    bangun: () => (warnai(), (p.perender.shadowMap.needsUpdate = true), p.bangun()),
-    lepas: () => (lepasPenunjuk(), lepasIseng(), tema.disconnect(), removeEventListener("pointermove", paralaks), p.lepas()),
   };
 }
