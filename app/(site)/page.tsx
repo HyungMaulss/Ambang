@@ -22,7 +22,7 @@ export default function Halaman() {
   return (
     <Beranda
       subtes={SUBTES}
-      modul={MODULES.map((m) => ({ id: m.id, slug: m.slug, judul: m.judul, jumlah: m.subs.length }))}
+      modul={MODULES.map((m) => ({ id: m.id, slug: m.slug, judul: m.judul, isi: `${m.ringkas.split(". ")[0]}.`, jumlah: m.subs.length }))}
       menit={MENIT}
       paket={PAKET}
       topik={LESSONS.length}

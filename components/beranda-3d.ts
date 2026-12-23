@@ -32,13 +32,13 @@ import {
   type Material,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { AWAL, DIAM, letak, tinggiBatang } from "@/lib/gulir-beranda";
+import { AWAL, DIAM, letak, peragaan, tinggiBatang } from "@/lib/gulir-beranda";
 import { pilihUcapan, UCAPAN } from "@/lib/ucapan";
 import { buatAmbi, iseng, pasang, redam } from "./ambi-3d";
 import { BARIS, RUMUS } from "./lembar-mini";
 
 export type SubtesBeranda = { kode: string; nama: string; soal: number; ambang: number; min: number; maks: number };
-export type ModulBeranda = { id: string; slug: string; judul: string; jumlah: number };
+export type ModulBeranda = { id: string; slug: string; judul: string; isi: string; jumlah: number };
 
 type Kotak = Record<"x" | "y" | "z" | "w" | "h" | "d" | "rx" | "ry" | "rz" | "r" | "g" | "b", number>;
 type Letak = Record<"x" | "y" | "z" | "rx" | "ry", number>;
@@ -233,6 +233,8 @@ type Dom = {
   label: HTMLElement[];
   punggung: HTMLElement[];
   barisSubtes: HTMLElement[];
+  alur: HTMLElement[];
+  titik: HTMLElement[];
   waktu: HTMLElement;
   balon: HTMLElement;
   sapa: HTMLElement;
@@ -326,8 +328,6 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
       x.fillText(t, kiri, y);
     };
     x.textBaseline = "middle";
-    tulis("D5", 26, 48, `500 34px ${TEKS}`, "#44556f");
-    tulis(RUMUS.slice(0, ketik), 110, 50, "500 38px Consolas, monospace", "#0b1626");
     ["A", "B", "C", "D"].forEach((a, i) => tulis(a, (KOL[i + 1] + KOL[i + 2]) / 2, 134, `500 28px ${TEKS}`, "#44556f", "center"));
     [["Barang", "Harga", "Jumlah", "Total"], ...BARIS, []].forEach((b, r) => {
       tulis(String(r + 1), 35, tengah(r), `500 28px ${TEKS}`, "#44556f", "center");
@@ -335,11 +335,28 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
     });
     if (hasil) tulis("257.000", LW - 24, tengah(4) + 2, `700 44px ${TEKS}`, "#0b1626", "right");
   });
+  // baris rumus punya gambar sendiri: mengirim ulang seluruh tabel untuk tiap huruf menyendatkan ponsel lambat
+  const teksRumus = gambarTeks(LW, 92, ponsel ? 0.6 : 1, (x) => {
+    x.fillStyle = "#fff";
+    x.fillRect(0, 0, LW, 92);
+    x.textBaseline = "middle";
+    x.fillStyle = "#44556f";
+    x.font = `500 34px ${TEKS}`;
+    x.fillText("D5", 26, 48);
+    x.fillStyle = "#0b1626";
+    x.font = "500 38px Consolas, monospace";
+    x.fillText(RUMUS.slice(0, ketik), 110, 50);
+  });
   const lembar = new Group();
   const papan = kotak(geo, new MeshLambertMaterial({ color: 0xffffff }));
   const kertas = new Mesh(bidang, new MeshLambertMaterial({ map: teksLembar.t }));
   kertas.receiveShadow = true;
   kertas.position.z = 0.083;
+  const bilah = new Mesh(bidang, new MeshLambertMaterial({ map: teksRumus.t }));
+  bilah.receiveShadow = true;
+  bilah.scale.y = 92 / LH;
+  bilah.position.set(0, 0.5 - 46 / LH, 0.004);
+  kertas.add(bilah);
   lembar.add(papan.m, kertas);
 
   const ambi = buatAmbi();
@@ -357,13 +374,17 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
   let logo: Pose;
   let kini: Pose;
   let atap = 1.4;
+  let g0 = { base: 0, g: 0 };
   let g1 = { base: 0, g: 0 };
   let g2 = { mx: 0, c: 1 };
   let nilai = [...nilaiAwal];
   let tampil = [...nilaiAwal];
   let disentuh = false;
   let dijawab: boolean | null = null;
-  let saatNilai = (_: number) => {};
+  let saatNilai = (_: number[]) => {};
+  let saatPetunjuk = (_: number) => {};
+  let langkah = 0;
+  let jedaAngka = 0;
   let g = 0;
   let tujuan = 0;
   let px = 0;
@@ -379,6 +400,7 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
   let kataSapa = "";
   let sisaSapa = 0;
   let lebarBalon = 0;
+  let panjangAlur = 0;
   let aktif = -1;
   let terpecah = false; // selama halaman menjelma, benda-bendanya digambar di kanvas sendiri-sendiri
 
@@ -436,6 +458,7 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
     for (const n in blok) gaya(blok[n], { ...kosong, width: hp ? (n === "0a" ? "auto" : `${isi}px`) : lebarBlok[n] ? `${lebarBlok[n]}px` : "auto" });
     const t: Record<string, number> = {};
     for (const n in blok) t[n] = blok[n].offsetHeight;
+    panjangAlur = dom.alur[0].offsetWidth;
     const tinggiKaki = kaki?.offsetHeight ?? 0;
     const letakkan = (n: string, l: Record<string, number | string>) => gaya(blok[n], Object.fromEntries(Object.entries(l).map(([k, x]) => [k, typeof x === "number" ? `${x}px` : x])));
 
@@ -478,12 +501,13 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
     let a: { cx: number; base: number; g: number; w: number; j: number; s: number };
     if (hp) {
       const dasarPx = h - 20 - t["0b"] - 24;
-      const m = Math.min(1, ((dasarPx - nav - 12 - t["0a"] - 84) * satuan) / 4.7); // 84px untuk gelembungnya
+      const m = Math.min(1, ((dasarPx - nav - 12 - t["0a"] - 84) * satuan) / 4.85); // 84px untuk gelembungnya
       a = { cx: 0, base: yd(dasarPx), g: yd(dasarPx) + 1.7 * m, w: 1.25 * skala, j: 1.72 * skala, s: 0.68 * skala * m };
     } else {
       a = { cx: x(0.55), base: y(-0.98), g: y(-0.3), w: 2.15 * skala, j: 2.75 * skala, s: 0 };
-      a.s = muat(1.18 * skala, a.base + LOGO[1] * (a.g - a.base));
+      a.s = muat(1.18 * skala, a.base + 1.05 * LOGO[1] * (a.g - a.base));
     }
+    g0 = a;
     const p0: Pose = { ...dasar, lantai: a.base, potong: batang(a.cx, a.base, a.g, a.w, a.j, LOGO), garis: mendatar(a.g, a.w / 2 + 0.18), ambi: { x: a.cx, y: a.base + LOGO[1] * (a.g - a.base), z: 0, s: a.s, ry: hp ? 0 : -0.16 } };
 
     // 1 ambang: tinggi batang = nilai dibagi ambangnya, jadi garisnya sama untuk ketiganya
@@ -523,7 +547,7 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
     const rak = hp ? yd(rakPx) : y(-0.36);
     let kx = hp ? -W + 0.35 : Math.max(x(-0.21), (tepi + blok["3a"].offsetWidth + 44 - w / 2) * satuan);
     const perSub = (hp ? (2 * W - 1.75 * skala) / 1.12 : Math.min(10.08 * skala, W - kx - 2.5 * skala)) / jumlahSub;
-    const tBuku = hp ? Math.min(1.9 * skala, ((rakPx - nav - 12 - t["3a"] - 14) * satuan) / 1.12) : Math.min(4.6 * skala, (yd(nav + 24) - rak - 0.15) / 1.08);
+    const tBuku = hp ? Math.min(3.2 * skala, ((rakPx - nav - 12 - t["3a"] - 14) * satuan) / 1.12) : Math.min(4.6 * skala, (yd(nav + 24) - rak - 0.15) / 1.08); // disisakan ruang untuk buku yang ditarik
     const TB = [1, 1.08, 0.93, 0.98, 1.05, 0.95];
     const rakBuku: Kotak[] = modul.slice(0, 6).map(({ jumlah }, i) => {
       const wb = jumlah * perSub;
@@ -604,20 +628,23 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
         const b = p3.potong[i];
         const kiri = layar(b.x - b.w / 2, rak - tbl / 2, p3.garis.dalam / 2);
         const kanan = layar(b.x + b.w / 2, rak - tbl / 2, p3.garis.dalam / 2);
-        gaya(e, { transform: `translate(${kiri.x + 2}px, ${kiri.y + 16}px)`, width: `${Math.max(92, kanan.x - kiri.x - 4)}px` });
+        gaya(e, { transform: `translate(${kiri.x + 2}px, ${kiri.y + 16}px)`, width: `${Math.max(92, kanan.x - kiri.x - 4)}px`, "--isi": `${tepi - kiri.x - 2}px`, "--lebar-isi": `${blok["3a"].offsetWidth}px` });
       });
     }
   }
 
   /* ---------- Satu bingkai ---------- */
   const kata = (n: number, q: number) => {
-    if (n === 0) return "Hai, aku Ambi.";
+    if (n === 0) {
+      const s = subtes[Math.round(q * 3) - 1];
+      return s ? `${s.nama.replace("Tes ", "")}, ${s.soal} soal.` : "Hai, aku Ambi.";
+    }
     if (n === 1) {
       if (hp) return ""; // tidak ada ruang di atas kepalanya
       const kurang = subtes.find((s, i) => nilai[i] < s.ambang);
       return kurang ? `${kurang.kode} masih di bawah garis.` : "Nah, lewat semua.";
     }
-    if (n === 2) return dijawab === null ? "Di sisi sini." : dijawab ? "Tepat." : "Ini bayangannya.";
+    if (n === 2) return dijawab === null && q < 0.86 ? "Di sisi sini." : dijawab ? "Tepat." : "Ini bayangannya.";
     if (n === 4) return q < 0.08 ? "Siap?" : q < 0.95 ? `Soal ${Math.max(1, Math.round(q * totalSoal))}.` : "Selesai.";
     return n === 6 ? "Ayo." : "";
   };
@@ -640,14 +667,44 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
     const buka = halus(jepit(tb));
     const P = temaKini();
 
-    // TIU naik melewati garis seiring guliran, sampai pengunjung menggesernya sendiri
+    // Tiap babak bergerak sepanjang waktu diamnya, jadi tidak ada guliran yang tidak mengubah apa pun.
+    const selama = (n: number) => (n < i ? 1 : n > i ? 0 : q);
+
+    // 0: Ambi menghampiri TWK, TIU, lalu TKP sambil mengenalkannya; batang yang dipijak sedikit meninggi
+    const t0 = selama(0) * 3;
+    const ke = Math.min(2, Math.floor(t0));
+    const loncat = t0 - ke;
+    pose[0].potong.forEach((o, n) => {
+      const tg = LOGO[n % 3] * (1 + 0.05 * Math.max(0, 1 - Math.abs(t0 - (n % 3) - 1))) * (g0.g - g0.base);
+      o.h = tg * (n > 2 ? 0.96 : 1);
+      o.y = g0.base + tg / 2;
+    });
+    const dari = pose[0].potong[[1, 0, 1][ke]];
+    const tuju = pose[0].potong[ke];
+    pose[0].ambi.x = lerp(dari.x, tuju.x, halus(loncat));
+    pose[0].ambi.y = g0.base + lerp(dari.h, tuju.h, halus(loncat)) + Math.sin(Math.PI * halus(loncat)) * (hp ? 0.5 : 1.1);
+
+    // 1: ketiga nilai naik seiring guliran, sampai pengunjung menggesernya sendiri
+    const contoh = peragaan(selama(1));
     if (!disentuh) {
-      const peraga = 5 * Math.round(lerp(nilaiAwal[1], 105, halus(antara(i === 1 ? q : i > 1 ? 1 : 0, 0.34, 0.74))) / 5);
-      if (peraga !== nilai[1]) ((nilai[1] = peraga), saatNilai(peraga));
+      const bulat = contoh.map((n, j) => (subtes[j].min ? Math.round(n) : 5 * Math.round(n / 5)));
+      // angkanya cukup 12 kali per detik: menggambar ulang teks di tiap bingkai menyendatkan ponsel lambat
+      if ((jedaAngka -= dt) <= 0 && bulat.some((n, j) => n !== nilai[j])) ((jedaAngka = 0.08), saatNilai((nilai = bulat)));
     }
+    // titik penggeser meluncur bersama batangnya, tidak meloncat per 5 poin seperti angkanya
+    dom.titik.forEach((e, j) => {
+      const t = ((disentuh ? nilai : tampil)[j] - subtes[j].min) / (subtes[j].maks - subtes[j].min);
+      gaya(e, { transform: `translateX(${(t * panjangAlur).toFixed(2)}px)` });
+      gaya(dom!.alur[j], { transform: `scaleX(${t.toFixed(4)})` });
+    });
+    // 1, 2, 5: kamera menyusuri bendanya pelan-pelan, jadi tetap ada gerak setelah pengunjung menggeser atau menjawab
+    pose[1].yaw = (hp ? 0.12 : 0.06) * (2 * selama(1) - 1);
+    pose[2].yaw = lerp(-0.14, 0.14, selama(2));
+    pose[5].yaw = lerp(-0.1, 0.1, selama(5));
+
     pose[1].potong.forEach((o, n) => {
       const j = n % 3;
-      if (n < 3) tampil[j] = dekat(tampil[j], nilai[j], 9);
+      if (n < 3) tampil[j] = dekat(tampil[j], (disentuh ? nilai : contoh)[j], 9);
       const tg = tinggiBatang(tampil[j] / subtes[j].ambang, atap) * (g1.g - g1.base);
       o.h = Math.max(0.2, tg * (n > 2 ? 0.96 : 1));
       o.y = g1.base + tg / 2;
@@ -674,14 +731,16 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
     ly = dekat(ly, py, 5);
     arahkan(kini.pitch, kini.yaw + lx * 0.045 * buka);
 
+    // 3: buku ditarik satu per satu dari raknya, bersama keterangan isinya
+    const urutBuku = lerp(0, modul.length - 1, selama(3));
     const adaBuku = i === 3 || i === 4 ? 1 : i === 2 ? antara(k, 0.6, 1) : 0;
     potong.forEach(({ m, ukuran }, n) => {
       const o = kini.potong[n];
       const b = buku[n];
-      if (b) b.naik = dekat(b.naik, i === 3 && disorot === n ? 1 : 0, 10);
+      if (b) b.naik = dekat(b.naik, !(i === 3 || (i === 2 && k > 0.7)) ? 0 : disorot < 0 ? Math.max(0, 1 - Math.abs(urutBuku - n)) : disorot === n ? 1 : 0, 10);
       m.visible = o.y > -3 * H;
       ukuran.set(o.w, o.h, o.d);
-      m.position.set(o.x, o.y + (b ? b.naik * (hp ? 0.22 : 0.45) : 0), o.z);
+      m.position.set(o.x, o.y + (b ? b.naik * (hp ? 0.22 : 0.45) : 0), o.z + (b ? b.naik * (hp ? 0.6 : 1.2) : 0));
       m.rotation.set(o.rx, o.ry, o.rz);
       (m.material as MeshLambertMaterial).color.setRGB(o.r, o.g, o.b);
       if (!b) return;
@@ -704,9 +763,12 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
     garis.u.uPakai.value = i === 5 ? 0 : i === 4 && k ? 1 - antara(k, 0, 0.35) : jam;
 
     // bayangan soal berputar 180 derajat mengelilingi garis: sama persis dengan hasil pencerminannya
-    const terbuka = dijawab !== null && ((i === 2 && k <= 0.02) || (i === 1 && k > 0.9));
-    sudut = dekat(sudut, terbuka ? 1 : 0, terbuka && i === 2 ? 3.4 : 9);
-    const putar = halus(jepit(sudut * 1.02)) * Math.PI;
+    const terjawab = dijawab !== null;
+    const terbuka = (i === 2 && k <= 0.02) || (i === 1 && k > 0.9 && terjawab) ? (terjawab ? 1 : jepit(selama(2) / 0.86)) : 0;
+    sudut = dekat(sudut, terbuka, terjawab && i === 2 ? 3.4 : 9);
+    const putar = jepit(sudut * 1.02) * Math.PI;
+    const buka2 = Math.min(5, Math.floor(selama(2) / 0.172));
+    if (buka2 !== langkah) saatPetunjuk((langkah = buka2));
     bayang.forEach(({ m, ukuran }, n) => {
       const o = pose[2].potong[n];
       m.visible = putar > 0.03;
@@ -719,9 +781,11 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
     lembar.rotation.set(kini.lembar.rx, kini.lembar.ry, 0);
     lembar.visible = kini.lembar.y > -2.9 * H;
     if (i >= 4) {
-      const huruf = Math.round(antara(i === 5 ? q : i > 5 ? 1 : 0, 0.1, 0.55) * RUMUS.length);
-      const jadi = i > 5 || (i === 5 && q > 0.68);
-      if (huruf !== ketik || jadi !== hasil) ((ketik = huruf), (hasil = jadi), teksLembar.ulang());
+      const huruf = Math.round(antara(selama(5), 0, 0.72) * RUMUS.length);
+      const jadi = i > 5 || (i === 5 && q > 0.78);
+      const ulangTabel = jadi !== hasil || huruf > 4 !== ketik > 4;
+      if (huruf !== ketik) ((ketik = huruf), teksRumus.ulang());
+      if (ulangTabel) ((hasil = jadi), teksLembar.ulang());
     }
     lantai.visible = garis.m.visible = true;
     lantai.position.y = kini.lantai;
@@ -730,7 +794,7 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
 
     // Ambi
     const naikSoal = halus(jepit(sudut)) * (i === 2 ? 1 - e : 0);
-    const lompatan = i === 0 || i === 3 ? 0 : Math.sin(Math.PI * e) * (hp ? 1.1 : 2.1);
+    const lompatan = i === 3 ? 0 : Math.sin(Math.PI * e) * (hp ? 1.1 : 2.1);
     const A = kini.ambi;
     dudukan.position.set(A.x, A.y + lompatan + naikSoal * g2.c, A.z * (1 - naikSoal));
     dudukan.rotation.y = A.ry;
@@ -775,7 +839,8 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
       if (!o) return;
       const nilaimu = i === 1 || k > 0.5;
       const b = kini.potong[j];
-      const t = layar(b.x, hp ? (G.y - G.tebal / 2 + b.y - b.h / 2) / 2 : G.y - 1.25, b.d / 2);
+      // ikut turun bersama batangnya, supaya tidak tertutup kaki Ambi
+      const t = layar(b.x, Math.min(hp ? (G.y - G.tebal / 2 + b.y - b.h / 2) / 2 : G.y - 1.25, b.y + b.h / 2 - ((hp ? 54 : 100) * H) / h), b.d / 2);
       isiTeks(l.children[1], String(nilaimu ? nilai[j] : subtes[j].ambang));
       isiTeks(l.children[2], nilaimu ? "nilaimu" : "ambang");
       gaya(l, { transform: `translate(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px) translate(-50%, ${hp ? -50 : -30}%)` });
@@ -789,7 +854,7 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
       balon.textContent = ucap;
       lebarBalon = balon.offsetWidth; // hanya diukur saat kalimatnya berganti
     }
-    gaya(balon, { opacity: ((ucap ? 1 : 0) * (1 - antara(k, 0, 0.15) * (1 - antara(k, 0.88, 1))) * antara(tb, 1.1, 1.3)).toFixed(3) });
+    gaya(balon, { opacity: ((ucap ? 1 : 0) * (1 - antara(k, 0, 0.15) * (1 - antara(k, 0.88, 1))) * (i ? 1 : antara(Math.abs(2 * loncat - 1), 0.25, 0.6)) * antara(tb, 1.1, 1.3)).toFixed(3) });
     const atasnya = layar(dudukan.position.x, dudukan.position.y + 2.62 * A.s, 0);
     const paruh = lebarBalon / 2 + 14;
     const kiri = jepit(atasnya.x, paruh, w - paruh);
@@ -802,6 +867,7 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
     isiTeks(dom.waktu, `${String(Math.floor(detik / 60)).padStart(2, "0")}:${String(detik % 60).padStart(2, "0")}`);
     const soalKe = jam * totalSoal;
     const bagian = jam <= 0 || jam >= 1 ? -1 : soalKe < subtes[0].soal ? 0 : soalKe < subtes[0].soal + subtes[1].soal ? 1 : 2;
+    dom.punggung.forEach((e, j) => gaya(e, { "--naik": buku[j].naik.toFixed(3), "z-index": buku[j].naik > 0.5 ? "1" : "0" }));
     dom.barisSubtes.forEach((l, j) => gaya(l, { opacity: bagian < 0 || bagian === j ? "1" : "0.7" }));
   }
 
@@ -822,7 +888,7 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
   const fokus = (e: FocusEvent) => {
     const el = e.target as HTMLElement;
     const n = dom?.lapis.findIndex((l) => l.contains(el)) ?? -1;
-    if (n >= 0 && n !== aktif && el.matches(":focus-visible")) scrollTo({ top: ((AWAL[n] + DIAM[n] * 0.3) * h) / 100, behavior: "instant" });
+    if (n >= 0 && n !== aktif && el.matches(":focus-visible")) scrollTo({ top: (AWAL[n] * h) / 100, behavior: "instant" });
   };
   const tema = new MutationObserver(() => dom && (susun(w, hl), p.bangunkan(600)));
   let hentikanIseng = () => {};
@@ -846,7 +912,7 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
   return {
     kanvas,
     /** Memasang panggung pada halaman yang sedang tampil. `tunggu` = diam sebagai logo sampai layar pembuka tersingkir. */
-    sambung(akar: HTMLElement, isi: { nilai: number[]; disentuh: boolean; dijawab: boolean | null; lapor: (tiu: number) => void; tunggu?: boolean }) {
+    sambung(akar: HTMLElement, isi: { nilai: number[]; disentuh: boolean; dijawab: boolean | null; lapor: (nilai: number[]) => void; petunjuk: (langkah: number) => void; tunggu?: boolean }) {
       padam();
       terpecah = false;
       const semua = (s: string) => [...akar.querySelectorAll<HTMLElement>(s)];
@@ -857,6 +923,8 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
         label: semua(".label-batang"),
         punggung: semua(".punggung"),
         barisSubtes: semua(".baris-subtes"),
+        alur: semua(".alur"),
+        titik: semua(".titik"),
         waktu: semua(".waktu")[0],
         balon: semua(".balon-ambi")[0],
         sapa: semua(".sapa-ambi")[0],
@@ -864,6 +932,8 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
         kaki: document.querySelector<HTMLElement>("footer"),
       };
       saatNilai = isi.lapor;
+      saatPetunjuk = isi.petunjuk;
+      langkah = -1;
       nilai = [...isi.nilai];
       tampil = [...isi.nilai];
       ({ disentuh, dijawab } = isi);
@@ -974,6 +1044,7 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
       await Promise.all([`600 100px ${JUDUL}`, ...[400, 500, 600, 700].map((b) => `${b} 40px ${TEKS}`)].map((f) => document.fonts.load(f))).catch(() => {});
       buku.forEach((b) => b.tulisan.ulang());
       teksLembar.ulang();
+      teksRumus.ulang();
       // bingkai pertama menggambar semua benda sekaligus, jadi bahannya siap sebelum pertama kali terlihat
       await new Promise<void>((ok) => void p.nyalakan(2500, ok));
     },

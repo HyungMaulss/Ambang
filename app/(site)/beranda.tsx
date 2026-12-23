@@ -47,7 +47,7 @@ export function Beranda({ subtes, modul, menit, paket, topik, soal, subs }: Prop
   const wadah = useRef<HTMLDivElement>(null);
   const pecahan = useRef<HTMLDivElement>(null);
   const kendali = useRef<KendaliBeranda | null>(null);
-  const keadaan = useRef<Keadaan>({ nilai: NILAI_AWAL, disentuh: false, dijawab: null, lapor: () => {} });
+  const keadaan = useRef<Keadaan>({ nilai: NILAI_AWAL, disentuh: false, dijawab: null, lapor: () => {}, petunjuk: () => {} });
   const [sapaan, setSapaan] = useState("");
 
   useLayoutEffect(() => {
@@ -218,6 +218,7 @@ export function Beranda({ subtes, modul, menit, paket, topik, soal, subs }: Prop
             >
               <strong>{m.id}</strong>
               <span>{m.judul}</span>
+              <em>{m.isi}</em>
               <small>{m.jumlah}</small>
             </Link>
           ))}
@@ -290,8 +291,9 @@ export function Beranda({ subtes, modul, menit, paket, topik, soal, subs }: Prop
   );
 }
 
-/** Yang diatur pengunjung, dibaca panggung saat dipasang. `lapor` dipanggilnya saat memperagakan nilai TIU. */
-type Keadaan = { nilai: number[]; disentuh: boolean; dijawab: boolean | null; lapor: (tiu: number) => void };
+/** Yang diatur pengunjung, dibaca panggung saat dipasang. `lapor` dan `petunjuk` dipanggilnya seiring guliran:
+    nilai yang diperagakan, dan sudah sejauh mana soalnya dibuka (0 sampai 5). */
+type Keadaan = { nilai: number[]; disentuh: boolean; dijawab: boolean | null; lapor: (nilai: number[]) => void; petunjuk: (langkah: number) => void };
 type Babak = { keadaan: RefObject<Keadaan>; kendali: RefObject<KendaliBeranda | null> };
 
 // Dua babak ini komponen sendiri supaya perubahannya tidak menggambar ulang seluruh beranda di tengah guliran.
@@ -299,7 +301,7 @@ function BabakAmbang({ subtes, keadaan, kendali }: Babak & { subtes: SubtesBeran
   const [nilai, setNilai] = useState(NILAI_AWAL);
   const [disentuh, setDisentuh] = useState(false);
   const simpan = (n: number[]) => (setNilai(n), (keadaan.current.nilai = n));
-  keadaan.current.lapor = (tiu) => simpan(NILAI_AWAL.map((n, i) => (i === 1 ? tiu : n)));
+  keadaan.current.lapor = simpan;
   const geser = (i: number, v: number) => {
     const baru = nilai.map((n, j) => (j === i ? v : n));
     simpan(baru);
@@ -322,7 +324,9 @@ function BabakAmbang({ subtes, keadaan, kendali }: Babak & { subtes: SubtesBeran
             <span>{s.kode}</span>
             <span className="rel" style={{ "--b": (s.ambang - s.min) / (s.maks - s.min), "--v": (nilai[i] - s.min) / (s.maks - s.min) } as CSSProperties}>
               <i className="batas" data-b={s.ambang} />
+              <i className="alur" />
               <input type="range" min={s.min} max={s.maks} step={s.min ? 1 : 5} value={nilai[i]} onChange={(e) => geser(i, +e.target.value)} aria-label={`Nilai ${s.nama}, ambang ${s.ambang}`} />
+              <i className="titik" />
             </span>
             <output>{nilai[i]}</output>
           </label>
@@ -341,6 +345,11 @@ function BabakAmbang({ subtes, keadaan, kendali }: Babak & { subtes: SubtesBeran
 
 function BabakSoal({ bentuk, opsi, kunci, keadaan, kendali }: Babak & Props["soal"]) {
   const [pilih, setPilih] = useState<number | null>(null);
+  // digulir tanpa menjawab: pilihan yang salah gugur satu per satu, lalu jawabannya tampil
+  const [langkah, setLangkah] = useState(0);
+  keadaan.current.petunjuk = setLangkah;
+  const terbuka = pilih !== null || langkah > 4;
+  const gugur = opsi.map((_, i) => i).filter((i) => i !== kunci).slice(0, langkah);
   const jawab = (i: number) => {
     setPilih(i);
     keadaan.current.dijawab = i === kunci;
@@ -363,16 +372,21 @@ function BabakSoal({ bentuk, opsi, kunci, keadaan, kendali }: Babak & Props["soa
       <div data-blok="2b" className="blok">
         <div className="opsi" role="group" aria-label="Pilihan jawaban">
           {opsi.map((o, i) => (
-            <button key={o} type="button" disabled={pilih !== null} onClick={() => jawab(i)} aria-label={`Pilihan ${"ABCDE"[i]}`} className={pilih === null ? "" : i === kunci ? "benar" : i === pilih ? "salah" : "lain"}>
+            <button key={o} type="button" disabled={pilih !== null} onClick={() => jawab(i)} aria-label={`Pilihan ${"ABCDE"[i]}`} className={terbuka && i === kunci ? "benar" : i === pilih ? "salah" : pilih !== null || gugur.includes(i) ? "lain" : ""}>
               <Isi teks={o} ukuran={64} />
               {"ABCDE"[i]}
             </button>
           ))}
         </div>
-        <p className="umpan" aria-live="polite">
-          {pilih !== null && (
+        <p className="umpan" aria-live={pilih === null ? "off" : "polite"}>
+          {pilih === null && !langkah ? (
             <>
-              <b className={pilih === kunci ? "text-ok" : "text-danger"}>{pilih === kunci ? "Benar." : `Jawabannya ${"ABCDE"[kunci]}.`}</b> Sumbu tegak menukar kiri dan kanan. Atas dan bawah tetap.
+              Pilih satu<span className="panggung-saja">, atau gulir untuk melihat jawabannya</span>.
+            </>
+          ) : (
+            <>
+              {terbuka && <b className={pilih === null || pilih === kunci ? "text-ok" : "text-danger"}>{pilih === kunci ? "Benar. " : `Jawabannya ${"ABCDE"[kunci]}. `}</b>}
+              Sumbu tegak menukar kiri dan kanan. Atas dan bawah tetap.
             </>
           )}
         </p>
