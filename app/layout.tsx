@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Literata, Plus_Jakarta_Sans } from "next/font/google";
 import { JejakMenu } from "@/components/jejak-menu";
 import { Luring } from "@/components/luring";
+import { Morph } from "@/components/morph";
 import { Pasang } from "@/components/pasang";
 import { Providers } from "@/components/providers";
 import "./globals.css";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="app-in min-h-dvh">
         <Providers>
           <JejakMenu />
+          <Morph />
           {children}
           <Luring />
           <Pasang />

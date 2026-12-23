@@ -60,7 +60,7 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
       </div>
       {tkp.length > 0 && (
         <p className="-mt-3 text-[14px] text-muted">
-          TKP dihitung &quot;benar&quot; bila memilih opsi bernilai tertinggi (5). Rata-rata nilai TKP Anda:{" "}
+          Rata-rata nilai TKP:{" "}
           <strong className="text-fg">{(tkp.reduce((s, x) => s + x.got, 0) / tkp.length).toFixed(1)}</strong> dari 5.
         </p>
       )}
@@ -102,7 +102,7 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
           )}
           <label className="flex cursor-pointer items-center gap-2 text-[14px]">
             <input type="checkbox" className="size-4 accent-[var(--accent)]" checked={showExpl} onChange={(e) => setShowExpl(e.target.checked)} />
-            Tampilkan pembahasan singkat
+            Tampilkan pembahasan
           </label>
         </div>
       </div>
@@ -154,9 +154,9 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
                       >
                         {o.label}
                       </span>
-                      <span className={`flex-1 pt-0.5 ${wrongPick ? "line-through decoration-danger/70" : ""} ${!isKey && !isPick ? "text-muted" : ""}`}>{o.body}</span>
+                      <span className={`flex-1 pt-0.5 ${wrongPick ? "line-through decoration-danger/70" : ""} ${!isKey && !isPick ? "text-muted" : ""}`}><Isi teks={o.body} ukuran={52} /></span>
                       <span className="flex shrink-0 flex-wrap justify-end gap-1 pt-0.5">
-                        {isPick && <span className="rounded border border-current px-1.5 py-0.5 text-[11px] font-semibold">Jawaban Anda</span>}
+                        {isPick && <span className="rounded border border-current px-1.5 py-0.5 text-[11px] font-semibold">Jawabanmu</span>}
                         {isKey && q.type !== "weighted" && <span className="rounded border border-accent px-1.5 py-0.5 text-[11px] font-semibold text-accent-ink">Kunci</span>}
                         {q.type === "weighted" && <span className="px-1 text-[12px] font-semibold tabular-nums text-muted">+{it.scores[o.label] ?? 0}</span>}
                       </span>
@@ -164,7 +164,7 @@ export function ReviewList({ items, aiDisabledReason, onOpen }: { items: ReviewI
                   );
                 })}
               </ul>
-              {!label && <p className="-mt-2 text-[13px] text-muted">Anda tidak menjawab soal ini.</p>}
+              {!label && <p className="-mt-2 text-[13px] text-muted">Soal ini tidak dijawab.</p>}
 
               {showExpl && (
                 <div className="rounded-xl bg-bg p-4">

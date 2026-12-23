@@ -142,7 +142,7 @@ for (const p of POTONGAN) {
     `Potongan ${g(p)} akan disambung dengan satu potongan lain sehingga menjadi persegi penuh ${g(PENUH)} tanpa ada bagian yang bertumpuk. Potongan pasangannya adalah`,
     tulis(kunci),
     pengocoh,
-    "Kedua potongan di soal ini tidak sama besar, jadi patokan membagi dua belas belas tidak berlaku. Yang berlaku tetap sama: setiap petak yang terisi pada potongan pertama harus kosong pada pasangannya. Periksa baris paling atas lebih dahulu, karena di situ bedanya paling cepat terlihat.",
+    "Kedua potongan di soal ini tidak sama besar, jadi patokan membagi dua sama besar tidak berlaku. Yang berlaku tetap sama: setiap petak yang terisi pada potongan pertama harus kosong pada pasangannya. Periksa baris paling atas lebih dahulu, karena di situ bedanya paling cepat terlihat.",
   );
 }
 

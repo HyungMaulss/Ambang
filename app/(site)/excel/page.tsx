@@ -1,52 +1,44 @@
 import Link from "next/link";
+import { LembarMini } from "@/components/lembar-mini";
 import { Reveal } from "@/components/reveal";
-import { Icon } from "@/components/ui";
 import { LESSONS } from "@/lib/excel-lessons";
 
 export const metadata = { title: "Excel Lab" };
 
 export default function ExcelIndex() {
   return (
-    <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
-      <div className="anim-fade-up flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="eyebrow">Excel Lab</p>
-          <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">
-            Rumus kerja,
-            <br />
-            dari dasar.
-          </h1>
+    <div className="mx-auto flex max-w-[1320px] flex-col gap-14 px-5 pt-8 pb-20 md:gap-24 md:px-10 md:pt-14">
+      <section className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div className="flex flex-col items-start gap-6">
+          <h1 className="font-display text-[46px] leading-[1] tracking-[-0.045em] md:text-[80px]">Rumus Excel, dari nol.</h1>
+          <p className="max-w-[36ch] text-[17px] leading-[1.6] text-muted">Baca sebentar, lalu ketik rumusnya di lembar kerja sungguhan.</p>
+          <Link href={`/excel/${LESSONS[0].slug}`} className="btn btn-accent">
+            Mulai dari {LESSONS[0].title.toLowerCase()}
+          </Link>
         </div>
-        <p className="max-w-[420px] text-[16px] leading-[1.55] text-muted">
-          Tiap topik berisi materi singkat dan satu grid praktik yang berjalan di browser. Penilaian bersifat opsional.
-        </p>
-      </div>
-      <div className="flex flex-col">
+        <div className="main lembar-miring">
+          <LembarMini />
+        </div>
+      </section>
+
+      <ol>
         {LESSONS.map((l, i) => (
-          <Reveal key={l.slug} delay={i * 60}>
-            <Link
-              href={`/excel/${l.slug}`}
-              className="group flex items-center gap-4 rounded-xl border-b border-line px-2 py-6 transition-colors duration-200 hover:bg-surface md:gap-8 md:px-9"
-            >
-              <span className="font-display text-[15px] font-medium text-muted transition-colors group-hover:text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
-              <span className="flex flex-1 flex-col gap-1">
-                <span className="font-display text-[22px] tracking-[-0.02em] md:text-[30px]">{l.title}</span>
-                <span className="text-[14px] text-muted">{l.summary}</span>
-              </span>
-              <span className="hidden gap-2 md:flex">
-                {l.exercise.required.map((f) => (
-                  <span key={f} className="tag font-mono text-[12px]">
-                    {f}
+          <li key={l.slug}>
+            <Reveal delay={(i % 4) * 40}>
+              <Link href={`/excel/${l.slug}`} className="group flex items-center gap-5 border-t border-line py-5 transition-[padding] duration-300 hover:pl-3 md:gap-10 md:py-6">
+                <span className="w-6 shrink-0 text-[14px] text-muted tabular-nums">{i + 1}</span>
+                <span className="min-w-0 flex-1">
+                  <span data-morph className="block w-fit font-display text-[21px] leading-tight tracking-[-0.025em] md:text-[30px]">
+                    {l.title}
                   </span>
-                ))}
-              </span>
-              <span className="transition-transform duration-300 group-hover:translate-x-1.5">
-                <Icon.ArrowLg />
-              </span>
-            </Link>
-          </Reveal>
+                  <span className="mt-1 block text-[14px] text-muted md:text-[15px]">{l.summary}</span>
+                </span>
+                <code className="hidden shrink-0 font-mono text-[14px] text-muted transition-colors duration-300 group-hover:text-accent-ink md:block">={l.exercise.required.join(" ")}</code>
+              </Link>
+            </Reveal>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }

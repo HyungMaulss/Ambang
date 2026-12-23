@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Ambi } from "@/components/ambi";
 import { CountUp } from "@/components/count-up";
 import { AiPanel, ExplainButton, ReportButton } from "@/components/explain";
 import { Isi } from "@/components/gambar";
@@ -10,12 +11,14 @@ import { ThemeToggle } from "@/components/header";
 import { reviewState } from "@/components/practice";
 import { LoadingOverlay } from "@/components/loading";
 import { Skeleton } from "@/components/skeleton";
+import { Pilar } from "@/components/pilar";
 import { ReviewList, type ReviewItem } from "@/components/review-list";
 import { Icon, Logo, LogoMark, OptionButton, Spinner, TextSize, Tip } from "@/components/ui";
 import { DEMO, getConfig, startTryout, storage, submitTryout, type ExamConfig, type Review, type TryoutSession } from "@/lib/bank";
 import type { Breakdown } from "@/lib/scoring";
 import { supabase, useUser } from "@/lib/supabase";
 import { useTextScale } from "@/lib/text-scale";
+import { UCAPAN } from "@/lib/ucapan";
 
 type Saved = { session: TryoutSession; answers: Record<string, string>; flags: Record<string, boolean>; idx: number };
 type Phase = "intro" | "exam" | "result" | "review" | "summary";
@@ -156,56 +159,63 @@ export default function TryoutPage() {
         {busy && (
           <LoadingOverlay
             label="Menyiapkan tryout"
-            hint={`Mengambil ${config?.per_category_count.map((p) => `${p.count} ${p.category}`).join(", ") ?? "soal"}. Timer mulai setelah soal tampil.`}
+            hint="Waktu baru berjalan setelah soal tampil."
           />
         )}
-        <div className="mx-auto flex max-w-[760px] flex-col gap-8 px-5 py-10 md:py-16">
+        <div className="mx-auto max-w-[1320px] px-5 pt-6 pb-16 md:px-10 md:pt-10">
           {/* Kembali hanya ada sebelum tryout dimulai; setelah mulai, keluar lewat tombol Selesai/Kumpulkan */}
-          <button
-            type="button"
-            onClick={() => (history.length > 1 ? router.back() : router.push("/"))}
-            className="link -mb-4 self-start text-[14px] text-muted hover:text-fg"
-          >
+          <button type="button" onClick={() => (history.length > 1 ? router.back() : router.push("/"))} className="link text-[14px] text-muted hover:text-fg">
             ← Kembali
           </button>
-          <div className="anim-fade-up">
-            <p className="eyebrow">Simulasi CAT</p>
-            <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">{config?.name ?? "Tryout SKD"}</h1>
-          </div>
-          {config ? (
-            <div className="anim-fade-up grid grid-cols-3 overflow-hidden rounded-xl border border-line" style={{ animationDelay: "80ms" }}>
-              {config.per_category_count.map((p, i) => (
-                <div key={p.category} className={`flex flex-col gap-0.5 px-4 py-3.5 md:px-5 ${i ? "border-l border-line" : ""}`}>
-                  <span className="text-[12px] font-medium tracking-[0.06em] text-muted">{p.category}</span>
-                  <span className="font-display text-[28px] tracking-[-0.03em]">{p.count} soal</span>
-                  <span className="text-[13px] text-muted">ambang {config.passing_grade[p.category as keyof typeof config.passing_grade]}</span>
-                </div>
-              ))}
+          <div className="mt-6 grid items-center gap-10 md:mt-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16">
+            <div className="flex flex-col items-start gap-8">
+              {config ? (
+                <h1 className="font-display text-[56px] leading-[0.96] tracking-[-0.05em] md:text-[104px]">
+                  {config.per_category_count.reduce((t, p) => t + p.count, 0)} soal.
+                  <br />
+                  {config.duration_min} menit.
+                </h1>
+              ) : (
+                <>
+                  <h1 className="sr-only">Tryout SKD</h1>
+                  {!error && <Skeleton className="h-[108px] w-full max-w-[520px] rounded-2xl md:h-[200px]" />}
+                </>
+              )}
+              {config && (
+                <dl className="grid w-full max-w-[560px] grid-cols-3 gap-6">
+                  {config.per_category_count.map((p, i) => (
+                    <div key={p.category} className="baris-tumbuh border-t-2 border-fg pt-3" style={{ animationDelay: `${i * 90}ms` }}>
+                      <dt className="text-[15px] font-semibold">{p.category}</dt>
+                      <dd className="text-[15px] leading-[1.5] text-muted">
+                        {p.count} soal
+                        <br />
+                        ambang {config.passing_grade[p.category as keyof typeof config.passing_grade]}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              <p className="max-w-[48ch] text-[16px] leading-[1.6] text-muted">
+                Waktu terus berjalan walau halaman ditutup. Jawabanmu tersimpan di perangkat ini, dan pembahasannya terbuka setelah dikumpulkan.
+              </p>
+              {needLogin ? (
+                <Link href="/masuk" className="btn btn-accent">
+                  Masuk untuk mulai
+                </Link>
+              ) : (
+                <button type="button" onClick={begin} disabled={busy || !config || user === undefined} className="btn btn-accent">
+                  {busy && <Spinner />} Mulai sekarang
+                </button>
+              )}
+              {DEMO && <p className="text-[14px] text-muted">Mode demo: soal contoh, riwayat hanya di browser ini.</p>}
+              {error && (
+                <p role="alert" className="text-[14px] text-danger">
+                  {error}
+                </p>
+              )}
             </div>
-          ) : (
-            !error && <Skeleton className="h-[108px] w-full rounded-xl" />
-          )}
-          <ul className="anim-fade-up flex flex-col gap-2 text-[15px] leading-[1.55] text-muted" style={{ animationDelay: "160ms" }}>
-            <li>· Waktu {config?.duration_min ?? 100} menit, berjalan terus walau halaman ditutup.</li>
-            <li>· TWK & TIU: benar 5, salah/kosong 0. TKP: tiap opsi bernilai 1–5.</li>
-            <li>· Jawaban disimpan di perangkat ini sampai berhasil dikumpulkan.</li>
-            <li>· Kunci dan pembahasan baru dibuka setelah tryout dikumpulkan.</li>
-          </ul>
-          {DEMO && (
-            <p className="card px-4 py-3 text-[14px] text-muted">
-              <strong className="text-fg">Mode demo:</strong> soal diambil acak dari bank soal contoh orisinal di perangkat ini; riwayat tersimpan di browser.
-            </p>
-          )}
-          {needLogin ? (
-            <Link href="/masuk" className="btn btn-primary self-start">
-              Masuk untuk mulai tryout <Icon.Arrow />
-            </Link>
-          ) : (
-            <button type="button" onClick={begin} disabled={busy || !config || user === undefined} className="btn btn-accent self-start">
-              {busy && <Spinner />} Mulai tryout <Icon.Arrow />
-            </button>
-          )}
-          {error && <p className="text-[14px] text-danger">{error}</p>}
+            <Ambi size={300} kata={UCAPAN.tryout[0]} daftar={UCAPAN.tryout} gelembung="atas" className="ambi-soal" />
+          </div>
         </div>
       </Shell>
     );
@@ -216,56 +226,47 @@ export default function TryoutPage() {
     const b = result.breakdown;
     return (
       <Shell right={<ThemeToggle size={44} />}>
-        <div className="mx-auto flex max-w-[860px] flex-col gap-8 px-5 py-10 md:py-16">
-          <div className="anim-fade-up">
-            <p className="eyebrow">Hasil tryout</p>
-            <h1 className="mt-3 font-display text-[56px] leading-none tracking-[-0.04em] md:text-[84px]">
-              <CountUp value={b.total} duration={1200} />
-            </h1>
-            <p className={`mt-4 inline-block rounded-md px-3 py-1.5 text-[15px] font-medium ${b.passed ? "bg-accent text-on-accent" : "border border-line"}`}>
-              {b.passed ? "Lewat ambang batas di semua subtes" : "Belum lewat ambang batas di semua subtes"}
-            </p>
-          </div>
-          <div className="flex flex-col gap-6">
-            {b.groups.map((g, i) => {
-              const pct = (v: number) => `${g.max ? Math.min(100, (v / g.max) * 100) : 0}%`;
-              const gap = (g.passing ?? 0) - g.score;
-              return (
-                <div key={g.code} className="anim-fade-up flex flex-col gap-2" style={{ animationDelay: `${i * 100}ms` }}>
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-display text-[22px] tracking-[-0.02em]">{g.code}</span>
-                    <span className="text-[14px] text-muted">
-                      {g.score} / {g.max} · {g.answered}/{g.total} dijawab
-                    </span>
-                  </div>
-                  <div className="relative h-3 bg-line">
-                    <div className="anim-draw h-full bg-fg" style={{ width: pct(g.score), animationDelay: `${0.2 + i * 0.1}s` }} />
-                    {g.passing !== undefined && (
-                      <Tip label={`Ambang batas ${g.code}: ${g.passing}`}>
-                        <span tabIndex={0} className="absolute -top-1.5 h-6 w-1 bg-accent" style={{ left: pct(g.passing) }} />
-                      </Tip>
-                    )}
-                  </div>
-                  <p className="text-[14px] text-muted">
-                    {g.passing === undefined ? "" : gap > 0 ? `Jarak ke ambang: ${gap} poin lagi.` : `Lewat ambang ${g.passing} (+${-gap}).`}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-          <div className="flex flex-col gap-2.5 sm:flex-row">
-            <button type="button" onClick={() => (setPhase("summary"), window.scrollTo({ top: 0 }))} className="btn btn-primary justify-between">
-              Ringkasan &amp; pembahasan <Icon.Arrow />
-            </button>
-            <button type="button" onClick={() => (setPhase("review"), go(0))} className="btn btn-secondary">
-              Tinjau per soal
-            </button>
-            <button type="button" onClick={begin} disabled={busy} className="btn btn-secondary justify-between">
-              Tryout lagi <Icon.Arrow />
-            </button>
-            <Link href="/statistik" className="btn btn-secondary justify-between">
-              Lihat statistik <Icon.Arrow />
-            </Link>
+        <div className="mx-auto max-w-[1320px] px-5 pt-8 pb-16 md:px-10 md:pt-12">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+            <div className="flex flex-col items-start gap-7">
+              <h1 className="flex flex-col gap-3">
+                <span className="text-[17px] text-muted">Skor totalmu</span>
+                <span className="font-display text-[104px] leading-[0.85] tracking-[-0.06em] md:text-[190px]">
+                  <CountUp value={b.total} duration={1400} />
+                </span>
+              </h1>
+              <Ambi
+                size={170}
+                kata={b.passed ? "Lewat ambang di semua subtes. Hebat!" : b.groups.every((g) => g.score < (g.passing ?? 0)) ? "Ini titik awalmu. Pilih satu subtes, kita kejar bareng." : `${b.groups.filter((g) => g.score < (g.passing ?? 0)).map((g) => g.code).join(" dan ")} belum lewat garis. Kita kejar, ya.`}
+                daftar={UCAPAN.umum}
+                suasana={b.passed ? "bangga" : "semangat"}
+              />
+              <div className="flex flex-wrap gap-3">
+                <button type="button" onClick={() => (setPhase("summary"), window.scrollTo({ top: 0 }))} className="btn btn-accent">
+                  Lihat pembahasan
+                </button>
+                <button type="button" onClick={begin} disabled={busy} className="btn btn-secondary">
+                  {busy && <Spinner />} Tryout lagi
+                </button>
+              </div>
+              <p className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted">
+                <button type="button" onClick={() => (setPhase("review"), go(0))} className="link hover:text-fg">
+                  Tinjau per soal
+                </button>
+                <Link href="/statistik" className="link hover:text-fg">
+                  Buka statistik
+                </Link>
+              </p>
+              {error && (
+                <p role="alert" className="text-[14px] text-danger">
+                  {error}
+                </p>
+              )}
+            </div>
+            <div>
+              <Pilar className="h-[380px] md:h-[540px]" nilai={b.groups.map((g) => ({ kode: g.code, skor: g.score, maks: g.max, ambang: g.passing }))} />
+              <p className="mt-4 text-center text-[14px] text-muted">Garis emas = ambang batas tiap subtes.</p>
+            </div>
           </div>
         </div>
       </Shell>
@@ -287,11 +288,8 @@ export default function TryoutPage() {
             ← Kembali ke hasil
           </button>
           <div className="anim-fade-up">
-            <p className="eyebrow">Ringkasan tryout · skor {result.breakdown.total}</p>
-            <h1 className="mt-3 font-display text-[34px] leading-[1.1] tracking-[-0.03em] md:text-[44px]">Pembahasan semua soal</h1>
-            <p className="mt-3 max-w-[620px] text-[16px] leading-[1.55] text-muted">
-              Setiap soal ada pembahasannya. Mulai dari yang salah, lalu tanya AI kalau masih bingung.
-            </p>
+            <h1 className="font-display text-[40px] leading-[1.02] tracking-[-0.04em] md:text-[64px]">Pembahasan</h1>
+            <p className="mt-3 text-[16px] text-muted">Mulai dari yang salah.</p>
           </div>
           <ReviewList items={items} onOpen={(i) => (setPhase("review"), go(i))} />
         </div>
@@ -305,7 +303,7 @@ export default function TryoutPage() {
   const flagged = !!state.flags[q.id];
   const last = state.idx === session.questions.length - 1;
   const low = phase === "exam" && leftRaw !== null && left <= 300;
-  const explainReason = phase === "exam" ? "Bisa dipakai setelah tryout dikumpulkan, supaya kunci tidak bocor." : undefined;
+  const explainReason = phase === "exam" ? "Terbuka setelah tryout dikumpulkan." : undefined;
 
   const timer = (
     <div
@@ -314,8 +312,8 @@ export default function TryoutPage() {
       // 5 menit terakhir: berubah merah tanpa berkedip (kedipan melelahkan mata dan menambah panik)
       className={`flex items-center gap-2.5 rounded-md px-3 py-2 md:px-3.5 ${low ? "bg-danger text-bg" : "bg-accent text-on-accent"}`}
     >
-      <span className="hidden text-[12px] font-medium tracking-[0.04em] uppercase md:inline">Sisa waktu</span>
-      <span className="font-display text-[19px] font-medium tracking-[-0.02em] tabular-nums md:text-[22px]">{fmt(left)}</span>
+      <span className="hidden text-[13px] font-medium md:inline">Sisa waktu</span>
+      <span className="font-display text-[20px] font-semibold tracking-[-0.02em] tabular-nums md:text-[24px]">{fmt(left)}</span>
     </div>
   );
 
@@ -336,7 +334,7 @@ export default function TryoutPage() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      {busy && <LoadingOverlay label="Mengumpulkan jawaban" hint="Menghitung skor per tes. Jangan tutup halaman ini." />}
+      {busy && <LoadingOverlay label="Mengumpulkan jawaban" hint="Jangan tutup halaman ini dulu." />}
       {/* Topbar */}
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-bg px-5 py-3.5 md:px-10 md:py-[18px]">
         <div className="flex items-center gap-3 md:gap-5">
@@ -416,7 +414,7 @@ export default function TryoutPage() {
           )}
 
           {/* Jelaskan (mobile) */}
-          <div className="flex max-w-[720px] flex-col gap-3 md:hidden">
+          <div className={`flex max-w-[720px] flex-col gap-3 md:hidden ${phase === "exam" ? "hidden" : ""}`}>
             <ExplainButton full questionId={q.id} disabledReason={explainReason} onResult={(r) => setAi((x) => ({ ...x, [q.id]: r }))} />
             <p className="text-[12px] text-muted">{explainReason ?? "Penjelasan dibuat AI dan bisa keliru."}</p>
           </div>
@@ -436,7 +434,7 @@ export default function TryoutPage() {
               </button>
             )}
             <div className="flex-1" />
-            <ExplainButton questionId={q.id} disabledReason={explainReason} onResult={(r) => setAi((x) => ({ ...x, [q.id]: r }))} />
+            {phase !== "exam" && <ExplainButton questionId={q.id} disabledReason={explainReason} onResult={(r) => setAi((x) => ({ ...x, [q.id]: r }))} />}
             <NextButton last={last} phase={phase} onNext={() => go(state.idx + 1)} onFinish={() => (phase === "exam" ? confirmRef.current?.showModal() : setPhase("result"))} />
           </div>
         </main>
@@ -491,7 +489,7 @@ export default function TryoutPage() {
             Kembali
           </button>
           <button type="button" className="btn btn-accent" onClick={submit}>
-            Kumpulkan <Icon.Arrow />
+            Kumpulkan
           </button>
         </div>
       </dialog>
@@ -586,8 +584,7 @@ function QuestionPanel({
       )}
       <div className="hidden flex-1 md:block" />
       <div className="hidden flex-col gap-1.5 border-t border-line pt-4 md:flex">
-        <p className="eyebrow">Pintasan keyboard</p>
-        <p className="text-[13px] leading-[1.5]">A–E pilih jawaban · ← → pindah soal · R tandai ragu</p>
+        <p className="text-[13px] leading-[1.6] text-muted">Keyboard: A sampai E memilih, ← → pindah soal, R tandai ragu.</p>
       </div>
     </>
   );
@@ -596,7 +593,7 @@ function QuestionPanel({
 function Shell({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex items-center justify-between border-b border-line px-5 py-3.5 md:px-10 md:py-[18px]">
+      <header className="flex items-center justify-between px-5 py-3.5 md:px-10 md:py-[18px]">
         <Link href="/" aria-label="Ambang, ke beranda">
           <Logo />
         </Link>

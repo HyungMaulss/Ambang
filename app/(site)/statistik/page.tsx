@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { CountUp } from "@/components/count-up";
-import { Skeleton, SkeletonCards, SkeletonStats } from "@/components/skeleton";
-import { Icon, Tip } from "@/components/ui";
-import { DEMO, listAttempts, type Attempt } from "@/lib/bank";
+import { Ambi } from "@/components/ambi";
+import { Pilar } from "@/components/pilar";
+import { Skeleton } from "@/components/skeleton";
+import { Tip } from "@/components/ui";
+import { listAttempts, type Attempt } from "@/lib/bank";
 import { supabase, useUser } from "@/lib/supabase";
+import { UCAPAN } from "@/lib/ucapan";
 
 const date = (s: string) => new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+const JUDUL = "font-display text-[26px] tracking-[-0.03em] md:text-[34px]";
 
 export default function StatistikPage() {
   const user = useUser();
@@ -32,127 +35,130 @@ export default function StatistikPage() {
     }
     return [...agg.entries()].map(([code, a]) => ({ code, pct: a.max ? a.score / a.max : 0, n: a.n })).sort((a, b) => a.pct - b.pct);
   }, [rows]);
-  const latest = tryouts[tryouts.length - 1];
-  const maxTotal = Math.max(1, ...tryouts.map((t) => t.score_breakdown!.groups.reduce((s, g) => s + g.max, 0)));
+  const latest = tryouts[tryouts.length - 1]?.score_breakdown;
+  const maxTotal = Math.max(1, ...tryouts.map((t) => t.score_breakdown!.total));
 
   if (supabase && user === null)
     return (
-      <Empty title="Masuk untuk melihat statistik." body="Riwayat latihan dan tryout tersimpan di akunmu, jadi bisa dilihat dari perangkat mana saja.">
-        <Link href="/masuk" className="btn btn-primary">
-          Masuk <Icon.Arrow />
+      <Kosong judul="Masuk untuk melihat statistikmu." kata="Skormu kusimpan di akunmu. Masuk dulu, ya.">
+        <Link href="/masuk" className="btn btn-accent">
+          Masuk
         </Link>
-      </Empty>
+      </Kosong>
     );
-  if (!rows && !error)
+  if (error)
     return (
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
-        <Skeleton className="h-12 w-[min(70%,420px)]" />
-        <SkeletonStats label="Memuat statistik" />
-        <Skeleton className="h-[220px] w-full rounded-2xl" />
-        <SkeletonCards cards={3} lines={2} />
+      <Kosong judul="Statistik gagal dimuat." kata="Coba muat ulang. Kalau masih sama, periksa internetmu." isi={error}>
+        <button type="button" className="btn btn-secondary" onClick={() => location.reload()}>
+          Muat ulang
+        </button>
+      </Kosong>
+    );
+  if (!rows)
+    return (
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-10 px-5 pt-8 pb-20 md:px-10 md:pt-14" role="status" aria-label="Memuat statistik">
+        <Skeleton className="h-16 w-[min(80%,560px)] rounded-xl" />
+        <Skeleton className="h-[380px] w-full rounded-3xl" />
       </div>
     );
-  if (rows && !rows.length)
+  if (!rows.length)
     return (
-      <Empty title="Belum ada riwayat." body="Kerjakan satu latihan atau tryout dulu. Grafiknya muncul di sini setelah itu.">
-        <Link href="/latihan" className="btn btn-primary">
-          Mulai latihan <Icon.Arrow />
+      <Kosong judul="Belum ada skor." kata="Kerjakan satu latihan dulu, nanti grafiknya kubuatkan.">
+        <Link href="/latihan" className="btn btn-accent">
+          Mulai latihan
         </Link>
-      </Empty>
+      </Kosong>
     );
+
+  const kurang = latest?.groups.filter((g) => g.score < (g.passing ?? 0)) ?? [];
 
   return (
-    <div className="mx-auto flex max-w-[1440px] flex-col gap-12 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
-      <div className="anim-fade-up">
-        <p className="eyebrow">Statistik{DEMO ? " · mode demo (perangkat ini)" : ""}</p>
-        <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">Jarak ke ambang.</h1>
-      </div>
-      {error && <p className="text-danger">{error}</p>}
-
-      {latest && (
-        <section className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
-          {latest.score_breakdown!.groups.map((g, i) => {
-            const gap = (g.passing ?? 0) - g.score;
-            return (
-              <div key={g.code} className="anim-fade-up flex flex-col gap-1 bg-bg p-5 transition-colors hover:bg-surface" style={{ animationDelay: `${i * 80}ms` }}>
-                <span className="text-[12px] font-medium tracking-[0.06em] text-muted">{g.code} · tryout terakhir</span>
-                <span className="font-display text-[44px] leading-none tracking-[-0.03em]">
-                  <CountUp value={g.score} />
-                </span>
-                <span className={`text-[14px] ${gap > 0 ? "text-muted" : "font-medium"}`}>
-                  {g.passing === undefined ? `dari ${g.max}` : gap > 0 ? `${gap} poin lagi ke ambang ${g.passing}` : `Lewat ambang ${g.passing}`}
-                </span>
-              </div>
-            );
-          })}
+    <div className="mx-auto flex max-w-[1320px] flex-col gap-16 px-5 pt-8 pb-20 md:gap-24 md:px-10 md:pt-14">
+      {latest ? (
+        <section className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+          <div className="flex flex-col items-start gap-8">
+            <h1 className="font-display text-[44px] leading-[1] tracking-[-0.045em] md:text-[76px]">
+              {!kurang.length ? "Semua lewat ambang." : kurang.length === latest.groups.length ? "Belum ada yang lewat." : `${kurang.map((g) => g.code).join(" dan ")} belum lewat.`}
+            </h1>
+            <Ambi size={190} kata={kurang.length ? `Fokus ${kurang[0].code} dulu minggu ini.` : "Lihat, semua batangmu lewat garis!"} daftar={UCAPAN.tryout} suasana={kurang.length ? "semangat" : "bangga"} />
+          </div>
+          <div>
+            <Pilar className="h-[360px] md:h-[500px]" nilai={latest.groups.map((g) => ({ kode: g.code, skor: g.score, maks: g.max, ambang: g.passing }))} />
+            <p className="mt-4 text-center text-[14px] text-muted">Tryout terakhir, total {latest.total}. Garis emas = ambang batas.</p>
+          </div>
+        </section>
+      ) : (
+        <section className="flex flex-col items-start gap-6">
+          <h1 className="font-display text-[44px] leading-[1] tracking-[-0.045em] md:text-[76px]">Belum pernah tryout.</h1>
+          <Link className="btn btn-accent" href="/tryout">
+            Coba tryout
+          </Link>
         </section>
       )}
 
-      <section className="flex flex-col gap-5">
-        <h2 className="font-display text-[26px] tracking-[-0.02em]">Tren tryout</h2>
-        {tryouts.length ? (
-          <div className="flex h-56 items-end gap-2 border-b border-line pb-0 md:gap-3" role="list" aria-label="Total skor per tryout">
+      {tryouts.length > 1 && (
+        <section>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h2 className={JUDUL}>Dari tryout ke tryout</h2>
+            <p className="flex items-center gap-2 text-[14px] text-muted">
+              <span className="size-3 rounded-xs bg-accent" /> lolos ambang
+            </p>
+          </div>
+          <div className="mt-8 flex h-60 items-end gap-2 md:gap-3" role="list" aria-label="Total skor per tryout">
             {tryouts.slice(-20).map((t, i) => {
               const b = t.score_breakdown!;
               return (
-                <Tip key={t.id} label={`${date(t.started_at)} · total ${b.total} · ${b.passed ? "lewat ambang" : "belum lewat"}`}>
-                  <div role="listitem" tabIndex={0} className="group flex h-full max-w-14 flex-1 flex-col items-center justify-end gap-2">
-                    <span className="text-[12px] text-muted opacity-0 transition-opacity group-hover:opacity-100 group-focus:opacity-100">{b.total}</span>
+                <Tip key={t.id} label={`${date(t.started_at)}: ${b.total}, ${b.passed ? "lolos ambang" : "belum lolos"}`}>
+                  <div role="listitem" tabIndex={0} className="group flex h-full max-w-20 flex-1 flex-col items-center justify-end gap-2">
+                    <span className="text-[13px] font-medium tabular-nums">{b.total}</span>
                     <div
-                      className={`anim-rise w-full transition-colors ${b.passed ? "bg-accent" : "bg-fg group-hover:bg-muted"}`}
-                      style={{ height: `${(b.total / maxTotal) * 85}%`, animationDelay: `${i * 50}ms` }}
+                      className={`anim-rise w-full rounded-t-sm transition-colors ${b.passed ? "bg-accent" : "bg-fg group-hover:bg-muted"}`}
+                      style={{ height: `${(b.total / maxTotal) * 84}%`, animationDelay: `${i * 50}ms` }}
                     />
                   </div>
                 </Tip>
               );
             })}
           </div>
-        ) : (
-          <p className="text-muted">
-            Belum ada tryout.{" "}
-            <Link className="text-fg underline" href="/tryout">
-              Coba tryout
-            </Link>
-          </p>
-        )}
-        <p className="text-[13px] text-muted">Batang kuning berarti lolos ambang batas di ketiga subtes.</p>
-      </section>
+        </section>
+      )}
 
-      <section className="flex flex-col gap-5">
-        <h2 className="font-display text-[26px] tracking-[-0.02em]">Subkategori terlemah (latihan)</h2>
-        {weakest.length ? (
-          <div className="flex flex-col gap-4">
-            {weakest.map((w, i) => (
-              <div key={w.code} className="flex flex-col gap-1.5">
-                <div className="flex justify-between text-[14px]">
-                  <span className={i === 0 ? "font-medium" : ""}>
-                    {w.code}
-                    {i === 0 && weakest.length > 1 ? " · paling perlu dilatih" : ""}
+      {weakest.length > 0 && (
+        <section>
+          <h2 className={JUDUL}>Paling perlu dilatih</h2>
+          <ol className="mt-6 grid gap-x-14 gap-y-5 md:grid-cols-2">
+            {weakest.slice(0, 8).map((w, i) => (
+              <li key={w.code} className="flex flex-col gap-2">
+                <p className="flex justify-between gap-4 text-[16px]">
+                  <span className={i === 0 ? "font-semibold" : ""}>{w.code}</span>
+                  <span className="text-muted tabular-nums">
+                    {Math.round(w.pct * 100)}%<span className="sr-only"> dari {w.n} soal</span>
                   </span>
-                  <span className="text-muted">
-                    {Math.round(w.pct * 100)}% · {w.n} soal
-                  </span>
+                </p>
+                <div className="h-2.5 overflow-hidden rounded-xs bg-surface">
+                  <div className={`anim-draw h-full ${i === 0 ? "bg-accent" : "bg-fg"}`} style={{ width: `${w.pct * 100}%`, animationDelay: `${i * 70}ms` }} />
                 </div>
-                <div className="h-2 bg-line">
-                  <div className="anim-draw h-full bg-fg" style={{ width: `${w.pct * 100}%`, animationDelay: `${i * 80}ms` }} />
-                </div>
-              </div>
+              </li>
             ))}
-          </div>
-        ) : (
-          <p className="text-muted">Belum ada latihan tersimpan.</p>
-        )}
-      </section>
+          </ol>
+          <Link href="/latihan/bebas" className="btn btn-secondary mt-8">
+            Latih sekarang
+          </Link>
+        </section>
+      )}
     </div>
   );
 }
 
-function Empty({ title, body, children }: { title: string; body: string; children: React.ReactNode }) {
+function Kosong({ judul, kata, isi, children }: { judul: string; kata: string; isi?: string; children: React.ReactNode }) {
   return (
-    <div className="anim-fade-up mx-auto flex max-w-[560px] flex-col items-start gap-4 px-5 py-20">
-      <h1 className="font-display text-[36px] leading-[1.1] tracking-[-0.03em]">{title}</h1>
-      <p className="text-[16px] text-muted">{body}</p>
-      {children}
-    </div>
+    <section className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 pt-8 pb-16 md:px-10 md:pt-20 lg:grid-cols-[1fr_360px]">
+      <div className="flex flex-col items-start gap-6">
+        <h1 className="max-w-[14ch] font-display text-[44px] leading-[1] tracking-[-0.045em] md:text-[76px]">{judul}</h1>
+        {isi && <p className="text-[15px] text-muted">{isi}</p>}
+        {children}
+      </div>
+      <Ambi size={280} kata={kata} gelembung="atas" className="ambi-soal" />
+    </section>
   );
 }

@@ -54,10 +54,10 @@ export function Pasang() {
     >
       <div className="flex items-center gap-3">
         <LogoMark size={26} />
-        <p className="font-display text-[19px] leading-tight tracking-[-0.02em]">Pasang Ambang di perangkat Anda</p>
+        <p className="font-display text-[19px] leading-tight tracking-[-0.02em]">Pasang Ambang di perangkatmu</p>
       </div>
       <p className="text-[14px] text-muted">
-        Terbuka langsung dari layar utama, dan materi yang pernah dibuka tetap terbaca saat tanpa internet.
+        Buka dari layar utama, termasuk saat tanpa internet.
       </p>
       <div className="flex gap-2">
         <button type="button" className="btn btn-primary" onClick={pasang}>

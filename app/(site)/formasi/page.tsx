@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { LoadError } from "@/components/loading";
 import { SkeletonCards } from "@/components/skeleton";
-import { Mascot } from "@/components/mascot";
+import { Ambi } from "@/components/ambi";
 import { ProgressBar } from "@/components/materi-ui";
 import { Icon, Spinner } from "@/components/ui";
 import { listAttempts, storage } from "@/lib/bank";
@@ -976,7 +976,7 @@ function Rekomendasi({ jurusan, jenjang, lokasi, padanan, onAdd }: { jurusan: st
             </Link>
           </div>
         </div>
-        <Mascot size={130} mood={siap.pct >= 80 ? "bangga" : "senang"} className="hidden self-center md:block" />
+        <Ambi size={130} kata={siap.pct >= 80 ? "Kamu hampir siap." : "Pilih satu angka, naikkan minggu ini."} suasana={siap.pct >= 80 ? "bangga" : "senang"} gelembung="atas" className="hidden self-center md:flex" />
       </div>
 
       <div className="flex flex-col gap-3">

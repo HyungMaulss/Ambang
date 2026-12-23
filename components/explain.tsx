@@ -91,7 +91,7 @@ export function ReportButton({ questionId, kind }: { questionId: string; kind: "
           setState("sent");
         } catch {
           setState("error");
-          setMsg("Gagal mengirim. Pastikan Anda sudah masuk.");
+          setMsg("Gagal mengirim. Pastikan kamu sudah masuk.");
         }
       }}
     >

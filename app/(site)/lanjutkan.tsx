@@ -2,65 +2,38 @@
 
 import Link from "next/link";
 import { ProgressRing } from "@/components/materi-ui";
-import { Icon } from "@/components/ui";
-import { ALL_SUBS } from "@/lib/materi";
-import { localDay, useActivity, useProgress, useProgressReady } from "@/lib/progress";
-import { stats, streak } from "@/lib/progress-core";
+import { useProgress, useProgressReady } from "@/lib/progress";
+import { stats } from "@/lib/progress-core";
 
-/**
- * Sambutan untuk yang sudah mulai belajar: lanjut dari sub-materi terakhir tanpa mampir ke daftar modul.
- * Pengunjung baru tidak melihat apa pun di sini, jadi beranda tetap seperti aslinya bagi mereka.
- */
-export function Lanjutkan() {
+/** Jalan pintas untuk yang sudah mulai belajar. Pengunjung baru dan tamu tidak melihat apa pun di sini. */
+export function Lanjutkan({ subs }: { subs: { id: string; href: string; judul: string }[] }) {
   const progress = useProgress();
   const ready = useProgressReady();
-  const days = useActivity();
-
   if (!ready || !Object.keys(progress).length) return null;
 
   const all = stats(
-    ALL_SUBS.map((x) => x.sub.id),
+    subs.map((x) => x.id),
     progress,
   );
-  const run = streak(days, localDay());
-  const next = ALL_SUBS.find((x) => progress[x.sub.id]?.status !== "selesai");
+  const next = subs.find((x) => progress[x.id]?.status !== "selesai");
 
   return (
-    <section className="q-in mx-auto max-w-[1440px] px-5 pt-6 md:px-10 md:pt-8 xl:px-20">
-      <div className="flex flex-col gap-5 rounded-3xl border border-line bg-surface p-5 md:flex-row md:items-center md:gap-7 md:p-6">
-        <ProgressRing pct={all.pct} size={72} />
-
-        <div className="min-w-0 flex-1">
-          <p className="eyebrow">
-            {all.done ? "Lanjutkan belajar" : "Mulai belajar"} · {all.done}/{all.total} selesai
-            {run > 0 && ` · beruntun ${run} hari`}
-          </p>
-          {next ? (
-            <p className="mt-1.5 font-display text-[22px] leading-tight tracking-[-0.02em] md:text-[26px]">
-              {/* nama pendek seperti di navigasi materi: panel tetap satu baris, jadi hero tidak terdorong jauh */}
-              <span className="text-accent-ink">{next.modul.id} · </span>
-              {next.sub.judul.split(":")[0]}
-            </p>
-          ) : (
-            <p className="mt-1.5 font-display text-[22px] leading-tight tracking-[-0.02em] md:text-[26px]">Semua materi beres. Sekarang uji di tryout.</p>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-2.5 sm:flex-row md:shrink-0">
-          {next ? (
-            <Link href={`/latihan/${next.modul.slug}/${next.sub.slug}`} className="btn btn-primary justify-between sm:justify-center">
-              {progress[next.sub.id] ? "Lanjutkan" : "Mulai"} <Icon.Arrow />
-            </Link>
-          ) : (
-            <Link href="/latihan/sertifikat/semua" className="btn btn-accent justify-between sm:justify-center">
-              Sertifikat lengkap <Icon.Arrow />
-            </Link>
-          )}
-          <Link href="/latihan" className="btn btn-secondary justify-between sm:justify-center">
-            Dasbor belajar <Icon.Arrow />
-          </Link>
-        </div>
-      </div>
+    <section className="q-in mx-auto max-w-[1320px] px-5 pt-3 md:px-10" aria-label="Lanjutkan belajar">
+      <Link
+        href={next ? next.href : "/latihan/sertifikat/semua"}
+        className="group flex items-center gap-4 rounded-2xl bg-surface p-3 pr-5 transition-colors hover:bg-select md:gap-5"
+      >
+        <ProgressRing pct={all.pct} size={56} />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[13px] text-muted">{next ? "Lanjutkan" : "Semua materi selesai"}</span>
+          <span data-morph className="block w-fit max-w-full truncate font-display text-[18px] tracking-[-0.02em] md:text-[21px]">
+            {next ? next.judul : "Ambil sertifikat lengkap"}
+          </span>
+        </span>
+        <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+          →
+        </span>
+      </Link>
     </section>
   );
 }

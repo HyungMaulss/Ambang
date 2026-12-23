@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { PracticeSession } from "@/components/practice";
 import { LoadError, LoadingOverlay } from "@/components/loading";
 import { Skeleton } from "@/components/skeleton";
-import { Icon, Tip } from "@/components/ui";
+import { Tip } from "@/components/ui";
 import { DEMO, getCategories, practiceSet, storage, type Category, type Question } from "@/lib/bank";
 import { supabase, useUser } from "@/lib/supabase";
 
@@ -36,7 +36,8 @@ export default function LatihanBebasPage() {
 
   const isGuest = !!supabase && user === null;
   const blocked = isGuest && guestUsed;
-  const parents = (cats ?? []).filter((c) => !c.parent_id);
+  const URUT = ["TWK", "TIU", "TKP", "PSI", "SKB"];
+  const parents = (cats ?? []).filter((c) => !c.parent_id).sort((a, b) => (URUT.indexOf(a.id) + 9) % 9 - ((URUT.indexOf(b.id) + 9) % 9));
 
   const start = async () => {
     setLoading(true);
@@ -62,27 +63,24 @@ export default function LatihanBebasPage() {
     );
 
   return (
-    <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 pt-6 pb-20 md:px-10 md:pt-10 xl:px-20">
-      <div className="anim-fade-up flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <Link href="/latihan" className="link text-[14px] text-muted hover:text-fg">← Kembali ke materi</Link>
-          <p className="eyebrow mt-4">Latihan bebas</p>
-          <h1 className="mt-3 font-display text-[40px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">Pilih kategori.</h1>
-        </div>
-        <p className="max-w-[420px] text-[16px] leading-[1.55] text-muted">
-          Pembahasan muncul langsung setelah Anda menjawab. Soal TKP dinilai berbobot 1–5, bukan benar-salah.
-        </p>
+    <div className="mx-auto flex max-w-[1320px] flex-col gap-10 px-5 pt-4 pb-20 md:px-10 md:pt-8">
+      <div>
+        <Link href="/latihan" className="link text-[14px] text-muted hover:text-fg">
+          ← Semua materi
+        </Link>
+        <h1 data-morph-tujuan className="mt-5 w-fit font-display text-[44px] leading-[1] tracking-[-0.045em] md:text-[72px]">
+          Latihan bebas
+        </h1>
       </div>
 
       {DEMO && (
         <p className="card px-4 py-3 text-[14px] text-muted">
-          <strong className="text-fg">Mode demo.</strong> Supabase belum dikonfigurasi, jadi yang tampil adalah soal contoh orisinal dan riwayat disimpan di
-          perangkat ini saja.
+          <strong className="text-fg">Mode demo.</strong> Soal contoh, riwayat hanya di perangkat ini.
         </p>
       )}
 
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-        {[...parents, ...(user ? [{ id: "PRIBADI", parent_id: null, name: "Soal pribadi saya", tooltip_text: "Soal yang Anda simpan dari unggahan Word/PDF." }] : [])].map(
+      <div className="columns-1 gap-3 md:columns-2 xl:columns-3">
+        {[...parents, ...(user ? [{ id: "PRIBADI", parent_id: null, name: "Soal pribadi saya", tooltip_text: "Soal yang kamu simpan dari unggahan Word/PDF." }] : [])].map(
           (p, i) => {
             const subs = (cats ?? []).filter((c) => c.parent_id === p.id);
             const active = sel === p.id || subs.some((s) => s.id === sel);
@@ -90,9 +88,7 @@ export default function LatihanBebasPage() {
               <div
                 key={p.id}
                 style={{ animationDelay: `${i * 60}ms` }}
-                className={`anim-fade-up flex flex-col gap-4 rounded-2xl border p-5 transition-all duration-300 ${
-                  active ? "inverse border-transparent" : "lift border-line"
-                }`}
+                className={`anim-fade-up mb-3 flex break-inside-avoid flex-col gap-4 rounded-2xl p-5 transition-colors duration-300 ${active ? "inverse" : "bg-surface"}`}
               >
                 <button type="button" onClick={() => setSel(p.id)} className="flex items-start justify-between gap-3 text-left" aria-pressed={sel === p.id}>
                   <span>
@@ -101,7 +97,6 @@ export default function LatihanBebasPage() {
                   </span>
                   <span className={`mt-1 size-4 shrink-0 rounded-full border-2 transition-colors ${sel === p.id ? "border-accent bg-accent" : "border-line"}`} />
                 </button>
-                {p.tooltip_text && <p className="text-[14px] leading-[1.5] text-muted">{p.tooltip_text}</p>}
                 {subs.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {subs.map((s) => (
@@ -110,7 +105,7 @@ export default function LatihanBebasPage() {
                           type="button"
                           onClick={() => setSel(s.id)}
                           aria-pressed={sel === s.id}
-                          className={`tag transition-colors ${sel === s.id ? "border-accent bg-accent text-on-accent" : "hover:border-fg"}`}
+                          className={`tag min-h-9 transition-colors ${sel === s.id ? "border-accent bg-accent text-on-accent" : "hover:border-fg"}`}
                         >
                           {s.name}
                         </button>
@@ -137,7 +132,7 @@ export default function LatihanBebasPage() {
           ))}
         </div>
       )}
-      {loading && <LoadingOverlay label={`Menyiapkan ${count} soal`} hint="Soal diacak dari kategori yang Anda pilih." />}
+      {loading && <LoadingOverlay label={`Menyiapkan ${count} soal`} hint="Diacak dari kategori pilihanmu." />}
 
       <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
@@ -159,10 +154,10 @@ export default function LatihanBebasPage() {
         </div>
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <Link href="/unggah" className="link text-[14px] text-muted hover:text-fg">
-            Punya soal sendiri? Unggah Word/PDF
+            Pakai soal sendiri
           </Link>
-          <button type="button" onClick={start} disabled={loading || blocked || !cats?.length} className="btn btn-primary justify-between">
-            Mulai latihan <Icon.Arrow />
+          <button type="button" onClick={start} disabled={loading || blocked || !cats?.length} className="btn btn-accent">
+            Mulai {count} soal
           </button>
         </div>
       </div>
@@ -175,7 +170,7 @@ export default function LatihanBebasPage() {
           untuk lanjut dan menyimpan riwayat.
         </p>
       )}
-      {isGuest && !blocked && <p className="text-[14px] text-muted">Mode tamu: satu latihan gratis tanpa login, riwayat tidak disimpan.</p>}
+      {isGuest && !blocked && <p className="text-[14px] text-muted">Tanpa akun, kamu dapat satu kali latihan bebas.</p>}
       {error && <p className="text-[14px] text-danger">{error}</p>}
     </div>
   );

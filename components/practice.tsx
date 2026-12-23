@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { checkAnswer, savePractice, type Question } from "@/lib/bank";
 import { scoreAnswers, type Breakdown } from "@/lib/scoring";
+import { UCAPAN } from "@/lib/ucapan";
+import { Ambi } from "./ambi";
+import { CountUp } from "./count-up";
 import { AiPanel, ExplainButton, ReportButton } from "./explain";
 import { ReviewList } from "./review-list";
 import { Isi } from "./gambar";
@@ -105,8 +108,7 @@ export function PracticeSession({
           ← Kembali ke hasil
         </button>
         <div className="anim-fade-up">
-          <p className="eyebrow">Ringkasan latihan</p>
-          <h2 className="mt-3 font-display text-[32px] leading-[1.1] tracking-[-0.03em] md:text-[40px]">Pembahasan semua soal</h2>
+          <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.03em] md:text-[40px]">Pembahasan semua soal</h2>
         </div>
         <ReviewList
           items={questions.map((x) => ({ q: x, picked: picks[x.id], scores: results[x.id]?.scores ?? {}, explanation: results[x.id]?.explanation ?? "" }))}
@@ -125,16 +127,21 @@ export function PracticeSession({
   if (done) return <PracticeSummary b={done} onExit={onExit} onRetry={retry} onReview={() => (setReviewing(true), window.scrollTo({ top: 0 }))} saved={!local} exitLabel={exitLabel} />;
   if (!q) return null;
 
+  const didapat = res ? (res.scores[q.options.find((o) => o.id === picks[q.id])?.label ?? ""] ?? 0) : 0;
+  const tepat = !!res && didapat === Math.max(...Object.values(res.scores));
+  const dari = !res ? UCAPAN.umum : tepat ? UCAPAN.benar : UCAPAN.salah;
+
   return (
     <div className="anim-fade-up mx-auto flex max-w-[760px] flex-col gap-6 px-5 pb-16 md:px-0">
       <div className="h-[3px] w-full bg-line" aria-hidden>
         <div className="h-full bg-accent transition-[width] duration-500" style={{ width: `${((idx + (res ? 1 : 0)) / questions.length) * 100}%` }} />
       </div>
-      <div className="flex flex-wrap items-center gap-3.5">
-        <span className="font-display text-[14px] font-medium text-accent-ink">
-          Soal {idx + 1} dari {questions.length}
-        </span>
-        <span className="tag text-muted">{q.categoryName}</span>
+      <div className="flex items-center justify-between gap-4">
+        <p className="shrink-0 text-[14px] text-muted">
+          <span className="font-display text-[20px] font-semibold text-fg tabular-nums">{idx + 1}</span> / {questions.length}
+          <span className="hidden sm:inline"> · {q.categoryName}</span>
+        </p>
+        <Ambi size={92} kata={dari[idx % dari.length]} suasana={!res ? "senang" : tepat ? "bangga" : "semangat"} className="flex-row-reverse [&_.gelembung]:text-[14px] [&_.gelembung::before]:left-auto! [&_.gelembung::before]:-right-[5px]!" />
       </div>
       {/* Soal dan pilihannya masuk bersama saat berpindah nomor; --qs = ukuran teks pilihan peserta */}
       <div key={q.id} className="q-in flex flex-col gap-6">
@@ -167,10 +174,10 @@ export function PracticeSession({
           <div className="card p-4 md:p-5">
             <p className="eyebrow">
               {q.type === "weighted"
-                ? `Nilai Anda +${res.scores[q.options.find((o) => o.id === picks[q.id])!.label]} dari 5`
-                : res.scores[q.options.find((o) => o.id === picks[q.id])!.label] > 0
-                  ? "Benar · +5"
-                  : "Belum tepat · 0"}
+                ? `Nilaimu ${didapat} dari 5`
+                : tepat
+                  ? "Benar, +5"
+                  : "Belum tepat"}
             </p>
             <p className="mt-2 text-[15px] leading-[1.6]">{res.explanation || "Belum ada pembahasan singkat untuk soal ini."}</p>
           </div>
@@ -190,7 +197,7 @@ export function PracticeSession({
           </div>
         </div>
       )}
-      <p className="hidden text-[13px] text-muted md:block">Pintasan: A–E pilih jawaban · Enter atau → soal berikutnya</p>
+      <p className="hidden text-[13px] text-muted md:block">Keyboard: A sampai E memilih, Enter lanjut.</p>
     </div>
   );
 }
@@ -200,10 +207,12 @@ function PracticeSummary({ b, onExit, onRetry, onReview, saved, exitLabel }: { b
   const max = b.groups.reduce((s, g) => s + g.max, 0);
   return (
     <div className="anim-fade-up mx-auto flex max-w-[760px] flex-col gap-6 px-5 pb-16 md:px-0">
-      <p className="eyebrow">Latihan selesai</p>
-      <h2 className="font-display text-[40px] leading-none tracking-[-0.03em] md:text-[56px]">
-        {score} <span className="text-muted">/ {max}</span>
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-6">
+        <h2 className="font-display text-[64px] leading-none tracking-[-0.045em] md:text-[104px]">
+          <CountUp value={score} /> <span className="text-[0.45em] text-muted">dari {max}</span>
+        </h2>
+        <Ambi size={170} kata={score / Math.max(1, max) >= 0.6 ? "Bagus. Pertahankan ritmenya." : "Buka pembahasannya, lalu ulangi sekali lagi."} suasana={score / Math.max(1, max) >= 0.6 ? "bangga" : "semangat"} />
+      </div>
       <div className="flex flex-col gap-3">
         {b.groups.map((g) => (
           <div key={g.code} className="flex flex-col gap-1.5">
@@ -213,16 +222,16 @@ function PracticeSummary({ b, onExit, onRetry, onReview, saved, exitLabel }: { b
                 {g.score}/{g.max}
               </span>
             </div>
-            <div className="h-2 bg-line">
+            <div className="h-2.5 overflow-hidden rounded-xs bg-line">
               <div className="anim-draw h-full bg-fg" style={{ width: `${g.max ? (g.score / g.max) * 100 : 0}%`, animationDelay: "0s" }} />
             </div>
           </div>
         ))}
       </div>
-      <p className="text-[14px] text-muted">{saved ? "Ringkasan tersimpan di Statistik (bila sudah masuk atau di mode demo)." : "Latihan sekali pakai: tidak ada yang disimpan."}</p>
+      <p className="text-[14px] text-muted">{saved ? "Hasilnya masuk ke Statistik kalau kamu sudah masuk." : "Hasil latihan ini tidak disimpan."}</p>
       <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
         <button type="button" onClick={onReview} className="btn btn-accent justify-between">
-          Lihat pembahasan semua soal <Icon.Arrow />
+          Lihat pembahasan
         </button>
         <button type="button" onClick={onRetry} className="btn btn-primary">
           Latihan lagi

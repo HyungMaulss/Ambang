@@ -8,7 +8,7 @@ export default function LuringPage() {
   return (
     <div className="anim-fade-up relative mx-auto flex max-w-[560px] flex-col items-start gap-4 overflow-hidden px-5 py-24">
       <p className="eyebrow">Tanpa internet</p>
-      <h1 className="font-display text-[36px] leading-[1.1] tracking-[-0.03em]">Halaman ini belum tersimpan di perangkat Anda.</h1>
+      <h1 className="font-display text-[36px] leading-[1.1] tracking-[-0.03em]">Halaman ini belum tersimpan di perangkatmu.</h1>
       <p className="text-[16px] text-muted">
         Materi yang pernah dibuka tetap bisa dibaca saat jaringan mati. Halaman yang belum pernah dibuka, juga latihan dan tryout, perlu
         internet karena soalnya diambil dari server setiap kali dipakai.

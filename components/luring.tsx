@@ -41,8 +41,7 @@ export function Luring() {
 
   const teks = luring ? (
     <>
-      <span className="font-medium text-fg">Anda sedang luring.</span> Materi dan soal yang sudah diunduh tetap bisa dipakai; pembahasan AI
-      dan penyimpanan progres butuh internet.
+      <span className="font-medium text-fg">Kamu sedang luring.</span> Materi dan soal tetap bisa dibuka. Progres dan pembahasan AI butuh internet.
     </>
   ) : unduh ? (
     `Menyiapkan materi untuk dibaca tanpa internet… ${unduh.ke}/${unduh.total}`

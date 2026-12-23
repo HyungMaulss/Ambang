@@ -581,7 +581,7 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <p className="text-[16px] leading-[1.55]">{ex.prompt}</p>
-        <Tip label="Mati: cek benar/salah saja, tidak disimpan. Nyala: skor disimpan ke riwayat Anda.">
+        <Tip label="Mati: cek benar/salah saja, tidak disimpan. Nyala: skor disimpan ke riwayatmu.">
           <label className="flex shrink-0 cursor-pointer items-center gap-3 text-[14px] font-medium select-none">
             <input type="checkbox" className="peer sr-only" checked={graded} onChange={(e) => setGraded(e.target.checked)} />
             <span className="relative h-6 w-11 rounded-full border border-line bg-surface transition-colors peer-checked:border-accent peer-checked:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
@@ -627,7 +627,7 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
 
         {!hfReady && (
           <p className="flex items-center gap-2 border-b border-line bg-surface px-3 py-2 text-[13px] text-muted" role="status">
-            {hfError ? "Mesin rumus gagal dimuat. Muat ulang halaman." : "Menyiapkan mesin rumus… Anda sudah bisa mulai mengetik."}
+            {hfError ? "Mesin rumus gagal dimuat. Muat ulang halaman." : "Menyiapkan mesin rumus… Kamu sudah bisa mulai mengetik."}
           </p>
         )}
         <div className="overflow-x-auto">
@@ -751,11 +751,10 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
 
       <div className="flex flex-col gap-1.5 text-[13px] text-muted">
         <p>
-          Klik sel lalu ketik untuk mengisi; Enter menyimpan. Saat menulis rumus, <strong className="font-medium text-fg">klik atau seret sel</strong> untuk memasukkan
-          alamatnya. Tarik kotak kuning kecil di pojok sel untuk mengisi ke bawah. Sel kuning muda adalah target.
+          Isi sel kuning muda. Saat menulis rumus, <strong className="font-medium text-fg">klik atau seret sel</strong> untuk memasukkan alamatnya.
         </p>
         <details className="group">
-          <summary className="link w-max cursor-pointer select-none hover:text-fg">Pintasan keyboard</summary>
+          <summary className="link w-max cursor-pointer select-none hover:text-fg">Bantuan dan pintasan</summary>
           <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">
             {[
               ["Panah", "pindah sel (Shift = perluas seleksi)"],
@@ -768,6 +767,8 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
               ["Ctrl+D", "isi ke bawah"],
               ["Ctrl+Z / Ctrl+Y", "urungkan / ulangi"],
               ["Delete", "kosongkan sel terpilih"],
+              ["Tarik kotak kecil di pojok sel", "isi ke bawah"],
+              ["Pemisah , atau ;", "keduanya bisa dipakai"],
             ].map(([k, d]) => (
               <li key={k}>
                 <kbd className="font-mono text-fg">{k}</kbd>: {d}
@@ -775,12 +776,11 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
             ))}
           </ul>
         </details>
-        <p>Pemisah , dan ; sama-sama bisa. Hasilnya bisa sedikit beda dari Excel asli.</p>
       </div>
 
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
         <button type="button" onClick={runCheck} className="btn btn-primary justify-between">
-          {graded ? "Nilai pekerjaan" : "Cek jawaban"} <Icon.Arrow />
+          {graded ? "Nilai pekerjaan" : "Cek jawaban"}
         </button>
         <button type="button" onClick={() => setHint((h) => Math.min(3, h + 1))} disabled={hint >= 3} className="btn btn-secondary justify-between">
           {["Petunjuk 1", "Petunjuk 2", "Tampilkan jawaban", "Jawaban ditampilkan"][hint]}

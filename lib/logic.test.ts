@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { scoreAnswers } from "./scoring.ts";
 import { parseSoal } from "./parse-soal.ts";
 import { normalizeFormula, usesFunction } from "./excel-formula.ts";
+import { UCAPAN, pilihUcapan } from "./ucapan.ts";
 
 const opt = (q: string, scores: number[]) => scores.map((score, i) => ({ id: `${q}${i}`, label: "ABCDE"[i], score }));
 
@@ -233,4 +234,11 @@ test("saring pilihanku mengikuti contoh lengkap A–I (rasio, coret, peringkat)"
   assert.equal(countProdi("S-1 Akuntansi; S-1 Manajemen;\nS-1 Ekonomi"), 3);
   assert.equal(guessPusatDaerah("Pemerintah Kabupaten Sleman"), "Daerah");
   assert.equal(guessPusatDaerah("Kementerian Keuangan"), "Pusat");
+});
+
+test("ucapan Ambi tidak pernah mengulang kalimat yang baru saja diucapkan", () => {
+  for (const daftar of Object.values(UCAPAN))
+    for (const lama of daftar) for (const r of [0, 0.5, 0.999]) assert.notEqual(pilihUcapan(daftar, lama, () => r), lama);
+  assert.equal(pilihUcapan(["satu"], "satu"), "satu");
+  assert.equal(pilihUcapan(["satu"]), "satu");
 });

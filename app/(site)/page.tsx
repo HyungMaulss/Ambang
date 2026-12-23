@@ -1,192 +1,131 @@
 import Link from "next/link";
-import { CountUp } from "@/components/count-up";
+import { LembarMini } from "@/components/lembar-mini";
+import { MateriArt } from "@/components/materi-art";
+import { Panggung } from "@/components/panggung";
 import { Reveal } from "@/components/reveal";
-import { Tilt } from "@/components/tilt";
-import { Icon, Term } from "@/components/ui";
-import { Lanjutkan } from "./lanjutkan";
-import { Modules } from "./modules";
+import soalTiu from "@/data/soal-tiu.json";
 import config from "@/data/soal-contoh.json";
+import { LESSONS } from "@/lib/excel-lessons";
+import { ALL_SUBS, MODULES } from "@/lib/materi";
+import { CobaSoal } from "./coba-soal";
+import { Lanjutkan } from "./lanjutkan";
 
-const PG = config.examConfig.passing_grade as Record<string, number>;
-const TERMS: Record<string, string> = {
-  TWK: "Tes Wawasan Kebangsaan: 30 soal, benar dapat 5, salah 0.",
-  TIU: "Tes Intelegensia Umum: 35 soal, benar dapat 5, salah 0.",
-  TKP: "Tes Karakteristik Pribadi: 45 soal, setiap pilihan bernilai 1 sampai 5.",
-};
+const { passing_grade: PG, per_category_count: JUMLAH, duration_min: MENIT, name: PAKET } = config.examConfig;
+const TOTAL = JUMLAH.reduce((t, c) => t + c.count, 0);
+const SUBTES = JUMLAH.map((c) => ({
+  kode: c.category,
+  nama: config.categories.find((k) => k.id === c.category)!.name,
+  soal: c.count,
+  ambang: PG[c.category as keyof typeof PG],
+}));
+// soal sungguhan dari bank; dipilih yang bergambar karena jawabannya bisa diperlihatkan, bukan hanya dijelaskan
+const CONTOH = soalTiu.questions.find((q) => q.body === "Bayangan bentuk [gbr:0001/0001/1111/0000] pada cermin dengan sumbu tegak adalah")!;
 
-function Connector() {
-  return (
-    <svg className="connector h-[22px] w-full md:h-[26px]" viewBox="0 0 426.667 25" preserveAspectRatio="none" fill="none" aria-hidden>
-      <path d="M0 24.5H170.266C215.336 24.5 225.352 0.5 270.423 0.5H426.667" stroke="var(--line)" vectorEffect="non-scaling-stroke" />
-    </svg>
-  );
-}
-
-/* Visual hero: batang TWK/TIU/TKP tumbuh melewati garis ambang (Figma 5:75). */
-function ThresholdVisual() {
-  const bars = [
-    { code: "TWK", h: "67%" },
-    { code: "TIU", h: "83%" },
-    { code: "TKP", h: "74%" },
-  ];
-  return (
-    <div className="relative h-[300px] overflow-hidden bg-[radial-gradient(circle_at_50%_55%,var(--glow),transparent_65%)] md:h-[640px]" aria-hidden>
-      {[34, 59, 84, 110].map((s, i) => (
-        <div
-          key={s}
-          className="absolute top-[51%] left-1/2 -translate-1/2"
-          style={{ height: `${s}%`, aspectRatio: 1 }}
-        >
-          <div className="anim-ring size-full rounded-full border border-line" style={{ animationDelay: `${i * 0.8}s` }} />
-        </div>
-      ))}
-      <div className="absolute inset-0 flex items-end justify-center gap-2 md:gap-8">
-        {bars.map((b, i) => (
-          <div key={b.code} className="group relative flex h-full w-8 items-end md:w-11">
-            <div
-              className="anim-rise relative w-full bg-fg transition-[filter,transform] duration-300 group-hover:brightness-75"
-              style={{ height: b.h, animationDelay: `${0.15 + i * 0.12}s` }}
-            >
-              <span className="absolute -top-6 left-0 text-[12px] font-medium tracking-[0.06em]">{b.code}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="anim-draw absolute inset-x-0 top-[47%] h-1 bg-accent md:h-1.5" />
-      <span className="eyebrow absolute top-[calc(47%-22px)] left-3 text-[11px] md:left-0 md:text-[12px]">ambang batas</span>
-      <div className="anim-float absolute right-0 bottom-[72px] hidden md:block">
-        <Tilt className="card w-[238px] p-[18px] shadow-[0_12px_32px_-16px_rgb(6_14_28/0.22)]">
-          <p className="text-[12px] font-medium text-muted">Soal 12 · TIU Numerik</p>
-          <p className="mt-3 text-[15px] leading-[1.4] font-medium">Jika 3x + 7 = 25, berapakah nilai 2x − 4?</p>
-          <span className="mt-3 inline-block bg-accent px-2.5 py-[7px] text-[12px] font-medium text-on-accent">Jelaskan lebih dalam</span>
-        </Tilt>
-      </div>
-    </div>
-  );
-}
+const JUDUL = "font-display text-[36px] leading-[1.04] tracking-[-0.035em] md:text-[60px]";
+const WADAH = "mx-auto max-w-[1320px] px-5 md:px-10";
 
 export default function Beranda() {
-  const steps = [
-    ["01", "Baca materinya", "Penjelasan ringkas dan contoh soal untuk setiap kategori SKD."],
-    ["02", "Latihan sampai lulus", "Lima soal per sub-materi. Dapat 60% ke atas, materinya tercentang hijau."],
-    ["03", "Uji diri di tryout", "110 soal dalam 100 menit, lalu baca pembahasan semua soal sekaligus."],
-  ];
-  const ribbon = ["Tes Wawasan Kebangsaan", "Tes Intelegensia Umum", "Tes Karakteristik Pribadi", "Excel Lab", "Tryout 100 menit"];
-
   return (
     <>
-      {/* Sambutan untuk yang sudah mulai belajar; tidak muncul untuk pengunjung baru */}
-      <Lanjutkan />
+      {/* daftar ringkas dikirim dari server supaya isi semua materi tidak ikut diunduh di beranda */}
+      <Lanjutkan subs={ALL_SUBS.map(({ modul, sub }) => ({ id: sub.id, href: `/latihan/${modul.slug}/${sub.slug}`, judul: sub.judul.split(":")[0] }))} />
 
-      {/* Hero */}
-      <section className="mx-auto grid max-w-[1440px] gap-12 px-5 pt-8 md:px-10 md:pt-14 lg:grid-cols-[620px_1fr] xl:px-20">
-        <div className="flex flex-col justify-between gap-12 lg:h-[640px]">
-          <div className="flex flex-col gap-6 md:gap-7">
-            <p className="anim-fade-up flex items-center gap-2.5 text-[13px] font-medium tracking-[0.08em] text-muted uppercase">
-              <span className="anim-blink size-2 bg-accent" />
-              SKD CPNS &amp; Excel Lab
-            </p>
-            <h1
-              className="anim-fade-up font-display text-[48px] leading-none tracking-[-0.04em] md:text-[84px]"
-              style={{ animationDelay: "80ms" }}
-            >
-              Latihan sampai
-              <br />
-              lewat{" "}
-              <span className="group inline-block rounded-lg bg-accent px-2 pb-1 text-on-accent transition-transform duration-300 hover:-rotate-2 md:px-3.5">
-                ambang.
-              </span>
-            </h1>
-            <p className="anim-fade-up max-w-[500px] text-[16px] leading-[1.55] text-muted md:text-[18px]" style={{ animationDelay: "160ms" }}>
-              Materi, latihan, dan tryout 100 menit yang mirip ujian asli. Plus lab rumus Excel. Gratis.
-            </p>
-            <div className="anim-fade-up flex flex-col gap-2.5 sm:flex-row sm:gap-3" style={{ animationDelay: "240ms" }}>
-              <Link href="/latihan" className="btn btn-primary justify-between sm:justify-center">
-                Mulai latihan <Icon.Arrow />
-              </Link>
-              <Link href="/tryout" className="btn btn-secondary justify-between sm:justify-center">
-                Coba tryout <Icon.Arrow />
-              </Link>
-            </div>
-          </div>
-
-          <div className="hidden lg:block">
-            <Thresholds />
+      <section className={`${WADAH} grid items-center lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]`}>
+        <div className="flex flex-col items-start gap-6 pt-10 md:gap-8 md:pt-16 lg:py-10">
+          <h1 className="font-display text-[50px] leading-[0.98] tracking-[-0.045em] md:text-[88px]">
+            Latihan sampai lewat <span className="kata-ambang">ambang.</span>
+          </h1>
+          <p className="max-w-[34ch] text-[17px] leading-[1.55] text-muted md:text-[20px]">Materi, latihan soal, dan tryout SKD CPNS. Gratis.</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/latihan" className="btn btn-accent">
+              Mulai belajar
+            </Link>
+            <Link href="/tryout" className="btn btn-secondary">
+              Coba tryout
+            </Link>
           </div>
         </div>
-        <ThresholdVisual />
-        <div className="lg:hidden">
-          <Thresholds />
-        </div>
+        <Panggung subtes={SUBTES} />
       </section>
 
-      {/* Langkah */}
-      <section className="mx-auto grid max-w-[1440px] gap-7 px-5 pt-10 pb-14 md:grid-cols-3 md:gap-0 md:px-10 md:pt-12 md:pb-24 xl:px-20">
-        {steps.map(([n, t, d], i) => (
-          <Reveal key={n} delay={i * 120} className="flex flex-col gap-3 md:gap-4">
-            <Connector />
-            <h3 className="flex items-center gap-3">
-              <span className="font-display text-[14px] font-medium text-muted">{n}</span>
-              <span className="font-display text-[22px] tracking-[-0.02em]">{t}</span>
-            </h3>
-            <p className="max-w-[340px] text-[15px] leading-[1.5] text-muted">{d}</p>
-          </Reveal>
-        ))}
-      </section>
-
-      {/* Pita kategori — marquee, berhenti saat hover */}
-      <div className="inverse overflow-hidden py-[18px] md:py-6" aria-label="Kategori latihan">
-        <div className="marquee flex w-max">
-          {[0, 1].map((k) => (
-            <div key={k} className="flex shrink-0 items-center gap-6 pr-6 md:gap-9 md:pr-9" aria-hidden={k === 1}>
-              {ribbon.map((r) => (
-                <span key={r} className="flex items-center gap-6 md:gap-9">
-                  <span className="font-display text-[22px] tracking-[-0.02em] whitespace-nowrap md:text-[30px]">{r}</span>
-                  <span className="size-2 bg-accent md:size-2.5" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
+      <div className="border-t border-line bg-surface [--balon:var(--bg)]">
+        <section className={`${WADAH} py-16 md:py-28`} aria-label="Coba satu soal">
+          <CobaSoal soal={CONTOH.body} opsi={CONTOH.options} kunci={CONTOH.scores.indexOf(5)} />
+        </section>
       </div>
 
-      {/* Modul */}
-      <section className="mx-auto flex max-w-[1440px] flex-col gap-7 px-5 py-14 md:gap-12 md:px-10 md:py-24 xl:px-20">
-        <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <h2 className="font-display text-[36px] leading-[1.05] tracking-[-0.03em] md:text-[56px]">
-            Empat modul,
-            <br />
-            satu tujuan.
+      <section className={`${WADAH} py-16 md:py-28`}>
+        <Reveal>
+          <h2 className={JUDUL}>
+            {MODULES.length} modul, {ALL_SUBS.length} sub-materi.
           </h2>
-          <p className="max-w-[380px] text-[16px] leading-[1.55] text-muted">
-            Ringan dibuka di HP. Yang disimpan di server cuma akun, skor, dan pembahasan.
-          </p>
         </Reveal>
-        <Modules />
+        <ul className="mt-10 md:mt-16">
+          {MODULES.map((m, i) => (
+            <li key={m.id}>
+              <Reveal delay={i * 50}>
+                <Link href={`/latihan#${m.slug}`} className="baris-modul group relative flex items-center gap-5 border-t border-line py-5 md:gap-10 md:py-7">
+                  <span className="w-[3.2ch] shrink-0 font-display text-[32px] leading-none tracking-[-0.04em] transition-colors duration-300 group-hover:text-accent-ink md:text-[56px]">{m.id}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[17px] font-medium md:text-[21px]">{m.judul}</span>
+                    <span className="text-[14px] text-muted md:hidden">{m.subs.length} sub-materi</span>
+                  </span>
+                  <span className="hidden text-[16px] text-muted transition-transform duration-500 group-hover:-translate-x-[116px] group-focus-visible:-translate-x-[116px] md:block">{m.subs.length} sub-materi</span>
+                  <MateriArt slug="" modul={m.id} className="gambar-modul hidden w-[92px] shrink-0 md:block" />
+                </Link>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="inverse overflow-hidden">
+        <div className={`${WADAH} grid items-center gap-12 py-16 md:py-28 lg:grid-cols-[1fr_1.1fr] lg:gap-20`}>
+          <Reveal className="flex flex-col items-start gap-6">
+            <h2 className={JUDUL}>
+              {TOTAL} soal.
+              <br />
+              {MENIT} menit.
+            </h2>
+            <p className="max-w-[40ch] text-[17px] leading-[1.6] text-muted">
+              Jumlah soal, waktu, dan penilaiannya mengikuti SKD. Internet putus di tengah jalan? Jawabanmu tetap tersimpan.
+            </p>
+            <Link href="/tryout" className="btn btn-accent" aria-label={`Buka ${PAKET}`}>
+              Buka tryout
+            </Link>
+          </Reveal>
+          {/* satu kotak = satu soal; terisi satu per satu mengikuti gulir */}
+          <div className="flex flex-col gap-6" aria-hidden>
+            {JUMLAH.map((c, k) => (
+              <div key={c.category}>
+                <p className="mb-2.5 flex justify-between text-[14px] font-medium">
+                  {c.category} <span className="text-muted">{c.count} soal</span>
+                </p>
+                <div className="isi-saat-gulir grid grid-cols-[repeat(15,minmax(0,1fr))] gap-1.5">
+                  {Array.from({ length: c.count }, (_, i) => (
+                    <span key={i} className={`aspect-square rounded-[4px] ${k === 1 && i === 21 ? "bg-accent" : "bg-fg"}`} style={{ "--i": i } as React.CSSProperties} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${WADAH} grid items-center gap-12 overflow-x-clip py-16 md:py-28 lg:grid-cols-[1.25fr_1fr] lg:gap-20`}>
+        <Reveal className="order-last lg:order-first">
+          <div className="tegak-saat-gulir">
+            <LembarMini className="shadow-[0_40px_80px_-40px_rgb(6_14_28/0.45)]" />
+          </div>
+        </Reveal>
+        <Reveal className="flex flex-col items-start gap-6">
+          <h2 className={JUDUL}>Excel juga ada.</h2>
+          <p className="max-w-[38ch] text-[17px] leading-[1.6] text-muted">{LESSONS.length} topik, dari SUM sampai XLOOKUP. Rumusnya diketik dan dihitung langsung di halaman ini.</p>
+          <Link href="/excel" className="btn btn-secondary">
+            Buka Excel Lab
+          </Link>
+        </Reveal>
       </section>
     </>
   );
-
-  function Thresholds() {
-    return (
-      <div className="flex flex-col gap-3">
-        <p className="eyebrow">Ambang batas formasi umum · acuan KepmenPANRB 321/2024</p>
-        <div className="grid grid-cols-3 overflow-hidden rounded-xl border border-line lg:inline-flex lg:w-auto lg:self-start">
-          {Object.entries(PG).map(([code, v], i) => (
-            <div
-              key={code}
-              className={`flex flex-col gap-0.5 py-3.5 pr-7 pl-4 transition-colors duration-200 hover:bg-surface md:pl-5 ${i ? "border-l border-line" : ""}`}
-            >
-              <span className="text-[12px] font-medium tracking-[0.06em] text-muted">
-                <Term tip={TERMS[code]}>{code}</Term>
-              </span>
-              <span className="font-display text-[32px] tracking-[-0.03em]">
-                <CountUp value={v} />
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
 }

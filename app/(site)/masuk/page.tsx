@@ -16,7 +16,7 @@ function BrandPanel() {
         <p className="font-display text-[40px] leading-[1.05] tracking-[-0.03em] xl:text-[46px]">
           Lanjutkan dari
           <br />
-          ambang terakhir Anda.
+          ambang terakhirmu.
         </p>
         <ul className="flex flex-col gap-3 text-[15px] text-muted">
           {SAVED.map((s) => (
@@ -77,7 +77,7 @@ export default function MasukPage() {
               <Icon.Check />
             </span>
             <div>
-              <p className="font-medium">Cek email Anda.</p>
+              <p className="font-medium">Cek emailmu.</p>
               <p className="mt-1 text-[14px] text-muted">
                 Tautan masuk sudah dikirim ke <span className="font-medium text-fg">{email}</span>. Buka dari perangkat ini.
               </p>
@@ -158,7 +158,7 @@ export default function MasukPage() {
                   <p className="text-[13px] text-muted">Akun dibuat oleh superadmin. Lupa kata sandi? Hubungi superadmin.</p>
                 </>
               ) : (
-                <p className="text-[13px] text-muted">Kami kirim tautan sekali pakai ke email Anda. Tanpa kata sandi.</p>
+                <p className="text-[13px] text-muted">Kami kirim tautan sekali pakai ke emailmu.</p>
               )}
 
               <button className="btn btn-primary mt-2 justify-between py-[15px]" disabled={state === "sending"}>

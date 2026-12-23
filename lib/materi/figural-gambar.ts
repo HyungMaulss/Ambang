@@ -345,7 +345,7 @@ export const CONTOH_FIGURAL: Record<string, Contoh[]> = {
       opsi: ["[gbr:0100/1110/1100/1000]", "[gbr:0000/0100/1110/0111]", "[gbr:0000/0010/0111/1110]", "[gbr:1000/0100/1110/0111]", "[gbr:0100/0100/1110/0111]"],
       kunci: 1,
       bahas:
-        "Aturannya bukan persegi Latin, jadi kolomnya tidak perlu dilihat sama sekali. Periksa dulu baris pertama: gambar ketiga memuat semua petak dari dua gambar sebelumnya, tidak lebih dan tidak kurang. Baris kedua memastikan aturan itu berlaku. Setelah itu tumpuk saja dua gambar di baris ketiga. Tiga pengecoh berbeda satu petak saja dari jawabannya, jadi menghitung petak demi petak adalah satu-satunya cara, bukan melihat bentuk keseluruhan.",
+        "Aturannya bukan persegi Latin, jadi kolomnya tidak perlu dilihat sama sekali. Periksa dulu baris pertama: gambar ketiga memuat semua petak dari dua gambar sebelumnya, tidak lebih dan tidak kurang. Baris kedua memastikan aturan itu berlaku. Setelah itu tumpuk saja dua gambar di baris ketiga. Dua pengecoh berbeda satu petak saja dari jawabannya dan dua lagi hasil putaran serta cerminannya, jadi menghitung petak demi petak adalah satu-satunya cara, bukan melihat bentuk keseluruhan.",
     },
   ],
 };

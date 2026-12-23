@@ -1,23 +1,15 @@
-import { Tip } from "./ui";
-
 export function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-5 py-6 text-[14px] text-muted md:flex-row md:items-center md:justify-between md:px-10 md:py-7 xl:px-20">
+    <footer className="mx-auto w-full max-w-[1320px] px-5 pt-8 pb-24 text-[14px] leading-[1.6] text-muted md:px-10">
+      <div className="flex flex-col gap-2 border-t border-line pt-6 md:flex-row md:justify-between">
         <p>
-          © 2026 Ambang · Dibuat oleh{" "}
-          <Tip label="Buka profil LinkedIn pembuat">
-            <a
-              href="https://www.linkedin.com/in/tegarmaulana/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-fg underline underline-offset-2 transition-colors hover:text-accent-ink"
-            >
-              Tegar Maulana
-            </a>
-          </Tip>
+          Dibuat oleh{" "}
+          <a href="https://www.linkedin.com/in/tegarmaulana/" target="_blank" rel="noopener noreferrer" className="font-medium text-fg underline underline-offset-4 transition-colors hover:text-accent-ink">
+            Tegar Maulana
+          </a>
+          , 2026
         </p>
-        <p>Ambang tidak berafiliasi dengan BKN maupun KemenPANRB. Soal yang diunggah pengguna tetap milik pengunggahnya.</p>
+        <p>Tidak berafiliasi dengan BKN atau KemenPANRB. Ambang batas mengikuti KepmenPANRB 321/2024.</p>
       </div>
     </footer>
   );

@@ -15,8 +15,8 @@ export function MenuGuard({ children }: { children: React.ReactNode }) {
   return (
     <div className="anim-fade-up mx-auto flex max-w-[560px] flex-col items-start gap-4 px-5 py-24">
       <p className="eyebrow">Akses dibatasi</p>
-      <h1 className="font-display text-[36px] leading-[1.1] tracking-[-0.03em]">Menu {menu.label} tidak tersedia untuk akun Anda.</h1>
-      <p className="text-[16px] text-muted">{menu.is_active ? "Superadmin belum memberi role Anda akses ke menu ini." : "Menu ini sedang dinonaktifkan oleh superadmin."}</p>
+      <h1 className="font-display text-[36px] leading-[1.1] tracking-[-0.03em]">Menu {menu.label} tidak tersedia untuk akunmu.</h1>
+      <p className="text-[16px] text-muted">{menu.is_active ? "Superadmin belum memberi rolemu akses ke menu ini." : "Menu ini sedang dinonaktifkan oleh superadmin."}</p>
       <Link href="/" className="btn btn-primary">
         Kembali ke beranda
       </Link>

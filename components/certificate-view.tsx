@@ -104,12 +104,12 @@ export function CertificateView({ scope }: { scope: string }) {
           <Link href="/latihan" className="link text-[14px] text-muted hover:text-fg">
             ← Semua materi
           </Link>
-          <h1 className="mt-3 font-display text-[32px] leading-[1.1] tracking-[-0.03em] md:text-[40px]">Selamat, sertifikat Anda siap.</h1>
+          <h1 className="mt-3 font-display text-[32px] leading-[1.1] tracking-[-0.03em] md:text-[40px]">Selamat, sertifikatmu siap.</h1>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
           <label className="flex flex-col gap-1.5 text-[14px] font-medium">
             Nama di sertifikat
-            <input className="field font-normal sm:w-72" maxLength={60} value={name} onChange={(e) => saveName(e.target.value)} placeholder="Tulis nama lengkap Anda" />
+            <input className="field font-normal sm:w-72" maxLength={60} value={name} onChange={(e) => saveName(e.target.value)} placeholder="Tulis nama lengkapmu" />
           </label>
           <button type="button" className="btn btn-accent justify-between" onClick={() => window.print()} disabled={!name.trim()}>
             Unduh / cetak PDF <Icon.Arrow />
@@ -134,7 +134,7 @@ export function CertificateView({ scope }: { scope: string }) {
             </div>
             <div className="flex flex-col items-center gap-[1.4cqw]">
               <p className="text-[1.6cqw] text-[#4b5a70]">Diberikan kepada</p>
-              <p className="max-w-full font-display text-[5.4cqw] leading-[1.05] font-semibold tracking-[-0.03em] break-words">{name.trim() || "Nama Anda"}</p>
+              <p className="max-w-full font-display text-[5.4cqw] leading-[1.05] font-semibold tracking-[-0.03em] break-words">{name.trim() || "Namamu"}</p>
               <div className="h-[0.25cqw] w-[30cqw] bg-[#c9962b]" />
               <p className="max-w-[70cqw] text-[1.75cqw] leading-[1.5]">
                 atas keberhasilan menyelesaikan seluruh materi dan latihan

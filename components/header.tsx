@@ -180,8 +180,8 @@ export function Header() {
   const links = all.filter((n) => n.href !== "/unggah"); // desktop: Unggah tetap hanya di menu mobile seperti sebelumnya
 
   return (
-    <header className="sticky top-0 z-30 px-5 py-3 md:px-10 md:py-4 xl:px-20">
-      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-3 rounded-2xl border border-line bg-surface/70 px-4 py-2.5 backdrop-blur-xl md:px-5 md:py-3 [&_.icon-btn]:border-transparent">
+    <header className="vt-header sticky top-0 z-30 px-3 py-3 md:px-6 md:py-4">
+      <div className="mx-auto flex w-full max-w-[1288px] items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-2 shadow-[0_10px_30px_-20px_rgb(6_14_28/0.6)] md:px-5 [&_.icon-btn]:border-transparent">
         <Link href="/" aria-label="Ambang, ke beranda">
           <Logo />
         </Link>
@@ -195,9 +195,9 @@ export function Header() {
               key={n.href}
               href={n.href}
               aria-current={isActive(path, n.href) ? "page" : undefined}
-              className={`rounded-lg px-4 py-[9px] text-[14px] font-medium transition-colors duration-200 ${
+              className={`rounded-lg px-4 py-[11px] text-[15px] font-medium transition-colors duration-200 ${
                 isActive(path, n.href)
-                  ? "bg-fg text-bg"
+                  ? "vt-aktif bg-fg text-bg"
                   : "text-muted hover:bg-bg hover:text-fg"
               }`}
             >

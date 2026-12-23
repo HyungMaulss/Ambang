@@ -25,7 +25,7 @@ import type { Breakdown } from "@/lib/scoring";
 import { supabase, useUser } from "@/lib/supabase";
 import { useTextScale } from "@/lib/text-scale";
 import { LoadingOverlay } from "./loading";
-import { Mascot } from "./mascot";
+import { Ambi } from "./ambi";
 import { Isi } from "./gambar";
 import { MateriArt } from "./materi-art";
 import { ProgressBar, StatusIcon, statusText } from "./materi-ui";
@@ -35,8 +35,7 @@ import { Icon, TextSize } from "./ui";
 
 const QUIZ_SIZE = 5;
 
-/** Kartu penyemangat di kaki panel kiri. Kalimatnya dari cheer(), yang sama dengan
-    gelembung ucapan Ambi di daftar materi, tapi dihitung atas modul ini saja. */
+/** Ambi di kaki panel kiri. Kalimat pertamanya dari cheer(), dihitung atas modul ini saja. */
 function Semangat({
   done,
   going,
@@ -50,16 +49,12 @@ function Semangat({
 }) {
   const hari = useActivity();
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
-      <Mascot
-        size={52}
-        mood={complete ? "bangga" : "senang"}
-        className="shrink-0"
-      />
-      <p className="text-[13px] leading-[1.5] text-muted">
-        {cheer({ done, going, total, streak: streak(hari, localDay()) })}
-      </p>
-    </div>
+    <Ambi
+      size={84}
+      kata={cheer({ done, going, total, streak: streak(hari, localDay()) })}
+      suasana={complete ? "bangga" : "senang"}
+      className="[&_.gelembung]:text-[13px]"
+    />
   );
 }
 
@@ -96,22 +91,21 @@ function Terkunci({ modul, nomor }: { modul: Modul; nomor: number }) {
         Sub-materi ke-{nomor} terkunci
       </h2>
       <p className="text-[15px] leading-[1.6] text-muted">
-        Tanpa akun, {GRATIS} sub-materi pertama tiap modul terbuka penuh. Masuk
-        untuk membaca {modul.subs.length - GRATIS} sisanya di {modul.id},
-        berikut latihan soal dan pembahasannya.
+        Masuk untuk membuka {modul.subs.length - GRATIS} sub-materi {modul.id}{" "}
+        lainnya beserta latihannya.
       </p>
       <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
         <Link
           href="/masuk"
           className="btn btn-primary justify-between sm:justify-center"
         >
-          Masuk <Icon.Arrow />
+          Masuk
         </Link>
         <Link
           href={`/latihan/${modul.slug}/${modul.subs[0].slug}`}
           className="btn btn-secondary justify-between sm:justify-center"
         >
-          Baca yang terbuka <Icon.Arrow />
+          Baca yang terbuka
         </Link>
       </div>
     </section>
@@ -240,7 +234,7 @@ export function MateriView({
           >
             ← Semua materi
           </Link>
-          <div className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
+          <div className="flex flex-col gap-2 rounded-2xl bg-surface p-4">
             <p className="font-display text-[14px] font-semibold text-accent-ink">
               {modul.id}
             </p>
@@ -285,7 +279,7 @@ export function MateriView({
                     ) : (
                       <StatusIcon size="sm" entry={progress[x.id]} />
                     )}
-                    <span>
+                    <span data-morph={x.id === sub.id ? undefined : ""}>
                       {i + 1}. {x.judul.split(":")[0]}
                     </span>
                   </Link>
@@ -298,7 +292,7 @@ export function MateriView({
               href={`/latihan/sertifikat/${modul.slug}`}
               className="btn btn-accent justify-between"
             >
-              Sertifikat {modul.id} <Icon.Arrow />
+              Sertifikat {modul.id}
             </Link>
           )}
           {ready && !tamu && (
@@ -368,17 +362,17 @@ export function MateriView({
           </div>
 
           {/* Kepala sub-materi: satu bidang bernada aksen supaya tiap halaman punya pembuka, bukan langsung teks */}
-          <div className="relative overflow-hidden rounded-3xl border border-line bg-select px-5 py-6 md:px-9 md:py-8">
+          <div className="relative overflow-hidden rounded-3xl bg-select px-5 py-7 md:px-9 md:py-10">
             <MateriArt
               slug={sub.slug}
               modul={modul.id}
-              className="pointer-events-none absolute right-2 bottom-0 w-[150px] text-fg opacity-20 select-none sm:right-5 sm:bottom-3 sm:w-[128px] sm:opacity-100 md:w-[150px] lg:w-[168px]"
+              className="pointer-events-none absolute right-5 bottom-3 hidden w-[128px] text-fg select-none sm:block md:w-[150px] lg:w-[168px]"
             />
             <div className="relative flex flex-col gap-2.5 sm:pr-[140px] md:pr-[168px] lg:pr-[190px]">
-              <span className="tag w-fit border-accent/60 text-[12px] font-semibold text-accent-ink">
-                {modul.id}
-              </span>
-              <h1 className="font-display text-[27px] leading-[1.12] tracking-[-0.03em] md:text-[38px]">
+              <h1
+                data-morph-tujuan
+                className="w-fit font-display text-[29px] leading-[1.08] tracking-[-0.035em] md:text-[44px]"
+              >
                 {sub.judul}
               </h1>
               <p className="max-w-[58ch] text-[calc(1rem*var(--qs,1))] leading-[1.6] text-muted">
@@ -482,14 +476,10 @@ export function MateriView({
               ))}
             </div>
 
-            <section className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 md:p-7">
+            <section className="flex flex-col gap-6 rounded-3xl bg-surface p-5 md:p-8">
               <h2 className="font-display text-[calc(1.375rem*var(--qs,1))] tracking-[-0.02em]">
                 Contoh soal
               </h2>
-              <p className="-mt-2 text-[15px] text-muted">
-                Pilih jawaban untuk melihat pembahasannya. Contoh soal tidak
-                dinilai.
-              </p>
               {sub.contoh.map((c, i) => (
                 <ContohSoal key={`${sub.id}-${i}`} c={c} n={i + 1} />
               ))}
@@ -498,7 +488,7 @@ export function MateriView({
             {/* Latihan: wajib lulus untuk ceklis hijau, boleh dilewati (kuning) */}
             <section
               id="latihan"
-              className="flex scroll-mt-6 flex-col gap-4 rounded-2xl border border-line bg-surface p-5 md:p-7"
+              className="flex scroll-mt-[calc(var(--nav)+0.5rem)] flex-col gap-4 rounded-3xl bg-surface p-5 md:p-8"
             >
               {quiz && !outcome ? (
                 <PracticeSession
@@ -511,42 +501,43 @@ export function MateriView({
               ) : (
                 <>
                   <div>
-                    <p className="eyebrow">Latihan sub-materi</p>
-                    <h2 className="mt-2 font-display text-[24px] leading-tight">
-                      {QUIZ_SIZE} soal untuk mengunci pemahaman
+                    <h2 className="font-display text-[26px] leading-tight tracking-[-0.02em] md:text-[32px]">
+                      Sekarang coba {QUIZ_SIZE} soal
                     </h2>
                     <p className="mt-2 max-w-[620px] text-[15px] leading-[1.6] text-muted">
-                      {tamu
-                        ? `Nilai minimal ${PASS_PCT}% untuk lulus. Tanpa akun, hasilnya tidak disimpan: soalnya boleh diulang sesering yang kamu mau, tapi tidak dihitung untuk sertifikat.`
-                        : `Nilai minimal ${PASS_PCT}% untuk ceklis hijau. Kalau dilewati, statusnya kuning dan tidak dihitung untuk sertifikat.`}
+                      Lulus mulai {PASS_PCT}%.
+                      {tamu && " Tanpa akun, hasilnya tidak disimpan."}
                     </p>
                   </div>
                   {outcome && (
                     <div
-                      className={`anim-fade-up flex flex-col gap-1 rounded-xl border-l-4 bg-bg py-3 pr-4 pl-4 ${outcome.pass ? "border-ok" : "border-accent"}`}
+                      className="anim-fade-up flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-bg p-5 md:p-6"
                       role="status"
                     >
                       <p
-                        className={`font-display text-[20px] ${outcome.pass ? "text-ok" : "text-accent-ink"}`}
+                        className={`font-display text-[56px] leading-none tracking-[-0.04em] md:text-[76px] ${outcome.pass ? "text-ok" : "text-accent-ink"}`}
                       >
-                        {outcome.pass
-                          ? `Lulus! Nilai ${Math.round(outcome.pct)}%`
-                          : `Nilai ${Math.round(outcome.pct)}%, butuh ${PASS_PCT}%`}
+                        {Math.round(outcome.pct)}%
+                        <span className="mt-2 block text-[17px] tracking-normal">
+                          {outcome.pass ? "Lulus" : `Butuh ${PASS_PCT}%`}
+                        </span>
                       </p>
-                      <p className="text-[15px] text-muted">
-                        {!outcome.pass
-                          ? "Baca ulang bagian yang belum dikuasai, lalu ulangi latihan dengan soal yang diacak ulang."
-                          : tamu
-                            ? "Masuk supaya hasil seperti ini tersimpan dan dihitung untuk sertifikat."
-                            : "Sub-materi ini mendapat ceklis hijau."}
-                      </p>
+                      <Ambi
+                        size={140}
+                        suasana={outcome.pass ? "bangga" : "semangat"}
+                        kata={
+                          !outcome.pass
+                            ? "Baca lagi bagian yang tadi salah, lalu ulangi. Soalnya diacak."
+                            : tamu
+                              ? "Keren! Masuk supaya hasil seperti ini tersimpan."
+                              : "Satu materi beres. Lanjut?"
+                        }
+                      />
                     </div>
                   )}
                   {entry?.status === "selesai" && !outcome && (
                     <p className="text-[15px] font-medium text-ok">
-                      Sudah lulus dengan nilai terbaik{" "}
-                      {Math.round(entry.score ?? 0)}%. Anda boleh mengulang
-                      untuk berlatih.
+                      Sudah lulus, nilai terbaik {Math.round(entry.score ?? 0)}%.
                     </p>
                   )}
                   {error && <p className="text-[14px] text-danger">{error}</p>}
@@ -572,8 +563,7 @@ export function MateriView({
                           ? "Ulangi latihan"
                           : entry?.status === "selesai"
                             ? "Latihan lagi"
-                            : "Mulai latihan"}{" "}
-                        <Icon.Arrow />
+                            : "Mulai latihan"}
                       </button>
                     )}
                     {outcome?.pass && (
@@ -631,10 +621,7 @@ export function MateriView({
                   <li key={r}>{r}</li>
                 ))}
               </ul>
-              <p className="mt-2">
-                Disusun ulang dari sumber di atas. Cek kisi-kisi terbaru dari
-                panitia.
-              </p>
+              <p className="mt-2">Cek juga kisi-kisi terbaru dari panitia.</p>
             </section>
           </>
         )}
@@ -644,9 +631,9 @@ export function MateriView({
       <aside className={`${kunci ? "hidden" : "hidden xl:block"} xl:pl-8`}>
         <nav
           aria-label="Outline bacaan"
-          className="sticky top-[calc(var(--nav)+1rem)] flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3"
+          className="sticky top-[calc(var(--nav)+1rem)] flex flex-col gap-2 rounded-2xl bg-surface p-3"
         >
-          <p className="flex items-center gap-2 px-1 text-[12px] font-semibold tracking-[0.08em] text-muted uppercase">
+          <p className="flex items-center gap-2 px-1 text-[13px] font-medium text-muted">
             <Icon.Daftar /> Isi bacaan
           </p>
           <ol className="relative flex flex-col before:absolute before:top-3 before:bottom-3 before:left-[11px] before:w-px before:bg-line">
@@ -697,7 +684,7 @@ function ContohSoal({ c, n }: { c: Contoh; n: number }) {
   const done = picked !== null;
   const max = c.bobot ? Math.max(...c.bobot) : 0;
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 md:p-5">
+    <div className="flex flex-col gap-3 border-t border-line pt-6">
       <p className="text-[13px] font-medium text-muted">Contoh {n}</p>
       <p className="text-[17px] leading-[1.55] font-medium [text-wrap:pretty]">
         <Isi teks={c.soal} ukuran={64} />
@@ -747,7 +734,7 @@ function ContohSoal({ c, n }: { c: Contoh; n: number }) {
         >
           <p className="text-[14px] font-semibold">
             {c.bobot
-              ? `Nilai pilihan Anda: ${c.bobot[picked]} dari ${max}`
+              ? `Nilaimu ${c.bobot[picked]} dari ${max}`
               : picked === c.kunci
                 ? "Benar."
                 : `Belum tepat. Jawaban: ${"ABCDE"[c.kunci ?? 0]}.`}
