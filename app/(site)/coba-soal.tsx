@@ -17,7 +17,7 @@ export function CobaSoal({ soal, opsi, kunci }: { soal: string; opsi: string[]; 
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
       <div>
-        <h2 className="geser font-display text-[36px] leading-[1.04] tracking-[-0.035em] md:text-[60px]">Coba satu soal.</h2>
+        <h2 className="naik font-display text-[36px] leading-[1.04] tracking-[-0.035em] md:text-[60px]">Coba satu soal.</h2>
         <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
           <div className="cermin shrink-0" data-balik={dijawab}>
             <Bentuk spec={bentuk} ukuran={132} />
@@ -33,8 +33,8 @@ export function CobaSoal({ soal, opsi, kunci }: { soal: string; opsi: string[]; 
               disabled={dijawab}
               onClick={() => setPilih(i)}
               aria-label={`Pilihan ${"ABCDE"[i]}`}
-              className={`flex flex-col items-center gap-3 rounded-xl border-2 bg-bg p-4 transition-[border-color,translate,opacity] duration-300 enabled:hover:-translate-y-1 enabled:hover:border-fg disabled:cursor-default ${
-                !dijawab ? "border-line" : i === kunci ? "anim-pop border-ok" : i === pilih ? "anim-shake border-danger" : "border-line opacity-40"
+              className={`flex flex-col items-center gap-3 rounded-xl border-2 bg-surface p-4 transition-[border-color,translate,opacity] duration-300 enabled:hover:-translate-y-1 enabled:hover:border-fg disabled:cursor-default ${
+                !dijawab ? "border-transparent" : i === kunci ? "anim-pop border-ok" : i === pilih ? "anim-shake border-danger" : "border-transparent opacity-40"
               }`}
             >
               <Isi teks={o} ukuran={64} />
