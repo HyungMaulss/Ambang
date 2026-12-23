@@ -14,3 +14,14 @@ test("luring: materi statis disimpan, halaman soal tidak", () => {
   for (const p of ["/latihan/bebas", "/latihan/sertifikat/abc", "/tryout", "/statistik", "/profil", "/admin", "/unggah", "/masuk"])
     assert.ok(!bolehSimpan(p), `seharusnya tidak disimpan: ${p}`);
 });
+
+test("luring: berkas build ditemukan di HTML halaman, termasuk yang ditulis berlari", () => {
+  const pola = sw.match(/html\.match\((\/.+\/)g\)/)![1];
+  const contoh =
+    '<link href="/_next/static/css/a.css"/><script src="/_next/static/chunks/app/(site)/page-1.js"></script>' +
+    '<script>self.__next_f.push([1,"\\"/_next/static/chunks/2619-x.js\\""])</script>';
+  assert.deepEqual(
+    [...new Set(contoh.match(new RegExp(pola.slice(1, -1), "g")))],
+    ["/_next/static/css/a.css", "/_next/static/chunks/app/(site)/page-1.js", "/_next/static/chunks/2619-x.js"],
+  );
+});

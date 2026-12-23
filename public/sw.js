@@ -1,6 +1,6 @@
 /* Service worker Ambang: menjaga materi tetap terbuka saat luring.
    Soal latihan dan tryout datang dari Supabase (lintas-asal) dan sengaja tidak pernah disimpan di sini. */
-const CACHE = "ambang-v1";
+const CACHE = "ambang-v2";
 const LURING = "/luring";
 
 // Halaman yang isinya statis saat build, jadi aman disimpan setelah dibuka: materi, pelajaran Excel, dan daftarnya.
@@ -8,8 +8,27 @@ const bolehSimpan = (p) =>
   !/^\/latihan\/(bebas|sertifikat)/.test(p) &&
   (p === "/" || p === "/latihan" || p === "/excel" || p === LURING || /^\/(latihan|excel)\/[^/]+(\/[^/]+)?$/.test(p));
 
+// Service worker baru mengambil alih setelah halaman pertama selesai dimuat, jadi berkas
+// build halaman itu tidak lewat sini. Tanpa disimpan sekarang, halaman tersimpan tapi
+// skripnya hilang saat luring dan React gagal dipasang.
+const simpanHalaman = async (c, jalur) => {
+  const res = await fetch(jalur);
+  if (!res.ok) return;
+  const html = await res.clone().text();
+  await c.put(jalur, res);
+  const aset = new Set(html.match(/\/_next\/static\/[^"'\\\s>]+/g));
+  await Promise.all([...aset].map((a) => c.add(a).catch(() => {})));
+};
+
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([LURING, "/latihan"])).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) =>
+        Promise.all([c.add("/manifest.webmanifest").catch(() => {}), ...["/", "/latihan", LURING].map((j) => simpanHalaman(c, j))]),
+      )
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener("activate", (e) => {
