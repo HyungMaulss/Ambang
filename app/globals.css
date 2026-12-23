@@ -57,6 +57,7 @@
   --select-ring: #f2c14e;
   --ok: #4ade80;
   --on-ok: #0b1626;
+  --danger: #ff9e8f;
   background-color: var(--bg);
   color: var(--fg);
 }
@@ -73,6 +74,7 @@
   --select-ring: #0b1626;
   --ok: #15803d;
   --on-ok: #ffffff;
+  --danger: #b3412e;
 }
 
 @theme inline {
@@ -815,19 +817,47 @@ dialog.drawer[open] {
       animation-timeline: view();
       animation-range: entry 0% cover 48%;
     }
-    .isi-saat-gulir > * {
-      animation: terisi linear both;
+    .baris-soal::after {
+      animation: tersingkap steps(var(--n)) both;
       animation-timeline: view(block);
-      animation-range: cover calc(12% + var(--i) * 0.6%) cover calc(20% + var(--i) * 0.6%);
+      animation-range: cover 14% cover 34%;
+    }
+    /* judul datang dari dua arah lalu bertemu */
+    .geser {
+      animation: geser linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    .surut {
+      animation: surut linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    /* pilihan jawaban dibagikan seperti kartu; setelah dijawab, animasi benar/salah yang berlaku */
+    .bagikan > :enabled {
+      animation: dibagikan linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i) * 12%) cover calc(22% + var(--i) * 3%);
     }
   }
+}
+@keyframes geser {
+  from { opacity: 0; transform: translateX(var(--geser, -14vw)); }
+}
+.geser.dari-kanan { --geser: 14vw; }
+@keyframes surut {
+  to { opacity: 0; transform: translateY(38%) scale(0.92); }
+}
+@keyframes dibagikan {
+  from { opacity: 0; transform: translate(calc((2 - var(--i)) * 60%), 90px) rotate(calc((2 - var(--i)) * 9deg)); }
 }
 @keyframes tegak {
   from { transform: perspective(1100px) rotateX(38deg) rotateZ(-4deg) scale(0.88); }
   to { transform: perspective(1100px) rotateX(0) rotateZ(0) scale(1); }
 }
-@keyframes terisi {
-  from { background-color: color-mix(in oklab, var(--fg) 12%, var(--bg)); scale: 0.6; }
+@keyframes tersingkap {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
 }
 
 /* ---------- Beranda ---------- */
@@ -894,3 +924,214 @@ dialog.drawer[open] {
 @media (max-width: 1023px) {
   .lembar-miring { transform: perspective(1200px) rotateX(9deg); }
 }
+
+/* ---------- Motion graphic beranda (app/(site)/latar.tsx) ----------
+   Tiap bagian menyatu dengan sebelumnya lewat batang yang tumbuh, dan satu garis emas menyambung semuanya.
+   Hanya transform dan opacity yang dianimasikan, jadi gulir tetap dijalankan GPU. */
+.beranda {
+  --j: clamp(96px, 17vw, 240px); /* tinggi sambungan */
+  --tepi: max(8px, calc(50% - 690px)); /* jarak rel dari tepi layar */
+  --tebal: clamp(4px, 0.5vw, 7px);
+}
+/* ruang bawahnya cukup untuk ditumbuhi batang bagian berikutnya tanpa menutupi isi */
+.isi-babak { padding-block: clamp(56px, 7vw, 104px) calc(var(--j) + clamp(40px, 5vw, 72px)); }
+
+.sambung {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% - 1px);
+  height: var(--j);
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.sambung > i {
+  flex: 1;
+  height: var(--t);
+  margin-right: -1px;
+  background: var(--bg);
+  transform-origin: bottom;
+}
+.sambung > b {
+  position: absolute;
+  inset-inline: var(--tepi);
+  bottom: 40%;
+  height: var(--tebal);
+  background: var(--accent);
+}
+.rel {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--j) * -0.4 - var(--tebal));
+  bottom: calc(var(--j) * 0.4);
+  width: var(--tebal);
+  background: var(--accent);
+  transform-origin: top;
+  pointer-events: none;
+}
+.rel[data-sisi="kiri"] { left: var(--tepi); }
+.rel[data-sisi="kanan"] { right: var(--tepi); }
+.rel[data-akhir] { bottom: 0; }
+
+.siluet { position: absolute; bottom: 0; transform-origin: bottom; }
+.anak-tangga { transform-origin: bottom; }
+.jarum {
+  position: absolute;
+  left: calc(50% - var(--tebal) / 2);
+  top: 14%;
+  width: var(--tebal);
+  height: 36%;
+  background: var(--accent);
+  transform-origin: bottom;
+  rotate: 40deg;
+}
+@media (min-width: 1024px) {
+  .jarum {
+    top: 1%;
+    height: 9%;
+    transform-origin: 50% 544.4%; /* tetap berporos di pusat jam: 49 / 9 */
+  }
+}
+/* satu kotak = satu soal. Tirainya mundur selebar satu kotak tiap langkah: satu animasi per baris, bukan per kotak */
+.baris-soal {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 6px;
+  width: calc((100% + 6px) * var(--n) / 15 - 6px);
+}
+.baris-soal::after {
+  content: "";
+  position: absolute;
+  inset: 0 -3px; /* batas langkahnya jatuh di tengah sela kotak */
+  background: var(--bg);
+  opacity: 0.84;
+  transform: scaleX(0);
+  transform-origin: right;
+}
+.isi-modul {
+  position: absolute;
+  z-index: -1;
+  inset-block: 6px;
+  left: -10px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transform-origin: left;
+}
+.sel {
+  --lebar: clamp(96px, 11vw, 168px);
+  --baris: clamp(40px, 4vw, 60px);
+  background:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / var(--lebar) 100%,
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% var(--baris);
+  opacity: 0.5;
+  mask: linear-gradient(transparent, #000 35%, #000 70%, transparent);
+}
+.pilihan {
+  position: absolute;
+  left: var(--lebar);
+  top: calc(var(--baris) * 3);
+  width: calc(var(--lebar) * 4);
+  height: calc(var(--baris) * 7);
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+  transform-origin: 0 0;
+}
+
+@supports not (animation-timeline: view()) {
+  /* diam: jangan menutupi angka di panggung */
+  .beranda > :nth-child(2) > .sambung { height: calc(var(--j) * 0.3); }
+  .beranda > :nth-child(2) > .rel { top: calc(var(--j) * -0.12 - var(--tebal)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beranda > :nth-child(2) > .sambung { height: calc(var(--j) * 0.3); }
+  .beranda > :nth-child(2) > .rel { top: calc(var(--j) * -0.12 - var(--tebal)); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sambung { view-timeline: --sambung block; }
+    .sambung > i {
+      animation: tumbuh-tegak linear both;
+      animation-timeline: --sambung;
+      animation-range: contain calc(var(--i) * 2%) contain calc(46% + var(--i) * 3%);
+    }
+    /* ujung garis mengikuti gulir: mendatar saat sambungannya di 75-45% tinggi layar, lalu turun lewat rel */
+    .sambung > b {
+      animation: tumbuh-datar linear both;
+      animation-timeline: view();
+      animation-range: entry-crossing calc(0% + 25vh) exit-crossing calc(0% - 45vh);
+    }
+    .sambung > b[data-dari="kiri"] { transform-origin: left; }
+    .sambung > b[data-dari="kanan"] { transform-origin: right; }
+    .rel {
+      animation: tumbuh-tegak linear both;
+      animation-timeline: view();
+      animation-range: exit-crossing calc(0% - 45vh) entry-crossing calc(100% + 25vh);
+    }
+    .rel[data-akhir] { animation-range: exit-crossing calc(0% - 45vh) entry-crossing 100%; }
+
+    .siluet {
+      animation: tumbuh-tegak 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 60ms) backwards, siluet-naik linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, exit 0% exit 100%;
+    }
+    .figur {
+      animation: figur linear both;
+      animation-timeline: view();
+    }
+    .anak-tangga {
+      animation: tumbuh-tegak linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i) * 10%) cover calc(38% + var(--i) * 5%);
+    }
+    .isi-modul {
+      animation: tumbuh-datar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    .jarum {
+      animation: jarum linear both;
+      animation-timeline: view();
+    }
+    .pilihan {
+      animation: ditarik linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 62%;
+    }
+  }
+  /* layar lebar: bagian tryout tertahan sementara soalnya terisi dan jarumnya berputar */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 740px) {
+    .tahan {
+      --tinggi: 210vh;
+      height: 210vh;
+      view-timeline: --tahan block;
+    }
+    .tahan-isi {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .tahan .isi-babak { padding-block: calc(var(--nav) + 32px) calc(var(--j) * 0.7); }
+    .tahan .baris-soal::after {
+      animation-timeline: --tahan;
+      animation-range: contain calc(var(--dari) * 86%) contain calc(var(--ke) * 86%);
+    }
+    .tahan .jarum {
+      animation-timeline: --tahan;
+      animation-range: contain 0% contain 86%;
+    }
+  }
+}
+@keyframes tumbuh-tegak { from { transform: scaleY(0); } }
+@keyframes tumbuh-datar { from { transform: scaleX(0); } }
+@keyframes siluet-naik { to { transform: scaleY(1.35); } }
+@keyframes figur {
+  from { transform: translateY(18%) rotate(var(--putar, -50deg)); }
+  to { transform: translateY(-18%) rotate(calc(var(--putar, -50deg) * -1)); }
+}
+.figur.berlawanan { --putar: 65deg; }
+@keyframes jarum {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+@keyframes ditarik { from { transform: scale(0.25, 0.143); } }

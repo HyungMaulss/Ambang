@@ -17,18 +17,19 @@ export function CobaSoal({ soal, opsi, kunci }: { soal: string; opsi: string[]; 
   return (
     <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
       <div>
-        <h2 className="font-display text-[36px] leading-[1.04] tracking-[-0.035em] md:text-[60px]">Coba satu soal.</h2>
+        <h2 className="geser font-display text-[36px] leading-[1.04] tracking-[-0.035em] md:text-[60px]">Coba satu soal.</h2>
         <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
           <div className="cermin shrink-0" data-balik={dijawab}>
             <Bentuk spec={bentuk} ukuran={132} />
           </div>
           <p className="max-w-[28ch] text-[19px] leading-[1.5] font-medium md:text-[22px]">Bentuk ini dicerminkan pada sumbu tegak. Mana bayangannya?</p>
         </div>
-        <div className="mt-8 grid grid-cols-3 gap-2.5 sm:grid-cols-5" role="group" aria-label="Pilihan jawaban">
+        <div className="bagikan mt-8 grid grid-cols-3 gap-2.5 sm:grid-cols-5" role="group" aria-label="Pilihan jawaban">
           {opsi.map((o, i) => (
             <button
               key={o}
               type="button"
+              style={{ "--i": i } as React.CSSProperties}
               disabled={dijawab}
               onClick={() => setPilih(i)}
               aria-label={`Pilihan ${"ABCDE"[i]}`}

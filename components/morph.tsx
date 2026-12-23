@@ -61,7 +61,8 @@ function tenangkan() {
   const semua = [...document.querySelectorAll("h1, .btn-accent, .logo-mark, [data-jelma]")];
   for (const a of document.getAnimations()) {
     const t = (a.effect as KeyframeEffect | null)?.target;
-    if (!(a instanceof CSSAnimation) || !t || !semua.some((el) => t.contains(el) || (el.matches("h1, .logo-mark") && el.contains(t)))) continue;
+    // yang terikat gulir (timeline-nya bukan waktu) dibiarkan: menyelesaikannya berarti melompat ke akhir guliran
+    if (!(a instanceof CSSAnimation) || a.timeline !== document.timeline || !t || !semua.some((el) => t.contains(el) || (el.matches("h1, .logo-mark") && el.contains(t)))) continue;
     try {
       a.finish();
     } catch {} // animasi tanpa akhir tidak bisa diselesaikan
