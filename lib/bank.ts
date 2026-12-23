@@ -1,13 +1,21 @@
 "use client";
 
 // Satu-satunya pintu data. Dua jalur:
-// - Supabase (produksi): kunci jawaban tidak pernah dikirim sebelum dijawab/submit (RPC di supabase/schema.sql).
-// - Mode demo (tanpa env Supabase): soal contoh lokal, riwayat di localStorage. Kunci ikut di bundle — khusus demo.
+// - Supabase (produksi, daring): kunci jawaban tidak pernah dikirim sebelum dijawab/submit (RPC di supabase/schema.sql).
+// - Bank lokal: dipakai mode demo (tanpa env Supabase) dan saat luring. Kunci ikut di bundle, jadi
+//   latihan dan tryout bisa dinilai di perangkat sendiri tanpa jaringan.
 import seed from "@/data/soal-contoh.json";
 import { scoreAnswers, type Breakdown } from "./scoring";
 import { logEvent, supabase } from "./supabase";
 
 export const DEMO = !supabase;
+
+// Luring: tidak ada jalan ke Supabase, jadi semua dilayani bank lokal yang sama dengan mode demo.
+const luring = () => typeof navigator !== "undefined" && !navigator.onLine;
+const lokal = () => !supabase || luring();
+
+/** Memuat chunk bank soal sekali supaya service worker ikut menyimpannya untuk dipakai luring. */
+export const unduhBankSoal = () => demoQuestions().then(() => undefined);
 
 export type Option = { id: string; label: string; body: string; score?: number };
 export type Question = {
@@ -87,9 +95,9 @@ const local = {
 
 let catCache: Promise<Category[]> | null = null;
 export function getCategories(): Promise<Category[]> {
-  if (!supabase) return Promise.resolve(seed.categories);
+  if (lokal()) return Promise.resolve(seed.categories);
   // sekali per kunjungan: latihan & unggah berbagi hasil yang sama; gagal = cache dibuang agar "Coba lagi" benar-benar memuat ulang
-  catCache ??= Promise.resolve(supabase.from("categories").select("id,parent_id,name,tooltip_text").order("id"))
+  catCache ??= Promise.resolve(supabase!.from("categories").select("id,parent_id,name,tooltip_text").order("id"))
     .then(must)
     .catch((e) => {
       catCache = null;
@@ -99,16 +107,16 @@ export function getCategories(): Promise<Category[]> {
 }
 
 export async function getConfig(): Promise<ExamConfig> {
-  if (!supabase) return seed.examConfig;
-  return must(await supabase.from("exam_configs").select("*").order("year", { ascending: false }).limit(1).single());
+  if (lokal()) return seed.examConfig;
+  return must(await supabase!.from("exam_configs").select("*").order("year", { ascending: false }).limit(1).single());
 }
 
 /** category: kode induk (TWK), subkategori (TIU-NUM), atau "PRIBADI" untuk soal pribadi. */
 export async function practiceSet(category: string, limit: number): Promise<Question[]> {
-  if (!supabase) {
+  if (lokal()) {
     return shuffle((await demoQuestions()).filter((q) => q.category === category || q.group === category)).slice(0, limit);
   }
-  return must(await supabase.rpc("practice_set", { p_category: category, p_limit: limit }));
+  return must(await supabase!.rpc("practice_set", { p_category: category, p_limit: limit }));
 }
 
 /** Kunci & pembahasan satu soal. Soal lokal (demo/unggahan sekali pakai) membawa skornya sendiri. */
@@ -120,14 +128,14 @@ export async function checkAnswer(q: Question): Promise<{ scores: Record<string,
 }
 
 export async function startTryout(config: ExamConfig): Promise<TryoutSession> {
-  if (!supabase) {
+  if (lokal()) {
     const pool = await demoQuestions();
     const questions = config.per_category_count.flatMap(({ category, count }) =>
       shuffle(pool.filter((q) => q.group === category)).slice(0, count),
     );
     return { attemptId: `demo-${Date.now()}`, startedAt: new Date().toISOString(), durationMin: config.duration_min, questions };
   }
-  return must(await supabase.rpc("start_tryout", { p_config: config.id }));
+  return must(await supabase!.rpc("start_tryout", { p_config: config.id }));
 }
 
 export async function submitTryout(
@@ -136,7 +144,7 @@ export async function submitTryout(
   flags: Record<string, boolean>,
   passing: Record<string, number>,
 ): Promise<{ breakdown: Breakdown; review: Review }> {
-  if (!supabase) {
+  if (!supabase || s.attemptId.startsWith("demo-")) {
     const scored = s.questions.map((q) => ({ id: q.id, group: q.group, options: q.options.map((o) => ({ ...o, score: o.score ?? 0 })) }));
     const breakdown = scoreAnswers(scored, answers, passing);
     const review: Review = {};
@@ -163,6 +171,7 @@ function saveLocalAttempt(a: Attempt) {
 export async function savePractice(breakdown: Breakdown, startedAt: string) {
   const row = { mode: "practice" as const, started_at: startedAt, finished_at: new Date().toISOString(), score_breakdown: breakdown };
   if (!supabase) return saveLocalAttempt({ id: `demo-${Date.now()}`, ...row });
+  if (luring()) return; // luring: riwayat milik akun hanya ditulis lewat server
   if (!(await sessionUser())) return; // tamu: riwayat tidak disimpan (A2)
   must(await supabase.from("attempts").insert(row));
   const score = breakdown.groups.reduce((s, g) => s + g.score, 0);

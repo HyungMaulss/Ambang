@@ -1,12 +1,29 @@
-/* Service worker Ambang: menjaga materi tetap terbuka saat luring.
-   Soal latihan dan tryout datang dari Supabase (lintas-asal) dan sengaja tidak pernah disimpan di sini. */
-const CACHE = "ambang-v2";
+/* Service worker Ambang: menjaga materi dan soal tetap terbuka saat luring.
+   Kunci jawaban ikut tersimpan di perangkat karena tryout luring menilai sendiri.
+   Itu pilihan yang disengaja: banknya memang sudah terbuka di repositori publik. */
+const CACHE = "ambang-v3";
 const LURING = "/luring";
+const INTI = ["/", "/latihan", "/latihan/bebas", "/tryout", LURING];
 
-// Halaman yang isinya statis saat build, jadi aman disimpan setelah dibuka: materi, pelajaran Excel, dan daftarnya.
+// Halaman yang isinya statis saat build. Sertifikat butuh progres dari server, jadi tidak disimpan.
 const bolehSimpan = (p) =>
-  !/^\/latihan\/(bebas|sertifikat)/.test(p) &&
-  (p === "/" || p === "/latihan" || p === "/excel" || p === LURING || /^\/(latihan|excel)\/[^/]+(\/[^/]+)?$/.test(p));
+  !p.startsWith("/latihan/sertifikat") &&
+  (INTI.includes(p) || p === "/excel" || /^\/(latihan|excel)\/[^/]+(\/[^/]+)?$/.test(p));
+
+const kabari = async (pesan) => (await self.clients.matchAll()).forEach((k) => k.postMessage(pesan));
+
+// Nama font hanya muncul di dalam CSS, jadi CSS yang sudah disimpan ikut dipindai.
+// Dua pola karena jalur chunk memuat tanda kurung (app/(site)/...) sedangkan CSS menulis url(...).
+const POLA_HTML = /\/_next\/static\/[^"'\\\s>]+/g;
+const POLA_CSS = /\/_next\/static\/[^"'\s)]+/g;
+
+const simpanAset = async (c, teks, pola) => {
+  for (const a of new Set(teks.match(pola))) {
+    if (await c.match(a)) continue;
+    await c.add(a).catch(() => {});
+    if (a.endsWith(".css")) await simpanAset(c, (await (await c.match(a))?.text()) ?? "", POLA_CSS);
+  }
+};
 
 // Service worker baru mengambil alih setelah halaman pertama selesai dimuat, jadi berkas
 // build halaman itu tidak lewat sini. Tanpa disimpan sekarang, halaman tersimpan tapi
@@ -16,17 +33,32 @@ const simpanHalaman = async (c, jalur) => {
   if (!res.ok) return;
   const html = await res.clone().text();
   await c.put(jalur, res);
-  const aset = new Set(html.match(/\/_next\/static\/[^"'\\\s>]+/g));
-  await Promise.all([...aset].map((a) => c.add(a).catch(() => {})));
+  await simpanAset(c, html, POLA_HTML);
 };
+
+/** Unduh seluruh halaman materi sekali jalan, dipicu aplikasi saat masih daring. */
+const unduhSemua = async () => {
+  const c = await caches.open(CACHE);
+  const daftar = await (await fetch("/luring-daftar")).json();
+  let ke = 0;
+  for (const jalur of daftar) {
+    ke++;
+    if (await c.match(jalur)) continue;
+    await simpanHalaman(c, jalur);
+    await kabari({ tipe: "unduh", ke, total: daftar.length });
+  }
+  await kabari({ tipe: "siap" });
+};
+
+self.addEventListener("message", (e) => {
+  if (e.data === "unduh") e.waitUntil(unduhSemua().catch(() => kabari({ tipe: "siap" })));
+});
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches
       .open(CACHE)
-      .then((c) =>
-        Promise.all([c.add("/manifest.webmanifest").catch(() => {}), ...["/", "/latihan", LURING].map((j) => simpanHalaman(c, j))]),
-      )
+      .then((c) => Promise.all([c.add("/manifest.webmanifest").catch(() => {}), ...INTI.map((j) => simpanHalaman(c, j))]))
       .then(() => self.skipWaiting()),
   );
 });

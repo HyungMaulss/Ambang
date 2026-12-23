@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { DEMO, explain, report } from "@/lib/bank";
 import { supabase } from "@/lib/supabase";
+import { useLuring } from "./luring";
 import { Icon, Spinner, Tip } from "./ui";
 
 /** D1/D5: tombol "Jelaskan lebih dalam" + label "Dibuat AI — bisa keliru" + lapor. */
@@ -18,7 +19,11 @@ export function ExplainButton({
   onResult: (r: { content?: string; error?: string }) => void;
 }) {
   const [loading, setLoading] = useState(false);
-  const reason = disabledReason ?? (DEMO ? "Pembahasan AI aktif setelah Supabase dan Gemini dikonfigurasi." : undefined);
+  const luring = useLuring();
+  const reason =
+    disabledReason ??
+    (luring ? "Pembahasan AI butuh internet. Pembahasan bawaan soal tetap bisa dibaca." : undefined) ??
+    (DEMO ? "Pembahasan AI aktif setelah Supabase dan Gemini dikonfigurasi." : undefined);
   const run = async () => {
     setLoading(true);
     try {
