@@ -10,6 +10,7 @@ import { DEMO, getCategories, practiceSet, storage, type Category, type Question
 import { supabase, useUser } from "@/lib/supabase";
 
 const COUNTS = [5, 10, 20, 35, 50];
+const JATAH_TAMU = "ambang:tamu-selesai";
 
 export default function LatihanBebasPage() {
   const user = useUser();
@@ -24,7 +25,7 @@ export default function LatihanBebasPage() {
 
   useEffect(() => {
     loadCats();
-    setGuestUsed(storage.get("ambang:guest-used", false));
+    setGuestUsed(storage.get(JATAH_TAMU, false));
   }, []);
 
   function loadCats() {
@@ -45,7 +46,6 @@ export default function LatihanBebasPage() {
     try {
       const qs = await practiceSet(sel, count);
       if (!qs.length) throw new Error("Belum ada soal terbit di kategori ini.");
-      if (isGuest) storage.set("ambang:guest-used", true);
       setQuestions(qs);
       window.scrollTo({ top: 0 });
     } catch (e) {
@@ -55,10 +55,17 @@ export default function LatihanBebasPage() {
     }
   };
 
+  // jatah tamu baru terpakai setelah latihannya selesai, supaya memuat ulang di tengah jalan tidak menghanguskannya
+  const selesai = () => {
+    if (!isGuest) return;
+    storage.set(JATAH_TAMU, true);
+    setGuestUsed(true);
+  };
+
   if (questions)
     return (
       <div className="pt-4 md:pt-8">
-        <PracticeSession questions={questions} onExit={() => setQuestions(null)} />
+        <PracticeSession questions={questions} onExit={() => setQuestions(null)} onFinish={selesai} />
       </div>
     );
 
@@ -156,20 +163,18 @@ export default function LatihanBebasPage() {
           <Link href="/unggah" className="link text-[14px] text-muted hover:text-fg">
             Pakai soal sendiri
           </Link>
-          <button type="button" onClick={start} disabled={loading || blocked || !cats?.length} className="btn btn-accent">
-            Mulai {count} soal
-          </button>
+          {blocked ? (
+            <Link href="/masuk" className="btn btn-accent">
+              Masuk untuk lanjut
+            </Link>
+          ) : (
+            <button type="button" onClick={start} disabled={loading || !cats?.length} className="btn btn-accent">
+              Mulai {count} soal
+            </button>
+          )}
         </div>
       </div>
-      {blocked && (
-        <p className="text-[14px] text-muted">
-          Latihan tamu sudah dipakai.{" "}
-          <Link href="/masuk" className="text-fg underline">
-            Masuk
-          </Link>{" "}
-          untuk lanjut dan menyimpan riwayat.
-        </p>
-      )}
+      {blocked && <p className="text-[14px] text-muted">Satu latihan tanpa akun sudah selesai. Masuk untuk latihan tanpa batas dan menyimpan riwayat.</p>}
       {isGuest && !blocked && <p className="text-[14px] text-muted">Tanpa akun, kamu dapat satu kali latihan bebas.</p>}
       {error && <p className="text-[14px] text-danger">{error}</p>}
     </div>
