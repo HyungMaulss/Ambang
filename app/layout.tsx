@@ -4,6 +4,7 @@ import { JejakMenu } from "@/components/jejak-menu";
 import { Luring } from "@/components/luring";
 import { Morph } from "@/components/morph";
 import { Pasang } from "@/components/pasang";
+import { Pembuka, PembukaJelma } from "@/components/pembuka";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
@@ -11,7 +12,7 @@ import "./globals.css";
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 // Literata dirancang untuk membaca di layar; dipakai hanya pada badan bacaan materi.
-const literata = Literata({ subsets: ["latin"], variable: "--font-literata", display: "swap" });
+const literata = Literata({ subsets: ["latin"], variable: "--font-literata", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   title: { default: "Ambang · Latihan SKD & Excel", template: "%s · Ambang" },
@@ -30,11 +31,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" suppressHydrationWarning className={`${bricolage.variable} ${jakarta.variable} ${literata.variable}`}>
-      <body className="app-in min-h-dvh">
+      <body className="min-h-dvh">
         <Providers>
+          <Pembuka />
           <JejakMenu />
           <Morph />
           {children}
+          <PembukaJelma />
           <Luring />
           <Pasang />
         </Providers>

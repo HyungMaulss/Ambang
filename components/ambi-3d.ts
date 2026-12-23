@@ -9,6 +9,7 @@
  * dan baterai ponsel tidak terkuras oleh halaman yang didiamkan.
  */
 import {
+  Box3,
   BoxGeometry,
   CanvasTexture,
   CapsuleGeometry,
@@ -18,7 +19,6 @@ import {
   HemisphereLight,
   Mesh,
   MeshBasicMaterial,
-  MeshPhysicalMaterial,
   MeshStandardMaterial,
   PCFShadowMap,
   PerspectiveCamera,
@@ -41,6 +41,7 @@ const EMAS_TUA = 0xc9871a;
 const TINTA = 0x0b1626;
 
 const gerakDikurangi = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const jeda = () => new Promise((r) => setTimeout(r));
 const redam = (kini: number, tujuan: number, laju: number, dt: number) => kini + (tujuan - kini) * (1 - Math.exp(-laju * dt));
 
 /* ---------- Bentuk badan ---------- */
@@ -53,7 +54,7 @@ const AZ = 0.8;
 const muka = (x: number, y: number) => AZ * Math.max(0, 1 - Math.abs(x / AX) ** N - Math.abs(y / AY) ** N) ** (1 / N);
 
 function geometriBadan() {
-  const g = new SphereGeometry(1, 64, 48);
+  const g = new SphereGeometry(1, 44, 32);
   const p = g.attributes.position;
   const n = g.attributes.normal;
   const v = new Vector3();
@@ -85,7 +86,7 @@ const lonjong = (rx: number, ry: number) => new Shape().absellipse(0, 0, rx, ry,
 
 /* ---------- Ambi ---------- */
 function buatAmbi() {
-  const kulit = new MeshPhysicalMaterial({ color: EMAS, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.45 });
+  const kulit = new MeshStandardMaterial({ color: EMAS, roughness: 0.44 });
   const tua = new MeshStandardMaterial({ color: EMAS_TUA, roughness: 0.55 });
   const putih = new MeshStandardMaterial({ color: 0xffffff, roughness: 0.25 });
   const hitam = new MeshStandardMaterial({ color: TINTA, roughness: 0.2 });
@@ -125,10 +126,10 @@ function buatAmbi() {
     const g = new Group();
     g.position.set(x, MY, muka(x, MY) - 0.035);
     g.rotation.y = x * 0.35;
-    const bola = new Mesh(new SphereGeometry(1, 28, 20), putih);
+    const bola = new Mesh(new SphereGeometry(1, 20, 14), putih);
     bola.scale.set(0.205, 0.235, 0.1);
     const pupil = new Group();
-    const iris = new Mesh(new SphereGeometry(1, 24, 16), hitam);
+    const iris = new Mesh(new SphereGeometry(1, 18, 12), hitam);
     iris.scale.set(0.118, 0.138, 0.05);
     const titik = new Mesh(new SphereGeometry(0.036, 12, 10), kilau);
     titik.position.set(0.04, 0.055, 0.045);
@@ -199,7 +200,7 @@ function buatAmbi() {
   });
 
   for (const x of [-0.36, 0.36]) {
-    const kaki = new Mesh(new SphereGeometry(1, 24, 16), tua);
+    const kaki = new Mesh(new SphereGeometry(1, 18, 12), tua);
     kaki.scale.set(0.23, 0.13, 0.29);
     kaki.position.set(x, 0.12, 0.1);
     kaki.castShadow = true;
@@ -298,28 +299,37 @@ type Pemeran = ReturnType<typeof buatAmbi>;
 /* ---------- Perender bersama ---------- */
 function pasang(kanvas: HTMLCanvasElement, adegan: Scene, kamera: PerspectiveCamera, tiapBingkai: (dt: number, terjaga: boolean) => void, saatUkuran?: (w: number, h: number) => void) {
   const perender = new WebGLRenderer({ canvas: kanvas, alpha: true, antialias: true, powerPreference: "low-power" });
-  perender.setPixelRatio(Math.min(devicePixelRatio, 2));
+  perender.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // di atas 1,5 bedanya nyaris tak terlihat, pikselnya hampir dua kali lipat
+  perender.debug.checkShaderErrors = process.env.NODE_ENV !== "production"; // pemeriksaannya memaksa CPU menunggu GPU
   const tenang = gerakDikurangi();
   let raf = 0;
   let lalu = 0;
   let sampai = 0;
   let terlihat = true;
   let mati = false;
+  let siap = false;
+  let beban = 0; // rata-rata bergerak waktu CPU per bingkai, dalam milidetik
 
   const gambar = () => perender.render(adegan, kamera);
   const putar = (kini: number) => {
     raf = 0;
     if (mati || !terlihat || document.hidden) return;
+    // layar 90/120/144 Hz cukup sekitar 60 bingkai per detik; perangkat yang kewalahan turun ke 30
+    // selama halaman menjelma, GPU dipakai penuh untuk perpindahannya
+    if (document.documentElement.dataset.morph !== undefined) return void ((lalu = 0), (raf = requestAnimationFrame(putar)));
+    if (lalu && kini - lalu < (beban > 9 ? 28 : 12)) return void (raf = requestAnimationFrame(putar));
     const dt = Math.min(0.1, lalu ? (kini - lalu) / 1000 : 0.016);
     lalu = kini;
     const sisa = sampai - kini;
+    const mulai = performance.now();
     tiapBingkai(dt, sisa > 900);
     gambar();
+    beban += (performance.now() - mulai - beban) * 0.15;
     if (sisa > 0) raf = requestAnimationFrame(putar);
   };
   /** Menjaga perender tetap menyala paling tidak selama `ms`. */
   const bangunkan = (ms = 2500) => {
-    if (mati) return;
+    if (mati || !siap) return;
     if (tenang) {
       // gerak dikurangi: langsung ke keadaan akhir, satu gambar saja
       for (let i = 0; i < 90; i++) tiapBingkai(0.05, false);
@@ -332,7 +342,7 @@ function pasang(kanvas: HTMLCanvasElement, adegan: Scene, kamera: PerspectiveCam
     }
   };
 
-  const ukur = new ResizeObserver(() => {
+  const sesuaikan = () => {
     const w = kanvas.clientWidth;
     const h = kanvas.clientHeight;
     if (!w || !h) return;
@@ -340,9 +350,11 @@ function pasang(kanvas: HTMLCanvasElement, adegan: Scene, kamera: PerspectiveCam
     kamera.aspect = w / h;
     saatUkuran?.(w, h);
     kamera.updateProjectionMatrix();
+    if (!siap) return;
     tiapBingkai(0, false);
     gambar();
-  });
+  };
+  const ukur = new ResizeObserver(sesuaikan);
   ukur.observe(kanvas);
   const lihat = new IntersectionObserver(([e]) => {
     terlihat = e.isIntersecting;
@@ -354,8 +366,38 @@ function pasang(kanvas: HTMLCanvasElement, adegan: Scene, kamera: PerspectiveCam
 
   return {
     perender,
+    gambar,
     bangunkan,
     tenang,
+    /** Berhenti dan melepas memori gambarnya, supaya bisa disimpan dan dipakai halaman berikutnya. false = belum siap. */
+    tidur() {
+      if (!siap) return false;
+      terlihat = false;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      perender.setSize(1, 1, false);
+      return true;
+    },
+    /** Kanvas baru saja dipindah ke halaman lain: gambar saat itu juga, sebelum layar dipotret untuk morph. */
+    bangun() {
+      terlihat = true;
+      sesuaikan();
+      bangunkan(2000);
+    },
+    /** Menyusun shader di luar thread utama bila GPU mendukung, lalu menggambar bingkai pertama. */
+    async nyalakan(ms: number, selesai: () => void) {
+      // dipecah jadi beberapa tugas pendek, supaya sentuhan dan guliran tetap ditanggapi di sela-selanya
+      await jeda();
+      if (mati) return;
+      await perender.compileAsync(adegan, kamera);
+      await jeda();
+      if (mati) return;
+      siap = true;
+      tiapBingkai(0, false);
+      gambar();
+      bangunkan(ms);
+      selesai();
+    },
     lepas() {
       mati = true;
       cancelAnimationFrame(raf);
@@ -379,7 +421,7 @@ function cahaya(adegan: Scene, bayangan = false) {
   if (bayangan) {
     utama.position.set(-5, 14, 8);
     utama.castShadow = true;
-    utama.shadow.mapSize.set(1024, 1024);
+    utama.shadow.mapSize.set(768, 768);
     Object.assign(utama.shadow.camera, { left: -7, right: 7, top: 9, bottom: -7, near: 1, far: 34 });
     utama.shadow.radius = 5;
     utama.shadow.bias = -0.0008;
@@ -399,7 +441,7 @@ function ikutiPenunjuk(kanvas: HTMLCanvasElement, ambi: Pemeran, titikMata: () =
     const m = titikMata();
     const jepit = (v: number) => Math.max(-1, Math.min(1, v));
     ambi.lihat(jepit((e.clientX - r.left - m.x) / 420), jepit((e.clientY - r.top - m.y) / 320));
-    bangunkan(1600);
+    bangunkan(1200);
   };
   addEventListener("pointermove", gerak, { passive: true });
   addEventListener("pointerdown", gerak, { passive: true });
@@ -421,7 +463,7 @@ function iseng(ambi: Pemeran, bangunkan: (ms?: number) => void, boleh: () => boo
         bangunkan(2600);
       }
       jadwal();
-    }, 9000 + Math.random() * 7000);
+    }, 14000 + Math.random() * 10000);
   };
   jadwal();
   return () => clearTimeout(t);
@@ -433,6 +475,8 @@ export type Kendali = {
   bicara(detik: number): void;
   /** Lompatan kecil sebagai tanggapan atas sentuhan. */
   lompat(putar?: boolean): void;
+  tidur(): boolean;
+  bangun(): void;
   lepas(): void;
 };
 
@@ -466,8 +510,7 @@ export function pasangAmbi(kanvas: HTMLCanvasElement, siap: () => void): Kendali
   });
   const lepasPenunjuk = p.tenang ? () => {} : ikutiPenunjuk(kanvas, ambi, () => ({ x: kanvas.clientWidth / 2, y: kanvas.clientHeight / 2 }), p.bangunkan);
   const lepasIseng = p.tenang ? () => {} : iseng(ambi, p.bangunkan, () => !ambi.terbang);
-  p.bangunkan(3200);
-  requestAnimationFrame(siap);
+  void p.nyalakan(2400, siap);
 
   return {
     suasana: (s) => (ambi.suasana(s), p.bangunkan()),
@@ -478,6 +521,8 @@ export function pasangAmbi(kanvas: HTMLCanvasElement, siap: () => void): Kendali
       if (!putar) ambi.lambaikan();
       p.bangunkan(3000);
     },
+    tidur: p.tidur,
+    bangun: () => (ambi.lihat(0, 0), p.bangun()),
     lepas: () => (lepasPenunjuk(), lepasIseng(), p.lepas()),
   };
 }
@@ -490,8 +535,14 @@ const GARIS = 40 * SKALA;
 const JARAK = 2.45;
 const LEBAR = 1.62;
 
-export type KendaliPanggung = Kendali & { keBatang(i: number): void };
-export type Letak = { hadir: boolean; kepala: { x: number; y: number }; label: { x: number; y: number }[] };
+export type KendaliPanggung = Kendali & {
+  keBatang(i: number): void;
+  /** Mengganti penerima letak label dan gelembung saat panggung dipakai lagi. */
+  lapor(f: (l: Letak) => void): void;
+  /** Gambar tiap benda di kanvasnya sendiri, tepat di posisinya, supaya masing-masing bisa meluncur saat morph. */
+  pecah(): HTMLCanvasElement[];
+};
+export type Letak = { kepala: { x: number; y: number }; label: { x: number; y: number }[] };
 
 export function pasangPanggung(kanvas: HTMLCanvasElement, siap: () => void, saatLetak: (l: Letak) => void): KendaliPanggung {
   const adegan = new Scene();
@@ -523,7 +574,8 @@ export function pasangPanggung(kanvas: HTMLCanvasElement, siap: () => void, saat
   const ambi = buatAmbi();
   ambi.akar.scale.setScalar(0.86);
   const puncak = (i: number) => new Vector3((i - 1) * JARAK, TINGGI[i], 0);
-  ambi.akar.position.copy(puncak(1)).setY(TINGGI[1] + 9);
+  ambi.akar.position.copy(puncak(1));
+  ambi.lambaikan(); // batangnya sudah tampil di versi datar, jadi yang pertama bergerak cukup Ambi
   dunia.add(ambi.akar);
 
   const kamera = new PerspectiveCamera(24, 1, 0.1, 80);
@@ -532,8 +584,6 @@ export function pasangPanggung(kanvas: HTMLCanvasElement, siap: () => void, saat
   let py = 0;
   let ix = 0;
   let iy = 0;
-  let detik = 0;
-  let turun = false;
 
   const v = new Vector3();
   const proyeksi = (x: number, y: number, z: number) => {
@@ -546,21 +596,8 @@ export function pasangPanggung(kanvas: HTMLCanvasElement, siap: () => void, saat
     adegan,
     kamera,
     (dt, terjaga) => {
-      detik += dt;
-      // pembuka: batang tumbuh bergantian, garis ditarik, lalu Ambi mendarat di batang tertinggi
-      batang.forEach((m, i) => {
-        const k = Math.max(0, Math.min(1, (detik - i * 0.1) / 0.85));
-        m.position.y = (TINGGI[i] - BAWAH) / 2 - (1 - k) ** 4 * (TINGGI[i] + 1);
-      });
-      const kg = Math.max(0.001, Math.min(1, (detik - 0.45) / 0.6));
-      garis.scale.x = 1 - (1 - kg) ** 3;
-      garis.visible = detik > 0.45;
-      if (!turun && detik > 0.75) {
-        turun = true;
-        ambi.akar.position.copy(puncak(1)).setY(TINGGI[1] + 6);
-        ambi.lompatKe(puncak(1), 0, 0.5);
-      }
-      ambi.akar.visible = turun;
+      // bayangan hanya dihitung ulang selama Ambi melompat, termasuk bingkai pendaratannya
+      if (ambi.terbang) p.perender.shadowMap.needsUpdate = true;
       ambi.perbarui(dt, terjaga);
 
       ix = redam(ix, px, 3, dt);
@@ -572,7 +609,6 @@ export function pasangPanggung(kanvas: HTMLCanvasElement, siap: () => void, saat
 
       const kepala = ambi.akar.position;
       saatLetak({
-        hadir: turun,
         kepala: proyeksi(kepala.x, kepala.y + 2.5, 0),
         label: TINGGI.map((_, i) => proyeksi((i - 1) * JARAK, GARIS - 1.15, LEBAR / 2)),
       });
@@ -582,6 +618,8 @@ export function pasangPanggung(kanvas: HTMLCanvasElement, siap: () => void, saat
   );
   p.perender.shadowMap.enabled = true;
   p.perender.shadowMap.type = PCFShadowMap;
+  p.perender.shadowMap.autoUpdate = false;
+  p.perender.shadowMap.needsUpdate = true;
 
   const tema = new MutationObserver(() => (warnai(), p.bangunkan(400)));
   tema.observe(document.documentElement, { attributeFilter: ["class"] });
@@ -597,9 +635,8 @@ export function pasangPanggung(kanvas: HTMLCanvasElement, siap: () => void, saat
     return proyeksi(a.x, a.y + 1, 0);
   };
   const lepasPenunjuk = p.tenang ? () => {} : ikutiPenunjuk(kanvas, ambi, mata, p.bangunkan);
-  const lepasIseng = p.tenang ? () => {} : iseng(ambi, p.bangunkan, () => turun && !ambi.terbang);
-  p.bangunkan(4200);
-  requestAnimationFrame(siap);
+  const lepasIseng = p.tenang ? () => {} : iseng(ambi, p.bangunkan, () => !ambi.terbang);
+  void p.nyalakan(2400, siap);
 
   let tujuan = 1;
   return {
@@ -617,6 +654,44 @@ export function pasangPanggung(kanvas: HTMLCanvasElement, siap: () => void, saat
       ambi.lompatKe(puncak(i), 1.1 + langkah * 0.35, 0.55 + langkah * 0.12);
       p.bangunkan(3200);
     },
+    lapor: (f) => (saatLetak = f),
+    pecah() {
+      const lebar = kanvas.clientWidth;
+      const tinggi = kanvas.clientHeight;
+      const rasio = p.perender.getPixelRatio();
+      const kotak = (o: Object3D) => {
+        const { min, max } = new Box3().setFromObject(o);
+        const t = [min.x, max.x].flatMap((x) => [min.y, max.y].flatMap((y) => [min.z, max.z].map((z) => proyeksi(x, y, z))));
+        const [x0, x1] = [Math.max(0, Math.min(...t.map((q) => q.x)) - 1), Math.min(lebar, Math.max(...t.map((q) => q.x)) + 1)];
+        const [y0, y1] = [Math.max(0, Math.min(...t.map((q) => q.y)) - 1), Math.min(tinggi, Math.max(...t.map((q) => q.y)) + 1)];
+        return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+      };
+      // kotak Ambi sebanding dengan bingkai kamera pasangAmbi, jadi ukurannya pas dengan Ambi di halaman lain
+      const { x, y } = ambi.akar.position;
+      const pusat = proyeksi(x, y + 1.26 * 0.86, 0);
+      const sisi = 2 * Math.abs(pusat.y - proyeksi(x, y + (1.26 + 1.64) * 0.86, 0).y);
+      const benda: [string, Object3D, ReturnType<typeof kotak>][] = [
+        ...batang.map((m, i): [string, Object3D, ReturnType<typeof kotak>] => [`batang-${i + 1}`, m, kotak(m)]),
+        ["garis", garis, kotak(garis)],
+        ["ambi", ambi.akar, { x: pusat.x - sisi / 2, y: pusat.y - sisi / 2, w: sisi, h: sisi }],
+      ];
+      const hasil = benda.map(([nama, o, k]) => {
+        for (const [, lain] of benda) lain.visible = lain === o;
+        p.gambar();
+        const l = document.createElement("canvas");
+        l.width = Math.ceil(k.w * rasio);
+        l.height = Math.ceil(k.h * rasio);
+        l.getContext("2d")!.drawImage(kanvas, k.x * rasio, k.y * rasio, k.w * rasio, k.h * rasio, 0, 0, l.width, l.height);
+        l.style.cssText = `position:absolute;left:${k.x}px;top:${k.y}px;width:${k.w}px;height:${k.h}px`;
+        l.dataset.jelma = nama;
+        return l;
+      });
+      for (const [, o] of benda) o.visible = true;
+      p.gambar();
+      return hasil;
+    },
+    tidur: p.tidur,
+    bangun: () => (warnai(), (p.perender.shadowMap.needsUpdate = true), p.bangun()),
     lepas: () => (lepasPenunjuk(), lepasIseng(), tema.disconnect(), removeEventListener("pointermove", paralaks), p.lepas()),
   };
 }

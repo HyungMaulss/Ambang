@@ -19,9 +19,9 @@ export function Pilar({ nilai, className = "" }: { nilai: NilaiPilar[]; classNam
     <div className={`flex flex-col gap-4 ${className}`}>
       <div aria-hidden className="relative flex flex-1 items-end justify-center gap-[7%]">
         {hitung.map((n, i) => (
-          <div key={n.kode} className={`batang-3d w-[26%] max-w-[150px] ${n.lulus ? "" : "belum"}`} style={{ height: `${n.tinggi}%`, animationDelay: `${i * 130}ms` }} />
+          <div key={n.kode} data-jelma={`batang-${i + 1}`} className={`batang-3d w-[26%] max-w-[150px] ${n.lulus ? "" : "belum"}`} style={{ height: `${n.tinggi}%`, animationDelay: `${i * 130}ms` }} />
         ))}
-        <div className="garis-ambang absolute inset-x-0 h-2 rounded-xs bg-accent md:h-2.5" style={{ bottom: `${GARIS}%` }} />
+        <div data-jelma="garis" className="garis-ambang absolute inset-x-0 h-2 rounded-xs bg-accent md:h-2.5" style={{ bottom: `${GARIS}%` }} />
       </div>
       <ul className="flex justify-center gap-[7%]">
         {hitung.map((n) => (

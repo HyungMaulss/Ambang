@@ -1,3 +1,4 @@
+import type { ModulRingkas } from "./aturan.ts";
 import { BAGIAN_EXTRA, CONTOH_LAGI } from "./perluasan.ts";
 import { PSI } from "./psi.ts";
 import { SKB } from "./skb.ts";
@@ -19,14 +20,16 @@ export const MODULES: Modul[] = [TWK, TIU, TKP, PSI, SKB].map((m) => ({
   })),
 }));
 
-/** Nilai minimal latihan sub-materi agar dihitung selesai (ceklis hijau). */
-export const PASS_PCT = 60;
+export * from "./aturan.ts";
 
-/** Jatah baca untuk yang belum masuk: tiga sub-materi pertama tiap modul, sisanya terkunci.
-    Per modul, bukan tiga untuk seluruh situs, supaya tiap subtes masih bisa dicicipi. */
-export const GRATIS = 3;
-export const nomorSub = (modul: Modul, subId: string) => modul.subs.findIndex((s) => s.id === subId);
-export const terkunci = (modul: Modul, subId: string) => nomorSub(modul, subId) >= GRATIS;
+/** Daftar yang dikirim halaman server ke komponen klien. */
+export const ringkas = ({ id, slug, judul, subs }: Modul): ModulRingkas => ({
+  id,
+  slug,
+  judul,
+  subs: subs.map((s) => ({ id: s.id, slug: s.slug, judul: s.judul, menit: s.menit })),
+});
+export const MODUL_RINGKAS = MODULES.map(ringkas);
 
 export const findModul = (slug: string) => MODULES.find((m) => m.slug === slug);
 

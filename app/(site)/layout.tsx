@@ -8,7 +8,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <div className="flex min-h-dvh flex-col">
       <ScrollProgress />
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         <MenuGuard>{children}</MenuGuard>
       </main>
       <Footer />

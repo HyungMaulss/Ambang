@@ -317,8 +317,7 @@ body {
   }
 }
 
-/* Masuk halaman tanpa View Transitions (peramban lama, tombol kembali). Selama perpindahan yang menjelma
-   berjalan, animasi ini dimatikan supaya halaman baru tidak bergerak dua kali.
+/* Masuk halaman tanpa View Transitions (peramban lama, tombol kembali); dipasang components/masuk-halaman.tsx.
    fill-mode backwards agar transform tidak tertahan setelah selesai (transform yang tertahan membuat elemen fixed ikut tergulir). */
 @keyframes masuk-halaman {
   from { opacity: 0; transform: translateY(12px); }
@@ -326,77 +325,131 @@ body {
 .page-in {
   animation: masuk-halaman 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
-html[data-morph] .page-in {
-  animation: none;
+
+/* Bagian di bawah layar dilewati peramban sampai didekati. --tinggi = perkiraan tingginya, supaya bilah gulir dan
+   posisi gulir saat kembali tetap tepat. */
+.nanti {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--tinggi, 720px);
+  overflow-clip-margin: 8px; /* garis fokus di tepinya tidak terpotong */
 }
 
 /* ---------- Perpindahan halaman yang menjelma (components/morph.tsx) ----------
-   Halaman baru terbuka lewat tiga batang logo yang tumbuh lalu melebar menjadi satu layar penuh. */
-@keyframes morph-batang {
-  0% {
-    clip-path: polygon(26% 100%, 26% 100%, 36% 100%, 36% 100%, 45% 100%, 45% 100%, 55% 100%, 55% 100%, 64% 100%, 64% 100%, 74% 100%, 74% 100%);
-  }
-  48% {
-    clip-path: polygon(26% 100%, 26% 34%, 36% 34%, 36% 100%, 45% 100%, 45% 12%, 55% 12%, 55% 100%, 64% 100%, 64% 23%, 74% 23%, 74% 100%);
-    animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
-  }
-  100% {
-    clip-path: polygon(0% 100%, 0% 0%, 33.4% 0%, 33.4% 100%, 33.3% 100%, 33.3% 0%, 66.7% 0%, 66.7% 100%, 66.6% 100%, 66.6% 0%, 100% 0%, 100% 100%);
-  }
-}
-@keyframes morph-mundur {
-  to { transform: scale(0.96); opacity: 0.25; }
-}
-@keyframes morph-keluar {
-  to { opacity: 0; }
-}
-@keyframes morph-masuk {
-  from { opacity: 0; transform: translateY(24px); }
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  mix-blend-mode: normal;
-}
-html[data-morph="batang"]::view-transition-old(root) {
-  animation: morph-mundur 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-html[data-morph="batang"]::view-transition-new(root) {
-  animation: morph-batang 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-html[data-morph="dalam"]::view-transition-old(root) {
-  animation: morph-keluar 0.16s ease both;
-}
-html[data-morph="dalam"]::view-transition-new(root) {
-  animation: morph-masuk 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-}
-/* Bilah menu tetap di tempat; penanda menu aktif meluncur ke menu tujuan. */
+   Gerak tiap benda diatur di sana; di sini hanya cara gambar lama berganti ke gambar baru. */
 .vt-header { view-transition-name: header; }
 .vt-aktif { view-transition-name: menu-aktif; }
-/* Judul yang diklik menjelma menjadi judul halaman. */
-[data-morph-tujuan] { view-transition-name: morph-judul; }
-::view-transition-group(header) { z-index: 3; }
-::view-transition-group(menu-aktif) { z-index: 4; }
-::view-transition-group(morph-judul) { z-index: 2; }
-::view-transition-group(morph-judul),
-::view-transition-group(menu-aktif) {
-  animation-duration: 0.45s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+::view-transition { pointer-events: none; }
+::view-transition-group(*) {
+  animation-duration: 0.68s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.1, 1);
 }
-::view-transition-old(morph-judul),
-::view-transition-new(morph-judul) {
+::view-transition-old(*),
+::view-transition-new(*) {
+  width: 100%;
   height: 100%;
-  width: auto;
-  object-fit: none;
-  object-position: left top;
+  animation-duration: 0.42s;
+  animation-delay: 0.1s;
+  animation-timing-function: ease-in-out;
 }
+/* latar dan teks biasa: yang lama lenyap dulu, yang baru menyusul saat benda-benda hampir sampai */
+::view-transition-old(root) { animation-duration: 0.26s; animation-delay: 0s; }
+::view-transition-new(root) { animation-duration: 0.44s; animation-delay: 0.15s; }
+::view-transition-old(root),
+::view-transition-new(root) { mix-blend-mode: normal; }
 
-/* Saat aplikasi pertama kali dibuka (muat halaman penuh, bukan pindah menu): seluruh layar memudar masuk.
-   Hanya opacity — transform/filter pada <body> akan merusak posisi fixed header dan overlay. */
-@keyframes app-in {
-  from { opacity: 0; }
+/* judul: hurufnya membesar atau mengecil dari sudut kiri atas, tidak ikut melar mengikuti kotaknya */
+::view-transition-old(judul),
+::view-transition-new(judul) {
+  width: auto;
+  height: auto;
+  transform-origin: 0 0;
 }
-.app-in {
-  animation: app-in 0.5s ease backwards;
+::view-transition-old(judul) { animation-duration: 0.3s; animation-delay: 0s; }
+::view-transition-new(judul) { animation-duration: 0.36s; animation-delay: 0.18s; }
+/* baris daftar membuka menjadi panel: isinya cepat hilang, bidangnya yang tumbuh */
+::view-transition-old(panel) { animation-duration: 0.14s; animation-delay: 0s; }
+
+/* benda tanpa pasangan: batang turun ke lantai atau tumbuh darinya, Ambi mengecil atau muncul */
+@keyframes jelma-turun { to { opacity: 0; transform: translateY(40%) scaleY(0.2); } }
+@keyframes jelma-tumbuh { from { opacity: 0; transform: translateY(40%) scaleY(0.2); } }
+@keyframes jelma-pergi { to { opacity: 0; transform: scale(0.7); } }
+@keyframes jelma-datang { from { opacity: 0; transform: scale(0.7); } }
+::view-transition-old(batang-1):only-child,
+::view-transition-old(batang-2):only-child,
+::view-transition-old(batang-3):only-child { animation: jelma-turun 0.4s cubic-bezier(0.5, 0, 0.8, 0.4) both; }
+::view-transition-new(batang-1):only-child,
+::view-transition-new(batang-2):only-child,
+::view-transition-new(batang-3):only-child { animation: jelma-tumbuh 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s both; }
+::view-transition-old(garis):only-child,
+::view-transition-old(label-1),
+::view-transition-old(label-2),
+::view-transition-old(label-3) { animation-duration: 0.16s; animation-delay: 0s; }
+::view-transition-old(ambi):only-child,
+::view-transition-old(balon):only-child { animation: jelma-pergi 0.3s ease-in both; }
+::view-transition-new(ambi):only-child { animation: jelma-datang 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) 0.24s both; }
+::view-transition-new(balon):only-child { animation: jelma-datang 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) 0.32s both; }
+
+/* urutan tumpukan mengikuti panggung: batang di belakang, Ambi di depan, bilah menu paling atas */
+::view-transition-group(garis) { z-index: 1; }
+::view-transition-group(label-1),
+::view-transition-group(label-2),
+::view-transition-group(label-3),
+::view-transition-group(judul),
+::view-transition-group(aksi) { z-index: 2; }
+::view-transition-group(ambi) { z-index: 3; }
+::view-transition-group(balon) { z-index: 4; }
+::view-transition-group(header) { z-index: 5; }
+::view-transition-group(menu-aktif) { z-index: 6; }
+
+/* ---------- Layar pembuka (components/pembuka.tsx) ----------
+   Koordinat batang sama dengan LogoMark (kotak 68 x 64); --s = besar satu satuannya. */
+#pembuka { display: none; }
+html[data-pembuka] #pembuka {
+  --s: 1.9px;
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+  /* jaring pengaman: kalau skripnya gagal, pembuka tetap menyingkir */
+  animation: pembuka-tutup 0.3s ease 4s forwards;
+}
+#pembuka b { position: absolute; inset: 0; background: var(--bg); }
+#pembuka i {
+  position: absolute;
+  left: calc(50% + (var(--x) - 34) * var(--s));
+  top: calc(50% + (var(--y) - 32) * var(--s));
+  width: calc(12 * var(--s));
+  height: calc((64 - var(--y)) * var(--s));
+  background: var(--fg);
+  animation: pembuka-tumbuh 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+#pembuka i:nth-of-type(1) { --x: 7; --y: 14; }
+#pembuka i:nth-of-type(2) { --x: 28; --y: 0; animation-delay: 0.06s; }
+#pembuka i:nth-of-type(3) { --x: 49; --y: 7; animation-delay: 0.12s; }
+#pembuka i:nth-of-type(4) {
+  --x: 0;
+  --y: 24;
+  width: calc(68 * var(--s));
+  height: calc(4.5 * var(--s));
+  background: var(--accent);
+  animation: pembuka-garis 0.3s cubic-bezier(0.6, 0, 0.2, 1) 0.24s backwards;
+}
+@keyframes pembuka-tumbuh {
+  from { transform: translateY(50%) scaleY(0); }
+}
+@keyframes pembuka-garis {
+  from { transform: translateX(-50%) scaleX(0); }
+}
+@keyframes pembuka-tutup {
+  to { opacity: 0; visibility: hidden; }
+}
+/* tujuan disembunyikan selama batangnya masih di perjalanan, supaya tidak terlihat dobel */
+html[data-pembuka="pilar"] [data-pilar],
+html[data-pembuka="logo"] .logo-mark { opacity: 0; }
+@media print {
+  html[data-pembuka] #pembuka { display: none; }
 }
 
 /* Placeholder memuat (components/skeleton.tsx): kilau bergerak, hanya menganimasikan background-position */
@@ -671,13 +724,11 @@ dialog.drawer[open] {
 }
 
 /* ---------- Panggung beranda ---------- */
-.panggung { --balon: var(--surface); }
-.panggung .batang {
-  transform-origin: bottom;
-  animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.label-batang {
-  animation: fade-in 0.4s ease backwards;
+/* --u: satu satuan dunia 3D dalam piksel, mengikuti cara kamera mundur di kanvas sempit (ambi-3d.ts) */
+.panggung {
+  --balon: var(--surface);
+  --u: min(100cqh / 23.5, 100cqw / 19.5);
+  container-type: size;
 }
 .label-batang > span:last-child {
   transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);

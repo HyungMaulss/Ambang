@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { jelmakan } from "@/components/morph";
 import { useEffect, useState } from "react";
 import { Icon, Logo, LogoMark, Spinner } from "@/components/ui";
 import { supabase, useUser } from "@/lib/supabase";
@@ -43,7 +44,7 @@ export default function MasukPage() {
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
-    if (user) router.replace("/latihan");
+    if (user) jelmakan(() => router.replace("/latihan"));
   }, [user, router]);
 
   if (!supabase)
@@ -64,7 +65,7 @@ export default function MasukPage() {
     <div className="mx-auto grid max-w-[1120px] px-5 py-8 md:px-10 md:py-14 lg:grid-cols-2">
       <BrandPanel />
 
-      <section className="anim-fade-up flex flex-col gap-7 rounded-3xl border border-line bg-surface p-6 sm:p-8 lg:rounded-l-none lg:border-l-0 lg:p-12">
+      <section data-jelma="panel" className="anim-fade-up flex flex-col gap-7 rounded-3xl border border-line bg-surface p-6 sm:p-8 lg:rounded-l-none lg:border-l-0 lg:p-12">
         <div>
           <p className="eyebrow">Akun</p>
           <h1 className="mt-3 font-display text-[34px] leading-[1.05] tracking-[-0.03em] md:text-[40px]">Masuk ke Ambang</h1>

@@ -5,14 +5,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { practiceSet, storage, type Question } from "@/lib/bank";
 import {
-  findSub,
   GRATIS,
   nomorSub,
   PASS_PCT,
   terkunci,
-  type Contoh,
-  type Modul,
-} from "@/lib/materi";
+  type ModulRingkas,
+} from "@/lib/materi/aturan";
+import type { Contoh, SubMateri } from "@/lib/materi/types";
 import {
   localDay,
   markProgress,
@@ -29,6 +28,7 @@ import { Ambi } from "./ambi";
 import { Isi } from "./gambar";
 import { MateriArt } from "./materi-art";
 import { ProgressBar, StatusIcon, statusText } from "./materi-ui";
+import { jelmakan } from "./morph";
 import { PracticeSession } from "./practice";
 import { Skeleton } from "./skeleton";
 import { Icon, TextSize } from "./ui";
@@ -81,7 +81,7 @@ function useBagianAktif(jumlah: number, kunci: string) {
 }
 
 /** Yang dilihat pengunjung tanpa akun pada sub-materi di luar jatah baca. */
-function Terkunci({ modul, nomor }: { modul: Modul; nomor: number }) {
+function Terkunci({ modul, nomor }: { modul: ModulRingkas; nomor: number }) {
   return (
     <section className="anim-fade-up flex max-w-[720px] flex-col items-start gap-4 rounded-2xl border border-line bg-surface p-6 md:p-8">
       <span className="flex size-11 items-center justify-center rounded-full bg-select text-accent-ink">
@@ -113,14 +113,15 @@ function Terkunci({ modul, nomor }: { modul: Modul; nomor: number }) {
 }
 
 export function MateriView({
-  modulSlug,
-  subSlug,
+  modul,
+  sub,
 }: {
-  modulSlug: string;
-  subSlug: string;
+  modul: ModulRingkas;
+  sub: SubMateri;
 }) {
-  const found = findSub(modulSlug, subSlug)!;
-  const { modul, sub, prev, next } = found;
+  const nomor = nomorSub(modul, sub.id);
+  const prev = modul.subs.find((_, i) => i === nomor - 1);
+  const next = modul.subs.find((_, i) => i === nomor + 1);
   const progress = useProgress();
   const router = useRouter();
   const { scale, resize } = useTextScale();
@@ -207,7 +208,7 @@ export function MateriView({
 
   const skip = () => {
     markProgress(sub.id, "lewati");
-    router.push(nextHref);
+    jelmakan(() => router.push(nextHref));
   };
 
   return (
@@ -354,7 +355,7 @@ export function MateriView({
                 /
               </span>
               <span className="hidden shrink-0 sm:inline">
-                Sub-materi {modul.subs.indexOf(sub) + 1} dari{" "}
+                Sub-materi {nomor + 1} dari{" "}
                 {modul.subs.length} · ±{sub.menit} menit
               </span>
             </nav>
@@ -362,7 +363,7 @@ export function MateriView({
           </div>
 
           {/* Kepala sub-materi: satu bidang bernada aksen supaya tiap halaman punya pembuka, bukan langsung teks */}
-          <div className="relative overflow-hidden rounded-3xl bg-select px-5 py-7 md:px-9 md:py-10">
+          <div data-jelma="panel" className="relative overflow-hidden rounded-3xl bg-select px-5 py-7 md:px-9 md:py-10">
             <MateriArt
               slug={sub.slug}
               modul={modul.id}
@@ -370,7 +371,6 @@ export function MateriView({
             />
             <div className="relative flex flex-col gap-2.5 sm:pr-[140px] md:pr-[168px] lg:pr-[190px]">
               <h1
-                data-morph-tujuan
                 className="w-fit font-display text-[29px] leading-[1.08] tracking-[-0.035em] md:text-[44px]"
               >
                 {sub.judul}
@@ -409,7 +409,7 @@ export function MateriView({
         </header>
 
         {kunci && (
-          <Terkunci modul={modul} nomor={nomorSub(modul, sub.id) + 1} />
+          <Terkunci modul={modul} nomor={nomor + 1} />
         )}
         {!kunci && (
           <>

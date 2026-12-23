@@ -1,7 +1,7 @@
 "use client";
 
 import { createClient, type User } from "@supabase/supabase-js";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { FALLBACK_MENUS, type Menu } from "./pages.ts";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -10,18 +10,30 @@ const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 /** null = mode demo (tanpa Supabase): soal contoh lokal, riwayat di localStorage. */
 export const supabase = url && anon ? createClient(url, anon) : null;
 
+// Satu sesi untuk semua komponen: halaman berikutnya langsung tahu siapa yang masuk, tanpa kerangka memuat dulu.
+const awal = supabase ? undefined : null;
+let sesi: User | null | undefined = awal;
+let dibaca = false;
+const pendengar = new Set<() => void>();
+const ubahSesi = (u: User | null) => ((sesi = u), pendengar.forEach((f) => f()));
+const dengarSesi = (f: () => void) => {
+  pendengar.add(f);
+  if (supabase && !dibaca) {
+    dibaca = true;
+    supabase.auth.getSession().then(({ data }) => ubahSesi(data.session?.user ?? null));
+    supabase.auth.onAuthStateChange((_e, s) => ubahSesi(s?.user ?? null));
+  }
+  return () => void pendengar.delete(f);
+};
+
 /** undefined = masih memuat, null = belum login.
  *  getSession membaca sesi dari perangkat tanpa request jaringan; server tetap memverifikasi token di setiap route. */
-export function useUser() {
-  const [user, setUser] = useState<User | null | undefined>(supabase ? undefined : null);
-  useEffect(() => {
-    if (!supabase) return;
-    supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null));
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setUser(s?.user ?? null));
-    return () => data.subscription.unsubscribe();
-  }, []);
-  return user;
-}
+export const useUser = () =>
+  useSyncExternalStore(
+    dengarSesi,
+    () => sesi,
+    () => awal,
+  );
 
 // Satu request per akun per kunjungan, dipakai bersama header, halaman, dan penjaga menu
 const roleCache = new Map<string, Promise<string>>();

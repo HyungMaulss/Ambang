@@ -30,7 +30,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           </span>
           Semua topik
         </Link>
-        <h1 data-morph-tujuan className="w-fit font-display text-[36px] leading-[1.04] tracking-[-0.035em] md:text-[48px]">
+        <h1 className="w-fit font-display text-[36px] leading-[1.04] tracking-[-0.035em] md:text-[48px]">
           {l.title}
         </h1>
         {l.body.map((p) => (

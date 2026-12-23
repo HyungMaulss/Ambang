@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { saatSenggang } from "@/lib/senggang";
 import { pilihUcapan, UCAPAN } from "@/lib/ucapan";
-import type { Kendali, Suasana } from "./ambi-3d";
+import type { Kendali, KendaliPanggung, Suasana } from "./ambi-3d";
 
 const KUNCI_SUARA = "ambang:suara";
 const HURUF_PER_DETIK = 34;
@@ -66,16 +67,26 @@ export function useUcapan(daftar: string[], awal: string) {
 
 /** Gelembung ucapan. Teks penuh sudah menempati ruangnya sejak awal, jadi ketikan tidak menggeser tata letak. */
 export function Gelembung({ teks, suara, ekor, className = "" }: { teks: string; suara: ReturnType<typeof useSuara>; ekor: "kiri" | "bawah" | "atas"; className?: string }) {
+  // kalimat yang tampil tanpa ketikan: saat tiba lewat morph, karena puluhan animasi huruf berebut tenaga dengan
+  // perpindahannya, dan setelah selesai diketik, supaya elemennya tidak menumpuk
+  const [utuh, setUtuh] = useState(() => (typeof document !== "undefined" && document.documentElement.dataset.morph !== undefined ? teks : null));
   return (
-    <div className={`gelembung ekor-${ekor} ${className}`}>
+    <div data-jelma="balon" className={`gelembung ekor-${ekor} ${className}`}>
       <p key={teks} aria-live="polite" className="[text-wrap:balance]">
         <span className="sr-only">Ambi berkata: {teks}</span>
         <span aria-hidden>
-          {[...teks].map((h, i) => (
-            <span key={i} className="huruf" style={{ animationDelay: `${(i / HURUF_PER_DETIK) * 1000}ms` }}>
-              {h}
-            </span>
-          ))}
+          {teks === utuh
+            ? teks
+            : [...teks].map((h, i) => (
+                <span
+                  key={i}
+                  className="huruf"
+                  style={{ animationDelay: `${(i / HURUF_PER_DETIK) * 1000}ms` }}
+                  onAnimationEnd={i === [...teks].length - 1 ? () => setUtuh(teks) : undefined}
+                >
+                  {h}
+                </span>
+              ))}
         </span>
       </p>
       {suara.ada && (
@@ -120,18 +131,112 @@ export function AmbiDatar({ className = "" }: { className?: string }) {
   );
 }
 
-/** Memuat modul 3D setelah halaman selesai bekerja. Mengembalikan false bila perangkat meminta hemat data. */
-export function muat3D(jalankan: (m: typeof import("./ambi-3d")) => void) {
-  if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return () => {};
+type Modul3D = typeof import("./ambi-3d");
+type Jenis = { ambi: Kendali; panggung: KendaliPanggung };
+type Isi<K> = { kanvas: HTMLCanvasElement; k: K };
+
+/** Kanvas 3D dari halaman yang ditinggalkan. Halaman berikutnya memakainya lagi, jadi Ambi tidak dibuat ulang
+    dan sudah tampil utuh saat halaman menjelma. */
+const gudang: { [J in keyof Jenis]?: Isi<Jenis[J]> } = {};
+
+/** Perangkat yang meminta hemat data atau bertenaga kecil tidak memuat 3D sama sekali; versi datarnya sudah lengkap. */
+function boleh3D() {
+  const n = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+  return !n.connection?.saveData && (n.deviceMemory ?? 8) > 2 && n.hardwareConcurrency > 2;
+}
+
+/** Memuat modul 3D saat wadahnya mendekati layar dan halaman sudah senggang. */
+function muat3D(wadah: HTMLElement, jalankan: (m: Modul3D) => void) {
+  if (!boleh3D()) return () => {};
   let batal = false;
+  let batalSenggang = () => {};
   const mulai = () =>
     import("./ambi-3d")
-      .then((m) => !batal && jalankan(m))
+      .then(async (m) => {
+        await new Promise((r) => setTimeout(r)); // membaca pustakanya dan menyusun adegannya jadi dua tugas terpisah
+        if (!batal) jalankan(m);
+      })
       .catch(() => {}); // WebGL mati atau berkas gagal diunduh: versi datar tetap tampil
-  // Safari belum punya requestIdleCallback
-  const t = window.setTimeout(mulai, 120);
-  return () => ((batal = true), clearTimeout(t));
+  const lihat = new IntersectionObserver(
+    ([e]) => {
+      if (!e.isIntersecting) return;
+      lihat.disconnect();
+      // jangan berebut tenaga dengan layar pembuka atau morph yang sedang bergerak
+      const { pembuka, morph } = document.documentElement.dataset;
+      batalSenggang = saatSenggang(mulai, pembuka ? 1300 : morph !== undefined ? 800 : 300);
+    },
+    { rootMargin: "200px" },
+  );
+  lihat.observe(wadah);
+  return () => ((batal = true), lihat.disconnect(), batalSenggang());
 }
+
+const kanvasBaru = () => {
+  const kanvas = document.createElement("canvas");
+  kanvas.className = "block size-full";
+  return kanvas;
+};
+
+/** Memasang kanvas 3D ke dalam `wadah`: dari gudang bila ada, kalau tidak dibuat setelah halaman senggang. */
+export function use3D<J extends keyof Jenis>(
+  jenis: J,
+  buat: (m: Modul3D, kanvas: HTMLCanvasElement, siap: () => void) => Jenis[J],
+  kendali: React.RefObject<Kendali | null>,
+  sambung?: (k: Jenis[J]) => void,
+) {
+  const wadah = useRef<HTMLSpanElement>(null);
+  const [siap, setSiap] = useState(() => !!gudang[jenis]);
+  const cara = useRef({ buat, sambung });
+  // layout effect: kanvas lama harus lepas, dan yang baru terpasang, dalam satu pemasangan halaman
+  useLayoutEffect(() => {
+    const el = wadah.current!;
+    let isi: Isi<Jenis[J]> | undefined;
+    const dariGudang = () => {
+      isi = gudang[jenis] as Isi<Jenis[J]> | undefined;
+      if (!isi) return false;
+      delete gudang[jenis];
+      el.append(isi.kanvas);
+      kendali.current = isi.k;
+      cara.current.sambung?.(isi.k);
+      isi.k.bangun();
+      setSiap(true);
+      return true;
+    };
+    let batal = () => {};
+    if (!dariGudang()) {
+      setSiap(false);
+      batal = muat3D(el, (m) => {
+        if (dariGudang()) return;
+        const kanvas = kanvasBaru();
+        el.append(kanvas);
+        const k = cara.current.buat(m, kanvas, () => setSiap(true));
+        kendali.current = k;
+        isi = { kanvas, k };
+      });
+    }
+    return () => {
+      batal();
+      kendali.current = null;
+      if (!isi) return;
+      if (!gudang[jenis] && isi.k.tidur()) (gudang as Record<string, unknown>)[jenis] = isi;
+      else isi.k.lepas();
+      isi.kanvas.remove();
+    };
+  }, [jenis, kendali]);
+  return { wadah, siap };
+}
+
+/** Menyiapkan Ambi sendirian selagi pengguna masih di beranda, supaya perpindahan pertama pun sudah 3D. */
+export const hangatkanAmbi = () =>
+  saatSenggang(async () => {
+    if (gudang.ambi || !boleh3D()) return;
+    const { pasangAmbi } = await import("./ambi-3d");
+    const kanvas = kanvasBaru();
+    const k = pasangAmbi(kanvas, () => {
+      if (!gudang.ambi && k.tidur()) gudang.ambi = { kanvas, k };
+      else k.lepas();
+    });
+  }, 1200);
 
 /**
  * Ambi, maskot Ambang. Matanya mengikuti penunjuk; disentuh, ia melompat dan mengucapkan kalimat lain.
@@ -152,17 +257,8 @@ export function Ambi({
   gelembung?: "samping" | "atas" | "bawah";
   className?: string;
 }) {
-  const kanvas = useRef<HTMLCanvasElement>(null);
-  const [siap, setSiap] = useState(false);
   const { teks, ucapkan, kendali, suara } = useUcapan(daftar, kata);
-
-  useEffect(() => {
-    let k: Kendali | undefined;
-    const batal = muat3D((m) => {
-      if (kanvas.current) kendali.current = k = m.pasangAmbi(kanvas.current, () => setSiap(true));
-    });
-    return () => (batal(), k?.lepas(), void (kendali.current = null));
-  }, [kendali]);
+  const { wadah, siap } = use3D("ambi", (m, kanvas, siap) => m.pasangAmbi(kanvas, siap), kendali);
 
   useEffect(() => void kendali.current?.suasana(suasana), [suasana, siap, kendali]);
 
@@ -179,13 +275,14 @@ export function Ambi({
     <div className={`flex min-w-0 ${tata} ${className}`}>
       <button
         type="button"
+        data-jelma="ambi"
         aria-label="Sapa Ambi"
         onClick={() => (ucapkan(), kendali.current?.lompat())}
         className="relative shrink-0 rounded-3xl"
         style={{ width: size, height: size }}
       >
         <AmbiDatar className={`absolute inset-0 size-full transition-opacity duration-300 ${siap ? "opacity-0" : ""}`} />
-        <canvas ref={kanvas} aria-hidden className={`absolute inset-0 size-full transition-opacity duration-300 ${siap ? "" : "opacity-0"}`} />
+        <span ref={wadah} aria-hidden className={`absolute inset-0 transition-opacity duration-300 ${siap ? "" : "opacity-0"}`} />
       </button>
       <Gelembung teks={teks} suara={suara} ekor={gelembung === "samping" ? "kiri" : gelembung === "atas" ? "bawah" : "atas"} />
     </div>

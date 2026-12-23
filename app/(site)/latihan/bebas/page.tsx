@@ -68,7 +68,7 @@ export default function LatihanBebasPage() {
         <Link href="/latihan" className="link text-[14px] text-muted hover:text-fg">
           ← Semua materi
         </Link>
-        <h1 data-morph-tujuan className="mt-5 w-fit font-display text-[44px] leading-[1] tracking-[-0.045em] md:text-[72px]">
+        <h1 className="mt-5 w-fit font-display text-[44px] leading-[1] tracking-[-0.045em] md:text-[72px]">
           Latihan bebas
         </h1>
       </div>

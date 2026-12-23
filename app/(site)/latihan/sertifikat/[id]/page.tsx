@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { CertificateView } from "@/components/certificate-view";
-import { MODULES } from "@/lib/materi";
+import { MODUL_RINGKAS } from "@/lib/materi";
 
-const IDS = [...MODULES.map((m) => m.slug), "semua"];
+const IDS = [...MODUL_RINGKAS.map((m) => m.slug), "semua"];
 
 export function generateStaticParams() {
   return IDS.map((id) => ({ id }));
@@ -13,5 +13,5 @@ export const metadata = { title: "Sertifikat" };
 export default async function SertifikatPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!IDS.includes(id)) notFound();
-  return <CertificateView scope={id} />;
+  return <CertificateView scope={id} modules={MODUL_RINGKAS} />;
 }

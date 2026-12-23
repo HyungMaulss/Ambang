@@ -10,11 +10,10 @@ import { Isi } from "@/components/gambar";
 import { ThemeToggle } from "@/components/header";
 import { reviewState } from "@/components/practice";
 import { LoadingOverlay } from "@/components/loading";
-import { Skeleton } from "@/components/skeleton";
 import { Pilar } from "@/components/pilar";
 import { ReviewList, type ReviewItem } from "@/components/review-list";
 import { Icon, Logo, LogoMark, OptionButton, Spinner, TextSize, Tip } from "@/components/ui";
-import { DEMO, getConfig, startTryout, storage, submitTryout, type ExamConfig, type Review, type TryoutSession } from "@/lib/bank";
+import { DEMO, getConfig, KONFIG_AWAL, startTryout, storage, submitTryout, type ExamConfig, type Review, type TryoutSession } from "@/lib/bank";
 import type { Breakdown } from "@/lib/scoring";
 import { supabase, useUser } from "@/lib/supabase";
 import { useTextScale } from "@/lib/text-scale";
@@ -154,6 +153,7 @@ export default function TryoutPage() {
   /* ---------- Intro ---------- */
   if (phase === "intro" || !state || !session || !q) {
     const needLogin = !!supabase && user === null;
+    const tampil = config ?? KONFIG_AWAL;
     return (
       <Shell right={<ThemeToggle size={44} />}>
         {busy && (
@@ -169,32 +169,23 @@ export default function TryoutPage() {
           </button>
           <div className="mt-6 grid items-center gap-10 md:mt-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16">
             <div className="flex flex-col items-start gap-8">
-              {config ? (
-                <h1 className="font-display text-[56px] leading-[0.96] tracking-[-0.05em] md:text-[104px]">
-                  {config.per_category_count.reduce((t, p) => t + p.count, 0)} soal.
-                  <br />
-                  {config.duration_min} menit.
-                </h1>
-              ) : (
-                <>
-                  <h1 className="sr-only">Tryout SKD</h1>
-                  {!error && <Skeleton className="h-[108px] w-full max-w-[520px] rounded-2xl md:h-[200px]" />}
-                </>
-              )}
-              {config && (
-                <dl className="grid w-full max-w-[560px] grid-cols-3 gap-6">
-                  {config.per_category_count.map((p, i) => (
-                    <div key={p.category} className="baris-tumbuh border-t-2 border-fg pt-3" style={{ animationDelay: `${i * 90}ms` }}>
-                      <dt className="text-[15px] font-semibold">{p.category}</dt>
-                      <dd className="text-[15px] leading-[1.5] text-muted">
-                        {p.count} soal
-                        <br />
-                        ambang {config.passing_grade[p.category as keyof typeof config.passing_grade]}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
+              <h1 className="font-display text-[56px] leading-[0.96] tracking-[-0.05em] md:text-[104px]">
+                {tampil.per_category_count.reduce((t, p) => t + p.count, 0)} soal.
+                <br />
+                {tampil.duration_min} menit.
+              </h1>
+              <dl className="grid w-full max-w-[560px] grid-cols-3 gap-6">
+                {tampil.per_category_count.map((p, i) => (
+                  <div key={p.category} className="baris-tumbuh border-t-2 border-fg pt-3" style={{ animationDelay: `${i * 90}ms` }}>
+                    <dt className="text-[15px] font-semibold">{p.category}</dt>
+                    <dd className="text-[15px] leading-[1.5] text-muted">
+                      {p.count} soal
+                      <br />
+                      ambang {tampil.passing_grade[p.category as keyof typeof tampil.passing_grade]}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
               <p className="max-w-[48ch] text-[16px] leading-[1.6] text-muted">
                 Waktu terus berjalan walau halaman ditutup. Jawabanmu tersimpan di perangkat ini, dan pembahasannya terbuka setelah dikumpulkan.
               </p>
@@ -593,7 +584,7 @@ function QuestionPanel({
 function Shell({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex items-center justify-between px-5 py-3.5 md:px-10 md:py-[18px]">
+      <header className="vt-header flex items-center justify-between px-5 py-3.5 md:px-10 md:py-[18px]">
         <Link href="/" aria-label="Ambang, ke beranda">
           <Logo />
         </Link>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { storage } from "@/lib/bank";
-import { ALL_SUBS, MODULES } from "@/lib/materi";
+import type { ModulRingkas } from "@/lib/materi/aturan";
 import { useProgress, useProgressReady } from "@/lib/progress";
 import { stats } from "@/lib/progress-core";
 import { logEvent, useUser } from "@/lib/supabase";
@@ -18,12 +18,12 @@ function code(input: string) {
   return (h >>> 0).toString(36).toUpperCase().padStart(7, "0");
 }
 
-export function CertificateView({ scope }: { scope: string }) {
+export function CertificateView({ scope, modules }: { scope: string; modules: ModulRingkas[] }) {
   const progress = useProgress();
   const ready = useProgressReady();
   const user = useUser();
-  const modul = MODULES.find((m) => m.slug === scope);
-  const items = modul ? modul.subs.map((sub) => ({ modul, sub })) : ALL_SUBS;
+  const modul = modules.find((m) => m.slug === scope);
+  const items = (modul ? [modul] : modules).flatMap((m) => m.subs.map((sub) => ({ modul: m, sub })));
   const s = stats(
     items.map((x) => x.sub.id),
     progress,

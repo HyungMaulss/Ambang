@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { saatSenggang } from "@/lib/senggang";
 
 /** True saat perangkat tidak punya jaringan. */
 export function useLuring() {
@@ -24,19 +25,20 @@ export function Luring() {
   useEffect(() => {
     // Service worker hanya didaftarkan di produksi; di dev ia menyimpan berkas yang berubah tiap kompilasi.
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
     const pesan = (e: MessageEvent) => {
       if (e.data?.tipe === "unduh") setUnduh({ ke: e.data.ke, total: e.data.total });
       if (e.data?.tipe === "siap") setUnduh(null);
     };
     navigator.serviceWorker.addEventListener("message", pesan);
-    navigator.serviceWorker.ready.then((reg) => {
+    // Unduhan luring besar, jadi ia menunggu halaman yang sedang dibuka selesai dan tidak berebut jaringan dengannya.
+    const batal = saatSenggang(async () => {
+      await navigator.serviceWorker.register("/sw.js").catch(() => {});
+      const reg = await navigator.serviceWorker.ready;
       if (!navigator.onLine) return;
       reg.active?.postMessage("unduh");
-      // Bank soal ada sebagai chunk dinamis: memuatnya sekali membuat service worker ikut menyimpannya.
       import("@/lib/bank").then((b) => b.unduhBankSoal()).catch(() => {});
-    });
-    return () => navigator.serviceWorker.removeEventListener("message", pesan);
+    }, 5000);
+    return () => (batal(), navigator.serviceWorker.removeEventListener("message", pesan));
   }, []);
 
   const teks = luring ? (

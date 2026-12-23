@@ -48,13 +48,13 @@ export default function Beranda() {
         <Panggung subtes={SUBTES} />
       </section>
 
-      <div className="border-t border-line bg-surface [--balon:var(--bg)]">
+      <div className="nanti [--tinggi:900px] max-lg:[--tinggi:1124px] border-t border-line bg-surface [--balon:var(--bg)]">
         <section className={`${WADAH} py-16 md:py-28`} aria-label="Coba satu soal">
           <CobaSoal soal={CONTOH.body} opsi={CONTOH.options} kunci={CONTOH.scores.indexOf(5)} />
         </section>
       </div>
 
-      <section className={`${WADAH} py-16 md:py-28`}>
+      <section className={`nanti ${WADAH} py-16 md:py-28`}>
         <Reveal>
           <h2 className={JUDUL}>
             {MODULES.length} modul, {ALL_SUBS.length} sub-materi.
@@ -79,7 +79,7 @@ export default function Beranda() {
         </ul>
       </section>
 
-      <section className="inverse overflow-hidden">
+      <section className="nanti inverse overflow-hidden">
         <div className={`${WADAH} grid items-center gap-12 py-16 md:py-28 lg:grid-cols-[1fr_1.1fr] lg:gap-20`}>
           <Reveal className="flex flex-col items-start gap-6">
             <h2 className={JUDUL}>
@@ -112,7 +112,7 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section className={`${WADAH} grid items-center gap-12 overflow-x-clip py-16 md:py-28 lg:grid-cols-[1.25fr_1fr] lg:gap-20`}>
+      <section className={`nanti ${WADAH} grid items-center gap-12 overflow-x-clip py-16 md:py-28 lg:grid-cols-[1.25fr_1fr] lg:gap-20`}>
         <Reveal className="order-last lg:order-first">
           <div className="tegak-saat-gulir">
             <LembarMini className="shadow-[0_40px_80px_-40px_rgb(6_14_28/0.45)]" />

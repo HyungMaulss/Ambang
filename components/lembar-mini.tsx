@@ -11,7 +11,7 @@ const RUMUS = "=SUM(D2:D4)";
 
 export function LembarMini({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden className={`lembar-mini w-full overflow-hidden rounded-xl bg-surface text-[13px] md:text-[15px] ${className}`}>
+    <div aria-hidden data-jelma="lembar" className={`lembar-mini w-full overflow-hidden rounded-xl bg-surface text-[13px] md:text-[15px] ${className}`}>
       <div className="flex items-center gap-3 border-b border-line px-4 py-3 font-mono">
         <span className="text-muted">D5</span>
         <span className="ketik text-fg" style={{ "--n": RUMUS.length } as React.CSSProperties}>

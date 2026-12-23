@@ -14,8 +14,19 @@ export const DEMO = !supabase;
 const luring = () => typeof navigator !== "undefined" && !navigator.onLine;
 const lokal = () => !supabase || luring();
 
-/** Memuat chunk bank soal sekali supaya service worker ikut menyimpannya untuk dipakai luring. */
-export const unduhBankSoal = () => demoQuestions().then(() => undefined);
+// Bank soal adalah berkas data, bukan chunk skrip: mengunduhnya untuk luring tidak ikut menjalankannya di thread utama.
+const berkasSoal = () => [
+  new URL("../data/soal-twk.json", import.meta.url),
+  new URL("../data/soal-tiu.json", import.meta.url),
+  new URL("../data/soal-tkp.json", import.meta.url),
+  new URL("../data/soal-psi.json", import.meta.url),
+  new URL("../data/soal-skb.json", import.meta.url),
+];
+
+/** Mengunduh bank soal lewat service worker, yang menyimpannya untuk dipakai luring. Yang sudah tersimpan dilewati. */
+export async function unduhBankSoal() {
+  for (const u of berkasSoal()) if (!(await caches.match(u))) await fetch(u);
+}
 
 export type Option = { id: string; label: string; body: string; score?: number };
 export type Question = {
@@ -40,16 +51,20 @@ const groupOf = (id: string) => catById.get(id)?.parent_id ?? id;
 
 type SeedQuestion = { category: string; type: string; body: string; options: string[]; scores: number[]; explanation: string };
 
-// Soal demo dimuat terpisah (dynamic import) agar tidak membebani bundel saat memakai Supabase.
+const ambilSoal = async (u: URL): Promise<SeedQuestion[]> => {
+  const r = await fetch(u);
+  if (!r.ok) throw new Error("Bank soal gagal dimuat. Coba lagi.");
+  return (await r.json()).questions;
+};
+
 let demoCache: Promise<Question[]> | null = null;
 const demoQuestions = () =>
-  (demoCache ??= Promise.all([
-    import("@/data/soal-twk.json"),
-    import("@/data/soal-tiu.json"),
-    import("@/data/soal-tkp.json"),
-    import("@/data/soal-psi.json"),
-    import("@/data/soal-skb.json"),
-  ]).then((files) => files.flatMap((f) => f.default.questions as SeedQuestion[]).map(toQuestion)));
+  (demoCache ??= Promise.all(berkasSoal().map(ambilSoal))
+    .then((files) => files.flat().map(toQuestion))
+    .catch((e) => {
+      demoCache = null; // gagal sekali tidak boleh menempel: percobaan berikutnya memuat ulang
+      throw e;
+    }));
 
 const toQuestion = (q: SeedQuestion, i: number): Question => ({
   id: `demo-${i}`,
@@ -105,6 +120,9 @@ export function getCategories(): Promise<Category[]> {
     });
   return catCache;
 }
+
+/** Dipakai menampilkan halaman tryout seketika; diganti konfigurasi server begitu tiba. */
+export const KONFIG_AWAL: ExamConfig = seed.examConfig;
 
 export async function getConfig(): Promise<ExamConfig> {
   if (lokal()) return seed.examConfig;

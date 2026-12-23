@@ -13,15 +13,21 @@ import { UCAPAN } from "@/lib/ucapan";
 const date = (s: string) => new Date(s).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
 const JUDUL = "font-display text-[26px] tracking-[-0.03em] md:text-[34px]";
 
+/** Riwayat terakhir per akun, supaya membuka halaman ini lagi langsung menampilkan grafiknya sambil memuat yang terbaru. */
+let ingatan: { uid?: string; rows: Attempt[] } | null = null;
+
 export default function StatistikPage() {
   const user = useUser();
-  const [rows, setRows] = useState<Attempt[] | null>(null);
+  const uid = user?.id;
+  const [rows, setRows] = useState<Attempt[] | null>(() => (ingatan && ingatan.uid === uid ? ingatan.rows : null));
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (supabase && !user) return;
-    listAttempts().then(setRows).catch((e) => setError(e.message));
-  }, [user]);
+    listAttempts()
+      .then((r) => ((ingatan = { uid, rows: r }), setRows(r)))
+      .catch((e) => setError(e.message));
+  }, [user, uid]);
 
   const tryouts = useMemo(() => (rows ?? []).filter((r) => r.mode === "tryout" && r.score_breakdown).reverse(), [rows]);
   const weakest = useMemo(() => {

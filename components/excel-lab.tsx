@@ -138,7 +138,10 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
   const [hfReady, setHfReady] = useState(HF !== null);
   const [hfError, setHfError] = useState(false);
   useEffect(() => {
-    if (!HF) loadHF().then(() => setHfReady(true), () => setHfError(true));
+    if (HF) return;
+    // mesin rumusnya besar: kalau halaman masih menjelma, tunggu sampai gerakannya selesai
+    const t = setTimeout(() => loadHF().then(() => setHfReady(true), () => setHfError(true)), document.documentElement.dataset.morph === undefined ? 0 : 800);
+    return () => clearTimeout(t);
   }, []);
   // hfReady ikut di dependensi agar nilai dihitung ulang begitu mesin rumus selesai dimuat
   const values = useMemo(() => evaluate(cells), [cells, hfReady]);
@@ -630,7 +633,7 @@ export function ExcelLab({ ex }: { ex: Exercise }) {
             {hfError ? "Mesin rumus gagal dimuat. Muat ulang halaman." : "Menyiapkan mesin rumus… Kamu sudah bisa mulai mengetik."}
           </p>
         )}
-        <div className="overflow-x-auto">
+        <div data-jelma="lembar" className="overflow-x-auto">
           <div
             ref={gridRef}
             role="grid"
