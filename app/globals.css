@@ -425,18 +425,17 @@ html[data-pembuka] #pembuka {
   width: calc(12 * var(--s));
   height: calc((64 - var(--y)) * var(--s));
   background: var(--fg);
-  animation: pembuka-tumbuh 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation: pembuka-muncul 0.3s ease-out backwards;
 }
 #pembuka i:nth-of-type(1) { --x: 7; --y: 14; }
-#pembuka i:nth-of-type(2) { --x: 28; --y: 0; animation-delay: 0.06s; }
-#pembuka i:nth-of-type(3) { --x: 49; --y: 7; animation-delay: 0.12s; }
+#pembuka i:nth-of-type(2) { --x: 28; --y: 0; }
+#pembuka i:nth-of-type(3) { --x: 49; --y: 7; }
 #pembuka i:nth-of-type(4) {
   --x: 0;
   --y: 24;
   width: calc(68 * var(--s));
   height: calc(4.5 * var(--s));
   background: var(--accent);
-  animation: pembuka-garis 0.26s cubic-bezier(0.6, 0, 0.2, 1) 0.18s backwards;
 }
 /* di tema gelap batangnya terang; selama menutup layar ia digelapkan supaya tidak menyilaukan */
 .dark #pembuka i:not(:nth-of-type(4))::after {
@@ -446,20 +445,12 @@ html[data-pembuka] #pembuka {
   background: var(--surface);
   opacity: 0;
 }
-/* layarnya sudah tertutup batang, jadi alasnya boleh hilang sebelum batangnya membuka */
-html:is([data-pembuka="pilar"], [data-pembuka="logo"], [data-pembuka="tirai"]) #pembuka b { display: none; }
-@keyframes pembuka-tumbuh {
-  from { transform: translateY(50%) scaleY(0); }
-}
-@keyframes pembuka-garis {
-  from { transform: translateX(-50%) scaleX(0); }
+@keyframes pembuka-muncul {
+  from { opacity: 0; }
 }
 @keyframes pembuka-tutup {
   to { opacity: 0; visibility: hidden; }
 }
-/* tujuan disembunyikan selama batangnya masih di perjalanan, supaya tidak terlihat dobel */
-html[data-pembuka="pilar"] [data-pilar],
-html[data-pembuka="logo"] .logo-mark { opacity: 0; }
 @media print {
   html[data-pembuka] #pembuka { display: none; }
 }

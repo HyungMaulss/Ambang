@@ -70,14 +70,12 @@ export function Panggung({ subtes }: { subtes: Subtes[] }) {
         {DATAR.map((b, i) => (
           <span
             key={i}
-            data-pilar
             data-jelma={`batang-${i + 1}`}
             className="absolute bottom-0 bg-fg"
             style={{ left: `calc(50% + ${b.x} * var(--u))`, width: "calc(4.6 * var(--u))", height: `calc(50% + ${b.t} * var(--u))` }}
           />
         ))}
         <span
-          data-pilar
           data-jelma="garis"
           className="absolute bg-accent"
           style={{ left: "calc(50% - 9.05 * var(--u))", top: "calc(50% + 1.45 * var(--u))", width: "calc(18.6 * var(--u))", height: "calc(0.9 * var(--u))", rotate: "-3.1deg" }}

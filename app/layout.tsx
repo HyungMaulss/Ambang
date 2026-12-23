@@ -4,7 +4,7 @@ import { JejakMenu } from "@/components/jejak-menu";
 import { Luring } from "@/components/luring";
 import { Morph } from "@/components/morph";
 import { Pasang } from "@/components/pasang";
-import { Pembuka, PembukaJelma } from "@/components/pembuka";
+import { Pembuka } from "@/components/pembuka";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
@@ -37,7 +37,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <JejakMenu />
           <Morph />
           {children}
-          <PembukaJelma />
           <Luring />
           <Pasang />
         </Providers>
