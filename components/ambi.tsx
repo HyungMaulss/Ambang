@@ -163,7 +163,7 @@ function muat3D(wadah: HTMLElement, jalankan: (m: Modul3D) => void) {
       lihat.disconnect();
       // jangan berebut tenaga dengan layar pembuka atau morph yang sedang bergerak
       const { pembuka, morph } = document.documentElement.dataset;
-      batalSenggang = saatSenggang(mulai, pembuka ? 1300 : morph !== undefined ? 800 : 300);
+      batalSenggang = saatSenggang(mulai, pembuka ? 1900 : morph !== undefined ? 800 : 300);
     },
     { rootMargin: "200px" },
   );

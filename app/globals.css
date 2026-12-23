@@ -436,8 +436,18 @@ html[data-pembuka] #pembuka {
   width: calc(68 * var(--s));
   height: calc(4.5 * var(--s));
   background: var(--accent);
-  animation: pembuka-garis 0.3s cubic-bezier(0.6, 0, 0.2, 1) 0.24s backwards;
+  animation: pembuka-garis 0.26s cubic-bezier(0.6, 0, 0.2, 1) 0.18s backwards;
 }
+/* di tema gelap batangnya terang; selama menutup layar ia digelapkan supaya tidak menyilaukan */
+.dark #pembuka i:not(:nth-of-type(4))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  opacity: 0;
+}
+/* layarnya sudah tertutup batang, jadi alasnya boleh hilang sebelum batangnya membuka */
+html:is([data-pembuka="pilar"], [data-pembuka="logo"], [data-pembuka="tirai"]) #pembuka b { display: none; }
 @keyframes pembuka-tumbuh {
   from { transform: translateY(50%) scaleY(0); }
 }
@@ -968,6 +978,7 @@ dialog.drawer[open] {
   display: none; /* tanpa gerak gulir, latar .inverse sudah cukup */
   pointer-events: none;
 }
+.isi-subtes { display: none; } /* hanya muncul bersama gerak gulir; tanpa itu ringkasannya sudah lengkap */
 /* tepi bawah layar tryout melengkung ke bagian berikutnya */
 .lengkung {
   position: absolute;
@@ -1010,7 +1021,7 @@ dialog.drawer[open] {
     }
     .babak-tryout { background: none; }
     .tahan {
-      height: 240vh;
+      height: 320vh;
       view-timeline: --tahan block;
       clip-path: inset(-100vh 0 0); /* lingkarannya boleh tumbuh ke atas, menelan bagian sebelumnya */
     }
@@ -1023,17 +1034,29 @@ dialog.drawer[open] {
       display: block;
       animation: cakram-penuh ease-in both;
       animation-timeline: --tahan;
-      animation-range: entry 24% contain 16%;
+      animation-range: entry 24% contain 10%;
     }
     .isi-cincin {
       animation: naik linear both;
       animation-timeline: --tahan;
-      animation-range: contain 5% contain 17%;
+      animation-range: contain 3% contain 10%;
     }
     .cincin .terisi {
       animation: cincin linear both;
       animation-timeline: --tahan;
-      animation-range: contain calc(20% + var(--dari) * 66%) contain calc(20% + var(--ke) * 66%);
+      animation-range: contain calc(10% + var(--dari) * 66%) contain calc(10% + var(--ke) * 66%);
+    }
+    /* tulisan di tengah berganti mengikuti busur yang sedang terisi, lalu ditutup jumlah seluruhnya */
+    .isi-subtes {
+      display: block;
+      animation: isi-subtes linear both;
+      animation-timeline: --tahan;
+      animation-range: contain calc(8% + var(--dari) * 66%) contain calc(10% + var(--ke) * 66%);
+    }
+    .isi-total {
+      animation: isi-total linear both;
+      animation-timeline: --tahan;
+      animation-range: contain 75% contain 83%;
     }
     .lengkung {
       animation: lengkung linear both;
@@ -1054,5 +1077,11 @@ dialog.drawer[open] {
 }
 @keyframes cakram-diam { from { transform: translateY(30%) scale(0.5); } }
 @keyframes cakram-penuh { from { transform: scale(0.06); } }
+@keyframes isi-subtes {
+  from { opacity: 0; transform: translateY(32px); }
+  22%, 86% { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-32px); }
+}
+@keyframes isi-total { from { opacity: 0; transform: scale(0.9); } }
 @keyframes cincin { from { stroke-dasharray: 0 var(--total); } }
 @keyframes lengkung { from { transform: scaleY(0); } }

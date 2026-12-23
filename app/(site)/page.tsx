@@ -8,10 +8,11 @@ import { LESSONS } from "@/lib/excel-lessons";
 import { ALL_SUBS, MODULES } from "@/lib/materi";
 import { CobaSoal } from "./coba-soal";
 import { Lanjutkan } from "./lanjutkan";
-import { Cakram, Cincin } from "./latar";
+import { Cakram, Cincin, rentang } from "./latar";
 
 const { passing_grade: PG, per_category_count: JUMLAH, duration_min: MENIT, name: PAKET } = config.examConfig;
 const TOTAL = JUMLAH.reduce((t, c) => t + c.count, 0);
+const BAGIAN = JUMLAH.map((c) => c.count);
 const SUBTES = JUMLAH.map((c) => ({
   kode: c.category,
   nama: config.categories.find((k) => k.id === c.category)!.name,
@@ -83,20 +84,31 @@ export default function Beranda() {
           <div className="tahan-isi relative isolate flex min-h-dvh items-center justify-center px-5 pt-[calc(var(--nav)+16px)] pb-10">
             <span aria-hidden className="cakram-penuh" />
             <div className="isi-cincin flex flex-col items-center gap-8 text-center md:gap-10">
-              <div className="relative flex aspect-square w-[min(84vw,56dvh,520px)] flex-col items-center justify-center gap-5">
-                <Cincin bagian={JUMLAH.map((c) => c.count)} />
-                <h2 className="font-display text-[clamp(32px,5.4dvh+0.6vw,60px)] leading-[1.04] tracking-[-0.035em]">
-                  {TOTAL} soal.
-                  <br />
-                  {MENIT} menit.
-                </h2>
-                <p className="flex gap-4 text-[14px] text-muted md:gap-6 md:text-[16px]">
-                  {JUMLAH.map((c) => (
-                    <span key={c.category}>
-                      {c.category} {c.count}
-                    </span>
-                  ))}
-                </p>
+              <div className="relative grid aspect-square w-[min(84vw,56dvh,520px)] place-items-center *:[grid-area:1/1]">
+                <Cincin bagian={BAGIAN} />
+                <div className="isi-total flex flex-col items-center gap-5">
+                  <h2 className="font-display text-[clamp(32px,5.4dvh+0.6vw,60px)] leading-[1.04] tracking-[-0.035em]">
+                    {TOTAL} soal.
+                    <br />
+                    {MENIT} menit.
+                  </h2>
+                  <p className="flex gap-4 text-[14px] text-muted md:gap-6 md:text-[16px]">
+                    {JUMLAH.map((c) => (
+                      <span key={c.category}>
+                        {c.category} {c.count}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+                {SUBTES.map((s, i) => (
+                  <div key={s.kode} className="isi-subtes" style={rentang(BAGIAN, i)}>
+                    <p className="font-display text-[clamp(60px,9dvh+2vw,116px)] leading-none tracking-[-0.045em]">{s.kode}</p>
+                    <p className="mt-3 text-[17px] font-medium md:mt-4 md:text-[21px]">{s.nama}</p>
+                    <p className="mt-1 text-[15px] text-muted md:text-[17px]">
+                      {s.soal} soal, ambang {s.ambang}
+                    </p>
+                  </div>
+                ))}
               </div>
               <Link href="/tryout" className="btn btn-accent" aria-label={`Buka ${PAKET}`}>
                 Buka tryout
