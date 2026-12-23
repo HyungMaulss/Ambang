@@ -415,7 +415,7 @@ html[data-pembuka] #pembuka {
   overflow: hidden;
   pointer-events: none;
   /* jaring pengaman: kalau skripnya gagal, pembuka tetap menyingkir */
-  animation: pembuka-tutup 0.3s ease 4s forwards;
+  animation: pembuka-tutup 0.3s ease 6s forwards;
 }
 #pembuka b { position: absolute; inset: 0; background: var(--bg); }
 #pembuka i {

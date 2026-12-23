@@ -145,9 +145,14 @@ function boleh3D() {
   return !n.connection?.saveData && (n.deviceMemory ?? 8) > 2 && n.hardwareConcurrency > 2;
 }
 
+/** Memberi tahu layar pembuka bahwa 3D sudah tampil, atau tidak akan datang. */
+const kabari3D = () => dispatchEvent(new Event("ambang:3d"));
+/** Ada 3D di layar yang sedang disiapkan selama pembuka tampil. */
+let disiapkan = false;
+
 /** Memuat modul 3D saat wadahnya mendekati layar dan halaman sudah senggang. */
 function muat3D(wadah: HTMLElement, jalankan: (m: Modul3D) => void) {
-  if (!boleh3D()) return () => {};
+  if (!boleh3D()) return kabari3D(), () => {};
   let batal = false;
   let batalSenggang = () => {};
   const mulai = () =>
@@ -156,14 +161,23 @@ function muat3D(wadah: HTMLElement, jalankan: (m: Modul3D) => void) {
         await new Promise((r) => setTimeout(r)); // membaca pustakanya dan menyusun adegannya jadi dua tugas terpisah
         if (!batal) jalankan(m);
       })
-      .catch(() => {}); // WebGL mati atau berkas gagal diunduh: versi datar tetap tampil
+      .catch(kabari3D); // WebGL mati atau berkas gagal diunduh: versi datar tetap tampil
   const lihat = new IntersectionObserver(
     ([e]) => {
+      const { pembuka, morph } = document.documentElement.dataset;
+      // yang langsung terlihat disiapkan selagi logo pembuka masih diam; pembuka menunggunya sebelum bergerak
+      if (pembuka !== undefined) {
+        if (e.boundingClientRect.top < innerHeight && e.boundingClientRect.bottom > 0) {
+          disiapkan = true;
+          lihat.disconnect();
+          return void mulai();
+        }
+        setTimeout(() => disiapkan || kabari3D()); // setelah wadah lain di halaman ini ikut diperiksa
+      }
       if (!e.isIntersecting) return;
       lihat.disconnect();
-      // jangan berebut tenaga dengan layar pembuka atau morph yang sedang bergerak
-      const { pembuka, morph } = document.documentElement.dataset;
-      batalSenggang = saatSenggang(mulai, pembuka !== undefined ? 1300 : morph !== undefined ? 800 : 300);
+      // selebihnya jangan berebut tenaga dengan pembuka atau morph yang sedang bergerak
+      batalSenggang = saatSenggang(mulai, pembuka !== undefined ? 2200 : morph !== undefined ? 800 : 300);
     },
     { rootMargin: "200px" },
   );
@@ -209,7 +223,7 @@ export function use3D<J extends keyof Jenis>(
         if (dariGudang()) return;
         const kanvas = kanvasBaru();
         el.append(kanvas);
-        const k = cara.current.buat(m, kanvas, () => setSiap(true));
+        const k = cara.current.buat(m, kanvas, () => (setSiap(true), kabari3D()));
         kendali.current = k;
         isi = { kanvas, k };
       });
@@ -282,7 +296,7 @@ export function Ambi({
         style={{ width: size, height: size }}
       >
         <AmbiDatar className={`absolute inset-0 size-full transition-opacity duration-300 ${siap ? "opacity-0" : ""}`} />
-        <span ref={wadah} aria-hidden className={`absolute inset-0 transition-opacity duration-300 ${siap ? "" : "opacity-0"}`} />
+        <span ref={wadah} data-tiga aria-hidden className={`absolute inset-0 transition-opacity duration-300 ${siap ? "" : "opacity-0"}`} />
       </button>
       <Gelembung teks={teks} suara={suara} ekor={gelembung === "samping" ? "kiri" : gelembung === "atas" ? "bawah" : "atas"} />
     </div>

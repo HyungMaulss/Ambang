@@ -84,7 +84,7 @@ export function Panggung({ subtes }: { subtes: Subtes[] }) {
           <AmbiDatar className="size-full" />
         </span>
       </div>
-      <span ref={wadah} aria-hidden className={`absolute inset-0 transition-opacity duration-300 ${siap ? "" : "opacity-0"}`} />
+      <span ref={wadah} data-tiga aria-hidden className={`absolute inset-0 transition-opacity duration-300 ${siap ? "" : "opacity-0"}`} />
       <div ref={pecahan} aria-hidden />
 
       {subtes.map((s, i) => (
