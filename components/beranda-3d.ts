@@ -215,6 +215,8 @@ const warna = (hex: string) => {
   return { r, g, b };
 };
 
+const EMAS = new Color(0xf2c14e);
+const TINTA = new Color(0x0b1626);
 const JAUH = 26;
 const H = Math.tan((14 * Math.PI) / 180) * JAUH; // setengah tinggi layar dalam satuan dunia
 const LOGO = [50 / 38, 64 / 38, 57 / 38]; // tinggi batang logo terhadap garisnya
@@ -546,8 +548,8 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
     const rakPx = h - 20 - t["3b"] - 18 - t["3c"] - 16;
     const rak = hp ? yd(rakPx) : y(-0.36);
     let kx = hp ? -W + 0.35 : Math.max(x(-0.21), (tepi + blok["3a"].offsetWidth + 44 - w / 2) * satuan);
-    const perSub = (hp ? (2 * W - 1.75 * skala) / 1.12 : Math.min(10.08 * skala, W - kx - 2.5 * skala)) / jumlahSub;
-    const tBuku = hp ? Math.min(3.2 * skala, ((rakPx - nav - 12 - t["3a"] - 14) * satuan) / 1.12) : Math.min(4.6 * skala, (yd(nav + 24) - rak - 0.15) / 1.08); // disisakan ruang untuk buku yang ditarik
+    const perSub = (hp ? (2 * W - 1.75 * skala) / 1.12 : Math.min(10.08 * skala, W - kx - 2.9 * skala)) / jumlahSub;
+    const tBuku = hp ? Math.min(3.2 * skala, ((rakPx - nav - 12 - t["3a"] - 14) * satuan - 0.3) / 1.12) : Math.min(4.6 * skala, (yd(nav + 24) - rak - 0.7) / 1.08); // disisakan ruang untuk buku yang ditarik
     const TB = [1, 1.08, 0.93, 0.98, 1.05, 0.95];
     const rakBuku: Kotak[] = modul.slice(0, 6).map(({ jumlah }, i) => {
       const wb = jumlah * perSub;
@@ -733,6 +735,7 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
 
     // 3: buku ditarik satu per satu dari raknya, bersama keterangan isinya
     const urutBuku = lerp(0, modul.length - 1, selama(3));
+    const ditarik = Math.min(1, buku.reduce((t, b) => t + b.naik, 0)); // seberapa jauh ada buku yang sedang ditarik
     const adaBuku = i === 3 || i === 4 ? 1 : i === 2 ? antara(k, 0.6, 1) : 0;
     potong.forEach(({ m, ukuran }, n) => {
       const o = kini.potong[n];
@@ -740,10 +743,16 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
       if (b) b.naik = dekat(b.naik, !(i === 3 || (i === 2 && k > 0.7)) ? 0 : disorot < 0 ? Math.max(0, 1 - Math.abs(urutBuku - n)) : disorot === n ? 1 : 0, 10);
       m.visible = o.y > -3 * H;
       ukuran.set(o.w, o.h, o.d);
-      m.position.set(o.x, o.y + (b ? b.naik * (hp ? 0.22 : 0.45) : 0), o.z + (b ? b.naik * (hp ? 0.6 : 1.2) : 0));
+      const { naik } = b ?? buku[buku.length - 1]; // potongan keenam bersembunyi di dalam buku terakhir, jadi ikut maju
+      m.position.set(o.x, o.y + naik * (hp ? 0.4 : 0.8), o.z + naik * (hp ? 0.9 : 1.7));
       m.rotation.set(o.rx, o.ry, o.rz);
       (m.material as MeshLambertMaterial).color.setRGB(o.r, o.g, o.b);
       if (!b) return;
+      // buku yang ditarik menjadi emas bertulisan gelap, yang lain meredup
+      const emas = halus(antara(b.naik, 0.45, 0.9));
+      (m.material as MeshLambertMaterial).color.multiplyScalar(1 - 0.45 * ditarik * (1 - emas)).lerp(EMAS, emas);
+      b.muka.material.color.setScalar(1 - 0.35 * ditarik).lerp(TINTA, emas);
+      b.pita.material.color.copy(EMAS).lerp(TINTA, emas);
       const s = Math.min(o.w * 1.5, 2.9 * (hp ? 0.45 : 1));
       for (const x of [b.muka, b.lembaran, b.pita]) ((x.visible = adaBuku > 0.01), (x.material.opacity = adaBuku));
       b.muka.scale.set(s, s, 1);
@@ -795,8 +804,8 @@ export function pasangBeranda(kanvas: HTMLCanvasElement, { subtes, modul, nilaiA
     // Ambi
     const naikSoal = halus(jepit(sudut)) * (i === 2 ? 1 - e : 0);
     const lompatan = i === 3 ? 0 : Math.sin(Math.PI * e) * (hp ? 1.1 : 2.1);
-    const A = kini.ambi;
-    dudukan.position.set(A.x, A.y + lompatan + naikSoal * g2.c, A.z * (1 - naikSoal));
+    const A = kini.ambi; // di rak ia bergeser memberi jalan saat buku terakhir ditarik
+    dudukan.position.set(A.x + (hp ? 0 : buku[buku.length - 1].naik * A.s * 0.75), A.y + lompatan + naikSoal * g2.c, A.z * (1 - naikSoal));
     dudukan.rotation.y = A.ry;
     dudukan.scale.setScalar(Math.max(0.001, A.s));
     dudukan.visible = buka > 0.3;
